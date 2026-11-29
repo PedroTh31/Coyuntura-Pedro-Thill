@@ -6827,6 +6827,7 @@
 2026-11-26,Brecha cambiaria (CCL/oficial),monetario_financiero,%,8.460122699386519
 2026-11-27,Brecha cambiaria (CCL/oficial),monetario_financiero,%,8.793846153846152
 2026-11-28,Brecha cambiaria (CCL/oficial),monetario_financiero,%,7.772307692307701
+2026-11-29,Brecha cambiaria (CCL/oficial),monetario_financiero,%,7.772307692307701
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -7646,6 +7647,7 @@
 2026-11-26,CER (Coeficiente de Estabilización de Referencia),mercados,índice,877.6685686561
 2026-11-27,CER (Coeficiente de Estabilización de Referencia),mercados,índice,878.30544552947
 2026-11-28,CER (Coeficiente de Estabilización de Referencia),mercados,índice,878.94278455014
+2026-11-29,CER (Coeficiente de Estabilización de Referencia),mercados,índice,879.58058605346
 2018-10-29,Canje MEP/CCL,mercados,%,-0.43278333784148026
 2018-10-30,Canje MEP/CCL,mercados,%,1.228501228501222
 2018-10-31,Canje MEP/CCL,mercados,%,2.0873921514055205
@@ -10599,6 +10601,7 @@
 2026-11-26,Canje MEP/CCL,mercados,%,4.689998223485525
 2026-11-27,Canje MEP/CCL,mercados,%,6.090974555928952
 2026-11-28,Canje MEP/CCL,mercados,%,5.379385041217866
+2026-11-29,Canje MEP/CCL,mercados,%,5.379385041217866
 2025-07-02,Caución en dólares (1 día),mercados,% TNA,2.0
 2025-08-04,Caución en dólares (1 día),mercados,% TNA,0.9208
 2025-08-05,Caución en dólares (1 día),mercados,% TNA,1.5
@@ -19325,6 +19328,7 @@
 2026-11-26,Dólar CCL,monetario_financiero,$/USD (venta),1767.9
 2026-11-27,Dólar CCL,monetario_financiero,$/USD (venta),1767.9
 2026-11-28,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
+2026-11-29,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -22278,6 +22282,7 @@
 2026-11-26,Dólar MEP,monetario_financiero,$/USD (venta),1688.7
 2026-11-27,Dólar MEP,monetario_financiero,$/USD (venta),1666.4
 2026-11-28,Dólar MEP,monetario_financiero,$/USD (venta),1661.9
+2026-11-29,Dólar MEP,monetario_financiero,$/USD (venta),1661.9
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -28087,6 +28092,7 @@
 2026-11-26,Dólar blue,monetario_financiero,$/USD (venta),1710.0
 2026-11-27,Dólar blue,monetario_financiero,$/USD (venta),1710.0
 2026-11-28,Dólar blue,monetario_financiero,$/USD (venta),1695.0
+2026-11-29,Dólar blue,monetario_financiero,$/USD (venta),1695.0
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -33896,6 +33902,7 @@
 2026-11-26,Dólar oficial,monetario_financiero,$/USD (venta),1630.0
 2026-11-27,Dólar oficial,monetario_financiero,$/USD (venta),1625.0
 2026-11-28,Dólar oficial,monetario_financiero,$/USD (venta),1625.0
+2026-11-29,Dólar oficial,monetario_financiero,$/USD (venta),1625.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
