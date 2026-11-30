@@ -31,6 +31,7 @@ import calendario_indec
 import pagina_calendario
 import pagina_home
 import descargas
+import i18n
 import sitio
 import temas
 import fuentes_indec
@@ -781,6 +782,12 @@ def main():
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
+    # Ronda Twitter, Bloque 1: inglés (docs/i18n/en.js, sólo lo carga quien elige EN). Si el diccionario está
+    # roto, el sitio sale igual en español y queda el aviso.
+    try:
+        i18n.generar()
+    except Exception as e:
+        print(f"::warning title=Inglés::no se pudo generar docs/i18n/en.js: {type(e).__name__}: {e}")
     # Bloque E2: una página por tema (docs/<tema>/index.html), con las cards de las dos listas del yaml.
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,

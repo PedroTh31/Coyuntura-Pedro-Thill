@@ -7,9 +7,12 @@ en CSS_IDENTIDAD, con las variables de tema.py: acá no hay colores fijos.
 """
 from __future__ import annotations
 
+import functools
 import json
 import re
 from html import escape
+
+import i18n
 
 from tema import TEMA
 
@@ -78,6 +81,11 @@ CSS_IDENTIDAD = """
   header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
+  header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
+    letter-spacing:.06em; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.6); border-radius:3px;
+    padding:2px 7px; margin-left:10px; vertical-align:3px; cursor:pointer; }
+  header.masthead .firma .idioma:hover { background:rgba(255,255,255,.15); border-color:#fff; }
   /* C3: el nombre como encabezado de Acerca. */
   .autor { border-top:3px double var(--principal-1); border-bottom:1px solid var(--linea); padding:18px 0 16px; margin:8px 0 22px; }
   .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
@@ -223,10 +231,24 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
             f'<script>{JS_MAIL}</script>')
 
 
+@functools.lru_cache(maxsize=1)
+def _version_i18n() -> str:
+    try:
+        return i18n.version_actual()
+    except Exception:   # diccionario roto: la página sale igual en español (run.py avisa)
+        return ""
+
+
+def head_i18n(raiz: str) -> str:
+    """Script de idioma de la cabecera (i18n.head_js) con la versión vigente de en.js."""
+    return i18n.head_js(raiz, _version_i18n())
+
+
 def firma(inicio: str) -> str:
     """Firma de la cabecera (C1 del bloque de identidad visual, decisión de Pedro): "por Pedro Thill", en serif,
     bajo el título de todas las páginas, con link a Acerca. `inicio`: ruta a la home desde la página ("./", "../")."""
-    return f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a></div>'
+    return (f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a>'
+            f' {i18n.BOTON}</div>')
 
 
 def nav(items: list[tuple[str, str]], activo: str) -> str:
@@ -244,7 +266,7 @@ def pagina(titulo: str, titulo_sitio: str, sub: str, nav_html: str, cuerpo: str,
     fuente_css = '"Helvetica Neue", ' + TEMA["fuente"]
     return f"""<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(titulo)}</title>{head}
+<title>{escape(titulo)}</title>{head_i18n("" if inicio == "./" else inicio)}{head}
 <style>
   :root {{
 {css_variables()}
@@ -266,5 +288,6 @@ def pagina(titulo: str, titulo_sitio: str, sub: str, nav_html: str, cuerpo: str,
 <footer class="pie">{pie}</footer>
 </main>
 {f"<script>{js}</script>" if js else ""}
+{i18n.PIE_JS}
 </body></html>
 """

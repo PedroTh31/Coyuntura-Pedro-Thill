@@ -116,9 +116,11 @@ class TestEscalaLarga(unittest.TestCase):
 
 class TestFirma(unittest.TestCase):
     def test_firma_en_la_cabecera(self):
-        self.assertEqual(sitio.firma("../"), '<div class="firma">por <a href="../acerca/">Pedro Thill</a></div>')
+        # Ronda Twitter, Bloque 1: la firma lleva al lado el botón ES/EN.
+        firma = '<div class="firma">por <a href="../acerca/">Pedro Thill</a> ' + sitio.i18n.BOTON + '</div>'
+        self.assertEqual(sitio.firma("../"), firma)
         h = sitio.pagina("t", "Sitio", "sub", "", "", inicio="../")
-        self.assertIn('<div class="firma">por <a href="../acerca/">Pedro Thill</a></div>', h)
+        self.assertIn(firma, h)
         self.assertIn("__FIRMA__", (RAIZ / "dashboard.py").read_text(encoding="utf-8"))
 
     def test_acerca_con_autor_y_sin_fred(self):

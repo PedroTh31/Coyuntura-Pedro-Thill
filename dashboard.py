@@ -21,6 +21,7 @@ import dataclasses
 import titulares
 import sitio
 import descargas
+import i18n
 from tema import NOMBRE_COLOR, TEMA
 
 DESDE_GENERAL = "2024-01-01"
@@ -1803,13 +1804,13 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
 
 
 _JS_MINIS = """(function(){
-const T = __TEMA_MINI__, MINIS = __MINIS__;
+const T = __TEMA_MINI__, MINIS = (window.i18nDatos || (x => x))(__MINIS__);
 const ROL = [T.principal_1, T.principal_2, T.principal_3, T.principal_contexto];
 const esPP = u => u === 'p.p.' || u === 'pp';
 const esPct = u => !!u && (u.includes('%') || esPP(u));
-function decDe(u, v) { if (esPct(u)) return esPP(u) ? 2 : 1; if (u && /millones|miles|puntos/.test(u)) return 0;
+function decDe(u, v) { if (esPct(u)) return esPP(u) ? 2 : 1; if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2; }
-const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString('es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
+const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
 document.querySelectorAll('canvas[data-mini]').forEach(cv => {
   const m = MINIS[cv.dataset.mini]; if (!m) return;
   const hayBar = m.ds.some(d => d.bar);
@@ -1963,7 +1964,7 @@ def _escribir_html(charts, series_js, semaforo, fecha_sem, tablas, notas_dict,
 
     plantilla = """<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITULO__</title>__META__
+<title>__TITULO__</title>__META____I18N__
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -2131,7 +2132,7 @@ __IDENTIDAD__
   <footer>__PIE__</footer>
 </main>
 <script>
-const SERIES = __DATA__;
+const SERIES = (window.i18nDatos || (x => x))(__DATA__);   // inglés: unidades y nombres traducidos (i18n.py)
 const TEMA = __TEMA__;
 const COLOR_NEG = __COLOR_NEG__;   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
 const ETIQUETAS = __ETIQUETAS__;
@@ -2153,11 +2154,11 @@ const esPct = u => !!u && (u.includes('%') || esPP(u));
 // Decimales según la unidad (D4, mismo criterio que titulares.decimales en Python)
 function decDe(u, v) {
   if (esPct(u)) return esPP(u) ? 2 : 1;
-  if (u && /millones|miles|puntos/.test(u)) return 0;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
 }
 const sufijo = u => esPP(u) ? ' pp' : (esPct(u) ? '%' : '');
-const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
 const fmtU = (v, u) => fmtN(v, decDe(u, v));
 const nivel = (i, n) => Math.min(n - 1 - i, 3);   // overlays: la ÚLTIMA serie es la protagonista (resume la card)
 function ultimoIdx(arr) { let k = (arr || []).length - 1; while (k >= 0 && arr[k] == null) k--; return k; }
@@ -2188,7 +2189,7 @@ Object.assign(Chart.defaults.plugins.tooltip, {
 });
 const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
 const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
-  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString('es-AR') } }, extra || {});
+  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
 const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
 
 // Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
@@ -2508,7 +2509,7 @@ const espejoOpts = (unidad) => ({
       const v = c.dataset.type === 'line' ? c.parsed.y : Math.abs(c.parsed.y);
       return ` ${c.dataset.label}: ${v == null ? 's/d' : fmtU(v, unidad)} ${unidad}`;
     } } } },
-  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString('es-AR') } }) },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString(window.LOC || 'es-AR') } }) },
 });
 
 const overlayOpts = (s) => ({
@@ -3064,9 +3065,11 @@ function marcarNav() {
 window.addEventListener('scroll', marcarNav, { passive:true });
 marcarNav();
 </script>
+__I18N_PIE__
 </body></html>"""
 
     html = (plantilla.replace("__VARS__", css_vars).replace("__FUENTE__", fuente_css)
+            .replace("__I18N__", sitio.head_i18n(raiz or "")).replace("__I18N_PIE__", i18n.PIE_JS)
             .replace("__AHORA__", ahora).replace("__FIRMA__", sitio.firma(raiz or "./")).replace("__NAV__", nav).replace("__IDENTIDAD__", sitio.CSS_IDENTIDAD)
             .replace("__FUENTES__", fuentes_pagina or FUENTES_HEADER_DEFAULT)
             .replace("__H1__", f'<a href="{raiz or "./"}" class="h1-link">{titulo_pagina}</a>' if tema is not None

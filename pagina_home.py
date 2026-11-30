@@ -74,15 +74,15 @@ CSS = """
 """
 
 JS_MINIS = """
-const T = __TEMA__, MINIS = __MINIS__;
+const T = __TEMA__, MINIS = (window.i18nDatos || (x => x))(__MINIS__);
 const esPP = u => u === 'p.p.' || u === 'pp';
 const esPct = u => !!u && (u.includes('%') || esPP(u));
 function decDe(u, v) {
   if (esPct(u)) return esPP(u) ? 2 : 1;
-  if (u && /millones|miles|puntos/.test(u)) return 0;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
 }
-const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString('es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
+const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
 document.querySelectorAll('canvas[data-mini]').forEach(cv => {
   const m = MINIS[cv.dataset.mini]; if (!m) return;
   const n = m.y.length;

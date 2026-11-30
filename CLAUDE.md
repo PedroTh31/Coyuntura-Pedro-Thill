@@ -290,6 +290,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `dinero` y `credito`: `slug_anterior:` en un tema de `temas:` -> run.py escribe `docs/<viejo>/index.html` que
   redirige al primer tema que lo declara y cada `#<ancla de card>` al tema donde quedó esa card
   (`pagina_home.redirecciones_de_temas`). Pobreza y Estructural no se crean vacías: entran con sus series (Bloque 4).
+- **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
+  HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
+  `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;
+  `tests/test_i18n.py` falla si no coinciden); `i18n.generar()` (run.py) arma `docs/i18n/en.js` (diccionario +
+  `PATRONES` regex, `⟪$1⟫` = traducir ese grupo) y el `<head>` lo carga sólo en inglés (`sitio.head_i18n`). En el
+  navegador: recorre los nodos de texto (diccionario exacto, partes separadas por " · ", patrones, y números
+  1.625,3 → 1,625.3), `[data-en]` usa ese texto, y `window.i18nDatos` traduce SERIES/MINIS antes de dibujar
+  (tooltips y etiquetas). Fechas y números del JS con `window.LOC`. **Todo texto nuevo de la interfaz se agrega en
+  los dos JSON.** El mail queda en español. Pendiente: etapa 2 (titulares y frescura en inglés con `data-en`),
+  etapa 3 (notas metodológicas).
 - **Estética del dashboard** (Bloque C, diseño aprobado por Pedro el 07/11/2026; mismo estilo en las dos
   páginas):
   - Colores y tipografía SÓLO de `tema.py` (`TEMA`): el CSS (variables `--principal-1`, …) y el JS (`TEMA`,
