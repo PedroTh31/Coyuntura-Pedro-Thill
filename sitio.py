@@ -133,6 +133,25 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
 
 
 URL_REPO = "https://github.com/PedroTh31/Coyuntura-Pedro-Thill"
+URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
+NOMBRE_SITIO = "Monitor de coyuntura · Argentina"
+
+
+def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
+    """Metadatos para compartir (ronda Twitter, Bloque 1): descripción, Open Graph y tarjeta de Twitter/X.
+    `ruta`: la de la página dentro del sitio ("", "precios/", "serie/emae/"); va absoluta en og:url.
+    Sin imagen todavía: la tarjeta es "summary" (texto)."""
+    limpio = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t or "")).strip()
+    titulo, descripcion = limpio(titulo), limpio(descripcion)[:300]
+    url = URL_SITIO + ruta
+    tags = [("name", "description", descripcion), ("property", "og:type", "website"),
+            ("property", "og:site_name", NOMBRE_SITIO), ("property", "og:title", titulo),
+            ("property", "og:description", descripcion), ("property", "og:url", url),
+            ("property", "og:locale", "es_AR"), ("name", "twitter:card", "summary"),
+            ("name", "twitter:title", titulo), ("name", "twitter:description", descripcion)]
+    salto = "\n"
+    return ("".join(f'{salto}<meta {a}="{k}" content="{escape(v, quote=True)}">' for a, k, v in tags if v)
+            + f'{salto}<link rel="canonical" href="{escape(url, quote=True)}">')
 AUTOR = "Pedro Thill"
 PRIMER_COMMIT = "730dd39"           # 9 de julio de 2026 (git log --reverse)
 LINKEDIN = "https://www.linkedin.com/in/pedro-thill-286076218/"
@@ -190,7 +209,7 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     return (f'{extra}{"<br>" if extra else ""}'
             f'Monitor de coyuntura · Argentina. Proyecto iniciado el '
             f'<a href="{URL_REPO}/commit/{PRIMER_COMMIT}">9 de julio de 2026</a>. '
-            f'<a href="{raiz}acerca/">Acerca del monitor</a> · Contacto: '
+            f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
             f'<a href="#" class="mail">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>'
             f'<script>{JS_MAIL}</script>')
 
@@ -208,7 +227,11 @@ def nav(items: list[tuple[str, str]], activo: str) -> str:
 
 
 def pagina(titulo: str, titulo_sitio: str, sub: str, nav_html: str, cuerpo: str, css: str = "", js: str = "",
-           pie: str = "", inicio: str = "../", head: str = "") -> str:
+           pie: str = "", inicio: str = "../", head: str = "", descripcion: str = "", ruta: str | None = None) -> str:
+    """`ruta` (dentro del sitio, ej. "calendario/") + `descripcion`: metadatos para compartir (meta_compartir).
+    Sin `ruta` (None) la página no los lleva (ej. una redirección)."""
+    if ruta is not None:
+        head = meta_compartir(titulo, descripcion or sub, ruta) + head
     fuente_css = '"Helvetica Neue", ' + TEMA["fuente"]
     return f"""<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

@@ -272,6 +272,15 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     y la plantilla de dashboard.py). Mail: botón "Ver el dashboard completo" = `principal_1`, "Leer nota" =
     `principal_2`, texto = `texto`, gris de variación nula = `texto_3`, desde tema.py; el verde/rojo de la
     variación de los indicadores queda para el Bloque 2 de PROMPT_mail_v3.md. Tests: `tests/test_identidad_e5.py`.
+- **Compartir y descargas** (ronda Twitter, Bloque 1, 30/11/2026): `descargas.py` escribe en cada corrida
+  `docs/datos/<slug>.csv` (`fecha,valor`; mensuales y trimestrales con el PRIMER día del período aunque la serie se
+  guarde a fin de mes), `docs/datos/catalogo.csv` y la página `/descargas/`. Sólo series del yaml con datos (sin
+  huérfanas ni `vista:` sin fuente propia); borra los CSV de series que dejan de publicarse. La página de serie
+  lleva "Descargar datos" y el botón "PNG ↓" (JS `descargarPNG`: título, leyenda, gráfico tal como se ve, fuentes
+  y marca chica con la dirección de la página; en pantallas angostas redibuja a 1000 px para que salga apaisado).
+  `sitio.meta_compartir` = Open Graph + tarjeta de Twitter ("summary", sin imagen todavía) en todas las páginas
+  (`sitio.pagina(ruta=, descripcion=)`; en dashboard.py, `__META__` con `_desc_compartir`). Tests:
+  `tests/test_descargas.py`.
 - **Estética del dashboard** (Bloque C, diseño aprobado por Pedro el 07/11/2026; mismo estilo en las dos
   páginas):
   - Colores y tipografía SÓLO de `tema.py` (`TEMA`): el CSS (variables `--principal-1`, …) y el JS (`TEMA`,

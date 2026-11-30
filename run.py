@@ -30,6 +30,7 @@ import agenda
 import calendario_indec
 import pagina_calendario
 import pagina_home
+import descargas
 import sitio
 import temas
 import fuentes_indec
@@ -814,6 +815,21 @@ def main():
         pagina_home.generar_acerca(ahora_txt, temas_nav)
     except Exception as e:
         print(f"::warning title=Home::no se pudo generar: {type(e).__name__}: {e}")
+    # Ronda Twitter, Bloque 1: un CSV por serie + catálogo + /descargas/. Nunca corta el pipeline.
+    try:
+        publicables = indicadores + financiera_propios
+        paginas = descargas.pagina_de_serie(publicables, dashboard._series_de_card,
+                                            lambda i: sitio.slug(i["nombre"], i))
+        filas = descargas.catalogo(
+            historico, publicables,
+            lambda i: dashboard.fuentes_de_pagina([i], fuentes_por_indicador, todos),
+            frescura.frecuencia_de, paginas)
+        descargas.generar(historico, filas,
+                          datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%d/%m/%Y %H:%M"),
+                          temas_nav)
+        print(f"Descargas: {len(filas)} series en docs/datos/")
+    except Exception as e:
+        print(f"::warning title=Descargas::no se pudieron generar: {type(e).__name__}: {e}")
 
     # Bloque E3: financiera.html pasa a ser una redirección a /mercados/ (su contenido está repartido por
     # tema); se mantiene el archivo para los links viejos.

@@ -20,6 +20,7 @@ import frescura
 import dataclasses
 import titulares
 import sitio
+import descargas
 from tema import NOMBRE_COLOR, TEMA
 
 DESDE_GENERAL = "2024-01-01"
@@ -1463,6 +1464,10 @@ def _card_cell(c, solo_grafico=False):
                 f'<div class="acumulando">⏳ {c["acumulando"]}</div>{pie_html}</div>')
     # Ícono de pantalla completa (Punto 11): el JS compartido expande el .cell entero.
     fs_btn = '<button class="fs-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>'
+    # Ronda Twitter, Bloque 1: descargar el gráfico como PNG (título, leyenda, fuente y marca chica del sitio).
+    # Sólo en la página de serie, que es donde va el gráfico completo.
+    if solo_grafico:
+        fs_btn += '<button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button>'
     rotulo_log = (f'<span class="escala-log" data-idx="{i}" hidden>escala logarítmica</span>'
                   if c.get("escala_larga") == "log" else "")
     return (f'<div class="{cell_cls}"{ancla}>{fs_btn}{cabeza}{subtitulo_html}{fila}{frescura_html}{marca_html}'
@@ -1753,6 +1758,7 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
     texto_de = {v["numero"]: t for t, v in notas_dict.items()}
     proximas = tema.get("proximas") or {}
     hermanas = [c for c in charts if not c.get("solo_serie")]
+    con_datos = set(historico.dropna(subset=["valor"])["indicador"].unique())
     for c in charts:
         if not c.get("slug"):
             continue
@@ -1775,9 +1781,18 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
         else:   # cards que arma run.py aparte (dólar futuro, muro de vencimientos): MAE
             fuentes = "MAE"
         otras = "".join(f'<li><a href="../{h["slug"]}/">{h["nombre"]}</a></li>' for h in hermanas if h is not c)
+        # Descargas (Bloque 1 de la ronda Twitter): las series de la card son todas del yaml, así que las que
+        # tienen datos en el histórico son justo las que descargas.py publica en CSV.
+        csv_links = (descargas.links_serie(_series_de_card(ind), "../../", con_datos) if ind is not None else "")
         despues = (_contexto_serie(ind, historico, ctx, tema.get("cal_cfg")) + _tabla_ultimos(ind, historico, por_nombre)
+                   + csv_links
                    + (f'<h3 class="grupo">También en {tema["titulo"]}</h3><ul class="s-otras">{otras}</ul>' if otras else ""))
+        tit = c.get("titular") or c["nombre"]
+        dato = ("" if c.get("sin_valor") or c.get("valor") in (None, "s/d")
+                else f' Último dato: {c["valor"]} {c.get("unidad", "")}'.rstrip() + ".")
+        periodo = f" Período: {f.periodo}." if f is not None and getattr(f, "periodo", None) else ""
         pagina = {"slug": c["slug"], "titulo": tema["titulo"], "titulo_html": c["nombre"], "serie": True,
+                  "meta_desc": f"{tit}.{dato}{periodo} Fuente: {fuentes}.",
                   "nav_activo": tema["titulo"],
                   "miga": f'<a href="../../">Inicio</a> › <a href="../../{tema["slug"]}/">{tema["titulo"]}</a> › {c["nombre"]}',
                   "cabeza": _cabeza_serie(card, ind, f, resumen, ctx, proximas), "despues": despues,
@@ -1868,6 +1883,18 @@ def _seccion_tema(tema, charts, grupo_tabla, semaforo, fecha_sem, semaforo_fuent
             + sitio.js_anclas(anclas))
 
 
+def _desc_compartir(tema, charts):
+    """Descripción para compartir (ronda Twitter, Bloque 1). Serie: titular (o nombre), valor y período, de la
+    misma card. Tema: las series que muestra."""
+    if tema.get("meta_desc"):
+        return tema["meta_desc"]
+    nombres = [c["nombre"] for c in charts if not c.get("solo_serie")]
+    if not nombres:
+        return tema["titulo"]
+    resto = f" y {len(nombres) - 6} más" if len(nombres) > 6 else ""
+    return f'{tema["titulo"]}: {", ".join(nombres[:6])}{resto}.'
+
+
 def _mezclar(hex_color, a):
     """Color `hex_color` con opacidad `a` sobre blanco, como hex (para fondos de celdas de tabla)."""
     r, g, b = (int(hex_color[k:k + 2], 16) for k in (1, 3, 5))
@@ -1936,7 +1963,7 @@ def _escribir_html(charts, series_js, semaforo, fecha_sem, tablas, notas_dict,
 
     plantilla = """<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__TITULO__</title>
+<title>__TITULO__</title>__META__
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -2009,6 +2036,9 @@ __VARS__
   .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:24px; height:24px; padding:0; border:0;
     background:none; color:var(--texto-3); font-size:13px; line-height:1; cursor:pointer; opacity:.7; }
   .fs-btn:hover { opacity:1; color:var(--texto); }
+  .png-btn { position:absolute; top:12px; right:30px; z-index:5; height:24px; padding:0 4px; border:0; background:none;
+    color:var(--texto-3); font-size:11px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
+  .png-btn:hover { opacity:1; color:var(--texto); }
   .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
   .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
   .cell.fs-fallback { position:fixed; inset:12px; z-index:1000; overflow:auto; display:flex; flex-direction:column;
@@ -2916,6 +2946,79 @@ function redimensionarChartDe(cell) {
 
 const tieneFullscreenNativo = !!(document.documentElement.requestFullscreen);
 
+// Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
+// nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
+// un pie con las fuentes de la página + la marca chica del sitio (la dirección de esta misma página).
+function lineasDe(ctx, texto, ancho) {
+  const out = []; let linea = '';
+  texto.split(/\s+/).filter(Boolean).forEach(p => {
+    const prueba = linea ? linea + ' ' + p : p;
+    if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+  });
+  if (linea) out.push(linea);
+  return out;
+}
+function descargarPNG(cell) {
+  const cv = cell.querySelector('canvas');
+  if (!cv || !cv.width) return;
+  // En pantallas angostas (celular) el gráfico se redibuja un instante a 1000 px de ancho: la imagen para
+  // compartir sale siempre apaisada. Después vuelve a su tamaño.
+  const ch = window.Chart && Chart.getChart(cv);
+  if (ch && cv.clientWidth < 900) {
+    const anim = ch.options.animation;
+    ch.options.animation = false;
+    ch.resize(1000, 520);
+    try { armarPNG(cell, cv); } finally { ch.resize(); ch.options.animation = anim; }
+    return;
+  }
+  armarPNG(cell, cv);
+}
+function armarPNG(cell, cv) {
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const s = cv.width / (cv.clientWidth || cv.width);
+  const kicker = txt(cell.querySelector('.cn') || document.querySelector('.s-izq .cn'));
+  const titulo = txt(cell.querySelector('.ct') || document.querySelector('.s-tit')) || document.title;
+  const desc = txt(cell.querySelector('.cdesc'));
+  const sub = txt(document.querySelector('header .sub'));
+  const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
+  const marca = 'Monitor de coyuntura · Argentina · por Pedro Thill · ' + location.host + location.pathname;
+  const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
+  const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
+  const m = document.createElement('canvas').getContext('2d');
+  const bloques = [];
+  if (kicker) bloques.push({ t: [kicker.toUpperCase()], f: `600 ${11 * s}px ${sans}`, c: TEMA.texto_3, h: 15 * s });
+  m.font = `700 ${21 * s}px ${serif}`;
+  bloques.push({ t: lineasDe(m, titulo, ancho), f: m.font, c: TEMA.texto, h: 27 * s });
+  if (desc) { m.font = `${13 * s}px ${sans}`; bloques.push({ t: lineasDe(m, desc, ancho), f: m.font, c: TEMA.texto_2, h: 18 * s }); }
+  m.font = `${11 * s}px ${sans}`;
+  const pie = [fuentes ? lineasDe(m, fuentes, ancho) : [], lineasDe(m, marca, ancho)];
+  const altoCab = bloques.reduce((a, b) => a + b.t.length * b.h, 0) + 10 * s;
+  const altoPie = (pie[0].length + pie[1].length) * 15 * s + 12 * s;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = pad + altoCab + cv.height + altoPie + pad;
+  const c = out.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, out.width, out.height);
+  c.fillStyle = TEMA.principal_1; c.fillRect(0, 0, out.width, 4 * s);
+  let y = pad; c.textBaseline = 'top';
+  bloques.forEach(b => { c.font = b.f; c.fillStyle = b.c; b.t.forEach(l => { c.fillText(l, pad, y); y += b.h; }); });
+  y += 10 * s;
+  c.drawImage(cv, pad, y); y += cv.height + 12 * s;
+  c.font = `${11 * s}px ${sans}`;
+  c.fillStyle = TEMA.texto_2; pie[0].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  c.fillStyle = TEMA.texto_3; pie[1].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  const nombreArchivo = (location.pathname.split('/').filter(Boolean).pop() || 'grafico') + '.png';
+  out.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
+document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
+}));
+
 document.querySelectorAll('.fs-btn').forEach(btn => {
   btn.addEventListener('click', function() {
     const cell = this.closest('.cell');
@@ -2969,6 +3072,9 @@ marcarNav();
             .replace("__H1__", f'<a href="{raiz or "./"}" class="h1-link">{titulo_pagina}</a>' if tema is not None
                      else titulo_pagina)
             .replace("__TITULO__", titulo_pagina if tema is None else f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}')
+            .replace("__META__", "" if tema is None else sitio.meta_compartir(
+                f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}', _desc_compartir(tema, charts),
+                archivo_salida.replace("index.html", "")))
             .replace("__PIE__", pie_html if pie_html is not None else
                      "Pasá el cursor sobre cualquier gráfico para ver el valor. Editá indicadores en indicadores.yaml.")
             .replace("__SECCIONES__", secciones)

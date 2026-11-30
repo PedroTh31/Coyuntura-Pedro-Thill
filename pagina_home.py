@@ -267,7 +267,9 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                           f"Actualizado {escape(ahora_txt)} · datos públicos, actualizados cada día hábil",
                           sitio.nav_sitio("", "Inicio", temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
-                          inicio="./", head=js_redireccion() + f'\n<script src="{CHART_JS}"></script>')
+                          inicio="./", ruta="",
+                          descripcion="Los datos de la economía argentina, al día: precios, actividad, empleo, dólar, tasas, fiscal y mercados, con fuentes oficiales y el calendario de publicaciones.",
+                          head=js_redireccion() + f'\n<script src="{CHART_JS}"></script>')
     # la franja Hoy / Esta semana va pegada debajo del nav, a todo el ancho
     return pagina.replace("</nav>\n<main", f"</nav>\n{_franja(agenda)}\n<main", 1)
 
@@ -327,13 +329,20 @@ desde cuándo y qué cambios de metodología tiene la serie.</p>
 <h2>Calendario</h2>
 <p>Las fechas de las publicaciones del INDEC salen de su <a href="../calendario/">calendario oficial</a> y se actualizan todos
 los días. Son días no hábiles aquellos en que no operan el INDEC, el BCRA y BYMA.</p>
+<h2 id="citar">Descargas y cómo citar</h2>
+<p>Todas las series se pueden <a href="../descargas/">descargar en CSV</a>, con un catálogo que trae la unidad, la
+frecuencia, la fuente y la nota metodológica de cada una. Cada gráfico se puede bajar como imagen (botón “PNG” en la
+página de la serie). Para citar: <i>Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos de</i> el
+organismo de la serie, y el período del dato. Los datos originales son de cada organismo; los cálculos propios llevan
+su método en la nota.</p>
 <h2>Quién lo hace</h2>
 <p>Lo hace Pedro Thill. Es un proyecto personal, gratuito y automatizado. No es asesoramiento financiero ni una publicación
 oficial. El <a href="{sitio.URL_REPO}">código es público en GitHub</a>.</p>
 <p><b>Contacto:</b> <a href="#" class="mail">por mail</a> · <a href="{sitio.LINKEDIN}" rel="noopener">LinkedIn</a></p>
 </article>"""
     return sitio.pagina(f"Acerca · {TITULO_SITIO}", TITULO_SITIO, f"Actualizado {escape(ahora_txt)}",
-                        sitio.nav_sitio("../", "", temas_nav), cuerpo, css=CSS_ACERCA, pie=sitio.pie_sitio("../"))
+                        sitio.nav_sitio("../", "", temas_nav), cuerpo, css=CSS_ACERCA, pie=sitio.pie_sitio("../"),
+                        ruta="acerca/", descripcion="Qué es el monitor, de dónde salen los datos y quién lo hace.")
 
 
 def html_redireccion(destino: str) -> str:
