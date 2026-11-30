@@ -834,6 +834,12 @@ def main():
     # Bloque E3: financiera.html pasa a ser una redirección a /mercados/ (su contenido está repartido por
     # tema); se mantiene el archivo para los links viejos.
     pagina_home.generar_redireccion("financiera.html", "mercados/")
+    # Temas renombrados o partidos (`slug_anterior:` en `temas:`, ej. dinero-y-credito -> tasas/dinero/credito):
+    # la página vieja redirige, y cada ancla de card a la página donde quedó esa card.
+    slug_de_item = {n: c.get("slug") for n, c in cards_sitio.items()}
+    for viejo, (destino, anclas) in pagina_home.redirecciones_de_temas(
+            temas_cfg, temas.tema_de_item(temas_cfg), slug_de_item).items():
+        pagina_home.generar_redireccion(f"{viejo}/index.html", destino, anclas)
     # Cards renombradas (`slug_anterior:` en el yaml): la página de serie vieja redirige a la nueva.
     for ind in indicadores + financiera_propios:
         if ind.get("slug_anterior"):
@@ -898,7 +904,7 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                     [i for i in inds if temas.item_de(i) in its], fuentes_por_indicador, todos,
                     extra=(["MAE"] if ecs else []) + (["data912"] if eh else [])),
                 frescura_ctx=frescura_ctx, con_titulares=macro,
-                tema=dict(t, miga='<a href="../">Inicio</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg),
+                tema=dict(t, miga=f'<a href="../">{sitio.NAV_HOME}</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg),
                 temas_nav=temas_nav, raiz="../")
         except Exception as e:
             print(f"::warning title=Tema {t['slug']}::no se pudo generar la página: {type(e).__name__}: {e}")

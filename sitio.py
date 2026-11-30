@@ -135,19 +135,23 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
 URL_REPO = "https://github.com/PedroTh31/Coyuntura-Pedro-Thill"
 URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
 NOMBRE_SITIO = "Monitor de coyuntura · Argentina"
+IMAGEN_COMPARTIR = "img/compartir.png"   # 1200 × 630, versionada en docs/ (og_imagen.py)
 
 
 def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
     """Metadatos para compartir (ronda Twitter, Bloque 1): descripción, Open Graph y tarjeta de Twitter/X.
     `ruta`: la de la página dentro del sitio ("", "precios/", "serie/emae/"); va absoluta en og:url.
-    Sin imagen todavía: la tarjeta es "summary" (texto)."""
+    Imagen: la fija del sitio (docs/img/compartir.png, la arma og_imagen.py; opción (a) de Pedro, sin datos)."""
     limpio = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t or "")).strip()
     titulo, descripcion = limpio(titulo), limpio(descripcion)[:300]
     url = URL_SITIO + ruta
     tags = [("name", "description", descripcion), ("property", "og:type", "website"),
             ("property", "og:site_name", NOMBRE_SITIO), ("property", "og:title", titulo),
             ("property", "og:description", descripcion), ("property", "og:url", url),
-            ("property", "og:locale", "es_AR"), ("name", "twitter:card", "summary"),
+            ("property", "og:locale", "es_AR"), ("property", "og:image", URL_SITIO + IMAGEN_COMPARTIR),
+            ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+            ("property", "og:image:alt", f"{NOMBRE_SITIO}, por {AUTOR}"),
+            ("name", "twitter:card", "summary_large_image"),
             ("name", "twitter:title", titulo), ("name", "twitter:description", descripcion)]
     salto = "\n"
     return ("".join(f'{salto}<meta {a}="{k}" content="{escape(v, quote=True)}">' for a, k, v in tags if v)
@@ -159,11 +163,15 @@ LINKEDIN = "https://www.linkedin.com/in/pedro-thill-286076218/"
 # el JS lo arma recién al hacer click. Ver JS_MAIL.
 _MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
 
-# (título, carpeta) de las 8 páginas de tema, en el orden del nav. Lo completa run.py desde el bloque
+# (título, carpeta) de las páginas de tema, en el orden del nav. Lo completa run.py desde el bloque
 # `temas:` de indicadores.yaml (temas.py); este default es el mismo orden, para tests y para el calendario.
-TEMAS_NAV = [("Precios", "precios"), ("Actividad", "actividad"), ("Empleo y salarios", "empleo-y-salarios"),
-             ("Dólar y reservas", "dolar-y-reservas"), ("Dinero y crédito", "dinero-y-credito"),
-             ("Sector externo", "sector-externo"), ("Fiscal y deuda", "fiscal-y-deuda"), ("Mercados", "mercados")]
+# Ronda Twitter, Bloque 1 (30/11/2026): orden nuevo y "Dinero y crédito" partido en Tasas, Dinero y Crédito.
+TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y reservas", "dolar-y-reservas"),
+             ("Comercio exterior", "sector-externo"), ("Tasas", "tasas"), ("Dinero", "dinero"), ("Crédito", "credito"),
+             ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"), ("Mercado", "mercados")]
+# Nombres propios de las secciones fijas (ronda Twitter, opción A): la home es "Pulso" y el calendario "Agenda".
+# Sólo cambia el rótulo: las URLs (/, /calendario/) quedan, las usan los mails ya enviados.
+NAV_HOME, NAV_AGENDA = "Pulso", "Agenda"
 
 # Anclas del dashboard viejo (index.html#<bloque>, las usan los mails ya enviados) -> página de tema.
 REDIRECCION_ANCLAS = {"precios": "precios/", "monetario_financiero": "dolar-y-reservas/", "externo": "sector-externo/",
@@ -193,9 +201,10 @@ def slug(nombre: str, ind: dict | None = None) -> str:
 
 
 def nav_sitio(raiz: str, activo: str, temas_nav=None) -> str:
-    """Inicio · Calendario · los 8 temas. `raiz`: ruta relativa a docs/ desde la página ("" o "../")."""
-    items = [("Inicio", raiz or "./"), ("Calendario", f"{raiz}calendario/")]
+    """Pulso · Agenda · los temas · Descargas. `raiz`: ruta relativa a docs/ desde la página ("" o "../")."""
+    items = [(NAV_HOME, raiz or "./"), (NAV_AGENDA, f"{raiz}calendario/")]
     items += [(t, f"{raiz}{c}/") for t, c in (temas_nav or TEMAS_NAV)]
+    items.append(("Descargas", f"{raiz}descargas/"))
     return nav(items, activo)
 
 

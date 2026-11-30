@@ -249,7 +249,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
         cuerpo = ('<h2 class="cal-h2">Calendario de publicaciones</h2>'
                   '<p class="aviso">Calendario del INDEC no disponible hoy: no se muestran fechas de publicación.</p>')
         return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
-                            sitio.nav_sitio("../", "Calendario"), cuerpo, css=CSS, pie=sitio.pie_sitio("../"),
+                            sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, pie=sitio.pie_sitio("../"),
                             ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
     cal, publicaciones = agenda["calendario"], agenda["publicaciones"]
     dias = {d["fecha"]: d for m in meses for d in m["dias"]}
@@ -302,7 +302,7 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
            + '. Días no hábiles: los días en que no operan el INDEC, el BCRA y BYMA (feriados nacionales y los '
            'especiales que alcanzan a esos organismos).')
     return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
-                        sitio.nav_sitio("../", "Calendario"), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
+                        sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
                         ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
 
 

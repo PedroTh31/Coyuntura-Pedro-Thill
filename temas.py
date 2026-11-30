@@ -21,7 +21,7 @@ SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",
                   "externo": "sector-externo", "fiscal": "fiscal-y-deuda",
-                  "monetario_financiero": "dinero-y-credito", "mercados": "mercados"}
+                  "monetario_financiero": "dinero", "mercados": "mercados"}
 
 
 def item_de(ind: dict) -> str | None:

@@ -51,13 +51,6 @@ fallback_csv_excluir: []
 #  asignado", con un ::warning en el log (y falla tests/test_temas.py).
 # ============================================================================
 temas:
-  - slug: precios
-    titulo: Precios
-    secciones:
-      - titulo: Precios al consumidor
-        items: ["Inflación mensual (IPC)", "Inflación interanual (IPC)",
-                "Inflación mensual por categoría (Núcleo/Regulados/Estacionales)",
-                "Incidencia en inflación por división de consumo"]
   - slug: actividad
     titulo: Actividad
     secciones:
@@ -65,14 +58,13 @@ temas:
         items: ["Actividad y empleo por sector", "Semáforo del EMAE"]
       - titulo: PBI
         items: ["PBI nominal (precios corrientes)"]
-  - slug: empleo-y-salarios
-    titulo: Empleo y salarios
+  - slug: precios
+    titulo: Precios
     secciones:
-      - titulo: Empleo
-        items: ["Tasa de desempleo", "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"]
-      - titulo: Salarios
-        items: ["Salario real por tipo de empleo (privado registrado / público / no registrado)",
-                "Salario real y capacidad de compra"]
+      - titulo: Precios al consumidor
+        items: ["Inflación mensual (IPC)", "Inflación interanual (IPC)",
+                "Inflación mensual por categoría (Núcleo/Regulados/Estacionales)",
+                "Incidencia en inflación por división de consumo"]
   - slug: dolar-y-reservas
     titulo: Dólar y reservas
     secciones:
@@ -86,15 +78,32 @@ temas:
                 "Reservas ajustadas (swap China + organismos internacionales)"]
       - titulo: Dólar futuro
         items: ["Dólar futuro (DDF)"]
-  - slug: dinero-y-credito
-    titulo: Dinero y crédito
+  - slug: sector-externo
+    titulo: Comercio exterior
     secciones:
-      - titulo: Dinero
-        items: ["Base monetaria", "Agregados monetarios (M2, M3)"]
+      - titulo: Comercio exterior
+        items: ["Exportaciones totales", "Importaciones totales", "Saldo comercial",
+                "Comercio exterior (expo/impo espejo)", "Balance comercial energético"]
+      - titulo: Por rubro y por uso
+        items: ["Exportaciones por gran rubro", "Importaciones por uso económico"]
+  - slug: tasas
+    titulo: Tasas
+    slug_anterior: dinero-y-credito
+    secciones:
       - titulo: Tasas
         items: ["Tasa TAMAR (total bancos)", "Tasa TAMAR bancos privados (bonos duales)",
                 "Tasa BADLAR (bancos privados)", "Tasa de plazo fijo a 30 días",
                 "Tasa de interés real (TAMAR - inflación interanual)"]
+  - slug: dinero
+    titulo: Dinero
+    slug_anterior: dinero-y-credito
+    secciones:
+      - titulo: Dinero
+        items: ["Base monetaria", "Agregados monetarios (M2, M3)"]
+  - slug: credito
+    titulo: Crédito
+    slug_anterior: dinero-y-credito
+    secciones:
       - titulo: Crédito
         items: ["Préstamos al sector privado", "Préstamos al sector privado, variación % real mensual",
                 "Préstamos por tipo de deudor (aprox. Familias/Empresas)",
@@ -102,14 +111,6 @@ temas:
                 "Depósitos en moneda extranjera (privado y público)"]
       - titulo: Morosidad
         items: ["Morosidad del crédito (irregularidad de cartera)", "Morosidad de Familias por línea de crédito"]
-  - slug: sector-externo
-    titulo: Sector externo
-    secciones:
-      - titulo: Comercio exterior
-        items: ["Exportaciones totales", "Importaciones totales", "Saldo comercial",
-                "Comercio exterior (expo/impo espejo)", "Balance comercial energético"]
-      - titulo: Por rubro y por uso
-        items: ["Exportaciones por gran rubro", "Importaciones por uso económico"]
   - slug: fiscal-y-deuda
     titulo: Fiscal y deuda
     secciones:
@@ -122,8 +123,16 @@ temas:
       - titulo: Deuda
         items: ["Deuda pública bruta (Administración Central)", "Deuda pública bruta / PBI",
                 "Deuda/PBI vs. tipo de cambio real"]
+  - slug: empleo-y-salarios
+    titulo: Empleo y salarios
+    secciones:
+      - titulo: Empleo
+        items: ["Tasa de desempleo", "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"]
+      - titulo: Salarios
+        items: ["Salario real por tipo de empleo (privado registrado / público / no registrado)",
+                "Salario real y capacidad de compra"]
   - slug: mercados
-    titulo: Mercados
+    titulo: Mercado
     secciones:
       - titulo: Acciones
         items: ["S&P MERVAL", "Acciones y CEDEARs más operados"]
@@ -133,7 +142,6 @@ temas:
       - titulo: Cauciones y CER
         items: ["Caución en pesos (1 día)", "Caución en dólares (1 día)",
                 "CER (Coeficiente de Estabilización de Referencia)"]
-
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).

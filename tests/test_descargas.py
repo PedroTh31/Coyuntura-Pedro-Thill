@@ -81,7 +81,9 @@ class TestMetaCompartir(unittest.TestCase):
         m = sitio.meta_compartir('Inflación "núcleo"', "<b>Baja</b> a 1,5%", "serie/x/")
         self.assertIn('<meta property="og:title" content="Inflación &quot;núcleo&quot;">', m)
         self.assertIn('<meta property="og:description" content="Baja a 1,5%">', m)
-        self.assertIn('<meta name="twitter:card" content="summary">', m)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', m)
+        self.assertIn('content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/img/compartir.png"', m)
+        self.assertTrue((Path(__file__).resolve().parent.parent / "docs" / sitio.IMAGEN_COMPARTIR).exists())
         self.assertIn('<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/x/">', m)
 
     def test_pagina_sin_ruta_no_lleva_meta(self):

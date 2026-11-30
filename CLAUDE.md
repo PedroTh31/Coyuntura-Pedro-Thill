@@ -204,7 +204,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 
 - **Organización del sitio** (Bloque E, diseño aprobado por Pedro el 07/11/2026; etapas E1 calendario →
   E2 home → E3 temas → E4 series → E5 identidad). **Bloque E CERRADO el 08/11/2026** (las 5 etapas en
-  producción). Estructura final del sitio (GitHub Pages, `docs/`): `/` home, `/calendario/`, 8 temas
+  producción). Estructura final del sitio (GitHub Pages, `docs/`): `/` home, `/calendario/`, 10 temas desde el 30/11/2026 (eran 8)
   (`/<slug>/`, orden y contenido en el bloque `temas:` de indicadores.yaml), `/serie/<slug>/` (59 páginas),
   `/acerca/`; `financiera.html` y las anclas viejas (`#precios`, …) redirigen. Lo pendiente de diseño y
   contenido que salió del bloque está en `docs_internos/PENDIENTES.md` (sección "Contenido": C1
@@ -217,7 +217,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     (`agenda.sin_calendario`). Las publicaciones del INDEC que el monitor no usa van ocultas detrás de un
     checkbox (D6). Sin agenda: "Calendario del INDEC no disponible hoy". Nada estimado.
   - `sitio.py`: armazón común de las páginas nuevas (cabecera, nav, pie, CSS base desde tema.py), `slug()` de
-    las cards (D7, `slug:` opcional en el yaml), `nav_sitio()` (Inicio · Calendario · 8 temas), `pie_sitio()`
+    las cards (D7, `slug:` opcional en el yaml), `nav_sitio()` (Pulso · Agenda · temas · Descargas), `pie_sitio()`
     (inicio del proyecto + link al commit 730dd39, Acerca, LinkedIn y el mail OFUSCADO: va invertido en dos
     partes y lo arma el JS al hacer click; nunca escribir la dirección completa en un HTML).
   - E2: `temas.py` + bloque `temas:` de indicadores.yaml (cada ítem = nombre de card, `tabla:`, "Semáforo
@@ -280,7 +280,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   y marca chica con la dirección de la página; en pantallas angostas redibuja a 1000 px para que salga apaisado).
   `sitio.meta_compartir` = Open Graph + tarjeta de Twitter ("summary", sin imagen todavía) en todas las páginas
   (`sitio.pagina(ruta=, descripcion=)`; en dashboard.py, `__META__` con `_desc_compartir`). Tests:
-  `tests/test_descargas.py`.
+  `tests/test_descargas.py`. Imagen para compartir: `docs/img/compartir.png` (1200 × 630, sin datos, opción (a) de
+  Pedro), la arma `og_imagen.py` a mano (Pillow, fuera de requirements; volver a correrlo si cambia el nombre o la
+  paleta); tarjeta `summary_large_image`.
+- **Secciones del sitio** (ronda Twitter, Bloque 1, nombres opción A, 30/11/2026): nav = Pulso (home, `/`) · Agenda
+  (`/calendario/`, la URL no cambia: la usan los mails) · Actividad · Precios · Dólar y reservas · Comercio exterior
+  (slug `sector-externo`) · Tasas · Dinero · Crédito · Fiscal y deuda · Empleo y salarios · Mercado (slug
+  `mercados`) · Descargas. Rótulos en `sitio.NAV_HOME`/`NAV_AGENDA`. "Dinero y crédito" se partió en `tasas`,
+  `dinero` y `credito`: `slug_anterior:` en un tema de `temas:` -> run.py escribe `docs/<viejo>/index.html` que
+  redirige al primer tema que lo declara y cada `#<ancla de card>` al tema donde quedó esa card
+  (`pagina_home.redirecciones_de_temas`). Pobreza y Estructural no se crean vacías: entran con sus series (Bloque 4).
 - **Estética del dashboard** (Bloque C, diseño aprobado por Pedro el 07/11/2026; mismo estilo en las dos
   páginas):
   - Colores y tipografía SÓLO de `tema.py` (`TEMA`): el CSS (variables `--principal-1`, …) y el JS (`TEMA`,

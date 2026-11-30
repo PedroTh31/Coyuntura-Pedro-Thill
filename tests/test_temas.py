@@ -34,8 +34,10 @@ class TestMapeoTemas(unittest.TestCase):
         self.assertEqual(de["Riesgo país (EMBI)"], "mercados")
         self.assertEqual(de["PBI nominal (precios corrientes)"], "actividad")
         for n in ("Tasa TAMAR bancos privados (bonos duales)", "Tasa BADLAR (bancos privados)",
-                  "Tasa de plazo fijo a 30 días", "Depósitos: sector privado en pesos"):
-            self.assertEqual(de[n], "dinero-y-credito", n)
+                  "Tasa de plazo fijo a 30 días"):
+            self.assertEqual(de[n], "tasas", n)
+        self.assertEqual(de["Depósitos: sector privado en pesos"], "credito")
+        self.assertEqual(de["Base monetaria"], "dinero")
         for n in ("Caución en pesos (1 día)", "Caución en dólares (1 día)",
                   "CER (Coeficiente de Estabilización de Referencia)", T.MURO, T.ACCIONES):
             self.assertEqual(de[n], "mercados", n)
@@ -154,3 +156,23 @@ class TestHome(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestRedireccionTemaPartido(unittest.TestCase):
+    """Ronda Twitter, Bloque 1: dinero-y-credito se partió en tasas, dinero y credito."""
+
+    def test_anclas_van_a_su_tema_nuevo(self):
+        import pagina_home
+        temas_cfg = [{"slug": "tasas", "slug_anterior": "viejo", "secciones": [{"titulo": "", "items": ["TAMAR"]}]},
+                     {"slug": "dinero", "slug_anterior": "viejo", "secciones": [{"titulo": "", "items": ["Base"]}]},
+                     {"slug": "otro", "secciones": [{"titulo": "", "items": ["X"]}]}]
+        r = pagina_home.redirecciones_de_temas(temas_cfg, T.tema_de_item(temas_cfg),
+                                               {"TAMAR": "tasa-tamar", "Base": "base-monetaria", "X": "x"})
+        self.assertEqual(r, {"viejo": ("../tasas/", {"tasa-tamar": "../tasas/#tasa-tamar",
+                                                     "base-monetaria": "../dinero/#base-monetaria"})})
+        html = pagina_home.html_redireccion(*r["viejo"])
+        self.assertIn('location.replace(m[h]||"../tasas/")', html)
+
+    def test_yaml_dinero_y_credito(self):
+        viejos = {t["slug"]: t.get("slug_anterior") for t in CFG["temas"]}
+        self.assertEqual([s for s, v in viejos.items() if v == "dinero-y-credito"], ["tasas", "dinero", "credito"])

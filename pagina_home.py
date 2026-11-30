@@ -229,7 +229,7 @@ def _franja(agenda: dict | None) -> str:
                       for d in cal.get("semana", []))
         cont = (f'<span><span class="f-lbl">Hoy</span>{hoy}</span>'
                 f'<span class="f-sem"><span class="f-lbl">Esta semana</span>{sem or "sin publicaciones del INDEC que use el monitor"}</span>')
-    return f'<div class="franja"><div class="wrap">{cont}<a class="f-cal" href="calendario/">Calendario →</a></div></div>'
+    return f'<div class="franja"><div class="wrap">{cont}<a class="f-cal" href="calendario/">{sitio.NAV_AGENDA} →</a></div></div>'
 
 
 def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None) -> str:
@@ -259,13 +259,13 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>
-<section class="h-sec"><div class="h-tit"><h2>Datos demorados</h2><span class="h-sub">los mismos avisos que el calendario</span></div>
+<section class="h-sec"><div class="h-tit"><h2>Datos demorados</h2><span class="h-sub">los mismos avisos que la agenda</span></div>
 {demorados}</section>"""
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
     pagina = sitio.pagina(TITULO_SITIO, TITULO_SITIO,
                           f"Actualizado {escape(ahora_txt)} · datos públicos, actualizados cada día hábil",
-                          sitio.nav_sitio("", "Inicio", temas_nav), cuerpo, css=CSS, js=js,
+                          sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
                           inicio="./", ruta="",
                           descripcion="Los datos de la economía argentina, al día: precios, actividad, empleo, dólar, tasas, fiscal y mercados, con fuentes oficiales y el calendario de publicaciones.",
@@ -345,20 +345,42 @@ oficial. El <a href="{sitio.URL_REPO}">código es público en GitHub</a>.</p>
                         ruta="acerca/", descripcion="Qué es el monitor, de dónde salen los datos y quién lo hace.")
 
 
-def html_redireccion(destino: str) -> str:
+def html_redireccion(destino: str, anclas: dict[str, str] | None = None) -> str:
     """Página mínima que manda a `destino` (relativo a docs/): meta refresh + location.replace, con link
-    visible por si el navegador no redirige."""
+    visible por si el navegador no redirige. `anclas`: {ancla vieja: destino propio} (una página de tema
+    partida en varias, ej. dinero-y-credito/#tasa-tamar -> ../tasas/#tasa-tamar); el script corre antes que
+    el meta refresh."""
+    script = (f'var m={json.dumps(anclas or {})},h=location.hash.slice(1);location.replace(m[h]||"{destino}");'
+              if anclas else f'location.replace("{destino}");')
     return (f'<!doctype html><html lang="es"><head><meta charset="utf-8">'
             f'<meta http-equiv="refresh" content="0; url={destino}"><title>{TITULO_SITIO}</title>'
-            f'<script>location.replace("{destino}");</script></head>'
+            f'<script>{script}</script></head>'
             f'<body><p>Esta página se mudó: <a href="{destino}">{destino}</a></p></body></html>')
 
 
-def generar_redireccion(archivo: str, destino: str) -> Path:
+def generar_redireccion(archivo: str, destino: str, anclas: dict[str, str] | None = None) -> Path:
     ruta = DOCS / archivo
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(html_redireccion(destino), encoding="utf-8")
+    ruta.write_text(html_redireccion(destino, anclas), encoding="utf-8")
     return ruta
+
+
+def redirecciones_de_temas(temas_cfg: list[dict], tema_de_item: dict[str, str],
+                           slug_de_item: dict[str, str]) -> dict[str, tuple[str, dict[str, str]]]:
+    """{slug viejo: (destino por defecto, {ancla de card: destino})} de los temas con `slug_anterior:` (un
+    tema renombrado o partido en varios). Destino por defecto: el primer tema del yaml que lo declara. Las
+    rutas son relativas a docs/<slug viejo>/."""
+    out = {}
+    for t in temas_cfg:
+        viejo = t.get("slug_anterior")
+        if not viejo:
+            continue
+        defecto, anclas = out.get(viejo, (f"../{t['slug']}/", {}))
+        for it, slug_tema in tema_de_item.items():
+            if slug_tema == t["slug"] and slug_de_item.get(it):
+                anclas[slug_de_item[it]] = f"../{t['slug']}/#{slug_de_item[it]}"
+        out[viejo] = (defecto, anclas)
+    return out
 
 
 def generar_acerca(ahora_txt: str, temas_nav=None, ruta: Path = DOCS / "acerca" / "index.html") -> Path:

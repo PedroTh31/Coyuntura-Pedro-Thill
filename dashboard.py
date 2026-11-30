@@ -1794,7 +1794,7 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
         pagina = {"slug": c["slug"], "titulo": tema["titulo"], "titulo_html": c["nombre"], "serie": True,
                   "meta_desc": f"{tit}.{dato}{periodo} Fuente: {fuentes}.",
                   "nav_activo": tema["titulo"],
-                  "miga": f'<a href="../../">Inicio</a> › <a href="../../{tema["slug"]}/">{tema["titulo"]}</a> › {c["nombre"]}',
+                  "miga": f'<a href="../../">{sitio.NAV_HOME}</a> › <a href="../../{tema["slug"]}/">{tema["titulo"]}</a> › {c["nombre"]}',
                   "cabeza": _cabeza_serie(card, ind, f, resumen, ctx, proximas), "despues": despues,
                   "secciones": [{"titulo": "", "items": [c["nombre"]]}]}
         _escribir_html([card], sj, [], "", {}, notas, archivo_salida=f"serie/{c['slug']}/index.html",
