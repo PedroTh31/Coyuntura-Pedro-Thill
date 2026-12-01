@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-11-30",
-  "hora": "22:48:45",
+  "fecha": "2026-12-01",
+  "hora": "06:35:16",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "disparo": "workflow_dispatch",
@@ -484,7 +484,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 52
+      "racha": 53
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -492,42 +492,42 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 52
+      "racha": 53
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 30
+      "racha": 31
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 30
+      "racha": 31
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 30
+      "racha": 31
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 25
+      "racha": 26
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 25
+      "racha": 26
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -535,42 +535,42 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 25
+      "racha": 26
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 52
+      "racha": 53
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 30
+      "racha": 31
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 30
+      "racha": 31
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 30
+      "racha": 31
     },
     "91.1_DETALLE_PRDOC_0_0_47": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 30
+      "racha": 31
     },
     "91.1_PEFPC_0_0_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -578,21 +578,21 @@
         "Préstamos al sector privado",
         "Préstamos al sector privado, variación % real mensual"
       ],
-      "racha": 30
+      "racha": 31
     },
     "91.1_PEFPC_0_0_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 30
+      "racha": 31
     },
     "91.1_PEFPD_0_0_45": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Empresas (Comerciales)"
       ],
-      "racha": 30
+      "racha": 31
     }
   },
   "datos_gob_csv_descartados": {
@@ -618,19 +618,19 @@
   },
   "mercados": {
     "bono:AL30": {
-      "filas": 95,
+      "filas": 96,
       "desde": "2026-07-10",
-      "ultimo": "2026-11-27"
+      "ultimo": "2026-11-30"
     },
     "bono:GD30": {
-      "filas": 95,
+      "filas": 96,
       "desde": "2026-07-10",
-      "ultimo": "2026-11-27"
+      "ultimo": "2026-11-30"
     },
     "bono:GD35": {
-      "filas": 95,
+      "filas": 96,
       "desde": "2026-07-10",
-      "ultimo": "2026-11-27"
+      "ultimo": "2026-11-30"
     },
     "ust:6 Mo": {
       "fuente": "tesoro",
@@ -658,20 +658,12 @@
   },
   "agenda": {
     "calendario": {
-      "fecha": "2026-11-30",
+      "fecha": "2026-12-01",
       "estado": "ok",
       "bajado": null,
       "feriado_hoy": null,
-      "primer_habil_semana": true,
-      "hoy": [
-        {
-          "titulo": "Liquidación de la licitación del Tesoro — 26/11",
-          "fuente": "Finanzas",
-          "hora": "",
-          "externo": true,
-          "url": "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-18"
-        }
-      ],
+      "primer_habil_semana": false,
+      "hoy": [],
       "semana": [
         {
           "dia": "vie 04/12",
@@ -683,9 +675,31 @@
             null
           ],
           "fuente": "BCRA"
+        },
+        {
+          "dia": "mié 09/12",
+          "hora": "16:00 AR (14:00 ET)",
+          "titulos": [
+            "Decisión de tasa (FOMC)"
+          ],
+          "urls": [
+            null
+          ],
+          "fuente": "FED"
+        },
+        {
+          "dia": "mié 09/12",
+          "hora": "",
+          "titulos": [
+            "Llamado a licitación del Tesoro — 11/12"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
         }
       ],
-      "hasta": "vie 04/12",
+      "hasta": "mié 09/12",
       "proxima": null
     },
     "publicaciones": {
@@ -703,6 +717,8 @@
         "apertura": {
           "titular": "Inflación de octubre: 2,2% mensual",
           "detalle": null,
+          "titular_en": "Inflation in October: 2.2% month-on-month",
+          "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Mensual",
@@ -739,6 +755,8 @@
         "apertura": {
           "titular": "Salario real de septiembre: −0,7% contra agosto",
           "detalle": null,
+          "titular_en": "Real wage in September: −0.7% vs. August",
+          "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Salario real (índice)",
@@ -763,6 +781,8 @@
         "apertura": {
           "titular": "EMAE de septiembre: −1,2% interanual",
           "detalle": null,
+          "titular_en": "EMAE in September: −1.2% year-on-year",
+          "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Índice (2004=100)",
@@ -787,6 +807,8 @@
         "apertura": {
           "titular": "Saldo comercial de septiembre: USD 2.976 M",
           "detalle": null,
+          "titular_en": "Trade balance in September: USD 2,976 M",
+          "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Saldo",
@@ -823,6 +845,8 @@
         "apertura": {
           "titular": "Desempleo del segundo trimestre: 7,9%",
           "detalle": null,
+          "titular_en": "Unemployment in the second quarter: 7.9%",
+          "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Desempleo",
@@ -853,6 +877,8 @@
         "apertura": {
           "titular": "Informe de avance del segundo trimestre: se incorporó al dashboard",
           "detalle": "PBI nominal y deuda pública bruta / PBI, actualizados al 2T-26.",
+          "titular_en": "Advance report for the second quarter: now in the monitor",
+          "detalle_en": "Nominal GDP and gross public debt / GDP, updated to Q2-26.",
           "filas": []
         }
       }
@@ -869,31 +895,31 @@
         "clave": "Tipo de cambio real multilateral|28/01/26",
         "nombre": "Tipo de cambio real multilateral",
         "texto": "⏸ Tipo de cambio real multilateral: 28/01/26 · sin datos nuevos hace 10 meses · sin calendario oficial",
-        "dias": 306
+        "dias": 307
       },
       {
         "clave": "Compras netas de divisas por contraparte|may-26",
         "nombre": "Compras netas de divisas por contraparte",
-        "texto": "⏸ Compras netas de divisas por contraparte: may-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 183
+        "texto": "⏸ Compras netas de divisas por contraparte: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
+        "dias": 184
       },
       {
         "clave": "Compras netas de divisas del BCRA|may-26",
         "nombre": "Compras netas de divisas del BCRA",
-        "texto": "⏸ Compras netas de divisas del BCRA: may-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 183
+        "texto": "⏸ Compras netas de divisas del BCRA: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
+        "dias": 184
       },
       {
         "clave": "Asistencia monetaria del BCRA al Tesoro|may-26",
         "nombre": "Asistencia monetaria del BCRA al Tesoro",
-        "texto": "⏸ Asistencia monetaria del BCRA al Tesoro: may-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 183
+        "texto": "⏸ Asistencia monetaria del BCRA al Tesoro: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
+        "dias": 184
       },
       {
         "clave": "Reservas ajustadas (swap China + organismos internacionales)|jun-26",
         "nombre": "Reservas ajustadas (swap China + organismos internacionales)",
         "texto": "⏸ Reservas ajustadas (swap China + organismos internacionales): jun-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 153
+        "dias": 154
       }
     ]
   }

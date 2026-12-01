@@ -2,22 +2,22 @@
   "activas": [],
   "avisos": {},
   "ultima": {
-    "fecha": "2026-11-30",
+    "fecha": "2026-12-01",
     "resumen": {
       "bono:AL30": {
         "desde": "2026-07-10",
-        "filas": 95,
-        "ultimo": "2026-11-27"
+        "filas": 96,
+        "ultimo": "2026-11-30"
       },
       "bono:GD30": {
         "desde": "2026-07-10",
-        "filas": 95,
-        "ultimo": "2026-11-27"
+        "filas": 96,
+        "ultimo": "2026-11-30"
       },
       "bono:GD35": {
         "desde": "2026-07-10",
-        "filas": 95,
-        "ultimo": "2026-11-27"
+        "filas": 96,
+        "ultimo": "2026-11-30"
       },
       "extra:Dólar futuro (DDF)": {
         "estado": "ok"

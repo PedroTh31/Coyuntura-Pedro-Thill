@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -291,7 +291,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -456,7 +456,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -591,7 +591,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -741,7 +741,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -921,7 +921,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-06",
@@ -1051,7 +1051,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1201,7 +1201,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-11-30T22:43:02-03:00",
+   "bajado": "2026-12-01T06:30:25-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1372,6 +1372,156 @@
      "fecha": "2027-03-31",
      "hora": "16:00",
      "titulo": "Informe de la industria de maquinaria agrícola. Cuarto trimestre de 2026"
+    }
+   ]
+  },
+  "2027-04": {
+   "bajado": "2026-12-01T06:30:25-03:00",
+   "publicaciones": [
+    {
+     "fecha": "2027-04-07",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial pesquero (IPI pesquero). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-07",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial minero (IPI minero). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-08",
+     "hora": "16:00",
+     "titulo": "Evolución de la distribución del ingreso (EPH). Cuarto trimestre de 2026"
+    },
+    {
+     "fecha": "2027-04-09",
+     "hora": "16:00",
+     "titulo": "Indicador sintético de servicios públicos (ISSP). Enero de 2027"
+    },
+    {
+     "fecha": "2027-04-09",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-09",
+     "hora": "16:00",
+     "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-13",
+     "hora": "16:00",
+     "titulo": "Índices de patentamientos. Primer trimestre de 2027"
+    },
+    {
+     "fecha": "2027-04-14",
+     "hora": "16:00",
+     "titulo": "Cuenta de generación del ingreso e insumo de mano de obra. Cuarto trimestre de 2026"
+    },
+    {
+     "fecha": "2027-04-15",
+     "hora": "16:00",
+     "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-15",
+     "hora": "16:00",
+     "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-16",
+     "hora": "16:00",
+     "titulo": "Índice de salarios. Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-16",
+     "hora": "16:00",
+     "titulo": "Utilización de la capacidad instalada en la industria (UCII). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-19",
+     "hora": "16:00",
+     "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-19",
+     "hora": "16:00",
+     "titulo": "Sistema de índices de precios mayoristas (SIPM). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-19",
+     "hora": "16:00",
+     "titulo": "Índice del costo de la construcción (ICC). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-20",
+     "hora": "16:00",
+     "titulo": "Intercambio comercial argentino (ICA). Bienes. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-21",
+     "hora": "16:00",
+     "titulo": "Encuesta de Tendencia de Negocios. Supermercados y autoservicios mayoristas. Expectativas abril-junio de 2027"
+    },
+    {
+     "fecha": "2027-04-21",
+     "hora": "16:00",
+     "titulo": "Encuesta de Tendencia de Negocios. Industria manufacturera. Expectativas abril-junio de 2027"
+    },
+    {
+     "fecha": "2027-04-22",
+     "hora": "16:00",
+     "titulo": "Estimador mensual de actividad económica (EMAE). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-23",
+     "hora": "16:00",
+     "titulo": "Encuesta de supermercados. Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-23",
+     "hora": "16:00",
+     "titulo": "Encuesta de autoservicios mayoristas. Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-23",
+     "hora": "16:00",
+     "titulo": "Encuesta nacional de centros de compras. Febrero de 2027"
+    },
+    {
+     "fecha": "2027-04-26",
+     "hora": "16:00",
+     "titulo": "Estadísticas de turismo internacional. Marzo y primer trimestre de 2027"
+    },
+    {
+     "fecha": "2027-04-27",
+     "hora": "16:00",
+     "titulo": "Índices de precios y cantidades del comercio exterior. Primer trimestre de 2027"
+    },
+    {
+     "fecha": "2027-04-28",
+     "hora": "16:00",
+     "titulo": "INDEC Informa"
+    },
+    {
+     "fecha": "2027-04-29",
+     "hora": "16:00",
+     "titulo": "Indicadores de condiciones de vida de los hogares (EPH). Segundo semestre de 2026"
+    },
+    {
+     "fecha": "2027-04-29",
+     "hora": "16:00",
+     "titulo": "Argentine Foreign Trade Statistics. Preliminary data for the first quarter of 2027"
+    },
+    {
+     "fecha": "2027-04-30",
+     "hora": "16:00",
+     "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-04-30",
+     "hora": "16:00",
+     "titulo": "Bases de microdatos de la Encuesta Permanente de Hogares. Cuarto trimestre de 2026"
     }
    ]
   }
