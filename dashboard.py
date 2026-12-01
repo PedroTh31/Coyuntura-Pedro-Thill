@@ -1004,7 +1004,7 @@ def _completar_card(card, ind, historico, indicadores_por_nombre, grave, con_tit
     serie que resume la card (la misma de la línea de frescura). Ver titulares.py."""
     card["desde_txt"] = _desde_txt(ind.get("desde", DESDE_GENERAL))
     card["aviso"] = ind.get("aviso")   # `aviso:` del yaml: dato en revisión, línea visible (no se corrige el dato)
-    card["titular"], card["cambio"] = None, None
+    card["titular"], card["titular_en"], card["cambio"] = None, None, None
     if ind.get("vista") == "sectores_bar":
         return
     nombre_r = _serie_resumen(ind)
@@ -1032,8 +1032,17 @@ def _completar_card(card, ind, historico, indicadores_por_nombre, grave, con_tit
         if candidatos:
             valor, nombre = max(candidatos)
             card["titular"] = titulares.titular_aporte(ind, nombre, valor, serie_js["full_dates"][-1], anio)
+            card["titular_en"] = titulares.titular_aporte_en(_cfg_en(ind), i18n.traducir(nombre), valor,
+                                                             serie_js["full_dates"][-1], anio)
         return
     card["titular"] = titulares.titular(ind, serie, unidad_r, anio, grave=grave, freq=freq)
+    card["titular_en"] = titulares.titular_en(_cfg_en(ind), serie, unidad_r, anio, grave=grave, freq=freq)
+
+
+def _cfg_en(ind: dict) -> dict:
+    """La config de la card + el sujeto y el titular fijo en inglés (i18n/en.json) para titulares.titular_en."""
+    return {**ind, "_sujeto_en": i18n.traducir(ind.get("titular_sujeto")),
+            "_titular_en": i18n.traducir(ind.get("titular"))}
 
 
 def _extender_hasta_hoy(sj, hoy):
@@ -1404,7 +1413,7 @@ def _card_cell(c, solo_grafico=False):
     tit = c.get("titular")
     if tit == c["nombre"]:
         tit = None   # override manual con el nombre de la card (ej. base monetaria): sin repetirlo arriba
-    cabeza = (f'<div class="cn">{c["nombre"]}</div><div class="ct">{tit}</div>' if tit
+    cabeza = (f'<div class="cn">{c["nombre"]}</div><div class="ct"{i18n.attr_en(c.get("titular_en"))}>{tit}</div>' if tit
               else f'<div class="ct">{c["nombre"]}</div>')
     subtitulo_html = f'<div class="csub">{c["subtitulo"]}</div>' if c.get("subtitulo") else ""
     chg = ""
@@ -1578,7 +1587,7 @@ def _card_compacta(c):
     tit = c.get("titular")
     if tit == c["nombre"]:
         tit = None
-    cabeza = (f'<div class="cn">{c["nombre"]}</div><div class="ct">{tit}</div>' if tit
+    cabeza = (f'<div class="cn">{c["nombre"]}</div><div class="ct"{i18n.attr_en(c.get("titular_en"))}>{tit}</div>' if tit
               else f'<div class="ct">{c["nombre"]}</div>')
     chg = ""
     if c.get("cambio"):
@@ -1673,7 +1682,7 @@ def _cabeza_serie(c, ind, f, resumen, ctx, proximas):
         ch = c["cambio"]
         tri = {1: "▲", -1: "▼"}.get(ch["signo"], "•")
         chg = f'<div class="chg"><span class="tri">{tri}</span>{ch["texto"]} vs. {ch["ref"]}</div>'
-    izq = ((f'<div class="cn">{c["nombre"]}</div><h2 class="s-tit">{tit}</h2>' if tit else f'<h2 class="s-tit">{c["nombre"]}</h2>')
+    izq = ((f'<div class="cn">{c["nombre"]}</div><h2 class="s-tit"{i18n.attr_en(c.get("titular_en"))}>{tit}</h2>' if tit else f'<h2 class="s-tit">{c["nombre"]}</h2>')
            + (f'<p class="s-desc">{desc}</p>' if desc else ""))
     marca = f'<div class="marca-fecha">⏸ {c["marca_fecha"]}</div>' if c.get("marca_fecha") else ""
     valor_html = ("" if c.get("sin_valor") else
@@ -1743,8 +1752,9 @@ def _contexto_serie(ind, historico, ctx, cal_cfg):
         filas = "".join(f'<tr><td class="sec">{f["etiqueta"]}</td><td class="num"><b>{f["valor"]}</b></td>'
                         f'<td class="sec">{" · ".join(x for x in (f.get("ref"), f.get("var")) if x)}</td></tr>'
                         for f in a["filas"])
-        det = f'<p class="bajada">{a["detalle"]}</p>' if a.get("detalle") else ""
-        return (f'<h3 class="grupo">Último dato, en contexto</h3><p class="s-ctx-tit">{a["titular"]}</p>{det}'
+        det = f'<p class="bajada"{i18n.attr_en(a.get("detalle_en"))}>{a["detalle"]}</p>' if a.get("detalle") else ""
+        return (f'<h3 class="grupo">Último dato, en contexto</h3>'
+                f'<p class="s-ctx-tit"{i18n.attr_en(a.get("titular_en"))}>{a["titular"]}</p>{det}'
                 f'<table class="tabla s-ctx"><tbody>{filas}</tbody></table>')
     return ""
 

@@ -39,6 +39,7 @@ fuente:
 #               variacion: pp|pct|dif}]; una fila sin dato para el período se omite;
 #      serie_periodo: la serie que fija el período de la publicación (default: la de la primera fila);
 #      detalle: línea fija opcional bajo el titular (para publicaciones sin filas);
+#      titular_en / detalle_en: lo mismo en inglés (versión en inglés del sitio; el mail usa sólo el español);
 #    Sin fila del REM (decisión de Pedro: fuera del B3, ver docs_internos/PENDIENTES.md). Aclaración (F1,
 #    09/11/2026): la FECHA de publicación del REM sí figura en el calendario, como evento del BCRA (bloque
 #    `externos:` más abajo), sin frescura ni "Dato nuevo"; esta decisión del B3 no cambia.
@@ -51,6 +52,7 @@ publicaciones:
     meses_siguientes_alerta: 1
     apertura:
       titular: "Inflación de {periodo}: {valor} mensual"
+      titular_en: "Inflation in {periodo}: {valor} month-on-month"
       filas:
         - {serie: "Inflación mensual (IPC)", etiqueta: "Mensual", unidad: "%", compara: anterior, variacion: pp}
         - {serie: "Inflación interanual (IPC)", etiqueta: "Interanual", unidad: "%", compara: anterior, variacion: pp}
@@ -83,6 +85,7 @@ publicaciones:
     meses_siguientes_alerta: 1
     apertura:
       titular: "Salario real de {periodo}: {var} contra {ref}"
+      titular_en: "Real wage in {periodo}: {var} vs. {ref}"
       filas:
         - {serie: "Salario real (deflactado por IPC)", etiqueta: "Salario real (índice)", unidad: "", compara: anterior, variacion: pct}
     indicadores:   # salario real = salarios ÷ IPC; los salarios salen con más rezago que el IPC
@@ -101,6 +104,7 @@ publicaciones:
       # Interanual: la serie del dashboard es la original (sin desestacionalizar); contra el mes
       # anterior mostraría estacionalidad (decisión D3 de Pedro).
       titular: "EMAE de {periodo}: {var} interanual"
+      titular_en: "EMAE in {periodo}: {var} year-on-year"
       filas:
         - {serie: "EMAE (actividad económica)", etiqueta: "Índice (2004=100)", unidad: "", compara: interanual, variacion: pct}
     indicadores:
@@ -130,6 +134,7 @@ publicaciones:
     meses_siguientes_alerta: 1
     apertura:
       titular: "Saldo comercial de {periodo}: {valor}"
+      titular_en: "Trade balance in {periodo}: {valor}"
       filas:   # interanual por estacionalidad (decisión D3 de Pedro)
         - {serie: "Saldo comercial", etiqueta: "Saldo", unidad: "USD M", compara: interanual, variacion: dif}
         - {serie: "Exportaciones totales", etiqueta: "Exportaciones", unidad: "USD M", compara: interanual, variacion: pct}
@@ -161,6 +166,7 @@ publicaciones:
     meses_siguientes_alerta: 3   # mar/jun/sep/dic: desde fines de dic, la próxima es en marzo
     apertura:
       titular: "Desempleo del {periodo}: {valor}"
+      titular_en: "Unemployment in the {periodo}: {valor}"
       filas:   # contra el mismo trimestre del año anterior (decisión D3 de Pedro)
         - {serie: "Tasa de desempleo", etiqueta: "Desempleo", unidad: "%", compara: interanual, variacion: pp}
         - {serie: "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)", etiqueta: "Informalidad", unidad: "%", compara: interanual, variacion: pp}
@@ -182,8 +188,10 @@ publicaciones:
       # Sin variación: el PBI nominal contra el trimestre anterior no dice nada con esta inflación
       # (decisión D3 de Pedro).
       titular: "Informe de avance del {periodo}: se incorporó al dashboard"
+      titular_en: "Advance report for the {periodo}: now in the monitor"
       serie_periodo: "PBI nominal (precios corrientes)"
       detalle: "PBI nominal y deuda pública bruta / PBI, actualizados al {periodo_corto}."
+      detalle_en: "Nominal GDP and gross public debt / GDP, updated to {periodo_corto}."
       filas: []
     indicadores:   # oferta y demanda globales a precios corrientes (4.4_OGP_2004_T_17)
       - "PBI nominal (precios corrientes)"

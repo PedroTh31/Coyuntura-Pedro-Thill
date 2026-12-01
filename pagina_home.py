@@ -22,6 +22,7 @@ import pandas as pd
 
 import dashboard
 import frescura as F
+import i18n
 import sitio
 import titulares
 from tema import NOMBRE_COLOR, TEMA
@@ -182,8 +183,10 @@ def resumen_temas(temas: list[dict], cards: dict[str, dict]) -> list[dict]:
     out = []
     for t in temas:
         cs = [cards[it] for s in t["secciones"] for it in s["items"] if it in cards]
-        tits = [c["titular"] for c in cs if c.get("titular") and c["titular"] != c["nombre"]][:2]
-        out.append(dict(slug=t["slug"], titulo=t["titulo"], n=len(cs), titulares=tits or [c["nombre"] for c in cs][:2]))
+        con = [c for c in cs if c.get("titular") and c["titular"] != c["nombre"]][:2]
+        tits = [c["titular"] for c in con] or [c["nombre"] for c in cs][:2]
+        tits_en = [c.get("titular_en") for c in con] or [None] * len(tits)
+        out.append(dict(slug=t["slug"], titulo=t["titulo"], n=len(cs), titulares=tits, titulares_en=tits_en))
     return out
 
 
@@ -243,7 +246,8 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                   f'<div>{_chg(d.get("cambio"))}</div>{canvas}{d.get("frescura", "")}</a>')
     tms = "".join(f'<a class="tm" href="{t["slug"]}/"><div class="tm-h"><b>{escape(t["titulo"])}</b>'
                   f'<span>{t["n"]} {"serie" if t["n"] == 1 else "series"}</span></div>'
-                  + "".join(f"<p>{escape(x)}</p>" for x in t["titulares"]) + '<span class="ver">Ver tema →</span></a>'
+                  + "".join(f"<p{i18n.attr_en(e)}>{escape(x)}</p>"
+                          for x, e in zip(t["titulares"], t.get("titulares_en") or [None] * len(t["titulares"]))) + '<span class="ver">Ver tema →</span></a>'
                   for t in temas_res)
     atr = (agenda or {}).get("atrasados", [])
     graves = (agenda or {}).get("graves", [])

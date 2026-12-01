@@ -45,6 +45,33 @@ def nombre_periodo(p: pd.Period, anio_ref: int) -> str:
     return t if p.year == anio_ref else f"{t} de {p.year}"
 
 
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December"]
+ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
+
+
+def nombre_periodo_en(p: pd.Period, anio_ref: int) -> str:
+    """"October" / "October 2025" / "third quarter" / "third quarter of 2025"."""
+    if p.freqstr.startswith("Q"):
+        t = f"{ORDINALS[p.quarter]} quarter"
+        return t if p.year == anio_ref else f"{t} of {p.year}"
+    t = MONTHS[p.month - 1]
+    return t if p.year == anio_ref else f"{t} {p.year}"
+
+
+def texto_periodo_en(p: pd.Period) -> str:
+    if p.freqstr.startswith("Q"):
+        return f"Q{p.quarter}-{p.year % 100:02d}"
+    if p.freqstr.startswith("M"):
+        return f"{MONTHS[p.month - 1][:3]}-{p.year % 100:02d}"
+    return p.strftime("%d/%m")
+
+
+def _en(t: str) -> str:
+    """Número de un texto ya formateado en español ("1.234,5", "−0,2 pp") al formato inglés."""
+    return t.replace(".", "@").replace(",", ".").replace("@", ",")
+
+
 def titulo_publicacion(pub: dict, periodo: pd.Period, anio_ref: int) -> str:
     """"IPC de octubre", "Mercado de trabajo (EPH) del tercer trimestre"."""
     conector = "del" if periodo.freqstr.startswith("Q") else "de"
@@ -311,15 +338,28 @@ def armar_apertura(historico: pd.DataFrame, pub: dict, per: pd.Period, anio_ref:
                       "ref": f"{_etiqueta_ref(ref, compara, p)} {fmt_valor(r, unidad)}" if r is not None else None,
                       "var": fmt_variacion(var, tipo, unidad) if var is not None else None,
                       "_var_signo": _con_signo(var, tipo, unidad) if var is not None else None,
-                      "_ref": _etiqueta_ref(ref, compara, p)})
+                      "_ref": _etiqueta_ref(ref, compara, p), "_ref_p": ref, "_compara": compara})
     campos = {"periodo": nombre_periodo(per, anio_ref), "periodo_corto": F.texto_periodo(per),
               "valor": filas[0]["valor"] if filas else "", "var": (filas[0]["_var_signo"] or "") if filas else "",
               "ref": filas[0]["_ref"] if filas else ""}
-    if ap.get("filas") and (not filas or "{var}" in ap["titular"] and not filas[0]["_var_signo"]):
+    neutro = bool(ap.get("filas") and (not filas or "{var}" in ap["titular"] and not filas[0]["_var_signo"]))
+    if neutro:
         titular = titulo_publicacion(pub, per, anio_ref)   # sin datos para la plantilla: título neutro
     else:
         titular = ap["titular"].format(**campos)
+    # inglés (sitio, no el mail): mismas cifras, plantilla `titular_en`/`detalle_en` del yaml
+    ref_en = ""
+    if filas:
+        r0 = filas[0]["_ref_p"]
+        ref_en = (nombre_periodo_en(r0, per.year) if filas[0]["_compara"] == "anterior" and r0.freqstr.startswith("M")
+                  else texto_periodo_en(r0))
+    campos_en = {"periodo": nombre_periodo_en(per, anio_ref), "periodo_corto": texto_periodo_en(per),
+                 "valor": _en(campos["valor"]), "ref": ref_en,
+                 "var": "unchanged" if campos["var"] == "sin cambios" else _en(campos["var"])}
+    titular_en = None if neutro or not ap.get("titular_en") else ap["titular_en"].format(**campos_en)
     return {"titular": titular, "detalle": ap["detalle"].format(**campos) if ap.get("detalle") else None,
+            "titular_en": titular_en,
+            "detalle_en": ap["detalle_en"].format(**campos_en) if ap.get("detalle_en") else None,
             "filas": [{k: v for k, v in f.items() if not k.startswith("_")} for f in filas]}
 
 

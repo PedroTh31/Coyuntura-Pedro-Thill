@@ -36,6 +36,8 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"^(.+) de (" + _MESES_L + r")$", "", "⟪$1⟫, ⟪$2⟫"),
     (r"^(.+) del (" + _TRIM + r") trimestre$", "", "⟪$1⟫, ⟪$2 trimestre⟫"),
     (r"^(" + _MESES_L + r") de (\d{4})$", "", "⟪$1⟫ $2"),
+    (r"^(" + _MESES_L + r") de (\d{4}) ", "", "⟪$1⟫ $2 "),   # "Último dato, en contexto": "septiembre 1,9% · ▲ 0,3 pp"
+    (r"^(" + _MESES_L + r") ", "", "⟪$1⟫ "),
     (r"^(" + _TESORO + r") — ", "", "⟪$1⟫ — "),
     (r" \(resultados el mismo día por la tarde\)", "g", " (results the same afternoon)"),
     (r"^Feriado · (.+)$", "", "Holiday · ⟪$1⟫"),
@@ -122,6 +124,25 @@ def problemas(es: dict, en: dict) -> list[str]:
 def mapa(es: dict, en: dict) -> dict[str, str]:
     """{texto en español: texto en inglés}, todas las secciones juntas."""
     return {es[s][k]: en[s][k] for s in es for k in es[s] if k in en.get(s, {})}
+
+
+_MAPA: dict[str, str] | None = None
+
+
+def traducir(texto: str | None) -> str | None:
+    """Traducción exacta del diccionario (lado Python: titulares en inglés, etapa 2), o None si no está."""
+    global _MAPA
+    if _MAPA is None:
+        _MAPA = mapa(*cargar())
+    return _MAPA.get(texto) if texto else None
+
+
+def attr_en(texto_en: str | None) -> str:
+    """` data-en="..."` (escapado) para un elemento cuyo texto en inglés arma Python; "" si no hay."""
+    if not texto_en:
+        return ""
+    from html import escape
+    return f' data-en="{escape(texto_en, quote=True)}"'
 
 
 JS_RUNTIME = r"""

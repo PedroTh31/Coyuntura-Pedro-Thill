@@ -234,6 +234,12 @@ def cambio(serie: pd.Series, unidad: str, comparar: str, freq: str) -> dict | No
 
 
 def _extremo_desde(s: pd.Series, freq: str) -> str | None:
+    e = _extremo(s)
+    return f"{e[0]} desde {MESES[e[1].month - 1]} de {e[1].year}" if e else None
+
+
+def _extremo(s: pd.Series) -> tuple[str, pd.Timestamp] | None:
+    """("Máximo"|"Mínimo", fecha del último período con un valor igual o más extremo), si está a 12 meses o más."""
     ult_f, ult = s.index[-1], s.iloc[-1]
     for tipo, cmp in (("Máximo", lambda a: a >= ult), ("Mínimo", lambda a: a <= ult)):
         previos = [i for i in range(len(s) - 1) if cmp(s.iloc[i])]
@@ -245,7 +251,7 @@ def _extremo_desde(s: pd.Series, freq: str) -> str | None:
         f = s.index[i]
         meses = (ult_f.year - f.year) * 12 + ult_f.month - f.month
         if meses >= MIN_MESES_EXTREMO:
-            return f"{tipo} desde {MESES[f.month - 1]} de {f.year}"
+            return tipo, f
     return None
 
 
@@ -351,3 +357,142 @@ def titular_aporte(cfg: dict, nombre: str, valor: float, fecha, anio_actual: int
         return None
     sujeto = cfg.get("titular_sujeto", "del total")
     return f"{nombre} aportó {fmt(valor, 2)} pp {sujeto} {de_periodo(pd.Timestamp(fecha), freq, anio_actual)}"
+
+
+# ---------------------------------------------------------------------------------------------
+# Inglés (etapa 2 de la versión en inglés): las MISMAS reglas y cálculos, con la redacción en inglés.
+# El sujeto en inglés viene en cfg["_sujeto_en"] (lo pone dashboard.py desde i18n/en.json); el número
+# gramatical sale del artículo del sujeto en español. Sin sujeto en inglés: None (queda la traducción
+# genérica del navegador).
+# ---------------------------------------------------------------------------------------------
+MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September",
+          "October", "November", "December"]
+
+
+def fmt_en(x: float, dec: int, signo: bool = False) -> str:
+    v = redondear(x, dec)
+    t = f"{abs(v):,.{dec}f}"
+    if v < 0:
+        return MENOS + t
+    return ("+" + t) if signo and v > 0 else t
+
+
+def ordinal(n: int) -> str:
+    suf = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{suf}"
+
+
+def periodo_en(ts, freq: str, anio_actual: int) -> str:
+    """"on 30/11", "in Q2 2026", "in October", "in October 2025" (con la preposición)."""
+    if freq == "diaria":
+        return "on " + ts.strftime("%d/%m") + ("" if ts.year == anio_actual else ts.strftime("/%y"))
+    if freq == "trimestral":
+        return f"in Q{_trim(ts)} {ts.year}"
+    return "in " + MONTHS[ts.month - 1] + ("" if ts.year == anio_actual else f" {ts.year}")
+
+
+def _unidad_periodo_en(freq: str) -> str:
+    return {"diaria": "day", "trimestral": "quarter"}.get(freq, "month")
+
+
+def _nivel_en(cfg: dict, x: float, unidad: str, absoluto: bool = False) -> str:
+    v = abs(x) if absoluto else x
+    if es_porcentaje(unidad):
+        return fmt_en(v, decimales(unidad)) + "%"
+    return (cfg.get("titular_formato") or "{}").replace("{}", fmt_en(v, decimales(unidad, v))).replace("$ ", "ARS ").replace(" puntos", " points")
+
+
+def _mayus(t: str) -> str:
+    return t[:1].upper() + t[1:]
+
+
+def titular_en(cfg: dict, serie: pd.Series, unidad: str, anio_actual: int, grave: bool = False,
+               freq: str | None = None) -> str | None:
+    """Versión en inglés de titular(): mismas reglas, mismo período, misma racha."""
+    if cfg.get("titular"):
+        return cfg.get("_titular_en")
+    regla, sujeto, S = cfg.get("titular_regla"), cfg.get("titular_sujeto", ""), cfg.get("_sujeto_en")
+    s = _limpia(serie)
+    if not regla or regla == "aporte" or grave or len(s) < 2 or not S:
+        return None
+    plural = _genero_numero(sujeto)[1] == "p"
+
+    def v(sing, plu):
+        return plu if plural else sing
+
+    freq = freq or frecuencia(s.index)
+    comp = comparar_de(cfg, freq)
+    ult_f, ult = s.index[-1], s.iloc[-1]
+    per, up = periodo_en(ult_f, freq, anio_actual), _unidad_periodo_en(freq)
+
+    if regla in ("signo", "saldo"):
+        signos = [(x > 0) - (x < 0) for x in s]
+        n, sg = _racha(signos)
+        if sg == 0:
+            return None
+        if regla == "saldo":
+            base = f"{_mayus(S)} {'surplus' if sg > 0 else 'deficit'} of {_nivel_en(cfg, ult, unidad, True)} {per}"
+            return base + (f": {ordinal(n)} straight {up}" if _mostrar_racha(cfg, n, direccion=False) else "")
+        verbo = v("remains", "remain") if n > 1 else v("turns", "turn")
+        base = f"{S} {verbo} {'negative' if sg < 0 else 'positive'}: {_nivel_en(cfg, ult, unidad)} {per}"
+        return base + (f" ({ordinal(n)} straight {up})" if _mostrar_racha(cfg, n, direccion=False) else "")
+
+    if regla != "direccion":
+        return None
+    pp = es_porcentaje(unidad)
+    dec = decimales(unidad, ult)
+
+    if comp == "interanual" and freq != "diaria":
+        prev = _anio_antes(s).get((ult_f.year - 1, ult_f.month))
+        if prev is None:
+            return None
+        difs = _difs_interanuales(s, pp, decimales(unidad))
+        n, sg = _racha(difs)
+        cola = (f" · {ordinal(n)} straight {up} {'above' if sg > 0 else 'below'} the previous year"
+                if _mostrar_racha(cfg, n) else "")
+        if pp:
+            d = redondear(ult - prev, decimales(unidad))
+            fue = v("was", "were")
+            if d == 0:
+                return f"{S} {per} {fue} {_nivel_en(cfg, ult, unidad)}, the same as a year earlier"
+            return (f"{S} {per} {fue} {_nivel_en(cfg, ult, unidad)}, {fmt_en(abs(d), decimales(unidad))} pp "
+                    f"{'higher' if d > 0 else 'lower'} than a year earlier" + cola)
+        if not (prev > 0 and ult > 0):
+            return None
+        var = redondear((ult / prev - 1) * 100, 1)
+        if var == 0:
+            return f"{S} {per} {v('is', 'are')} unchanged from a year earlier"
+        return (f"{S} {per} {v('is', 'are')} {fmt_en(abs(var), 1)}% "
+                f"{'above' if var > 0 else 'below'} a year earlier" + cola)
+
+    r = [redondear(x, dec) for x in s]
+    difs = [round(b - a, 9) for a, b in zip(r[:-1], r[1:])]
+    n, sg = _racha(difs)
+    sube, baja = v("rises", "rise"), v("falls", "fall")
+    if es_indice(unidad):
+        var = redondear((ult / s.iloc[-2] - 1) * 100, 1) if s.iloc[-2] else 0
+        if var == 0:
+            base = f"{S} {v('is', 'are')} unchanged {per}"
+        else:
+            base = f"{S} {sube if var > 0 else baja} {fmt_en(abs(var), 1)}% {per}"
+    elif difs[-1] == 0:
+        base = f"{S} {v('holds', 'hold')} at {_nivel_en(cfg, ult, unidad)} {per}"
+    else:
+        base = f"{S} {sube if difs[-1] > 0 else baja} to {_nivel_en(cfg, ult, unidad)} {per}"
+    e = _extremo(pd.Series(r, index=s.index))
+    extra = (f"{'Highest' if e[0] == 'Máximo' else 'Lowest'} since {MONTHS[e[1].month - 1]} {e[1].year}"
+             if e else None)
+    if not extra and _mostrar_racha(cfg, n):
+        extra = f"{ordinal(n)} straight {up} of {'increases' if sg > 0 else 'declines'}"
+    return base + (f" · {extra}" if extra else "")
+
+
+def titular_aporte_en(cfg: dict, nombre_en: str | None, valor: float, fecha, anio_actual: int,
+                      freq: str = "mensual") -> str | None:
+    """"Food and non-alcoholic beverages contributed 0.53 pp to inflation in October"."""
+    if cfg.get("titular"):
+        return cfg.get("_titular_en")
+    S = cfg.get("_sujeto_en")
+    if valor is None or pd.isna(valor) or not nombre_en or not S:
+        return None
+    return f"{nombre_en} contributed {fmt_en(valor, 2)} pp {S} {periodo_en(pd.Timestamp(fecha), freq, anio_actual)}"

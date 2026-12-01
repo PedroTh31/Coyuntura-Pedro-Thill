@@ -298,8 +298,11 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   navegador: recorre los nodos de texto (diccionario exacto, partes separadas por " · ", patrones, y números
   1.625,3 → 1,625.3), `[data-en]` usa ese texto, y `window.i18nDatos` traduce SERIES/MINIS antes de dibujar
   (tooltips y etiquetas). Fechas y números del JS con `window.LOC`. **Todo texto nuevo de la interfaz se agrega en
-  los dos JSON.** El mail queda en español. Pendiente: etapa 2 (titulares y frescura en inglés con `data-en`),
-  etapa 3 (notas metodológicas).
+  los dos JSON.** El mail queda en español. Etapa 2 (titulares): `titulares.titular_en`/`titular_aporte_en` aplican
+  las MISMAS reglas con redacción en inglés; el sujeto sale de i18n (`i18n.traducir(titular_sujeto)`, sección
+  `sujetos`; `tests/test_titulares_en.py` falla si un sujeto o `titular:` del yaml no tiene traducción) y va en
+  `data-en` (`i18n.attr_en`). "Último dato, en contexto": `titular_en`/`detalle_en` en `calendario.yaml`
+  (`agenda.armar_apertura`, mismas cifras). La frescura se traduce por patrones. Pendiente: etapa 3 (notas).
 - **Estética del dashboard** (Bloque C, diseño aprobado por Pedro el 07/11/2026; mismo estilo en las dos
   páginas):
   - Colores y tipografía SÓLO de `tema.py` (`TEMA`): el CSS (variables `--principal-1`, …) y el JS (`TEMA`,
