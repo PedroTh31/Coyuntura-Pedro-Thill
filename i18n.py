@@ -44,6 +44,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"^Esta semana · hasta el ", "", "This week · through "),
     (r"^This week · hasta el ", "", "This week · through "),
     (r"^Calendario de publicaciones · actualizado ", "", "Release calendar · updated "),
+    (r" · actualizado ", "g", " · updated "),
     (r"^Sin calendario oficial \((\d+) series\)$", "", "No official calendar ($1 series)"),
     (r"^⏳ Acumulando historia — disponible en unas semanas \((\d+)/(\d+) observaciones\)$", "",
      "⏳ Building history — available in a few weeks ($1/$2 observations)"),
@@ -137,6 +138,34 @@ def traducir(texto: str | None) -> str | None:
     return _MAPA.get(texto) if texto else None
 
 
+NOTAS = CARPETA / "notas_en.json"
+_NOTAS: dict | None = None
+
+
+def clave_nota(nota_es: str) -> str:
+    return hashlib.sha1(nota_es.encode("utf-8")).hexdigest()[:12]
+
+
+def nota_en(nota_es: str | None) -> str | None:
+    """Nota metodológica en inglés (etapa 3): i18n/notas_en.json, por el hash del texto en español. Si la nota en
+    español cambió, no hay traducción (None) hasta actualizarla: nunca se muestra una traducción vieja."""
+    global _NOTAS
+    if not nota_es:
+        return None
+    if _NOTAS is None:
+        _NOTAS = json.loads(NOTAS.read_text(encoding="utf-8")) if NOTAS.exists() else {}
+    e = _NOTAS.get(clave_nota(nota_es))
+    return e["en"] if e else None
+
+
+def attr_en_html(html_en: str | None) -> str:
+    """` data-en-html="..."`: el navegador reemplaza el contenido del elemento por este HTML en inglés (notas con links)."""
+    if not html_en:
+        return ""
+    from html import escape
+    return f' data-en-html="{escape(html_en, quote=True)}"'
+
+
 def attr_en(texto_en: str | None) -> str:
     """` data-en="..."` (escapado) para un elemento cuyo texto en inglés arma Python; "" si no hay."""
     if not texto_en:
@@ -196,10 +225,11 @@ JS_RUNTIME = r"""
   function aplicar(raiz) {
     raiz = raiz || document.body;
     raiz.querySelectorAll('[data-en]').forEach(function (el) { el.textContent = el.getAttribute('data-en'); });
+    raiz.querySelectorAll('[data-en-html]').forEach(function (el) { el.innerHTML = el.getAttribute('data-en-html'); });
     var w = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
       acceptNode: function (n) {
         var p = n.parentElement;
-        return p && !p.closest('script,style,[data-no-i18n],[data-en]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        return p && !p.closest('script,style,[data-no-i18n],[data-en],[data-en-html]') ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
     var nodos = []; while (w.nextNode()) nodos.push(w.currentNode);

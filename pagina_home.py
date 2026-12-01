@@ -103,6 +103,19 @@ document.querySelectorAll('canvas[data-mini]').forEach(cv => {
 """
 
 
+# Párrafos de Acerca en inglés (versión en inglés del sitio, data-en-html: llevan links)
+ACERCA_FUENTES_EN = (
+    "From official and public sources, queried directly: the INDEC API (with datos.gob.ar or ArgentinaDatos as backup), "
+    "apis.datos.gob.ar, the BCRA API and its spreadsheets, the Ministry of Economy (public debt), BYMA, the Mercado Abierto "
+    "Electrónico and, for US Treasury yields, the US Treasury itself (with the Federal Reserve's H.15 series as backup). "
+    "When a figure is calculated or approximated (for example, the sovereign spread or adjusted reserves), the chart says "
+    "so in its label and in its asterisk note.")
+ACERCA_CITAR_EN = (
+    'All series can be <a href="../descargas/">downloaded in CSV</a>, with a catalog that lists the unit, frequency, source '
+    "and methodology note of each one. Each chart can be downloaded as an image (“PNG” button on the series page). To cite: "
+    "<i>Argentina Economic Monitor, by {autor}, with data from</i> the series' source agency, and the period of the figure. "
+    "The original data belong to each agency; the monitor's own calculations carry their method in the note.")
+
 def js_redireccion() -> str:
     """Anclas del dashboard viejo -> página de tema (mails ya enviados); #nota-N queda en la home."""
     return sitio.js_anclas(sitio.REDIRECCION_ANCLAS)
@@ -311,7 +324,7 @@ Proyecto iniciado el <a href="{sitio.URL_REPO}/commit/{sitio.PRIMER_COMMIT}">9 d
 <p>Reúne en un solo lugar los indicadores que se publican por separado: precios, actividad, empleo y salarios, dólar y
 reservas, dinero y crédito, sector externo, fiscal y deuda, y mercados. Cada gráfico lleva su nota metodológica y el link a la fuente.</p>
 <h2>De dónde salen los datos</h2>
-<p>De fuentes oficiales y públicas, consultadas directamente: la API del INDEC (con datos.gob.ar o ArgentinaDatos como
+<p{i18n.attr_en_html(ACERCA_FUENTES_EN)}>De fuentes oficiales y públicas, consultadas directamente: la API del INDEC (con datos.gob.ar o ArgentinaDatos como
 respaldo), apis.datos.gob.ar, la API del BCRA y sus planillas, el Ministerio de Economía (deuda pública), BYMA, el Mercado
 Abierto Electrónico y, para el rendimiento de los bonos del Tesoro de EE.UU., el propio Tesoro de EE.UU. (con la serie H.15
 de la Reserva Federal como respaldo). Cuando un dato se calcula o se aproxima (por ejemplo, el spread soberano o las
@@ -334,7 +347,7 @@ desde cuándo y qué cambios de metodología tiene la serie.</p>
 <p>Las fechas de las publicaciones del INDEC salen de su <a href="../calendario/">calendario oficial</a> y se actualizan todos
 los días. Son días no hábiles aquellos en que no operan el INDEC, el BCRA y BYMA.</p>
 <h2 id="citar">Descargas y cómo citar</h2>
-<p>Todas las series se pueden <a href="../descargas/">descargar en CSV</a>, con un catálogo que trae la unidad, la
+<p{i18n.attr_en_html(ACERCA_CITAR_EN.format(autor=escape(sitio.AUTOR)))}>Todas las series se pueden <a href="../descargas/">descargar en CSV</a>, con un catálogo que trae la unidad, la
 frecuencia, la fuente y la nota metodológica de cada una. Cada gráfico se puede bajar como imagen (botón “PNG” en la
 página de la serie). Para citar: <i>Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos de</i> el
 organismo de la serie, y el período del dato. Los datos originales son de cada organismo; los cálculos propios llevan

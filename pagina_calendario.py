@@ -22,6 +22,7 @@ import pandas as pd
 
 import agenda as A
 import frescura as F
+import i18n
 import sitio
 
 SALIDA = Path(__file__).resolve().parent / "docs" / "calendario" / "index.html"
@@ -110,6 +111,16 @@ const otras = document.getElementById('ver-otras');
 if (otras) otras.addEventListener('change', () => document.body.classList.toggle('otras', otras.checked));
 """
 
+
+
+def _bajada_en(bajado_txt: str) -> str:
+    """Bajada del calendario en inglés (versión en inglés del sitio)."""
+    return ("INDEC releases that feed the monitor, with the dates from its official calendar"
+            + (f" (downloaded on {bajado_txt.replace(' a las ', ' at ')})" if bajado_txt else "")
+            + ", and the rate decisions of the Fed, the ECB, the BoJ and the BoE, with the dates each one announces. "
+            "The daily series of the BCRA, the Ministry of Economy and markets have no official calendar: no date is "
+            "estimated for them. BCRA releases with an announced date (IPOM, REM) appear in the calendar, as do Treasury "
+            "auctions (call, auction and settlement), from the Finance Secretariat's schedule.")
 
 def _tile(d: date) -> str:
     return sitio.tile(A.DIAS_SEMANA[d.weekday()], d.day, MESES_CORTOS[d.month - 1])
@@ -272,11 +283,13 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     demorados = (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
     if not demorados:
         demorados = '<p class="c-vacio">No hay datos demorados.</p>'
-    sin_cal_html = (f'<p class="bajada">Se actualizan cuando publica la fuente; el monitor no les inventa fecha: '
+    sin_cal_en = ("Updated when the source publishes; the monitor does not make up a date for them: "
+                  + escape(", ".join(i18n.traducir(n) or n for n in sin_cal)) + ".") if sin_cal else ""
+    sin_cal_html = (f'<p class="bajada"{i18n.attr_en_html(sin_cal_en)}>Se actualizan cuando publica la fuente; el monitor no les inventa fecha: '
                     f'{escape(", ".join(sin_cal))}.</p>') if sin_cal else ""
     cuerpo = f"""
 <h2 class="cal-h2">Calendario de publicaciones</h2>
-<p class="bajada">Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
+<p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
 y las decisiones de tasa de la FED, el BCE, el BoJ y el BoE, con las fechas que anuncia cada uno.
 Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (IPOM, REM) figuran en el calendario, igual que las licitaciones del Tesoro (llamado, licitación y liquidación), del cronograma de la Secretaría de Finanzas.</p>
 {aviso}
@@ -301,6 +314,13 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
               'del Este de EE.UU.); sin hora cuando la fuente no la da' if externos else "")
            + '. Días no hábiles: los días en que no operan el INDEC, el BCRA y BYMA (feriados nacionales y los '
            'especiales que alcanzan a esos organismos).')
+    pie_en = (f'Dates: <a href="{URL_CALENDARIO_INDEC}">INDEC\'s official calendar</a>'
+              + (f'; other agencies, from their official calendars: {externos}; Fed releases, from its '
+                 f'<a href="{URL_RSS_FED}">official RSS</a>. Times in Argentine time, with local time in brackets (Fed: US '
+                 'Eastern time); no time when the source does not give one' if externos else "")
+              + '. Non-business days: days on which INDEC, the BCRA and BYMA do not operate (national holidays and the '
+              'special ones that cover those agencies).')
+    pie = f'<span{i18n.attr_en_html(pie_en)}>{pie}</span>'
     return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
                         sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
                         ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")

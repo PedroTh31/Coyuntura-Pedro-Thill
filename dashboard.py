@@ -916,13 +916,46 @@ def fuentes_de_pagina(config_pagina, fuentes_indec=None, todos_los_indicadores=N
     return " · ".join(orden)
 
 
+# Nota completa en español -> la misma en inglés (etapa 3 de la versión en inglés). Lo llenan _nota_con_fuente y
+# los extra_charts; lo lee _li_nota al escribir las notas (data-en-html). Sin traducción: queda el español.
+_NOTA_EN: dict[str, str] = {}
+
+
+def _fuente_en(texto):
+    """'Fuente: INDEC (API del INDEC, tabla ...)' / 'Fuente: INDEC vía ...' (fuentes_indec.describir_fuente) en inglés."""
+    if not texto:
+        return None
+    for a, b in (("Fuente: INDEC vía", "Source: INDEC via"), ("Fuente: INDEC (", "Source: INDEC ("),
+                 (">API del INDEC</a>", ">INDEC API</a>"), (", tablas ", ", tables "), (", tabla ", ", table ")):
+        texto = texto.replace(a, b)
+    return texto
+
+
+def _csv_en(ids):
+    if not ids:
+        return None
+    return ("Data via the datos.gob.ar distribution CSV (in this run the series API did not return them complete "
+            f"or matching): {', '.join(sorted(ids))}.")
+
+
 def _nota_con_fuente(nota, usos, ids_csv=None):
     """Nota metodológica + 'Fuente: INDEC (API ...)' o 'Fuente: INDEC vía ...' (Bloque A4) + 'Datos vía
     CSV de distribución de datos.gob.ar' mientras se use ese fallback (fuentes_datos_gob.py)."""
     from fuentes_indec import describir_fuente
     from fuentes_datos_gob import describir_csv
     partes = [p for p in (nota, describir_fuente(usos), describir_csv(ids_csv or [])) if p]
-    return " ".join(partes) if partes else nota
+    completa = " ".join(partes) if partes else nota
+    base_en = i18n.nota_en(nota)
+    if completa and (base_en or not nota):
+        en = [p for p in (base_en, _fuente_en(describir_fuente(usos)), _csv_en(ids_csv or [])) if p]
+        if en:
+            _NOTA_EN[completa] = " ".join(en)
+    return completa
+
+
+def _li_nota(num, texto):
+    return (f'<li id="nota-{num}"><strong>*{num}</strong> '
+            f'<span{i18n.attr_en_html(_NOTA_EN.get(texto))}>{texto}</span></li>')
 
 
 def _registrar_nota(nota, nombre, notas_dict):
@@ -1248,6 +1281,8 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
         card.setdefault("cambio", None)
         card.setdefault("titular", None)
         if ec.get("nota"):
+            if i18n.nota_en(ec["nota"]):
+                _NOTA_EN[ec["nota"]] = i18n.nota_en(ec["nota"])
             card["nota_num"] = _registrar_nota(ec["nota"], card["nombre"], notas_dict)
         serie_js_extra = dict(ec["serie_js"], i=idx)
         if tema is not None:
@@ -1930,7 +1965,7 @@ def _escribir_html(charts, series_js, semaforo, fecha_sem, tablas, notas_dict,
         notas_items = []
         for nota_texto, nota_info in notas_ordenadas:
             num = nota_info["numero"]
-            notas_items.append(f'<li id="nota-{num}"><strong>*{num}</strong> {nota_texto}</li>')
+            notas_items.append(_li_nota(num, nota_texto))
         notas_html = '<h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list">' + "".join(notas_items) + '</ul>'
 
     nav, secciones = "", ""

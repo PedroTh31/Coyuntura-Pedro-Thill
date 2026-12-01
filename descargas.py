@@ -19,6 +19,7 @@ from pathlib import Path
 
 import pandas as pd
 
+import i18n
 import sitio
 
 DOCS = Path(__file__).parent / "docs"
@@ -143,7 +144,13 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
                       f'<td><a href="../{f["csv"]}" download>CSV</a></td></tr>')
     tabla = ('<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Serie</th><th>Unidad</th><th>Frecuencia</th>'
              '<th>Período</th><th>Fuente</th><th></th></tr></thead><tbody>' + "".join(cuerpo) + '</tbody></table></div>')
-    intro = (f'<h2>Descargas</h2><p class="bajada">{len(filas)} series en CSV: fecha ISO, '
+    intro_en = (f'{len(filas)} series in CSV: ISO date, decimal point, UTF-8 (for monthly and quarterly series, the date '
+                'is the first day of the period). The <a href="../datos/catalogo.csv" download>catalog</a> (CSV) lists, for '
+                'each series, the unit, frequency, period, source, page and methodology note. The original data belong to '
+                'each agency; the series calculated by the monitor carry their methodology in the note. To cite: Argentina '
+                f'Economic Monitor, by {escape(sitio.AUTOR)}, with data from the series\' source agency and the period of '
+                'the figure.')
+    intro = (f'<h2>Descargas</h2><p class="bajada"{i18n.attr_en_html(intro_en)}>{len(filas)} series en CSV: fecha ISO, '
              'punto decimal, UTF-8 (en las mensuales y trimestrales, la fecha es el primer día del período). El <a href="../datos/catalogo.csv" download>catálogo</a> (CSV) trae, por serie, la '
              'unidad, la frecuencia, el período, la fuente, la página y la nota metodológica. Los datos originales '
              'son de cada organismo; las series calculadas por el monitor llevan su metodología en la nota. '

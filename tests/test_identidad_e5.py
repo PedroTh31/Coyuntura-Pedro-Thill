@@ -83,7 +83,7 @@ class TestSello(unittest.TestCase):
 class TestTile(unittest.TestCase):
     def test_tile(self):
         self.assertEqual(sitio.tile("jue", 12, "nov"),
-                         '<span class="tile"><span class="tile-d">jue</span><span class="tile-n">12</span>'
+                         '<span class="tile"><span class="tile-d" data-en="Thu">jue</span><span class="tile-n">12</span>'
                          '<span class="tile-m">nov</span></span>')
 
     def test_franja_home(self):

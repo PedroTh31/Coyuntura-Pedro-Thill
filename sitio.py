@@ -136,7 +136,8 @@ CSS_IDENTIDAD = """
 
 def tile(dia: str, numero: int | str, mes: str) -> str:
     """Estampilla de fecha (E5, variante C): día de la semana / número / mes."""
-    return (f'<span class="tile"><span class="tile-d">{escape(dia)}</span><span class="tile-n">{numero}</span>'
+    dia_en = {"lun": "Mon", "mar": "Tue", "mié": "Wed", "jue": "Thu", "vie": "Fri", "sáb": "Sat", "dom": "Sun"}.get(dia.lower())
+    return (f'<span class="tile"><span class="tile-d"{i18n.attr_en(dia_en)}>{escape(dia)}</span><span class="tile-n">{numero}</span>'
             f'<span class="tile-m">{escape(mes)}</span></span>')
 
 

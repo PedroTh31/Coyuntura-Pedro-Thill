@@ -302,7 +302,11 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   las MISMAS reglas con redacción en inglés; el sujeto sale de i18n (`i18n.traducir(titular_sujeto)`, sección
   `sujetos`; `tests/test_titulares_en.py` falla si un sujeto o `titular:` del yaml no tiene traducción) y va en
   `data-en` (`i18n.attr_en`). "Último dato, en contexto": `titular_en`/`detalle_en` en `calendario.yaml`
-  (`agenda.armar_apertura`, mismas cifras). La frescura se traduce por patrones. Pendiente: etapa 3 (notas).
+  (`agenda.armar_apertura`, mismas cifras). La frescura se traduce por patrones. Etapa 3 (notas): `i18n/notas_en.json`, clave = hash del
+  texto en español (`i18n.nota_en`; si la nota en español cambia, queda en español hasta traducirla y
+  `tests/test_i18n.py` falla: **toda nota nueva o editada se traduce en el mismo commit**, con los mismos links);
+  `dashboard._NOTA_EN` le suma "Source: INDEC…"/CSV en inglés y va en `data-en-html` (el navegador reemplaza el
+  HTML; también los párrafos con links de Acerca, Descargas y Agenda).
 - **Estética del dashboard** (Bloque C, diseño aprobado por Pedro el 07/11/2026; mismo estilo en las dos
   páginas):
   - Colores y tipografía SÓLO de `tema.py` (`TEMA`): el CSS (variables `--principal-1`, …) y el JS (`TEMA`,

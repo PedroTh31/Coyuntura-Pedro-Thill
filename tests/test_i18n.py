@@ -80,5 +80,37 @@ class TestJs(unittest.TestCase):
                 i18n.generar(Path(d), carpeta=c)
 
 
+
+class TestNotasEn(unittest.TestCase):
+    """Etapa 3: toda nota metodológica (yaml y extras de run.py) tiene su versión en inglés, con los mismos links.
+    Si una nota en español cambia, este test falla hasta actualizar i18n/notas_en.json (clave = hash del texto)."""
+
+    def _notas_es(self):
+        y = yaml.safe_load((RAIZ / "indicadores.yaml").read_text(encoding="utf-8"))
+        notas = {i["nombre"]: i["nota"] for i in y["indicadores"] + y["indicadores_financiera"] if i.get("nota")}
+        import ast
+        src = (RAIZ / "run.py").read_text(encoding="utf-8")
+        patron = re.compile(r'    nota = (\((?:.|\n)*?\))\n    return \{"card"')
+        for i, n in enumerate(patron.findall(src)):
+            notas[f"run.py #{i + 1}"] = ast.literal_eval(n)
+        return notas
+
+    def test_toda_nota_tiene_traduccion_con_los_mismos_links(self):
+        faltan, links = [], []
+        for nombre, es in self._notas_es().items():
+            en = i18n.nota_en(es)
+            if not en:
+                faltan.append(nombre)
+            elif re.findall(r'href="([^"]+)"', es) != re.findall(r'href="([^"]+)"', en):
+                links.append(nombre)
+        self.assertEqual(faltan, [], "notas sin inglés (o cambiadas en español): actualizar i18n/notas_en.json")
+        self.assertEqual(links, [])
+
+    def test_atributo_html_escapado(self):
+        self.assertEqual(i18n.attr_en_html('a <a href="x">b</a>'),
+                         ' data-en-html="a &lt;a href=&quot;x&quot;&gt;b&lt;/a&gt;"')
+        self.assertEqual(i18n.attr_en_html(None), "")
+
+
 if __name__ == "__main__":
     unittest.main()
