@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Depósitos bancarios (privado vs. público) · Monitor de coyuntura · Argentina">
 <meta name="twitter:description" content="Depósitos bancarios (privado vs. público). Último dato: 46.905 miles de millones de $. Período: oct-26. Fuente: BCRA.">
-<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/depositos-bancarios/">
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/depositos-bancarios/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../../i18n/en.js?v=c1fdf00d1d"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -192,6 +192,11 @@
   header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
+  header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
+    letter-spacing:.06em; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.6); border-radius:3px;
+    padding:2px 7px; margin-left:10px; vertical-align:3px; cursor:pointer; }
+  header.masthead .firma .idioma:hover { background:rgba(255,255,255,.15); border-color:#fff; }
   /* C3: el nombre como encabezado de Acerca. */
   .autor { border-top:3px double var(--principal-1); border-bottom:1px solid var(--linea); padding:18px 0 16px; margin:8px 0 22px; }
   .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
@@ -242,8 +247,8 @@
 <body>
 <header class="masthead"><div class="wrap">
   <h1><a href="../../" class="h1-link">Monitor de coyuntura · Argentina</a></h1>
-  <div class="firma">por <a href="../../acerca/">Pedro Thill</a></div>
-  <div class="sub">Actualizado 30/11/2026 20:04 · fuentes: BCRA</div>
+  <div class="firma">por <a href="../../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
+  <div class="sub">Actualizado 30/11/2026 22:48 · fuentes: BCRA</div>
 </div></header>
 <nav class="secciones"><div class="wrap"><a href="../../">Pulso</a><a href="../../calendario/">Agenda</a><a href="../../actividad/">Actividad</a><a href="../../precios/">Precios</a><a href="../../dolar-y-reservas/">Dólar y reservas</a><a href="../../sector-externo/">Comercio exterior</a><a href="../../tasas/">Tasas</a><a href="../../dinero/">Dinero</a><a href="../../credito/" class="activo">Crédito</a><a href="../../fiscal-y-deuda/">Fiscal y deuda</a><a href="../../empleo-y-salarios/">Empleo y salarios</a><a href="../../mercados/">Mercado</a><a href="../../descargas/">Descargas</a></div></nav>
 <main class="wrap">
@@ -252,7 +257,7 @@
   <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br>Monitor de coyuntura · Argentina. Proyecto iniciado el <a href="https://github.com/PedroTh31/Coyuntura-Pedro-Thill/commit/730dd39">9 de julio de 2026</a>. <a href="../../acerca/">Acerca del monitor</a> · <a href="../../descargas/">Descargas (CSV)</a> · Contacto: <a href="#" class="mail">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a><script>document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const r=x=>x.split('').reverse().join('');location.href='mailto:'+r('13llihtordep')+'@'+r('moc.liamg');}));</script></footer>
 </main>
 <script>
-const SERIES = [{"i": 0, "kind": "overlay", "unidad": "miles de millones de $", "x": ["08/24", "09/24", "10/24", "11/24", "12/24", "01/25", "02/25", "03/25", "04/25", "05/25", "06/25", "07/25", "08/25", "09/25", "10/25", "11/25", "12/25", "01/26", "02/26", "03/26", "04/26", "05/26", "06/26", "07/26", "08/26", "09/26", "10/26"], "full_x": ["08/24", "09/24", "10/24", "11/24", "12/24", "01/25", "02/25", "03/25", "04/25", "05/25", "06/25", "07/25", "08/25", "09/25", "10/25", "11/25", "12/25", "01/26", "02/26", "03/26", "04/26", "05/26", "06/26", "07/26", "08/26", "09/26", "10/26"], "full_dates": ["2024-08-31T00:00:00", "2024-09-30T00:00:00", "2024-10-31T00:00:00", "2024-11-30T00:00:00", "2024-12-31T00:00:00", "2025-01-31T00:00:00", "2025-02-28T00:00:00", "2025-03-31T00:00:00", "2025-04-30T00:00:00", "2025-05-31T00:00:00", "2025-06-30T00:00:00", "2025-07-31T00:00:00", "2025-08-31T00:00:00", "2025-09-30T00:00:00", "2025-10-31T00:00:00", "2025-11-30T00:00:00", "2025-12-31T00:00:00", "2026-01-31T00:00:00", "2026-02-28T00:00:00", "2026-03-31T00:00:00", "2026-04-30T00:00:00", "2026-05-31T00:00:00", "2026-06-30T00:00:00", "2026-07-31T00:00:00", "2026-08-31T00:00:00", "2026-09-30T00:00:00", "2026-10-31T00:00:00"], "datasets": [{"label": "Depósitos: sector privado no financiero", "y": [80770.78, 95737.36, 103708.71, 105788.4, 111008.27, 112674.74, 114867.46, 117151.19, 124227.73, 127193.57, 132710.8, 139261.05, 138985.53, 147031.71, 148932.49, 155253.77, 165254.31, 164367.33, 164990.68, 166379.07, 171746.88, 174195.32, 184937.7, 184971.81, 187655.77, 192145.49, 192145.49], "full_y": [80770.78, 95737.36, 103708.71, 105788.4, 111008.27, 112674.74, 114867.46, 117151.19, 124227.73, 127193.57, 132710.8, 139261.05, 138985.53, 147031.71, 148932.49, 155253.77, 165254.31, 164367.33, 164990.68, 166379.07, 171746.88, 174195.32, 184937.7, 184971.81, 187655.77, 192145.49, 192145.49]}, {"label": "Depósitos: sector público", "y": [19949.77, 22414.24, 23690.48, 25914.94, 23783.75, 24695.96, 23692.65, 24497.48, 25905.34, 28814.38, 29162.95, 31956.22, 33163.99, 34079.02, 35079.09, 36959.59, 31549.38, 29476.36, 31080.37, 32590.05, 33987.72, 38822.26, 35761.6, 42721.28, 44187.38, 46904.75, 46904.75], "full_y": [19949.77, 22414.24, 23690.48, 25914.94, 23783.75, 24695.96, 23692.65, 24497.48, 25905.34, 28814.38, 29162.95, 31956.22, 33163.99, 34079.02, 35079.09, 36959.59, 31549.38, 29476.36, 31080.37, 32590.05, 33987.72, 38822.26, 35761.6, 42721.28, 44187.38, 46904.75, 46904.75]}], "radio_punto": 0, "cruce": null, "escala_log": false, "barras": false, "escala_larga": "log"}];
+const SERIES = (window.i18nDatos || (x => x))([{"i": 0, "kind": "overlay", "unidad": "miles de millones de $", "x": ["08/24", "09/24", "10/24", "11/24", "12/24", "01/25", "02/25", "03/25", "04/25", "05/25", "06/25", "07/25", "08/25", "09/25", "10/25", "11/25", "12/25", "01/26", "02/26", "03/26", "04/26", "05/26", "06/26", "07/26", "08/26", "09/26", "10/26"], "full_x": ["08/24", "09/24", "10/24", "11/24", "12/24", "01/25", "02/25", "03/25", "04/25", "05/25", "06/25", "07/25", "08/25", "09/25", "10/25", "11/25", "12/25", "01/26", "02/26", "03/26", "04/26", "05/26", "06/26", "07/26", "08/26", "09/26", "10/26"], "full_dates": ["2024-08-31T00:00:00", "2024-09-30T00:00:00", "2024-10-31T00:00:00", "2024-11-30T00:00:00", "2024-12-31T00:00:00", "2025-01-31T00:00:00", "2025-02-28T00:00:00", "2025-03-31T00:00:00", "2025-04-30T00:00:00", "2025-05-31T00:00:00", "2025-06-30T00:00:00", "2025-07-31T00:00:00", "2025-08-31T00:00:00", "2025-09-30T00:00:00", "2025-10-31T00:00:00", "2025-11-30T00:00:00", "2025-12-31T00:00:00", "2026-01-31T00:00:00", "2026-02-28T00:00:00", "2026-03-31T00:00:00", "2026-04-30T00:00:00", "2026-05-31T00:00:00", "2026-06-30T00:00:00", "2026-07-31T00:00:00", "2026-08-31T00:00:00", "2026-09-30T00:00:00", "2026-10-31T00:00:00"], "datasets": [{"label": "Depósitos: sector privado no financiero", "y": [80770.78, 95737.36, 103708.71, 105788.4, 111008.27, 112674.74, 114867.46, 117151.19, 124227.73, 127193.57, 132710.8, 139261.05, 138985.53, 147031.71, 148932.49, 155253.77, 165254.31, 164367.33, 164990.68, 166379.07, 171746.88, 174195.32, 184937.7, 184971.81, 187655.77, 192145.49, 192145.49], "full_y": [80770.78, 95737.36, 103708.71, 105788.4, 111008.27, 112674.74, 114867.46, 117151.19, 124227.73, 127193.57, 132710.8, 139261.05, 138985.53, 147031.71, 148932.49, 155253.77, 165254.31, 164367.33, 164990.68, 166379.07, 171746.88, 174195.32, 184937.7, 184971.81, 187655.77, 192145.49, 192145.49]}, {"label": "Depósitos: sector público", "y": [19949.77, 22414.24, 23690.48, 25914.94, 23783.75, 24695.96, 23692.65, 24497.48, 25905.34, 28814.38, 29162.95, 31956.22, 33163.99, 34079.02, 35079.09, 36959.59, 31549.38, 29476.36, 31080.37, 32590.05, 33987.72, 38822.26, 35761.6, 42721.28, 44187.38, 46904.75, 46904.75], "full_y": [19949.77, 22414.24, 23690.48, 25914.94, 23783.75, 24695.96, 23692.65, 24497.48, 25905.34, 28814.38, 29162.95, 31956.22, 33163.99, 34079.02, 35079.09, 36959.59, 31549.38, 29476.36, 31080.37, 32590.05, 33987.72, 38822.26, 35761.6, 42721.28, 44187.38, 46904.75, 46904.75]}], "radio_punto": 0, "cruce": null, "escala_log": false, "barras": false, "escala_larga": "log"}]);   // inglés: unidades y nombres traducidos (i18n.py)
 const TEMA = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"};
 const COLOR_NEG = "bordó";   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
 const ETIQUETAS = {"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT"};
@@ -274,11 +279,11 @@ const esPct = u => !!u && (u.includes('%') || esPP(u));
 // Decimales según la unidad (D4, mismo criterio que titulares.decimales en Python)
 function decDe(u, v) {
   if (esPct(u)) return esPP(u) ? 2 : 1;
-  if (u && /millones|miles|puntos/.test(u)) return 0;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
 }
 const sufijo = u => esPP(u) ? ' pp' : (esPct(u) ? '%' : '');
-const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString('es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
 const fmtU = (v, u) => fmtN(v, decDe(u, v));
 const nivel = (i, n) => Math.min(n - 1 - i, 3);   // overlays: la ÚLTIMA serie es la protagonista (resume la card)
 function ultimoIdx(arr) { let k = (arr || []).length - 1; while (k >= 0 && arr[k] == null) k--; return k; }
@@ -309,7 +314,7 @@ Object.assign(Chart.defaults.plugins.tooltip, {
 });
 const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
 const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
-  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString('es-AR') } }, extra || {});
+  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
 const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
 
 // Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
@@ -629,7 +634,7 @@ const espejoOpts = (unidad) => ({
       const v = c.dataset.type === 'line' ? c.parsed.y : Math.abs(c.parsed.y);
       return ` ${c.dataset.label}: ${v == null ? 's/d' : fmtU(v, unidad)} ${unidad}`;
     } } } },
-  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString('es-AR') } }) },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString(window.LOC || 'es-AR') } }) },
 });
 
 const overlayOpts = (s) => ({
@@ -1185,4 +1190,5 @@ function marcarNav() {
 window.addEventListener('scroll', marcarNav, { passive:true });
 marcarNav();
 </script>
+<script>window.i18nAplicar&&window.i18nAplicar();</script>
 </body></html>
