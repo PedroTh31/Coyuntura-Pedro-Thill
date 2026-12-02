@@ -139,8 +139,9 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
     cuerpo = []
     for f in filas:
         nombre = (f'<a href="../{f["pagina"]}">{escape(f["nombre"])}</a>' if f["pagina"] else escape(f["nombre"]))
+        rango_en = i18n.attr_en(f'{f["desde"]} to {f["hasta"]}')
         cuerpo.append(f'<tr><td>{nombre}</td><td>{escape(f["unidad"])}</td><td>{escape(f["frecuencia"])}</td>'
-                      f'<td>{f["desde"]} a {f["hasta"]}</td><td>{escape(f["fuente"])}</td>'
+                      f'<td{rango_en}>{f["desde"]} a {f["hasta"]}</td><td>{escape(f["fuente"])}</td>'
                       f'<td><a href="../{f["csv"]}" download>CSV</a></td></tr>')
     tabla = ('<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Serie</th><th>Unidad</th><th>Frecuencia</th>'
              '<th>Período</th><th>Fuente</th><th></th></tr></thead><tbody>' + "".join(cuerpo) + '</tbody></table></div>')
