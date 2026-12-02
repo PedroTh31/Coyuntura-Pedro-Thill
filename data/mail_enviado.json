@@ -3,13 +3,13 @@
     "ipc": "2026-10",
     "salarios": "2026-09",
     "emae": "2026-09",
-    "ica": "2026-09",
+    "ica": "2026-10",
     "mercado_trabajo": "2026Q2",
     "informe_avance": "2026Q2"
   },
-  "fecha": "2026-12-01",
-  "hora_envio": "07:10:32",
+  "fecha": "2026-12-02",
+  "hora_envio": "06:30:47",
   "zona": "America/Argentina/Buenos_Aires",
-  "disparo": "workflow_dispatch",
+  "disparo": "schedule",
   "datos_al_momento_del_envio": false
 }
