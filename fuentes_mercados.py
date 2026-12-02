@@ -369,11 +369,13 @@ def tir_efectiva(precio: float, liq: pd.Timestamp, flujos: list[tuple[pd.Timesta
 
 
 def duracion_modificada(tir_pct: float, liq: pd.Timestamp, flujos: list[tuple[pd.Timestamp, float]]) -> float:
-    """MD (años) = duración de Macaulay / (1 + TIR), con la misma convención que tir_efectiva."""
+    """MD (años) = duración de Macaulay / (1 + TIR/2): la convención del MAE (cupones semestrales), decisión de Pedro
+    del 02/12/2026 al cerrar el #28. Reproduce la MD que publica el MAE a 0,001 años en AL30/GD30/GD35; la Macaulay se
+    descuenta con la TIR efectiva anual de tir_efectiva. (Macaulay / (1 + TIR) da 0,1-0,3 años menos.)"""
     y = tir_pct / 100
     t, cf = _futuros(flujos, liq)
     vp = [c / (1 + y) ** ti for c, ti in zip(cf, t)]
-    return sum(ti * v for ti, v in zip(t, vp)) / sum(vp) / (1 + y)
+    return sum(ti * v for ti, v in zip(t, vp)) / sum(vp) / (1 + y / 2)
 
 
 def fetch_byma_cierres(ticker: str, desde: pd.Timestamp) -> pd.DataFrame:

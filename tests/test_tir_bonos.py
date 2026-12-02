@@ -38,10 +38,10 @@ GD30 = [("2027-01-09", 8.24, 0.24), ("2027-07-09", 8.21, 0.21), ("2028-01-09", 8
 class TestConvencion(unittest.TestCase):
 
     def test_tir_efectiva_act365_y_md(self):
-        # un solo pago de 110 a 365 días, precio 100 -> TIR 10% exacta; MD = 1 / 1,1
+        # un solo pago de 110 a 365 días, precio 100 -> TIR 10% exacta; Macaulay 1; MD (convención del MAE) = 1 / 1,05
         fl = [(T("2027-11-11"), 110.0)]
         self.assertAlmostEqual(M.tir_efectiva(100.0, T("2026-11-11"), fl), 10.0, places=8)
-        self.assertAlmostEqual(M.duracion_modificada(10.0, T("2026-11-11"), fl), 1 / 1.1, places=10)
+        self.assertAlmostEqual(M.duracion_modificada(10.0, T("2026-11-11"), fl), 1 / 1.05, places=10)
 
     def test_precio_recalculado_con_la_tir_es_el_de_entrada(self):
         fl = M.flujos_bono(ff(GD30))
@@ -170,10 +170,11 @@ class TestSinAlertaRezago(unittest.TestCase):
             self.assertEqual([r[0] for r in run.chequear_frescura(hist, [{"nombre": "Spread"}])], ["Spread"])
             self.assertEqual(run.chequear_frescura(hist, [{"nombre": "Spread", "sin_alerta_rezago": True}]), [])
 
-    def test_solo_el_spread_lo_usa(self):
+    def test_ninguna_serie_lo_usa(self):
+        # El spread lo tuvo mientras estuvo en revisión; se sacó al cerrar el #28 (02/12/2026).
         cfg = yaml.safe_load((RAIZ / "indicadores.yaml").read_text(encoding="utf-8"))
         con = [i["nombre"] for k in ("indicadores", "indicadores_financiera") for i in cfg[k] if i.get("sin_alerta_rezago")]
-        self.assertEqual(con, ["Spread GD30 vs. Treasury de igual duración"])
+        self.assertEqual(con, [])
         merval = next(i for i in cfg["indicadores_financiera"] if i["nombre"] == "S&P MERVAL")
         self.assertNotIn("sin_alerta_rezago", merval)   # su alerta sigue aunque tenga aviso
 

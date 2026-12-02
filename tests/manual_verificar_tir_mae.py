@@ -29,7 +29,8 @@ import fetchers  # noqa: E402
 import fuentes_mercados as fm  # noqa: E402
 
 BONOS = ["AL30", "GD30", "GD35"]
-TOL_TIR, TOL_MD = 0.01, 0.01
+# 0,015 pp: decisión de Pedro al cerrar el #28 (02/12/2026; AL30 dio 0,0125, en buena parte por el redondeo del precio).
+TOL_TIR, TOL_MD = 0.015, 0.01
 
 
 def _tir_variante(precio, liq, flujos, base=365, semestral=False):

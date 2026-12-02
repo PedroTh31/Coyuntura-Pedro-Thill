@@ -449,9 +449,10 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   (`ultimo_pago`: el pago listado con fecha <= hoy o, si el MAE ya lo sacó, el primero futuro menos el período),
   así que las filas anteriores a un pago, ya guardadas, no se recalculan nunca (test del reajuste en
   `tests/test_tir_bonos.py`). Historia desde el 10/07/2026 (primer hábil después del pago del 09/07: el 13/07).
-  BYMA gratis sólo da 2 años móviles. **Las tres TIR, la curva y el spread siguen EN REVISIÓN** hasta verificar la
-  convención contra el snapshot del MAE (precio + TIR + MD juntos) con `python tests/manual_verificar_tir_mae.py`
-  un día hábil (PENDIENTES #28).
+  BYMA gratis sólo da 2 años móviles. **Convención verificada contra el MAE el 02/12/2026 (#28 cerrado):** con el
+  precio del MAE la TIR difiere < 0,013 pp; la MD sigue la convención del MAE, Macaulay / (1 + TIR/2) (decisión de
+  Pedro; antes / (1 + TIR), 0,1-0,3 años menos). Re-verificar cuando haga falta con
+  `python tests/manual_verificar_tir_mae.py` un día hábil después de las 17 h (tolerancias 0,015 pp y 0,01 años).
 - **Muro de vencimientos:** `fetch_mae_flujofondos_ticker(ticker)` (endpoint `emisiones/flujofondos/{ticker}`,
   el de la ficha del título): `detalle[]` con fechaPago, amortizacion (% del VN ORIGINAL), renta, cashFlow y
   valor residual. No depende de que el bono cotice (responde fines de semana).
@@ -483,7 +484,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `pd.merge_asof` hacia atrás con tolerancia de 5 días (el Tesoro publica con el calendario de EE.UU.); una MD
   fuera del rango de los plazos usa el extremo, sin extrapolar. Card "Spread GD30 vs. Treasury de igual
   duración" (antes "Spread soberano GD30 vs. UST10Y (proxy)", contra el 10 años; `slug_anterior` redirige la
-  URL vieja). Nunca llamarlo "riesgo país" a secas: no es el EMBI+. EN REVISIÓN junto con la TIR (#28).
+  URL vieja). Nunca llamarlo "riesgo país" a secas: no es el EMBI+. Verificado junto con la TIR (#28, 02/12/2026).
 - `solo_referencia: true` → el indicador NO se fetchea (run.py lo saltea en el loop): reusa el
   dato que otro indicador de la MISMA corrida ya trajo con el mismo `nombre` (mismo `historico`
   compartido), sólo le agrega una tarjeta propia bajo su propio `bloque`/`grupo`. Pensado para
@@ -691,7 +692,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   excluye al indicador del chequeo de frescura de `run.py` (ya avisa por otra vía).
 - `sin_alerta_rezago: true` → excluye la serie del chequeo de frescura de `run.py` (alertas de rezago), SIN
   badge (a diferencia de `marca_fecha`). Para una serie en revisión cuyo atraso ya se conoce. NO se ata al
-  `aviso` (decisión de Pedro: apagaría también la alerta del S&P MERVAL). Hoy: sólo el spread GD30.
+  `aviso` (decisión de Pedro: apagaría también la alerta del S&P MERVAL). Hoy: ninguna (el spread GD30 lo tuvo hasta
+  el cierre del #28).
 - `slug_anterior: "..."` → al renombrar una card, run.py escribe `docs/serie/<slug viejo>/index.html` como
   redirección a la página nueva (`pagina_home.generar_redireccion`, igual que `financiera.html`), y la página de
   su tema manda `#<slug viejo>` a `#<slug nuevo>` (`sitio.js_anclas`, el mismo script de las anclas viejas de la
@@ -780,9 +782,9 @@ referenciados desde la pestaña macro (`solo_referencia`, mismo dato, sin refetc
 idVariable 30); S&P MERVAL (BYMA, serie histórica diaria); TAMAR bancos privados (idVariable
 44, variante que referencian los bonos duales) y BADLAR (idVariable 7), plazo fijo a 30 días,
 cauciones pesos/USD (MAE, histórico de cierre, plazo más corto del día); curva de rendimientos
-AL30/GD30/GD35 (EN REVISIÓN, #28; TIR en el tiempo calculada con cierres de BYMA + flujo del MAE, no
+AL30/GD30/GD35 (verificada contra el MAE, #28; TIR en el tiempo calculada con cierres de BYMA + flujo del MAE, no
 snapshot puntual -- el pedido original de un gráfico X=duración/Y=TIR se cambió por una serie
-temporal de las 3 TIR, ver la nota del indicador); spread GD30 vs. Treasury de igual duración (EN REVISIÓN,
+temporal de las 3 TIR, ver la nota del indicador); spread GD30 vs. Treasury de igual duración (verificado,
 NO es el EMBI+ oficial); muro de vencimientos de AL30/GD30/GD35 (barras agrupadas por año, % del
 valor nominal de cada bono, vía el flujo de fondos del MAE); depósitos y morosidad
 RECLASIFICADOS desde la macro (ver la nota sobre mover vs. retaguear en Arquitectura), con

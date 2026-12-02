@@ -421,7 +421,14 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       del 08/11/2026: 90.1_BMCMP_0_0_44 y 90.1_DCCT_0_0_32, componentes del M1, que salió del gráfico, #23).
       Evaluar excluirlas al unificar las alertas.
 
-28. **TIR de AL30/GD30/GD35 (MAE) en revisión** — anotado el 08/11/2026 (bloque MAE, no implementado).
+28. ~~**TIR de AL30/GD30/GD35 (MAE) en revisión**~~ — anotado el 08/11/2026. **CERRADO el 02/12/2026.**
+    - **Cierre (02/12/2026, 18 h, decisiones de Pedro):** `tests/manual_verificar_tir_mae.py` con el precio del MAE:
+      TIR del monitor − TIR del MAE = AL30 +0,0125 pp, GD30 +0,0107, GD35 +0,0031 (el redondeo del precio del MAE,
+      4 decimales por 1 de VN, explica ±0,007 pp). La MD no coincidía por convención: el MAE publica Macaulay /
+      (1 + TIR/2) (reproducida a 0,001 años); el monitor usaba / (1 + TIR) (0,1-0,3 años menos). Pedro: adoptar la
+      del MAE y dar por verificada la TIR (tolerancia 0,015 pp). Se sacaron `titular` fijo, `ocultar_variacion` y
+      `aviso` de las tres TIR, la curva y el spread, y `sin_alerta_rezago` del spread. El spread se recalcula
+      desde el 10/07/2026 con la MD nueva (cambia el plazo del Treasury interpolado).
     - Las tres TIR, la curva de rendimientos y el spread GD30 vs. UST10Y quedan como dato en revisión
       (`titular` = nombre, `ocultar_variacion: true`, `aviso: "Dato en revisión"`). Se siguen bajando de
       `flujofondoscotiz/H` (snapshot, fechado con la fecha de Argentina; ese endpoint no informa fecha), sin
