@@ -10,13 +10,6 @@
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
-      "fecha": "2026-11-18",
-      "hora": "06:41:27"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [],
       "fecha": "2026-11-19",
       "hora": "06:42:10"
     },
@@ -229,26 +222,33 @@
       ],
       "fecha": "2026-12-02",
       "hora": "04:31:53"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-02",
+      "hora": "06:35:51"
     }
   ],
   "fallback_dg_vacios": [],
   "rachas_fallback": {
-    "11.3_AGCS_2004_M_41": 1,
-    "11.3_CMMR_2004_M_10": 1,
-    "11.3_C_2004_M_60": 1,
-    "11.3_EMC_2004_M_25": 1,
-    "11.3_HR_2004_M_24": 1,
-    "11.3_IF_2004_M_25": 1,
-    "11.3_IM_2004_M_25": 1,
+    "11.3_AGCS_2004_M_41": 0,
+    "11.3_CMMR_2004_M_10": 0,
+    "11.3_C_2004_M_60": 0,
+    "11.3_EMC_2004_M_25": 0,
+    "11.3_HR_2004_M_24": 0,
+    "11.3_IF_2004_M_25": 0,
+    "11.3_IM_2004_M_25": 0,
     "11.3_ISD_2004_M_26": 0,
     "11.3_ISOM_2004_M_39": 0,
-    "11.3_ITC_2004_M_21": 1,
-    "11.3_P_2004_M_20": 1,
-    "11.3_SEGA_2004_M_48": 1,
-    "11.3_TAC_2004_M_60": 1,
+    "11.3_ITC_2004_M_21": 0,
+    "11.3_P_2004_M_20": 0,
+    "11.3_SEGA_2004_M_48": 0,
+    "11.3_TAC_2004_M_60": 0,
     "11.3_VIPAA_2004_M_5": 0,
-    "11.3_VMASD_2004_M_23": 1,
-    "11.3_VMATC_2004_M_12": 1,
+    "11.3_VMASD_2004_M_23": 0,
+    "11.3_VMATC_2004_M_12": 0,
     "143.3_NO_PR_2004_A_21": 0,
     "146.3_IALIMENNAL_DICI_M_45": 0,
     "146.3_IBEBIDANAL_DICI_M_39": 0,
@@ -297,9 +297,8 @@
     "EMAE · Administración pública y defensa": [
       {
         "clave": "11.3_C_2004_M_60",
-        "fallback": "datos.gob.ar 11.3_C_2004_M_60",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
@@ -314,36 +313,32 @@
     "EMAE · Comercio mayorista y minorista": [
       {
         "clave": "11.3_AGCS_2004_M_41",
-        "fallback": "datos.gob.ar 11.3_AGCS_2004_M_41",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Construcción": [
       {
         "clave": "11.3_VMATC_2004_M_12",
-        "fallback": "datos.gob.ar 11.3_VMATC_2004_M_12",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Electricidad, gas y agua": [
       {
         "clave": "11.3_ITC_2004_M_21",
-        "fallback": "datos.gob.ar 11.3_ITC_2004_M_21",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Enseñanza": [
       {
         "clave": "11.3_CMMR_2004_M_10",
-        "fallback": "datos.gob.ar 11.3_CMMR_2004_M_10",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
@@ -358,54 +353,48 @@
     "EMAE · Hoteles y restaurantes": [
       {
         "clave": "11.3_P_2004_M_20",
-        "fallback": "datos.gob.ar 11.3_P_2004_M_20",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Impuestos netos de subsidios": [
       {
         "clave": "11.3_IF_2004_M_25",
-        "fallback": "datos.gob.ar 11.3_IF_2004_M_25",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Industria manufacturera": [
       {
         "clave": "11.3_VMASD_2004_M_23",
-        "fallback": "datos.gob.ar 11.3_VMASD_2004_M_23",
-        "fuente": "datos_gob_ar",
-        "motivo": "IndecRedError: API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Inmobiliarias y empresariales": [
       {
         "clave": "11.3_SEGA_2004_M_48",
-        "fallback": "datos.gob.ar 11.3_SEGA_2004_M_48",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Intermediación financiera": [
       {
         "clave": "11.3_IM_2004_M_25",
-        "fallback": "datos.gob.ar 11.3_IM_2004_M_25",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Otros servicios comunitarios": [
       {
         "clave": "11.3_TAC_2004_M_60",
-        "fallback": "datos.gob.ar 11.3_TAC_2004_M_60",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
@@ -420,18 +409,16 @@
     "EMAE · Servicios sociales y de salud": [
       {
         "clave": "11.3_HR_2004_M_24",
-        "fallback": "datos.gob.ar 11.3_HR_2004_M_24",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
     "EMAE · Transporte y comunicaciones": [
       {
         "clave": "11.3_EMC_2004_M_25",
-        "fallback": "datos.gob.ar 11.3_EMC_2004_M_25",
-        "fuente": "datos_gob_ar",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
+        "fuente": "indec_api",
+        "motivo": null,
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],

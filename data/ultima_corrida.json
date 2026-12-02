@@ -1,9 +1,9 @@
 {
   "fecha": "2026-12-02",
-  "hora": "04:32:49",
+  "hora": "06:36:43",
   "zona": "America/Argentina/Buenos_Aires",
-  "estado": "parcial",
-  "disparo": "schedule",
+  "estado": "ok",
+  "disparo": "workflow_dispatch",
   "por_fuente": {
     "argentinadatos": {
       "ok": 1,
@@ -62,8 +62,8 @@
       "falla": 0
     },
     "calculo:spread_bono_ust": {
-      "ok": 0,
-      "falla": 1
+      "ok": 1,
+      "falla": 0
     },
     "calculo:suma": {
       "ok": 2,
@@ -98,12 +98,7 @@
       "falla": 0
     }
   },
-  "problemas": [
-    {
-      "indicador": "Spread GD30 vs. Treasury de igual duración",
-      "motivo": "vacío"
-    }
-  ],
+  "problemas": [],
   "fuentes_indec": {
     "Inflación mensual (IPC)": [
       {
@@ -364,118 +359,105 @@
     "EMAE · Industria manufacturera": [
       {
         "clave": "11.3_VMASD_2004_M_23",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "IndecRedError: API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout))",
-        "fallback": "datos.gob.ar 11.3_VMASD_2004_M_23"
+        "motivo": null
       }
     ],
     "EMAE · Electricidad, gas y agua": [
       {
         "clave": "11.3_ITC_2004_M_21",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_ITC_2004_M_21"
+        "motivo": null
       }
     ],
     "EMAE · Construcción": [
       {
         "clave": "11.3_VMATC_2004_M_12",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_VMATC_2004_M_12"
+        "motivo": null
       }
     ],
     "EMAE · Comercio mayorista y minorista": [
       {
         "clave": "11.3_AGCS_2004_M_41",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_AGCS_2004_M_41"
+        "motivo": null
       }
     ],
     "EMAE · Hoteles y restaurantes": [
       {
         "clave": "11.3_P_2004_M_20",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_P_2004_M_20"
+        "motivo": null
       }
     ],
     "EMAE · Transporte y comunicaciones": [
       {
         "clave": "11.3_EMC_2004_M_25",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_EMC_2004_M_25"
+        "motivo": null
       }
     ],
     "EMAE · Intermediación financiera": [
       {
         "clave": "11.3_IM_2004_M_25",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_IM_2004_M_25"
+        "motivo": null
       }
     ],
     "EMAE · Inmobiliarias y empresariales": [
       {
         "clave": "11.3_SEGA_2004_M_48",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_SEGA_2004_M_48"
+        "motivo": null
       }
     ],
     "EMAE · Administración pública y defensa": [
       {
         "clave": "11.3_C_2004_M_60",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_C_2004_M_60"
+        "motivo": null
       }
     ],
     "EMAE · Enseñanza": [
       {
         "clave": "11.3_CMMR_2004_M_10",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_CMMR_2004_M_10"
+        "motivo": null
       }
     ],
     "EMAE · Servicios sociales y de salud": [
       {
         "clave": "11.3_HR_2004_M_24",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_HR_2004_M_24"
+        "motivo": null
       }
     ],
     "EMAE · Otros servicios comunitarios": [
       {
         "clave": "11.3_TAC_2004_M_60",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_TAC_2004_M_60"
+        "motivo": null
       }
     ],
     "EMAE · Impuestos netos de subsidios": [
       {
         "clave": "11.3_IF_2004_M_25",
-        "fuente": "datos_gob_ar",
+        "fuente": "indec_api",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=estimador-mensual-de-actividad-economica-sectores: falló tras 5 intentos (error de red (ConnectTimeout)))",
-        "fallback": "datos.gob.ar 11.3_IF_2004_M_25"
+        "motivo": null
       }
     ],
     "Adelantos transitorios al Tesoro (pesos constantes)": [
@@ -496,104 +478,13 @@
     ]
   },
   "datos_gob_csv": {
-    "11.3_AGCS_2004_M_41": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Comercio mayorista y minorista"
-      ],
-      "racha": 1
-    },
-    "11.3_CMMR_2004_M_10": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Enseñanza"
-      ],
-      "racha": 1
-    },
-    "11.3_C_2004_M_60": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Administración pública y defensa"
-      ],
-      "racha": 1
-    },
-    "11.3_EMC_2004_M_25": {
-      "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
-      "indicadores": [
-        "EMAE · Transporte y comunicaciones"
-      ],
-      "racha": 1
-    },
-    "11.3_HR_2004_M_24": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Servicios sociales y de salud"
-      ],
-      "racha": 1
-    },
-    "11.3_IF_2004_M_25": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Impuestos netos de subsidios"
-      ],
-      "racha": 1
-    },
-    "11.3_IM_2004_M_25": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Intermediación financiera"
-      ],
-      "racha": 1
-    },
-    "11.3_ITC_2004_M_21": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Electricidad, gas y agua"
-      ],
-      "racha": 1
-    },
-    "11.3_P_2004_M_20": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Hoteles y restaurantes"
-      ],
-      "racha": 1
-    },
-    "11.3_SEGA_2004_M_48": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Inmobiliarias y empresariales"
-      ],
-      "racha": 1
-    },
-    "11.3_TAC_2004_M_60": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Otros servicios comunitarios"
-      ],
-      "racha": 1
-    },
-    "11.3_VMASD_2004_M_23": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Industria manufacturera"
-      ],
-      "racha": 1
-    },
-    "11.3_VMATC_2004_M_12": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
-      "indicadores": [
-        "EMAE · Construcción"
-      ],
-      "racha": 1
-    },
     "331.1_OTRAS_OPERDES__39": {
       "motivo": "la API devolvió 160 de 281 filas (historia cortada)",
       "indicadores": [
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 54
+      "racha": 55
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -601,42 +492,42 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 54
+      "racha": 55
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 32
+      "racha": 33
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 32
+      "racha": 33
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 32
+      "racha": 33
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 27
+      "racha": 28
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 27
+      "racha": 28
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -644,14 +535,14 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 27
+      "racha": 28
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 54
+      "racha": 55
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -659,56 +550,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -716,70 +607,70 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 32
+      "racha": 33
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 32
+      "racha": 33
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 32
+      "racha": 33
     },
     "91.1_DETALLE_PRDOC_0_0_47": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 32
+      "racha": 33
     },
     "91.1_PEFPC_0_0_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -787,21 +678,21 @@
         "Préstamos al sector privado",
         "Préstamos al sector privado, variación % real mensual"
       ],
-      "racha": 32
+      "racha": 33
     },
     "91.1_PEFPC_0_0_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 32
+      "racha": 33
     },
     "91.1_PEFPD_0_0_45": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Empresas (Comerciales)"
       ],
-      "racha": 32
+      "racha": 33
     }
   },
   "datos_gob_csv_descartados": {
@@ -842,8 +733,9 @@
       "ultimo": "2026-12-01"
     },
     "ust:6 Mo": {
-      "fuente": "error",
-      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv"
+      "fuente": "h15",
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
+      "ultimo": "2026-11-30"
     },
     "ust:1 Yr": {
       "fuente": "h15",
@@ -867,7 +759,7 @@
       "estado": "ok"
     },
     "alertas": [
-      "UST 6 Mo: fallaron el Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv) y el H.15 de la Fed (ValueError: CSV del H.15 sin la fila 'Time Period'); el histórico guardado queda intacto.",
+      "UST 6 Mo: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
       "UST 1 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
       "UST 2 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
       "UST 3 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30)."
