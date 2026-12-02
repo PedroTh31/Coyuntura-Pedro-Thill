@@ -1,10 +1,8 @@
 {
-  "atrasados_hoy": [
-    "Comercio exterior (ICA) · sep-26 · ⚠ atrasado · oct-26 se publicó el 19/11"
-  ],
+  "atrasados_hoy": [],
   "avisos": {
     "atrasado:ica:ago-26": "2026-11-07",
     "atrasado:ica:sep-26": "2026-11-28"
   },
-  "ultima_verificacion": "2026-12-01"
+  "ultima_verificacion": "2026-12-02"
 }
