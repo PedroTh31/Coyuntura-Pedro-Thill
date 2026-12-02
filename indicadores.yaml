@@ -146,6 +146,13 @@ temas:
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).
 home:
+  # El día en 5 datos (dia5.py, criterio híbrido de Pedro, 02/12/2026): los `fijos` todos los días (su titular)
+  # + `variables` líneas: publicaciones del INDEC de los últimos `ventana_habiles` días hábiles o, si no alcanzan,
+  # las diarias con titular que más se movieron respecto de su variación habitual.
+  dia_en_5:
+    fijos: ["Dólar oficial", "Brecha cambiaria (CCL/oficial)", "Riesgo país (EMBI)"]
+    variables: 2
+    ventana_habiles: 3
   datos_clave:
     - {card: "Inflación mensual (IPC)", etiqueta: "Inflación mensual"}
     - {card: "Inflación interanual (IPC)", etiqueta: "Inflación interanual"}

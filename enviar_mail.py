@@ -522,7 +522,8 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
         feriado = apertura = calendario = ""
     else:
         feriado = mail_agenda.html_feriado(agenda)
-        apertura = mail_agenda.html_apertura(agenda, DASHBOARD_URL)
+        # Ronda Twitter: El día en 5 datos arriba de todo, antes de "Dato nuevo" (pedido de Pedro, 02/12/2026).
+        apertura = mail_agenda.html_dia5(agenda, DASHBOARD_URL) + mail_agenda.html_apertura(agenda, DASHBOARD_URL)
         calendario = mail_agenda.html_calendario(agenda)
     return f"""<div style="font-family:system-ui,Arial,sans-serif;max-width:640px;margin:0 auto;color:{TEMA['texto']}">
       <h2 style="border-bottom:2px solid {TEMA['texto']};padding-bottom:8px">Coyuntura Argentina · {hoy}</h2>{aviso}{feriado}

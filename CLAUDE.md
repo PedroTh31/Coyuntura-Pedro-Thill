@@ -283,6 +283,14 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `tests/test_descargas.py`. Imagen para compartir: `docs/img/compartir.png` (1200 × 630, sin datos, opción (a) de
   Pedro), la arma `og_imagen.py` a mano (Pillow, fuera de requirements; volver a correrlo si cambia el nombre o la
   paleta); tarjeta `summary_large_image`.
+- **El día en 5 datos** (ronda Twitter, Bloque 1, criterio híbrido de Pedro del 02/12/2026): `dia5.py` (funciones puras,
+  `tests/test_dia5.py`) arma en run.py, después de la agenda, cinco líneas ES/EN: los `fijos` de `home: dia_en_5:` del yaml
+  (titular de su card, todos los días) + `variables` (2): publicaciones del INDEC de la agenda salidas hace <=
+  `ventana_habiles` días hábiles (`publicado_iso` + titular de apertura) o, si no alcanzan, las diarias con titular de la
+  lista macro que más se movieron en el cierre (|Δ| / desvío de los últimos 250 Δ; nunca las con `aviso`/`ocultar_variacion`
+  ni con dato más viejo que el cierre). Va arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
+  texto <= 280 caracteres con el link contado como 23, y "Descargar imagen": PNG 1200 × 675 dibujado en el navegador), en
+  la clave `dia5` de `ultima_corrida.json` y al principio del mail (`mail_agenda.html_dia5`, sólo si es de hoy).
 - **Secciones del sitio** (ronda Twitter, Bloque 1, nombres opción A, 30/11/2026): nav = Pulso (home, `/`) · Agenda
   (`/calendario/`, la URL no cambia: la usan los mails) · Actividad · Precios · Dólar y reservas · Comercio exterior
   (slug `sector-externo`) · Tasas · Dinero · Crédito · Fiscal y deuda · Empleo y salarios · Mercado (slug

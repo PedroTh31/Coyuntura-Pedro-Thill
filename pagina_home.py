@@ -64,6 +64,22 @@ CSS = """
   .avisos { list-style:none; padding:0; margin:8px 0; font-size:13px; color:var(--atrasado); }
   .avisos li { border-top:1px solid var(--linea); padding:6px 0; }
   .h-nada { font-size:13px; color:var(--texto-2); margin:8px 0; }
+  .d5 { margin-top:22px; }
+  ol.d5-l { list-style:none; counter-reset:d5; padding:0; margin:6px 0 0; }
+  ol.d5-l li { counter-increment:d5; border-top:1px solid var(--linea); }
+  ol.d5-l li:first-child { border-top:0; }
+  ol.d5-l a { display:grid; grid-template-columns:34px minmax(0, 1fr); align-items:baseline; color:inherit; padding:10px 0; }
+  ol.d5-l a:hover { text-decoration:none; } ol.d5-l a:hover .d5-t { color:var(--principal-2); }
+  ol.d5-l a::before { content:counter(d5); font-size:22px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; }
+  .d5-t { font-family:var(--fuente-titulares, Georgia, serif); font-size:20px; line-height:1.3; font-weight:700; }
+  .d5-tag { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); margin-bottom:2px; }
+  .d5-acc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:10px; }
+  .d5-btn { font:inherit; font-size:13px; font-weight:600; color:var(--principal-1); background:#FFFFFF; border:1px solid var(--principal-1);
+    border-radius:3px; padding:6px 12px; cursor:pointer; }
+  .d5-btn:hover { background:var(--principal-1); color:#FFFFFF; }
+  .d5-ok { font-size:12px; color:var(--texto-2); }
+  .d5-como { font-size:12px; color:var(--texto-3); margin:8px 0 0; max-width:760px; }
+  @media (max-width:760px) { .d5-t { font-size:17px; } }
   @media (max-width:980px) { .tmgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   @media (max-width:760px) {
     .dkgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:18px; }
@@ -101,6 +117,95 @@ document.querySelectorAll('canvas[data-mini]').forEach(cv => {
         callbacks:{ label:c => fmt(c.raw, m.u) + ' ' + m.u } } } } });
 });
 """
+
+
+JS_DIA5 = """
+(function () {
+  const D = __DIA5__, sec = document.getElementById('el-dia'); if (!sec || !D) return;
+  const en = () => document.documentElement.lang === 'en';
+  const aviso = (k) => { const o = sec.querySelector('.d5-ok'); o.textContent = o.dataset[en() ? k + 'En' : k]; };
+  sec.querySelector('[data-d5=copiar]').addEventListener('click', () => {
+    const t = en() ? D.tuit_en : D.tuit;
+    const viejo = () => { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a);
+      a.select(); try { document.execCommand('copy'); aviso('ok'); } catch (e) { aviso('error'); } a.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => aviso('ok'), viejo);
+    else viejo();
+  });
+  // Imagen 1200 x 675 (proporción de X): título, cierre, las líneas y la marca del sitio. Si no entran, achica la letra.
+  sec.querySelector('[data-d5=png]').addEventListener('click', () => {
+    const W = 1200, H = 675, P = 64, sans = T.fuente, serif = T.fuente_titulares || sans;
+    const lineas = D.items.map(i => ({ t: en() ? i.texto_en : i.texto, tag: i.tipo === 'nuevo' ? (en() ? 'NEW DATA' : 'DATO NUEVO')
+      : i.tipo === 'movimiento' ? (en() ? 'BIGGEST MOVE' : 'LO QUE MÁS SE MOVIÓ') : '' }));
+    const out = document.createElement('canvas'); out.width = W; out.height = H;
+    const c = out.getContext('2d');
+    const partir = (txt, ancho) => { const r = []; let l = '';
+      txt.split(' ').forEach(p => { const x = l ? l + ' ' + p : p; if (c.measureText(x).width > ancho && l) { r.push(l); l = p; } else l = x; });
+      if (l) r.push(l); return r; };
+    const arriba = 178, abajo = H - 74, ancho = W - 2 * P - 52;
+    let tam = 30, bloques;
+    for (; tam >= 18; tam -= 1) {
+      c.font = `700 ${tam}px ${serif}`;
+      bloques = lineas.map(l => ({ ...l, ls: partir(l.t, ancho) }));
+      const alto = bloques.reduce((a, b) => a + (b.tag ? 18 : 0) + b.ls.length * tam * 1.25 + 16, 0);
+      if (alto <= abajo - arriba) break;
+    }
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
+    c.fillStyle = T.principal_1; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10);
+    c.textBaseline = 'top';
+    c.font = `600 15px ${sans}`; c.fillStyle = T.texto_3;
+    c.fillText(en() ? 'ARGENTINA ECONOMIC MONITOR' : 'MONITOR DE COYUNTURA · ARGENTINA', P, 44);
+    c.font = `700 46px ${serif}`; c.fillStyle = T.texto;
+    c.fillText(en() ? 'The day in 5 figures' : 'El día en 5 datos', P, 70);
+    c.font = `20px ${sans}`; c.fillStyle = T.texto_2;
+    c.fillText(en() ? D.sub_en : D.sub, P, 128);
+    let y = arriba;
+    bloques.forEach((b, k) => {
+      c.font = `700 ${tam}px ${sans}`; c.fillStyle = T.principal_1;
+      c.fillText(String(k + 1), P, y + (b.tag ? 18 : 0));
+      if (b.tag) { c.font = `600 12px ${sans}`; c.fillStyle = T.texto_3; c.fillText(b.tag, P + 52, y); y += 18; }
+      c.font = `700 ${tam}px ${serif}`; c.fillStyle = T.texto;
+      b.ls.forEach(l => { c.fillText(l, P + 52, y); y += tam * 1.25; });
+      y += 16;
+    });
+    c.font = `15px ${sans}`; c.fillStyle = T.texto_3;
+    c.fillText((en() ? 'by Pedro Thill · ' : 'por Pedro Thill · ') + location.host + location.pathname.replace(/index[.]html$/, ''), P, H - 50);
+    out.toBlob(b => { if (!b) return; const a = document.createElement('a');
+      a.href = URL.createObjectURL(b); a.download = (en() ? 'the-day-in-5-figures-' : 'el-dia-en-5-datos-') + (D.cierre || D.fecha) + '.png';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
+  });
+})();
+"""
+
+ETIQUETA_D5 = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
+
+
+def _sub_dia5(dia: dict) -> tuple[str, str]:
+    """"cierre del lun 30/11" / "Mon 30/11 close": lo que sigue al título en la cabecera de dia5."""
+    cab, cab_en = dia.get("cabecera", ""), dia.get("cabecera_en", "")
+    return (cab.split(" · ", 1)[1] if " · " in cab else ""), (cab_en.split(" · ", 1)[1] if " · " in cab_en else "")
+
+
+def html_dia5(dia: dict | None) -> str:
+    """Sección "El día en 5 datos" (dia5.armar), arriba de todo en la home. "" si no hay."""
+    if not dia or not dia.get("items"):
+        return ""
+    lis = ""
+    for it in dia["items"]:
+        tag = f'<span class="d5-tag">{ETIQUETA_D5[it["tipo"]]}</span>' if it["tipo"] in ETIQUETA_D5 else ""
+        cont = f'<span>{tag}<span class="d5-t"{i18n.attr_en(it.get("texto_en"))}>{escape(it["texto"])}</span></span>'
+        href = f' href="{escape(it["href"])}"' if it.get("href") else ""
+        lis += f"<li><a{href}>{cont}</a></li>"
+    sub, sub_en = _sub_dia5(dia)
+    return (f'<section class="h-sec d5" id="el-dia"><div class="h-tit"><h2>El día en 5 datos</h2>'
+            f'<span class="h-sub"{i18n.attr_en(sub_en)}>{escape(sub)}</span></div>'
+            f'<ol class="d5-l">{lis}</ol>'
+            '<div class="d5-acc"><button type="button" class="d5-btn" data-d5="copiar">Copiar para X</button>'
+            '<button type="button" class="d5-btn" data-d5="png">Descargar imagen</button>'
+            '<span class="d5-ok" aria-live="polite" data-ok="Copiado: pegalo en X." data-ok-en="Copied: paste it on X."'
+            ' data-error="No se pudo copiar." data-error-en="Could not copy."></span></div>'
+            '<p class="d5-como">Las tres primeras líneas salen todos los días. Las otras dos son los datos del INDEC '
+            'publicados en los últimos días hábiles o, si no hubo, las series diarias que más se movieron respecto de '
+            'su variación habitual.</p></section>')
 
 
 # Párrafos de Acerca en inglés (versión en inglés del sitio, data-en-html: llevan links)
@@ -248,7 +353,8 @@ def _franja(agenda: dict | None) -> str:
     return f'<div class="franja"><div class="wrap">{cont}<a class="f-cal" href="calendario/">{sitio.NAV_AGENDA} →</a></div></div>'
 
 
-def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None) -> str:
+def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None,
+         dia: dict | None = None) -> str:
     minis, tiles = {}, ""
     for k, d in enumerate(datos):
         if d.get("mini"):
@@ -272,7 +378,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                       f'3 meses. <a href="calendario/#demorados">Ver {"cuál" if n == 1 else "cuáles"} →</a></p>')
     if not demorados:
         demorados = '<p class="h-nada">No hay datos demorados.</p>'
-    cuerpo = f"""
+    cuerpo = html_dia5(dia) + f"""
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>
@@ -280,6 +386,9 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 {demorados}</section>"""
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
+    if dia and dia.get("items"):
+        sub, sub_en = _sub_dia5(dia)
+        js += JS_DIA5.replace("__DIA5__", json.dumps({**dia, "sub": sub, "sub_en": sub_en}, ensure_ascii=False))
     pagina = sitio.pagina(TITULO_SITIO, TITULO_SITIO,
                           f"Actualizado {escape(ahora_txt)} · datos públicos, actualizados cada día hábil",
                           sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
@@ -291,9 +400,10 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
     return pagina.replace("</nav>\n<main", f"</nav>\n{_franja(agenda)}\n<main", 1)
 
 
-def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html") -> Path:
+def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html",
+            dia: dict | None = None) -> Path:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav), encoding="utf-8")
+    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav, dia=dia), encoding="utf-8")
     return ruta
 
 

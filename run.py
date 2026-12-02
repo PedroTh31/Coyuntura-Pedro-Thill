@@ -25,6 +25,7 @@ from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
                        fetch_data912, hoy_ar)
 import storage
 import dashboard
+import dia5
 import frescura
 import agenda
 import calendario_indec
@@ -75,7 +76,7 @@ def _fuente_de(ind: dict) -> str:
 
 def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuentes_indec_usadas=None,
                             agenda_mail=None, datos_gob_csv=None, datos_gob_descartados=None, trabajo_ripte=None,
-                            mercados=None):
+                            mercados=None, dia_en_5=None):
     ahora = datetime.now(ZONA_AR)
     datos = {
         "fecha": ahora.date().isoformat(),
@@ -101,6 +102,8 @@ def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuen
         # Bloque B3: calendario, estado de cada publicación y avisos de frescura para el mail diario
         # (agenda.py). El mail no recalcula nada: si falta (o la corrida no es de hoy), no muestra fechas.
         "agenda": agenda_mail,
+        # El día en 5 datos (dia5.py): las mismas líneas de la home, para el mail (sólo si es de hoy).
+        "dia5": dia_en_5,
     }
     ULTIMA_CORRIDA.parent.mkdir(exist_ok=True)
     ULTIMA_CORRIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -812,13 +815,23 @@ def main():
         _generar_calendario(agenda_mail, ctx_mail)
     except Exception as e:
         print(f"::warning title=Calendario::no se pudo generar la página: {type(e).__name__}: {e}")
+    # Ronda Twitter, Bloque 1: El día en 5 datos (home, mail y para compartir). Sin él, la home sale sin la sección.
+    dia_en_5 = None
+    try:
+        dia_en_5 = dia5.armar((cfg.get("home") or {}).get("dia_en_5"), cards_sitio, indicadores, historico,
+                              (agenda_mail or {}).get("publicaciones"), hoy_ar().date(),
+                              ctx_mail.no_habiles if ctx_mail is not None else set(), sitio.URL_SITIO,
+                              frescura.frecuencia_de, dashboard._serie_resumen)
+    except Exception as e:
+        print(f"::warning title=El día en 5 datos::no se pudo armar: {type(e).__name__}: {e}")
     # Bloque E2: home (docs/index.html) y Acerca. Si falla, queda la home de la corrida anterior.
     try:
         ahora_txt = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%d/%m/%Y %H:%M")
         datos = pagina_home.armar_datos_clave((cfg.get("home") or {}).get("datos_clave", []), cards_sitio,
                                               temas.tema_de_item(temas_cfg), historico,
                                               indicadores + financiera_propios, frescura_ctx)
-        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav)
+        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav,
+                            dia=dia_en_5)
         pagina_home.generar_acerca(ahora_txt, temas_nav)
     except Exception as e:
         print(f"::warning title=Home::no se pudo generar: {type(e).__name__}: {e}")
@@ -863,7 +876,7 @@ def main():
     escribir_ultima_corrida(por_fuente, problemas, "parcial" if problemas else "ok", _RESOLVER.por_indicador,
                             agenda_mail=agenda_mail, datos_gob_csv=datos_gob_csv,
                             datos_gob_descartados=datos_gob_descartados, trabajo_ripte=trabajo_ripte,
-                            mercados=mercados)
+                            mercados=mercados, dia_en_5=dia_en_5)
 
 
 def _ctx_solo(ctx, indicadores):

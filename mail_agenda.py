@@ -28,6 +28,9 @@ def seleccionar(uc: dict, hoy_iso: str, estado_mail: dict) -> tuple[dict, dict]:
     """(vista, estado a registrar en mail_enviado.json si el envío sale bien)."""
     ag = uc.get("agenda") if uc.get("fecha") == hoy_iso else None
     vista = {"calendario": None, "feriado": None, "nuevos": [], "pendientes": []}
+    # El día en 5 datos (dia5.py): sólo el de hoy; nunca el de otro día como si fuera el de hoy.
+    d5 = uc.get("dia5") if uc.get("fecha") == hoy_iso else None
+    vista["dia5"] = d5 if d5 and d5.get("fecha") == hoy_iso and d5.get("items") else None
     if not ag:
         # La agenda no es de hoy (o falta): nunca mostrar la de otro día como si fuera la de hoy.
         vista["calendario"] = {"estado": "no_disponible"}
@@ -99,6 +102,28 @@ def _bloque_dato_nuevo(p: dict, dashboard_url: str) -> str:
     else:
         filas += '<tr><td colspan="3" style="height:8px;line-height:8px;font-size:0">&nbsp;</td></tr>'
     return _tabla(filas, f'margin-top:12px;border-left:4px solid {T["principal_1"]}')
+
+
+def html_dia5(vista: dict, dashboard_url: str) -> str:
+    """El día en 5 datos (las mismas líneas de la home), arriba de todo. "" si no es de hoy."""
+    d5 = vista.get("dia5")
+    if not d5:
+        return ""
+    etiqueta = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
+    sub = d5["cabecera"].split(" · ", 1)[1] if " · " in d5["cabecera"] else ""
+    filas = _titulo_seccion("El día en 5 datos", sub)
+    for k, it in enumerate(d5["items"], 1):
+        tag = (f'<div style="font-size:10px;color:{T["texto_3"]};letter-spacing:.06em;text-transform:uppercase">'
+               f'{etiqueta[it["tipo"]]}</div>') if it["tipo"] in etiqueta else ""
+        texto = escape(it["texto"])
+        if it.get("href"):
+            texto = (f'<a href="{escape(dashboard_url + it["href"])}" style="color:{T["texto"]};text-decoration:none">'
+                     f'{texto}</a>')
+        filas += (f'<tr><td style="padding:7px 10px 7px 0;width:22px;vertical-align:top;font-size:17px;font-weight:700;'
+                  f'color:{T["principal_1"]}">{k}</td>'
+                  f'<td colspan="2" style="padding:7px 0;border-top:1px solid {T["principal_contexto"]};font-size:15px;'
+                  f'font-weight:700;color:{T["texto"]}">{tag}{texto}</td></tr>')
+    return _tabla(filas, "margin-top:14px")
 
 
 def html_apertura(vista: dict, dashboard_url: str) -> str:

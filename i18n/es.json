@@ -116,7 +116,13 @@
   "compras_netas_millones_de_ars": "compras netas, millones de $",
   "variación_mensual": "variación mensual",
   "agenda_flecha": "Agenda →",
-  "calendario_flecha": "Calendario →"
+  "calendario_flecha": "Calendario →",
+  "el_dia_en_5_datos": "El día en 5 datos",
+  "dato_nuevo": "Dato nuevo",
+  "lo_que_mas_se_movio": "Lo que más se movió",
+  "copiar_para_x": "Copiar para X",
+  "descargar_imagen": "Descargar imagen",
+  "d5_como_se_eligen": "Las tres primeras líneas salen todos los días. Las otras dos son los datos del INDEC publicados en los últimos días hábiles o, si no hubo, las series diarias que más se movieron respecto de su variación habitual."
  },
  "meses": {
   "ene": "ene",

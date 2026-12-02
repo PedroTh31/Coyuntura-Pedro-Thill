@@ -116,7 +116,13 @@
   "compras_netas_millones_de_ars": "net purchases, ARS million",
   "variación_mensual": "monthly change",
   "agenda_flecha": "Calendar →",
-  "calendario_flecha": "Calendar →"
+  "calendario_flecha": "Calendar →",
+  "el_dia_en_5_datos": "The day in 5 figures",
+  "dato_nuevo": "New data",
+  "lo_que_mas_se_movio": "Biggest move",
+  "copiar_para_x": "Copy for X",
+  "descargar_imagen": "Download image",
+  "d5_como_se_eligen": "The first three lines appear every day. The other two are the INDEC releases of the last few business days or, if there were none, the daily series that moved the most relative to their usual change."
  },
  "meses": {
   "ene": "Jan",
