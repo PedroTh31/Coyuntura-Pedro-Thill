@@ -1761,7 +1761,8 @@ def _tabla_ultimos(ind, historico, por_nombre, n=13):
         filas += f'<tr><td class="sec">{_etiqueta_mini(d, freq)}</td>{celdas}</tr>'
     unidades = " · ".join(dict.fromkeys(u for _, u, _ in cols if u))
     return (f'<h3 class="grupo">Últimos {len(fechas)} datos</h3>'
-            f'<table class="tabla s-ult"><thead><tr><th>Período</th>{cab}</tr></thead><tbody>{filas}</tbody></table>'
+            f'<div class="tabla-scroll"><table class="tabla s-ult"><thead><tr><th>Período</th>{cab}</tr></thead>'
+            f'<tbody>{filas}</tbody></table></div>'
             f'<p class="nota">{unidades}</p>')
 
 

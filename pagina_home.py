@@ -72,6 +72,8 @@ CSS = """
   ol.d5-l a:hover { text-decoration:none; } ol.d5-l a:hover .d5-t { color:var(--principal-2); }
   ol.d5-l a::before { content:counter(d5); font-size:22px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; }
   .d5-t { font-family:var(--fuente-titulares, Georgia, serif); font-size:20px; line-height:1.3; font-weight:700; }
+  .d5-t, .d5-tag { grid-column:2; }
+  ol.d5-l a:has(.d5-tag)::before { grid-row:2; }   /* el número va a la altura del titular, no del rótulo */
   .d5-tag { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); margin-bottom:2px; }
   .d5-acc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:10px; }
   .d5-btn { font:inherit; font-size:13px; font-weight:600; color:var(--principal-1); background:#FFFFFF; border:1px solid var(--principal-1);
@@ -192,7 +194,7 @@ def html_dia5(dia: dict | None) -> str:
     lis = ""
     for it in dia["items"]:
         tag = f'<span class="d5-tag">{ETIQUETA_D5[it["tipo"]]}</span>' if it["tipo"] in ETIQUETA_D5 else ""
-        cont = f'<span>{tag}<span class="d5-t"{i18n.attr_en(it.get("texto_en"))}>{escape(it["texto"])}</span></span>'
+        cont = f'{tag}<span class="d5-t"{i18n.attr_en(it.get("texto_en"))}>{escape(it["texto"])}</span>'
         href = f' href="{escape(it["href"])}"' if it.get("href") else ""
         lis += f"<li><a{href}>{cont}</a></li>"
     sub, sub_en = _sub_dia5(dia)
