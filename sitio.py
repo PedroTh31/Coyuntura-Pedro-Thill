@@ -186,7 +186,8 @@ _MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
 # Ronda Twitter, Bloque 1 (30/11/2026): orden nuevo y "Dinero y crédito" partido en Tasas, Dinero y Crédito.
 TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y reservas", "dolar-y-reservas"),
              ("Comercio exterior", "sector-externo"), ("Tasas", "tasas"), ("Dinero", "dinero"), ("Crédito", "credito"),
-             ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"), ("Mercado", "mercados")]
+             ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"), ("Mercado", "mercados"),
+             ("Bonos en dólares", "bonos-en-dolares")]
 # Nombres propios de las secciones fijas (ronda Twitter, opción A): la home es "Pulso" y el calendario "Agenda".
 # Sólo cambia el rótulo: las URLs (/, /calendario/) quedan, las usan los mails ya enviados.
 NAV_HOME, NAV_AGENDA = "Pulso", "Agenda"

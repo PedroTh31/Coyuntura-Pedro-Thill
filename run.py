@@ -13,7 +13,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import yaml
@@ -24,6 +24,8 @@ from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
                        fetch_deuda_bruta, fetch_mae_ddf, fetch_mae_bono_campo, fetch_mae_flujofondos_ticker,
                        fetch_data912, hoy_ar)
 import storage
+import bonos_usd
+import fetchers
 import dashboard
 import dia5
 import frescura
@@ -782,6 +784,7 @@ def main():
     extra_charts = _extras_con_respaldo(frescura_ctx) if indicadores_financiera else []
     acciones = _ranking_data912("/live/arg_stocks")[:18] if indicadores_financiera else []
     cedears = _ranking_data912("/live/arg_cedears")[:15] if indicadores_financiera else []
+    panel_bonos = _panel_bonos(cfg, historico) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -794,7 +797,7 @@ def main():
     # Bloque E2: una página por tema (docs/<tema>/index.html), con las cards de las dos listas del yaml.
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
-                                            fuentes_csv)
+                                            fuentes_csv, panel_bonos)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -889,12 +892,13 @@ def _ctx_solo(ctx, indicadores):
 
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
-                   extra_charts, tablas_acciones, fuentes_csv=None):
+                   extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
     lista = indicadores + financiera_propios
-    presentes = [ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
+    presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
+                 + ([temas.BONOS] if panel_bonos else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -916,13 +920,16 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
         inds = temas.indicadores_de(t, lista)
         ecs = [ec for ec in extra_charts if ec["card"]["nombre"] in its]
         eh = {temas.ACCIONES: tablas_acciones} if tablas_acciones and temas.ACCIONES in its else {}
+        if panel_bonos and temas.BONOS in its:
+            eh[temas.BONOS] = panel_bonos
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
                 fuentes_indec=fuentes_por_indicador, fuentes_csv=fuentes_csv,
                 fuentes_pagina=dashboard.fuentes_de_pagina(
                     [i for i in inds if temas.item_de(i) in its], fuentes_por_indicador, todos,
-                    extra=(["MAE"] if ecs else []) + (["data912"] if eh else [])),
+                    extra=(["MAE"] if ecs or temas.BONOS in eh else []) + (["data912"] if eh else [])
+                          + (["BYMA"] if temas.BONOS in eh else [])),
                 frescura_ctx=frescura_ctx, con_titulares=macro,
                 tema=dict(t, miga=f'<a href="../">{sitio.NAV_HOME}</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg),
                 temas_nav=temas_nav, raiz="../")
@@ -931,6 +938,55 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             continue
         cards_sitio.update({c["nombre"]: c for c in cards})
     return cards_sitio, temas_cfg
+
+
+def _panel_bonos(cfg, historico):
+    """Bloque 2.2: HTML del panel de /bonos-en-dolares/ (bonos_usd.py). Nunca corta el pipeline: si falla, el
+    tema sale sin panel y queda el warning.
+
+    Fecha de los precios de data912 en vivo: en un día hábil desde las 11 h son los de hoy (cierre desde las 17 h;
+    antes, "rueda en curso" con la hora); si no (la corrida de las 06:30), el cierre del día hábil anterior. El cruce contra BYMA sólo se hace cuando BYMA
+    ya tiene el cierre de esa fecha."""
+    try:
+        universo = cfg.get("bonos_usd") or []
+        if not universo:
+            return None
+        no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
+        ahora = datetime.now(ZONA_AR)
+        fecha, hora = ahora.date(), None
+        if calendario_indec.es_habil(fecha, no_habiles) and 11 <= ahora.hour < 17:
+            hora = f"{ahora:%H:%M}"
+        if not (calendario_indec.es_habil(fecha, no_habiles) and ahora.hour >= 11):
+            fecha -= timedelta(days=1)
+            while not calendario_indec.es_habil(fecha, no_habiles):
+                fecha -= timedelta(days=1)
+        vivo = {}
+        for ep in ("/live/arg_bonds", "/live/arg_notes", "/live/arg_corp"):
+            for x in fetch_data912(ep) or []:
+                vivo.setdefault(x.get("symbol"), x)
+        byma = {}
+        for b in universo:
+            sim = b.get("simbolo", b["ticker"])
+            try:
+                c = fuentes_mercados.fetch_byma_cierres(sim, pd.Timestamp(fecha) - pd.Timedelta(days=10))
+                c = c[c["fecha"] == pd.Timestamp(fecha)]
+                if len(c):
+                    byma[sim] = float(c["precio"].iloc[-1])
+            except Exception as e:
+                print(f"  [bonos] BYMA {sim}: {type(e).__name__}: {e}")
+        g = historico[historico["indicador"] == "Dólar MEP"].sort_values("fecha")
+        mep = float(g["valor"].iloc[-1]) if len(g) else None
+        panel = bonos_usd.armar(universo, vivo, pd.Timestamp(fecha), no_habiles, mep,
+                                fetchers.fetch_mae_flujofondos_ticker, bonos_usd.cargar_oficiales(), byma, hora)
+        for f in panel["faltan"]:
+            print(f"::warning title=Bonos en dólares::{f['ticker']}: {f['motivo']}")
+        for c in panel["cruces"]:
+            print(f"::warning title=Bonos en dólares::{c['ticker']}: data912 {c['data912']} vs. BYMA {c['byma']} (> 1%)")
+        print(f"Bonos en dólares: {len(panel['filas'])} bonos, cierre del {fecha:%d/%m/%Y}")
+        return bonos_usd.html(panel)
+    except Exception as e:
+        print(f"::warning title=Bonos en dólares::no se pudo armar el panel: {type(e).__name__}: {e}")
+        return None
 
 
 def _generar_calendario(agenda_mail, frescura_ctx):

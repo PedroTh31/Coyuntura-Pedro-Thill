@@ -122,7 +122,12 @@
   "lo_que_mas_se_movio": "Lo que más se movió",
   "copiar_para_x": "Copiar para X",
   "descargar_imagen": "Descargar imagen",
-  "d5_como_se_eligen": "Las tres primeras líneas salen todos los días. Las otras dos son los datos del INDEC publicados en los últimos días hábiles o, si no hubo, las series diarias que más se movieron respecto de su variación habitual."
+  "d5_como_se_eligen": "Las tres primeras líneas salen todos los días. Las otras dos son los datos del INDEC publicados en los últimos días hábiles o, si no hubo, las series diarias que más se movieron respecto de su variación habitual.",
+  "precios_en": "Precios en:",
+  "pesos": "Pesos",
+  "tir_y_duracion": "TIR y duración",
+  "spread_de_ley_bonar_global": "Spread de ley (Bonar − Global)",
+  "panel_bonos_no_disponible": "Panel de bonos en dólares no disponible en esta corrida."
  },
  "meses": {
   "ene": "ene",
@@ -192,7 +197,11 @@
   "inflacion_mensual": "Inflación mensual",
   "reservas_brutas": "Reservas brutas",
   "riesgo_pais": "Riesgo país",
-  "salario_real": "Salario real"
+  "salario_real": "Salario real",
+  "bonos_en_dolares": "Bonos en dólares",
+  "panel_del_dia": "Panel del día",
+  "en_el_tiempo": "En el tiempo",
+  "riesgo_pais_tema": "Riesgo país"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",

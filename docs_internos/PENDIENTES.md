@@ -508,6 +508,17 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       definir con un listado real (propuesta: informes insignia WEO/GFSR/Fiscal Monitor y declaraciones del IMFC).
     - Fecha anunciada de reuniones del Directorio sobre Argentina: no verificada; sin fuente, va sólo como publicado
       (regla 4).
+33. **Bonos en dólares fuera del panel: AN29, BPOA8 y BPOB8 (NO VERIFICADOS)** — anotado el 02/12/2026 (Bloque 2.2 de
+    la ronda Twitter). El MAE no publica su flujo (`emisiones/flujofondos/{ticker}` vacío) y no se encontraron sus
+    condiciones en fuente oficial:
+    - AN29 (BONAR 2029N): sólo un posteo del Ministerio de Economía en X (cupón 6,5% semestral, vto 30/11/2029,
+      emitido en dic-2025); sin fechas de pago oficiales; `argentina.gob.ar/noticias/llamado-licitacion-de-bono-en-
+      dolares-del-tesoro-nacional-2029` da 404.
+    - BOPREAL Serie 4 (BPOA8/BPOB8): la Com. "A" 8233 del BCRA es sólo el marco ("tasa anual máxima del 3% a definir
+      en el anuncio de la licitación", pago trimestral o semestral, amortización "según se defina"); no se
+      encontraron los anuncios de licitación con la tasa y las fechas.
+    - Para sumarlos: transcribir las condiciones del documento oficial a `fuentes/flujos_bonos_oficiales.yaml` (con
+      `fuente:`) y agregarlos a `bonos_usd:` de indicadores.yaml. AO27/AO28/AO29 ya entraron así.
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 

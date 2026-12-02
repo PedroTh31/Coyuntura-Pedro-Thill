@@ -16,7 +16,8 @@ SEMAFORO = "Semáforo del EMAE"
 MURO = "Muro de vencimientos (AL30/GD30/GD35)"
 DDF = "Dólar futuro (DDF)"
 ACCIONES = "Acciones y CEDEARs más operados"
-EXTRAS = (MURO, DDF, ACCIONES)
+BONOS = "Panel de bonos en dólares"   # bonos_usd.py (Bloque 2.2)
+EXTRAS = (MURO, DDF, ACCIONES, BONOS)
 SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",

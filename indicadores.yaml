@@ -136,15 +136,48 @@ temas:
     secciones:
       - titulo: Acciones
         items: ["S&P MERVAL", "Acciones y CEDEARs más operados"]
-      - titulo: Renta fija y riesgo país
-        items: ["Riesgo país (EMBI)", "Curva de rendimientos (AL30/GD30/GD35)",
-                "Spread GD30 vs. Treasury de igual duración", "Muro de vencimientos (AL30/GD30/GD35)"]
+      - titulo: Riesgo país
+        items: ["Riesgo país (EMBI)"]
       - titulo: Cauciones y CER
         items: ["Caución en pesos (1 día)", "Caución en dólares (1 día)",
                 "CER (Coeficiente de Estabilización de Referencia)"]
+  # Bloque 2.2 de la ronda Twitter (nombre elegido por Pedro el 02/12/2026): panel del día (bonos_usd.py) + las
+  # series de renta fija que estaban en Mercado.
+  - slug: bonos-en-dolares
+    titulo: Bonos en dólares
+    secciones:
+      - titulo: Panel del día
+        items: ["Panel de bonos en dólares"]
+      - titulo: En el tiempo
+        items: ["Curva de rendimientos (AL30/GD30/GD35)", "Spread GD30 vs. Treasury de igual duración",
+                "Muro de vencimientos (AL30/GD30/GD35)"]
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).
+# Bonos en dólares (bonos_usd.py, Bloque 2.2 de la ronda Twitter, 02/12/2026): panel del día de /bonos-en-dolares/.
+# Tickers verificados el 02/12/2026 contra BYMA, data912 y el MAE. `simbolo`: raíz del precio en data912/BYMA
+# (MEP = simbolo + "D", CCL = simbolo + "C"; pesos = ticker); `par`: vencimiento para el spread de ley (Bonar vs.
+# Global). NO VERIFICADOS (sin flujo oficial verificable, afuera): AN29, BPOA8, BPOB8.
+bonos_usd:
+  - {ticker: AO27, familia: Bonares, ley: ARG}
+  - {ticker: AO28, familia: Bonares, ley: ARG}
+  - {ticker: AO29, familia: Bonares, ley: ARG}
+  - {ticker: AL29, familia: Bonares, ley: ARG, par: "2029"}
+  - {ticker: AL30, familia: Bonares, ley: ARG, par: "2030"}
+  - {ticker: AL35, familia: Bonares, ley: ARG, par: "2035"}
+  - {ticker: AE38, familia: Bonares, ley: ARG, par: "2038"}
+  - {ticker: AL41, familia: Bonares, ley: ARG, par: "2041"}
+  - {ticker: GD29, familia: Globales, ley: NY, par: "2029"}
+  - {ticker: GD30, familia: Globales, ley: NY, par: "2030"}
+  - {ticker: GD35, familia: Globales, ley: NY, par: "2035"}
+  - {ticker: GD38, familia: Globales, ley: NY, par: "2038"}
+  - {ticker: GD41, familia: Globales, ley: NY, par: "2041"}
+  - {ticker: GD46, familia: Globales, ley: NY}
+  - {ticker: BPOA7, familia: Bopreales, simbolo: BPA7}
+  - {ticker: BPOB7, familia: Bopreales, simbolo: BPB7}
+  - {ticker: BPOC7, familia: Bopreales, simbolo: BPC7}
+  - {ticker: BPOD7, familia: Bopreales, simbolo: BPD7}
+
 home:
   # El día en 5 datos (dia5.py, criterio híbrido de Pedro, 02/12/2026): los `fijos` todos los días (su titular)
   # + `variables` líneas: publicaciones del INDEC de los últimos `ventana_habiles` días hábiles o, si no alcanzan,

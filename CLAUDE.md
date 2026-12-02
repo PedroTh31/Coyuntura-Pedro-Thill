@@ -291,6 +291,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   ni con dato más viejo que el cierre). Va arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
   texto <= 280 caracteres con el link contado como 23, y "Descargar imagen": PNG 1200 × 675 dibujado en el navegador), en
   la clave `dia5` de `ultima_corrida.json` y al principio del mail (`mail_agenda.html_dia5`, sólo si es de hoy).
+- **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
+  el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
+  de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde
+  `run._panel_bonos`: universo en `bonos_usd:` del yaml (18 tickers verificados; AN29/BPOA8/BPOB8 afuera, PENDIENTES
+  #33), precios en vivo de data912 (MEP `simbolo+"D"`, CCL `+"C"`, pesos = ticker; a las 06:30 es el cierre del hábil
+  anterior; 11-17 h "rueda en curso"), MEP cruzado contra el cierre de BYMA (>1% -> warning y nota), flujos del MAE o,
+  si el MAE no lo publica, de `fuentes/flujos_bonos_oficiales.yaml` (condiciones transcriptas del llamado oficial, con
+  link). TIR/MD con la convención del #28, convexidad, Nelson-Siegel por familia, spread de ley (Bonar − Global con el
+  mismo `par`) y TIR mediana por tramo (corte 3 años; Bopreales 1,5). Selector MEP/CCL/Pesos en el navegador. Nunca
+  corta el pipeline. Tests: `tests/test_bonos_usd.py`. Historia larga (data912 sin ajustar, desde 2021): pendiente.
 - **Secciones del sitio** (ronda Twitter, Bloque 1, nombres opción A, 30/11/2026): nav = Pulso (home, `/`) · Agenda
   (`/calendario/`, la URL no cambia: la usan los mails) · Actividad · Precios · Dólar y reservas · Comercio exterior
   (slug `sector-externo`) · Tasas · Dinero · Crédito · Fiscal y deuda · Empleo y salarios · Mercado (slug

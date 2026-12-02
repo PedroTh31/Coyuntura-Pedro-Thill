@@ -122,7 +122,12 @@
   "lo_que_mas_se_movio": "Biggest move",
   "copiar_para_x": "Copy for X",
   "descargar_imagen": "Download image",
-  "d5_como_se_eligen": "The first three lines appear every day. The other two are the INDEC releases of the last few business days or, if there were none, the daily series that moved the most relative to their usual change."
+  "d5_como_se_eligen": "The first three lines appear every day. The other two are the INDEC releases of the last few business days or, if there were none, the daily series that moved the most relative to their usual change.",
+  "precios_en": "Prices in:",
+  "pesos": "Pesos",
+  "tir_y_duracion": "Yield and duration",
+  "spread_de_ley_bonar_global": "Governing-law spread (Bonar − Global)",
+  "panel_bonos_no_disponible": "Dollar bond panel not available in this run."
  },
  "meses": {
   "ene": "Jan",
@@ -192,7 +197,11 @@
   "inflacion_mensual": "Monthly inflation",
   "reservas_brutas": "Gross reserves",
   "riesgo_pais": "Country risk",
-  "salario_real": "Real wage"
+  "salario_real": "Real wage",
+  "bonos_en_dolares": "Dollar bonds",
+  "panel_del_dia": "Today's panel",
+  "en_el_tiempo": "Over time",
+  "riesgo_pais_tema": "Country risk"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",

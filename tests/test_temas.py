@@ -39,8 +39,11 @@ class TestMapeoTemas(unittest.TestCase):
         self.assertEqual(de["Depósitos: sector privado en pesos"], "credito")
         self.assertEqual(de["Base monetaria"], "dinero")
         for n in ("Caución en pesos (1 día)", "Caución en dólares (1 día)",
-                  "CER (Coeficiente de Estabilización de Referencia)", T.MURO, T.ACCIONES):
+                  "CER (Coeficiente de Estabilización de Referencia)", T.ACCIONES):
             self.assertEqual(de[n], "mercados", n)
+        for n in (T.BONOS, T.MURO, "Curva de rendimientos (AL30/GD30/GD35)",
+                  "Spread GD30 vs. Treasury de igual duración"):
+            self.assertEqual(de[n], "bonos-en-dolares", n)
         self.assertEqual(de["Canje MEP/CCL"], "dolar-y-reservas")
         self.assertEqual(de[T.DDF], "dolar-y-reservas")
 
