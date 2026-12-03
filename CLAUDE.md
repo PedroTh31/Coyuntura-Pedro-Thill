@@ -291,6 +291,15 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   ni con dato más viejo que el cierre). Va arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
   texto <= 280 caracteres con el link contado como 23, y "Descargar imagen": PNG 1200 × 675 dibujado en el navegador), en
   la clave `dia5` de `ultima_corrida.json` y al principio del mail (`mail_agenda.html_dia5`, sólo si es de hoy).
+- **Hoy en el mercado** (ronda Twitter, Bloque 2.1, 02/12/2026): arriba de `/mercados/` (`temas.MERCADO_HOY`, ítem especial;
+  `mercado_hoy.py`, funciones puras, desde `run._panel_mercado`). Tiles del bloque `mercado_hoy:` del yaml (último dato de
+  cada serie del histórico, nunca con fecha futura; `var: pct|pp|pb`; una serie con `aviso`/`ocultar_variacion` va "en
+  revisión", sin variación) con selector 1 rueda / 5 ruedas / 1 mes / 3 meses / en el año (calculado en el navegador);
+  distancia del A3500 al techo de la banda; familias de bonos (mediana de los bonos del canje 2020: precio sumando los
+  pagos cobrados en el período y cambio de TIR, `bonos_usd.bonos_para_familias`); "El cierre": una línea por segmento
+  armada por reglas en ES/EN ("(dato del dd/mm)" si la fecha difiere). Series nuevas del BCRA (verificadas en el
+  catálogo v4.0 el 02/12/2026): A3500 (idVariable 5) y la banda (1187 inferior, 1188 superior), card "Dólar mayorista y
+  banda cambiaria" en Dólar y reservas. Tests: `tests/test_mercado_hoy.py`.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde

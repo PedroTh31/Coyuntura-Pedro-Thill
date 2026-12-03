@@ -25,6 +25,7 @@ from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
                        fetch_data912, hoy_ar)
 import storage
 import bonos_usd
+import mercado_hoy
 import fetchers
 import dashboard
 import dia5
@@ -785,6 +786,7 @@ def main():
     acciones = _ranking_data912("/live/arg_stocks")[:18] if indicadores_financiera else []
     cedears = _ranking_data912("/live/arg_cedears")[:15] if indicadores_financiera else []
     panel_bonos = _panel_bonos(cfg, historico) if indicadores_financiera else None
+    panel_mercado = _panel_mercado(cfg, historico, indicadores + indicadores_financiera) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -797,7 +799,7 @@ def main():
     # Bloque E2: una página por tema (docs/<tema>/index.html), con las cards de las dos listas del yaml.
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
-                                            fuentes_csv, panel_bonos)
+                                            fuentes_csv, panel_bonos, panel_mercado)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -892,13 +894,13 @@ def _ctx_solo(ctx, indicadores):
 
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
-                   extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None):
+                   extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
     lista = indicadores + financiera_propios
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
-                 + ([temas.BONOS] if panel_bonos else []))
+                 + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -922,6 +924,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
         eh = {temas.ACCIONES: tablas_acciones} if tablas_acciones and temas.ACCIONES in its else {}
         if panel_bonos and temas.BONOS in its:
             eh[temas.BONOS] = panel_bonos
+        if panel_mercado and temas.MERCADO_HOY in its:
+            eh[temas.MERCADO_HOY] = panel_mercado
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -986,6 +990,26 @@ def _panel_bonos(cfg, historico):
         return bonos_usd.html(panel)
     except Exception as e:
         print(f"::warning title=Bonos en dólares::no se pudo armar el panel: {type(e).__name__}: {e}")
+        return None
+
+
+def _panel_mercado(cfg, historico, indicadores):
+    """Bloque 2.1: HTML de "Hoy en el mercado" (mercado_hoy.py), arriba de /mercados/. Nunca corta el pipeline."""
+    try:
+        conf = cfg.get("mercado_hoy") or {}
+        if not conf.get("tiles"):
+            return None
+        no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
+        bonos = bonos_usd.bonos_para_familias(cfg.get("bonos_usd") or [])
+        panel = mercado_hoy.armar(conf, historico, indicadores, pd.Timestamp(hoy_ar()), bonos, no_habiles)
+        if panel is None:
+            print("::warning title=Hoy en el mercado::sin datos para las tiles")
+            return None
+        print(f"Hoy en el mercado: {len(panel['tiles'])} tiles, {len(bonos)} bonos para las familias, "
+              f"cierre del {panel['fecha']}")
+        return mercado_hoy.html(panel)
+    except Exception as e:
+        print(f"::warning title=Hoy en el mercado::no se pudo armar: {type(e).__name__}: {e}")
         return None
 
 

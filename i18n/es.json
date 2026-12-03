@@ -127,7 +127,16 @@
   "pesos": "Pesos",
   "tir_y_duracion": "TIR y duración",
   "spread_de_ley_bonar_global": "Spread de ley (Bonar − Global)",
-  "panel_bonos_no_disponible": "Panel de bonos en dólares no disponible en esta corrida."
+  "panel_bonos_no_disponible": "Panel de bonos en dólares no disponible en esta corrida.",
+  "riesgo_pais_mh": "Riesgo país",
+  "mep_mh": "MEP",
+  "ccl_mh": "CCL",
+  "distancia_al_techo_de_la_banda_mh": "Distancia al techo de la banda",
+  "brecha_mh": "Brecha",
+  "caucion_1_dia_mh": "Caución 1 día",
+  "tamar_mh": "TAMAR",
+  "cer_mh": "CER",
+  "merval_mh": "MERVAL"
  },
  "meses": {
   "ene": "ene",
@@ -201,7 +210,8 @@
   "bonos_en_dolares": "Bonos en dólares",
   "panel_del_dia": "Panel del día",
   "en_el_tiempo": "En el tiempo",
-  "riesgo_pais_tema": "Riesgo país"
+  "riesgo_pais_tema": "Riesgo país",
+  "hoy_en_el_mercado": "Hoy en el mercado"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",
@@ -226,7 +236,8 @@
   "indice_del_pbi": "índice / % del PBI",
   "indice_2004_100": "índice 2004=100",
   "indice_base_100_al_inicio": "índice base 100 al inicio",
-  "indice_ene_2026_100": "índice, ene-2026 = 100"
+  "indice_ene_2026_100": "índice, ene-2026 = 100",
+  "usd": "$/USD"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -397,7 +408,14 @@
   "resultado_primario_acumulado_de_12_meses_vs_riesgo_pais": "Resultado primario acumulado de 12 meses vs. riesgo país",
   "stock_diario_del_bcra_variacion_mensual_propia_del_stock": "Stock diario del BCRA + variación mensual propia del stock",
   "dato_en_revision": "Dato en revisión",
-  "dato_en_revision_posible_cambio_de_escala_en_la_fuente_desde_el_19_10_": "Dato en revisión: posible cambio de escala en la fuente desde el 19/10/2026"
+  "dato_en_revision_posible_cambio_de_escala_en_la_fuente_desde_el_19_10_": "Dato en revisión: posible cambio de escala en la fuente desde el 19/10/2026",
+  "dolar_mayorista_a3500": "Dólar mayorista (A3500)",
+  "banda_cambiaria_limite_inferior": "Banda cambiaria: límite inferior",
+  "banda_cambiaria_limite_superior": "Banda cambiaria: límite superior",
+  "dolar_mayorista_y_banda_cambiaria": "Dólar mayorista y banda cambiaria",
+  "piso": "Piso",
+  "techo": "Techo",
+  "a3500": "A3500"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",

@@ -165,6 +165,7 @@ def historia(precios: pd.DataFrame, flujos, no_habiles: set, desde: pd.Timestamp
 
 
 _CACHE_HIST: dict = {}
+_CACHE_PRECIOS: dict = {}   # ticker -> (precios Series, flujos), para mercado_hoy
 
 
 def serie(ticker: str, campo: str = "tir", desde: str | None = None, simbolo: str | None = None) -> pd.DataFrame:
@@ -200,6 +201,8 @@ def serie(ticker: str, campo: str = "tir", desde: str | None = None, simbolo: st
             precios = pd.DataFrame({"fecha": pd.to_datetime([x["date"] for x in datos]),
                                     "precio": [x.get("c") for x in datos]})
             df = historia(precios, flujos, no_habiles, pd.Timestamp(desde or HIST_DESDE), hoy)
+            _CACHE_PRECIOS[ticker] = (precios.dropna().drop_duplicates("fecha", keep="last").set_index("fecha")["precio"]
+                                      .astype(float), flujos)
             # Cruce con BYMA: desde el último pago sus cierres son los mismos que los de data912 (antes, BYMA los ajusta).
             try:
                 ult = max(f for f, _ in flujos if f <= hoy)
@@ -222,6 +225,24 @@ def serie(ticker: str, campo: str = "tir", desde: str | None = None, simbolo: st
         _CACHE_HIST[clave] = df
     df = _CACHE_HIST[clave]
     return df[["fecha", campo]].rename(columns={campo: "valor"}).reset_index(drop=True)
+
+
+def bonos_para_familias(universo: list[dict]) -> list[dict]:
+    """[{ticker, familia, precios, tir, flujos}] de los bonos del canje 2020 del universo (los únicos con historia:
+    los AO no están en data912 y los Bopreales no tienen sus pagos pasados transcriptos), para mercado_hoy.familias."""
+    c20 = cargar_condiciones_2020()
+    out = []
+    for b in universo:
+        t = b["ticker"]
+        if t not in c20:
+            continue
+        tir = serie(t, "tir")
+        if t not in _CACHE_PRECIOS or tir.empty:
+            continue
+        precios, flujos = _CACHE_PRECIOS[t]
+        out.append({"ticker": t, "familia": b["familia"], "precios": precios, "flujos": flujos,
+                    "tir": tir.set_index("fecha")["valor"].astype(float)})
+    return out
 
 
 # ------------------------------------------------------------------------------------------------

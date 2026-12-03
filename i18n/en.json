@@ -127,7 +127,16 @@
   "pesos": "Pesos",
   "tir_y_duracion": "Yield and duration",
   "spread_de_ley_bonar_global": "Governing-law spread (Bonar − Global)",
-  "panel_bonos_no_disponible": "Dollar bond panel not available in this run."
+  "panel_bonos_no_disponible": "Dollar bond panel not available in this run.",
+  "riesgo_pais_mh": "Country risk",
+  "mep_mh": "MEP",
+  "ccl_mh": "CCL",
+  "distancia_al_techo_de_la_banda_mh": "Distance to the band ceiling",
+  "brecha_mh": "Gap",
+  "caucion_1_dia_mh": "1-day repo",
+  "tamar_mh": "TAMAR",
+  "cer_mh": "CER",
+  "merval_mh": "MERVAL"
  },
  "meses": {
   "ene": "Jan",
@@ -201,7 +210,8 @@
   "bonos_en_dolares": "Dollar bonds",
   "panel_del_dia": "Today's panel",
   "en_el_tiempo": "Over time",
-  "riesgo_pais_tema": "Country risk"
+  "riesgo_pais_tema": "Country risk",
+  "hoy_en_el_mercado": "The market today"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
@@ -226,7 +236,8 @@
   "indice_del_pbi": "index / % of GDP",
   "indice_2004_100": "index 2004=100",
   "indice_base_100_al_inicio": "index, start = 100",
-  "indice_ene_2026_100": "index, Jan-2026 = 100"
+  "indice_ene_2026_100": "index, Jan-2026 = 100",
+  "usd": "ARS/USD"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -397,7 +408,14 @@
   "resultado_primario_acumulado_de_12_meses_vs_riesgo_pais": "12-month primary balance vs. country risk",
   "stock_diario_del_bcra_variacion_mensual_propia_del_stock": "BCRA daily stock + monthly change of the stock",
   "dato_en_revision": "Data under review",
-  "dato_en_revision_posible_cambio_de_escala_en_la_fuente_desde_el_19_10_": "Data under review: possible change of scale in the source since 19/10/2026"
+  "dato_en_revision_posible_cambio_de_escala_en_la_fuente_desde_el_19_10_": "Data under review: possible change of scale in the source since 19/10/2026",
+  "dolar_mayorista_a3500": "Wholesale dollar (A3500)",
+  "banda_cambiaria_limite_inferior": "Exchange-rate band: lower limit",
+  "banda_cambiaria_limite_superior": "Exchange-rate band: upper limit",
+  "dolar_mayorista_y_banda_cambiaria": "Wholesale dollar and exchange-rate band",
+  "piso": "Floor",
+  "techo": "Ceiling",
+  "a3500": "A3500"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",

@@ -69,7 +69,7 @@ temas:
     titulo: Dólar y reservas
     secciones:
       - titulo: Dólar
-        items: ["Dólar oficial", "Dólar blue", "Dólar MEP", "Dólar CCL"]
+        items: ["Dólar oficial", "Dólar blue", "Dólar MEP", "Dólar CCL", "Dólar mayorista y banda cambiaria"]
       - titulo: Brechas y tipo de cambio real
         items: ["Brecha cambiaria (CCL/oficial)", "Canje MEP/CCL", "Tipo de cambio real multilateral"]
       - titulo: Reservas
@@ -134,6 +134,8 @@ temas:
   - slug: mercados
     titulo: Mercado
     secciones:
+      - titulo: Hoy en el mercado
+        items: ["Hoy en el mercado"]
       - titulo: Acciones
         items: ["S&P MERVAL", "Acciones y CEDEARs más operados"]
       - titulo: Riesgo país
@@ -154,6 +156,24 @@ temas:
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).
+# Portada de Mercado (mercado_hoy.py, Bloque 2.1 de la ronda Twitter, 02/12/2026): "Hoy en el mercado", arriba de
+# /mercados/. Cada tile = último dato de `serie` (una serie del histórico, por su nombre) y su variación en el período
+# que elige el lector; `var`: pct (niveles) | pp (tasas, brecha) | pb (riesgo país); `card`: la página de serie a la que
+# linkea (si no, la de `serie`); `banda`: distancia del tipo de cambio al techo. Las etiquetas van en i18n (ui).
+mercado_hoy:
+  tiles:
+    - {serie: "Riesgo país (EMBI)", etiqueta: "Riesgo país", var: pb, dec: 0, sufijo: " pb"}
+    - {serie: "Dólar MEP", etiqueta: "MEP", prefijo: "$ "}
+    - {serie: "Dólar CCL", etiqueta: "CCL", prefijo: "$ "}
+    - {serie: "Dólar mayorista (A3500)", etiqueta: "A3500", prefijo: "$ ", card: "Dólar mayorista y banda cambiaria"}
+    - {etiqueta: "Distancia al techo de la banda", dec: 1, prefijo: "$ ", card: "Dólar mayorista y banda cambiaria",
+       banda: {tc: "Dólar mayorista (A3500)", techo: "Banda cambiaria: límite superior", piso: "Banda cambiaria: límite inferior"}}
+    - {serie: "Brecha cambiaria (CCL/oficial)", etiqueta: "Brecha", var: pp, dec: 1, sufijo: "%"}
+    - {serie: "Caución en pesos (1 día)", etiqueta: "Caución 1 día", var: pp, sufijo: "%"}
+    - {serie: "Tasa TAMAR (total bancos)", etiqueta: "TAMAR", var: pp, sufijo: "%"}
+    - {serie: "CER (Coeficiente de Estabilización de Referencia)", etiqueta: "CER", dec: 4}
+    - {serie: "S&P MERVAL", etiqueta: "MERVAL", dec: 0}
+
 # Bonos en dólares (bonos_usd.py, Bloque 2.2 de la ronda Twitter, 02/12/2026): panel del día de /bonos-en-dolares/.
 # Tickers verificados el 02/12/2026 contra BYMA, data912 y el MAE. `simbolo`: raíz del precio en data912/BYMA
 # (MEP = simbolo + "D", CCL = simbolo + "C"; pesos = ticker); `par`: vencimiento para el spread de ley (Bonar vs.
@@ -243,6 +263,10 @@ indicadores:
   - {nombre: "Dólar blue", escala_log_largo: true, bloque: monetario_financiero, grupo: "Dólar", titular_regla: direccion, titular_sujeto: "El dólar blue", titular_formato: "$ {}", fuente: dolar, casa: blue, unidad: "$/USD (venta)"}
   - {nombre: "Dólar MEP", escala_log_largo: true, bloque: monetario_financiero, grupo: "Dólar", titular_regla: direccion, titular_sujeto: "El dólar MEP", titular_formato: "$ {}", fuente: dolar, casa: bolsa, unidad: "$/USD (venta)"}
   - {nombre: "Dólar CCL", escala_log_largo: true, bloque: monetario_financiero, grupo: "Dólar", titular_regla: direccion, titular_sujeto: "El dólar CCL", titular_formato: "$ {}", fuente: dolar, casa: contadoconliqui, unidad: "$/USD (venta)"}
+  - {nombre: "Dólar mayorista (A3500)", bloque: "monetario_financiero", grupo: "Dólar", fuente: "bcra", id_variable: 5, unidad: "$/USD", desde: "2025-04-01", escala_log_largo: true, solo_componente: true, nota: "Tipo de cambio mayorista de referencia (Comunicación \"A\" 3500 del BCRA), en pesos por dólar, diario. API de Estadísticas Monetarias del BCRA v4.0 (idVariable 5, \"Tipo de cambio mayorista de referencia\", categoría 'Principales Variables', serie desde 2002). Es el que se usa para liquidar los contratos de dólar futuro y los títulos dollar linked."}
+  - {nombre: "Banda cambiaria: límite inferior", bloque: "monetario_financiero", grupo: "Dólar", fuente: "bcra", id_variable: 1187, etiqueta: "Piso", unidad: "$/USD", solo_componente: true, nota: "Límite inferior del régimen de bandas cambiarias, en pesos por dólar, diario. API de Estadísticas Monetarias del BCRA v4.0 (idVariable 1187, \"Régimen de bandas cambiarias. Límite inferior\", categoría 'Principales Variables', serie desde el 14/04/2025)."}
+  - {nombre: "Banda cambiaria: límite superior", bloque: "monetario_financiero", grupo: "Dólar", fuente: "bcra", id_variable: 1188, etiqueta: "Techo", unidad: "$/USD", solo_componente: true, nota: "Límite superior del régimen de bandas cambiarias, en pesos por dólar, diario. API de Estadísticas Monetarias del BCRA v4.0 (idVariable 1188, \"Régimen de bandas cambiarias. Límite superior\", categoría 'Principales Variables', serie desde el 14/04/2025)."}
+  - {nombre: "Dólar mayorista y banda cambiaria", bloque: "monetario_financiero", grupo: "Dólar", vista: "overlay", series: ["Banda cambiaria: límite inferior", "Banda cambiaria: límite superior", "Dólar mayorista (A3500)"], etiqueta: "A3500", unidad: "$/USD", desde: "2025-04-01", neutral: true, nota: "Tipo de cambio mayorista de referencia (A3500, BCRA idVariable 5) y los límites inferior y superior del régimen de bandas cambiarias (idVariables 1187 y 1188), los tres de la API de Estadísticas Monetarias del BCRA v4.0, diarios, en pesos por dólar. La banda empieza el 14/04/2025. La distancia al techo que se muestra en la portada de Mercado es (límite superior / A3500 − 1) × 100, con el último dato de cada serie."}
   # ---------------- BRECHA Y TIPO DE CAMBIO REAL ----------------
   - {nombre: "Brecha cambiaria (CCL/oficial)", bloque: monetario_financiero, grupo: "Brecha y TCR", titular_regla: direccion, titular_sujeto: "La brecha cambiaria", calculo: brecha, casa_alta: contadoconliqui, casa_base: oficial, unidad: "%", nota: "Brecha calculada como (CCL/oficial - 1) × 100 a partir de cotizaciones diarias de ArgentinaDatos."}
   - {nombre: "Tipo de cambio real multilateral", bloque: monetario_financiero, grupo: "Brecha y TCR", titular_regla: direccion, titular_sujeto: "El tipo de cambio real", fuente: datos_gob, id: "116.4_TCRZE_2015_D_36_4", unidad: "índice", rezago_normal_dias: 210, neutral: true, nota: "Serie diaria (116.4_TCRZE_2015_D_36_4). Reemplaza a la mensual 116.3_TCRMA_0_M_36, discontinuada por el BCRA en datos.gob.ar desde 12/2024. La serie diaria también se publica con rezago (~5-6 meses) porque depende de IPC de varios países."}

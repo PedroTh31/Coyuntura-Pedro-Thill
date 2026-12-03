@@ -17,7 +17,8 @@ MURO = "Muro de vencimientos (AL30/GD30/GD35)"
 DDF = "Dólar futuro (DDF)"
 ACCIONES = "Acciones y CEDEARs más operados"
 BONOS = "Panel de bonos en dólares"   # bonos_usd.py (Bloque 2.2)
-EXTRAS = (MURO, DDF, ACCIONES, BONOS)
+MERCADO_HOY = "Hoy en el mercado"     # mercado_hoy.py (Bloque 2.1)
+EXTRAS = (MURO, DDF, ACCIONES, BONOS, MERCADO_HOY)
 SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",

@@ -250,5 +250,21 @@
  "119906caa791": {
   "serie": "Spread GD30 vs. Treasury de igual duración",
   "en": "Difference, in basis points, between the GD30 yield (hard-dollar sovereign bond, New York law; see the note of 'TIR GD30 (USD)') and the US Treasury yield at the SAME maturity as the GD30's modified duration (MAE convention: Macaulay duration / (1 + yield/2)). That yield is interpolated linearly in maturity between the two points of the Treasury par curve that bracket the duration (6 months, 1, 2, 3 and 5 years; Treasury daily CSV, home.treasury.gov; backup: the Federal Reserve's H.15), using the latest Treasury value on or before the bond's closing date; with a duration outside 0.5-5 years the end point is used, without extrapolating. It is not compared against the 10-year bond: the gap between the 10-year and the GD30's duration would mix with Argentine risk. Approximate indicator: it is NOT the EMBI+ (see 'Riesgo país (EMBI)'), which weighs a basket of bonds. History since Sep-2021 (the GD30's duration fell from 4.8 years in 2021 to 1.5 in 2026). Until 08/11/2026 the monitor published 'Spread soberano GD30 vs. UST10Y (proxy)' (MAE yield minus the 10-year Treasury, a single stored point, deleted). Yield convention verified against the MAE on 02/12/2026 (PENDIENTES #28)."
+ },
+ "8898286b56fd": {
+  "serie": "Dólar mayorista (A3500)",
+  "en": "Benchmark wholesale exchange rate (BCRA Communication \"A\" 3500), in pesos per dollar, daily. BCRA Monetary Statistics API v4.0 (idVariable 5, \"Tipo de cambio mayorista de referencia\", category 'Principales Variables', series since 2002). It is the rate used to settle dollar futures and dollar-linked bonds."
+ },
+ "96f594b1bceb": {
+  "serie": "Banda cambiaria: límite inferior",
+  "en": "Lower limit of the exchange-rate band regime, in pesos per dollar, daily. BCRA Monetary Statistics API v4.0 (idVariable 1187, \"Régimen de bandas cambiarias. Límite inferior\", category 'Principales Variables', series since 14/04/2025)."
+ },
+ "33c932c82372": {
+  "serie": "Banda cambiaria: límite superior",
+  "en": "Upper limit of the exchange-rate band regime, in pesos per dollar, daily. BCRA Monetary Statistics API v4.0 (idVariable 1188, \"Régimen de bandas cambiarias. Límite superior\", category 'Principales Variables', series since 14/04/2025)."
+ },
+ "c30005a2793f": {
+  "serie": "Dólar mayorista y banda cambiaria",
+  "en": "Benchmark wholesale exchange rate (A3500, BCRA idVariable 5) and the lower and upper limits of the exchange-rate band regime (idVariables 1187 and 1188), all three from the BCRA Monetary Statistics API v4.0, daily, in pesos per dollar. The band starts on 14/04/2025. The distance to the ceiling shown on the Market page is (upper limit / A3500 − 1) × 100, using the latest value of each series."
  }
 }
