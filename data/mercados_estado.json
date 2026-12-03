@@ -3,32 +3,140 @@
     "ust:1 Yr:h15",
     "ust:2 Yr:h15",
     "ust:3 Yr:h15",
+    "ust:5 Yr:h15",
     "ust:6 Mo:h15"
   ],
   "avisos": {
     "ust:1 Yr:h15": "2026-12-02",
     "ust:2 Yr:h15": "2026-12-02",
     "ust:3 Yr:h15": "2026-12-02",
+    "ust:5 Yr:h15": "2026-12-03",
     "ust:6 Mo:h15": "2026-12-02",
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-02",
+    "fecha": "2026-12-03",
     "resumen": {
-      "bono:AL30": {
-        "desde": "2026-07-10",
-        "filas": 97,
-        "ultimo": "2026-12-01"
+      "bono_usd:AE38": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1263,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-02"
       },
-      "bono:GD30": {
-        "desde": "2026-07-10",
-        "filas": 97,
-        "ultimo": "2026-12-01"
+      "bono_usd:AL29": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1264,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-02"
       },
-      "bono:GD35": {
-        "desde": "2026-07-10",
-        "filas": 97,
-        "ultimo": "2026-12-01"
+      "bono_usd:AL30": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1264,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:AL35": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1264,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:AL41": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1263,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD29": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-27",
+        "difs_mae": 0,
+        "filas": 1259,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD30": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-24",
+        "difs_mae": 0,
+        "filas": 1263,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD35": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-27",
+        "difs_mae": 0,
+        "filas": 1262,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD38": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-30",
+        "difs_mae": 0,
+        "filas": 1245,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD41": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-09-30",
+        "difs_mae": 0,
+        "filas": 1252,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
+      },
+      "bono_usd:GD46": {
+        "byma_cruce": {
+          "dias": 99,
+          "distintos": 0
+        },
+        "desde": "2021-11-10",
+        "difs_mae": 0,
+        "filas": 1220,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+        "ultimo": "2026-12-02"
       },
       "extra:Dólar futuro (DDF)": {
         "estado": "ok"
@@ -38,23 +146,28 @@
       },
       "ust:1 Yr": {
         "fuente": "h15",
-        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-        "ultimo": "2026-11-30"
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+        "ultimo": "2026-12-01"
       },
       "ust:2 Yr": {
         "fuente": "h15",
-        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-        "ultimo": "2026-11-30"
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+        "ultimo": "2026-12-01"
       },
       "ust:3 Yr": {
         "fuente": "h15",
-        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-        "ultimo": "2026-11-30"
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+        "ultimo": "2026-12-01"
+      },
+      "ust:5 Yr": {
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+        "ultimo": "2026-12-01"
       },
       "ust:6 Mo": {
         "fuente": "h15",
-        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-        "ultimo": "2026-11-30"
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+        "ultimo": "2026-12-01"
       }
     }
   }

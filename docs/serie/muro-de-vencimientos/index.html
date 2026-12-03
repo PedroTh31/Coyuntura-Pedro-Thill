@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Muro de vencimientos (AL30/GD30/GD35) · Monitor de coyuntura · Argentina">
 <meta name="twitter:description" content="Muro de vencimientos (AL30/GD30/GD35). Fuente: MAE.">
-<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/muro-de-vencimientos/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../../i18n/en.js?v=f2b12e01f0"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/muro-de-vencimientos/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../../i18n/en.js?v=d17a26e42d"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -202,7 +202,14 @@
   .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
   .autor-n { font-family:var(--fuente-titulares); font-size:40px; font-weight:700; color:var(--principal-1); line-height:1.1; margin:4px 0; }
   .autor-d { font-size:15px; color:var(--texto-2); }
-  @media (min-width:1100px) { nav.secciones .wrap { justify-content:center; } }
+  /* Centrado seguro: con justify-content:center, si los ítems no entran se cortan a los dos lados y el primero
+     (Pulso) queda inalcanzable; con márgenes automáticos se centra si entra y si no arranca en el borde. */
+  nav.secciones .wrap > a:first-child { margin-left:auto; } nav.secciones .wrap > a:last-child { margin-right:auto; }
+  @media (min-width:1100px) {
+    nav.secciones .wrap { gap:0 15px; flex-wrap:wrap; justify-content:center; overflow-x:visible; }
+    nav.secciones a { font-size:13px; }
+    nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  }
   /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
      notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
   [id] { scroll-margin-top:60px; }
@@ -236,11 +243,20 @@
   .sello-grave .se-per, .sello-grave .se-est { color:var(--atrasado); }
   .sello-neutro { border-color:var(--linea); } .sello-neutro .se-per { color:var(--texto-2); }
   .s-prox { background:var(--fondo); border:1px solid var(--principal-1); }
+  /* Revisión en celular (ronda Twitter, Bloque 1, 02/12/2026): en la página de serie los botones PNG y pantalla
+     completa flotan a la derecha y la leyenda los rodea (en posición absoluta la tapaban); tablas con scroll propio. */
+  .cell:has(> .png-btn) > .fs-btn, .cell > .png-btn { position:static; float:right; margin-left:2px; }
+  .cell > .png-btn ~ .cbox { clear:both; }
+  .tabla-scroll { overflow-x:auto; }
   @media (max-width:760px) {
     header.masthead { padding:16px 0 10px; }
     header.masthead h1 { font-size:27px; }
     header.masthead .firma { font-size:16px; }
     .autor-n { font-size:30px; }
+    /* botones de al menos ~32 px de alto para el dedo; nada de letra de 9 px */
+    header.masthead .firma .idioma { padding:6px 10px; }
+    .filtro, .rezago-btn { padding:7px 7px; }
+    .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
   }
 
 </style></head>
@@ -248,11 +264,11 @@
 <header class="masthead"><div class="wrap">
   <h1><a href="../../" class="h1-link">Monitor de coyuntura · Argentina</a></h1>
   <div class="firma">por <a href="../../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
-  <div class="sub">Actualizado 02/12/2026 14:41 · fuentes: MAE</div>
+  <div class="sub">Actualizado 03/12/2026 06:41 · fuentes: MAE</div>
 </div></header>
-<nav class="secciones"><div class="wrap"><a href="../../">Pulso</a><a href="../../calendario/">Agenda</a><a href="../../actividad/">Actividad</a><a href="../../precios/">Precios</a><a href="../../dolar-y-reservas/">Dólar y reservas</a><a href="../../sector-externo/">Comercio exterior</a><a href="../../tasas/">Tasas</a><a href="../../dinero/">Dinero</a><a href="../../credito/">Crédito</a><a href="../../fiscal-y-deuda/">Fiscal y deuda</a><a href="../../empleo-y-salarios/">Empleo y salarios</a><a href="../../mercados/" class="activo">Mercado</a><a href="../../descargas/">Descargas</a></div></nav>
+<nav class="secciones"><div class="wrap"><a href="../../">Pulso</a><a href="../../calendario/">Agenda</a><a href="../../actividad/">Actividad</a><a href="../../precios/">Precios</a><a href="../../dolar-y-reservas/">Dólar y reservas</a><a href="../../sector-externo/">Comercio exterior</a><a href="../../tasas/">Tasas</a><a href="../../dinero/">Dinero</a><a href="../../credito/">Crédito</a><a href="../../fiscal-y-deuda/">Fiscal y deuda</a><a href="../../empleo-y-salarios/">Empleo y salarios</a><a href="../../mercados/">Mercado</a><a href="../../bonos-en-dolares/" class="activo">Bonos en dólares</a><a href="../../descargas/">Descargas</a></div></nav>
 <main class="wrap">
-  <section class="bloque serie" id="serie"><div class="miga"><a href="../../">Pulso</a> › <a href="../../mercados/">Mercado</a> › Muro de vencimientos (AL30/GD30/GD35)</div><div class="s-cab"><div class="s-izq"><h2 class="s-tit">Muro de vencimientos (AL30/GD30/GD35)</h2><p class="s-desc">Pagos de capital por año, en % del valor nominal original de cada bono</p></div><div class="s-der"><div class="cf" title="Sin calendario oficial: se estima el próximo dato para el próximo día hábil (feriados nacionales y los especiales en que no operan INDEC, BCRA y BYMA)."><span class="per">02/12</span> · próximo 03/12 (estimado)</div><div class="s-prox"><span class="s-prox-l">Próximo dato</span>sin calendario oficial (la fuente no anuncia fechas; el monitor no las estima)</div></div></div><div class="grid una"><div class="cell cell-ancha" id="grafico"><button class="fs-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button><button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button><div class="cdesc" data-idx="0"></div><div class="cbox cbox-grande"><canvas id="ch0"></canvas></div><div class="fuente-pie">máx. — · mín. — · <a href="#nota-1">*1</a></div></div></div><h3 class="grupo">También en Mercado</h3><ul class="s-otras"><li><a href="../riesgo-pais/">Riesgo país (EMBI)</a></li><li><a href="../cer/">CER (Coeficiente de Estabilización de Referencia)</a></li><li><a href="../s-p-merval/">S&P MERVAL</a></li><li><a href="../caucion-en-pesos/">Caución en pesos (1 día)</a></li><li><a href="../caucion-en-dolares/">Caución en dólares (1 día)</a></li><li><a href="../curva-de-rendimientos/">Curva de rendimientos (AL30/GD30/GD35)</a></li><li><a href="../spread-gd30-vs-treasury-de-igual-duracion/">Spread GD30 vs. Treasury de igual duración</a></li></ul></section>
+  <section class="bloque serie" id="serie"><div class="miga"><a href="../../">Pulso</a> › <a href="../../bonos-en-dolares/">Bonos en dólares</a> › Muro de vencimientos (AL30/GD30/GD35)</div><div class="s-cab"><div class="s-izq"><h2 class="s-tit">Muro de vencimientos (AL30/GD30/GD35)</h2><p class="s-desc">Pagos de capital por año, en % del valor nominal original de cada bono</p></div><div class="s-der"><div class="cf" title="Sin calendario oficial: se estima el próximo dato para el próximo día hábil (feriados nacionales y los especiales en que no operan INDEC, BCRA y BYMA)."><span class="per">03/12</span> · próximo 04/12 (estimado)</div><div class="s-prox"><span class="s-prox-l">Próximo dato</span>sin calendario oficial (la fuente no anuncia fechas; el monitor no las estima)</div></div></div><div class="grid una"><div class="cell cell-ancha" id="grafico"><button class="fs-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button><button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button><div class="cdesc" data-idx="0"></div><div class="cbox cbox-grande"><canvas id="ch0"></canvas></div><div class="fuente-pie">máx. — · mín. — · <a href="#nota-1">*1</a></div></div></div><h3 class="grupo">También en Bonos en dólares</h3><ul class="s-otras"><li><a href="../curva-de-rendimientos/">Curva de rendimientos (AL30/GD30/GD35)</a></li><li><a href="../spread-gd30-vs-treasury-de-igual-duracion/">Spread GD30 vs. Treasury de igual duración</a></li></ul></section>
   <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="Principal amortization of AL30, GD30 and GD35 by payment year, as % of each bond&#x27;s ORIGINAL face value (&#x27;amortizacion&#x27; field of the MAE cash flow, endpoint emisiones/flujofondos/{bono}, not officially documented by the MAE). Grouped bars, NOT stacked: each bond amortizes over ITS OWN face value -- stacking would add percentages of different bases into a meaningless height. Universe limited to these 3 hard-dollar bonds (scope defined by Pedro for this round; it does not include peso LECAPs/BONCAPs or other sovereigns).">Amortización de capital de AL30, GD30 y GD35 por año de pago, en % del valor nominal ORIGINAL de cada bono (campo 'amortizacion' del flujo de fondos del MAE, endpoint emisiones/flujofondos/{bono}, no documentado oficialmente por el MAE). Barras agrupadas, NO apiladas: cada bono amortiza sobre SU PROPIO valor nominal -- apilar sumaría porcentajes de bases distintas en una altura sin significado. Universo acotado a estos 3 bonos hard-dollar (alcance definido por Pedro para esta ronda, no incluye LECAPs/BONCAPs en pesos ni otros soberanos).</span></li></ul>
   <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br>Monitor de coyuntura · Argentina. Proyecto iniciado el <a href="https://github.com/PedroTh31/Coyuntura-Pedro-Thill/commit/730dd39">9 de julio de 2026</a>. <a href="../../acerca/">Acerca del monitor</a> · <a href="../../descargas/">Descargas (CSV)</a> · Contacto: <a href="#" class="mail">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a><script>document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const r=x=>x.split('').reverse().join('');location.href='mailto:'+r('13llihtordep')+'@'+r('moc.liamg');}));</script></footer>
 </main>
@@ -260,7 +276,7 @@
 const SERIES = (window.i18nDatos || (x => x))([{"kind": "muro", "x": ["2027", "2028", "2029", "2030", "2031", "2032", "2033", "2034", "2035"], "datasets": [{"label": "AL30", "y": [16.0, 16.0, 16.0, 16.0, 0, 0, 0, 0, 0]}, {"label": "GD30", "y": [16.0, 16.0, 16.0, 16.0, 0, 0, 0, 0, 0]}, {"label": "GD35", "y": [0, 0, 0, 0, 20.0, 20.0, 20.0, 20.0, 20.0]}], "unidad": "% VN", "i": 0}]);   // inglés: unidades y nombres traducidos (i18n.py)
 const TEMA = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"};
 const COLOR_NEG = "bordó";   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
-const ETIQUETAS = {"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT"};
+const ETIQUETAS = {"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "Banda cambiaria: límite inferior": "Piso", "Banda cambiaria: límite superior": "Techo", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT"};
 const charts = {};
 // Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
 // historia" consumen un idx sin agregar serie.

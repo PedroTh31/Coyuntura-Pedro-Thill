@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-02",
-  "hora": "14:41:13",
+  "fecha": "2026-12-03",
+  "hora": "06:41:25",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "disparo": "workflow_dispatch",
@@ -10,19 +10,19 @@
       "falla": 0
     },
     "bcra": {
-      "ok": 13,
+      "ok": 16,
       "falla": 0
     },
     "bcra_morosidad_lineas": {
       "ok": 3,
       "falla": 0
     },
-    "byma": {
-      "ok": 1,
+    "bono_usd": {
+      "ok": 3,
       "falla": 0
     },
-    "byma_bono": {
-      "ok": 3,
+    "byma": {
+      "ok": 1,
       "falla": 0
     },
     "calculo:acumulado_12m": {
@@ -484,7 +484,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 56
+      "racha": 57
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -492,42 +492,42 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 56
+      "racha": 57
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 34
+      "racha": 35
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 34
+      "racha": 35
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 34
+      "racha": 35
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 29
+      "racha": 30
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 29
+      "racha": 30
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -535,14 +535,14 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 29
+      "racha": 30
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 56
+      "racha": 57
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -550,56 +550,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -607,70 +607,70 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 3
+      "racha": 4
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 3
+      "racha": 4
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "91.1_DETALLE_PRDOC_0_0_47": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "91.1_PEFPC_0_0_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -678,21 +678,21 @@
         "Préstamos al sector privado",
         "Préstamos al sector privado, variación % real mensual"
       ],
-      "racha": 34
+      "racha": 35
     },
     "91.1_PEFPC_0_0_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "91.1_PEFPD_0_0_45": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Empresas (Comerciales)"
       ],
-      "racha": 34
+      "racha": 35
     }
   },
   "datos_gob_csv_descartados": {
@@ -717,40 +717,63 @@
     "racha": 0
   },
   "mercados": {
-    "bono:AL30": {
-      "filas": 97,
-      "desde": "2026-07-10",
-      "ultimo": "2026-12-01"
+    "bono_usd:AL30": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1264,
+      "desde": "2021-09-23",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+      "difs_mae": 0
     },
-    "bono:GD30": {
-      "filas": 97,
-      "desde": "2026-07-10",
-      "ultimo": "2026-12-01"
+    "bono_usd:GD30": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1263,
+      "desde": "2021-09-24",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
     },
-    "bono:GD35": {
-      "filas": 97,
-      "desde": "2026-07-10",
-      "ultimo": "2026-12-01"
+    "bono_usd:GD35": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1262,
+      "desde": "2021-09-27",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
     },
     "ust:6 Mo": {
       "fuente": "h15",
-      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-      "ultimo": "2026-11-30"
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+      "ultimo": "2026-12-01"
     },
     "ust:1 Yr": {
       "fuente": "h15",
-      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-      "ultimo": "2026-11-30"
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+      "ultimo": "2026-12-01"
     },
     "ust:2 Yr": {
       "fuente": "h15",
-      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-      "ultimo": "2026-11-30"
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+      "ultimo": "2026-12-01"
     },
     "ust:3 Yr": {
       "fuente": "h15",
-      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv",
-      "ultimo": "2026-11-30"
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+      "ultimo": "2026-12-01"
+    },
+    "ust:5 Yr": {
+      "fuente": "h15",
+      "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv",
+      "ultimo": "2026-12-01"
     },
     "extra:Dólar futuro (DDF)": {
       "estado": "ok"
@@ -758,16 +781,105 @@
     "extra:Muro de vencimientos (AL30/GD30/GD35)": {
       "estado": "ok"
     },
+    "bono_usd:AL29": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1264,
+      "desde": "2021-09-23",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:AL35": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1264,
+      "desde": "2021-09-23",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:AE38": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1263,
+      "desde": "2021-09-23",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:AL41": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1263,
+      "desde": "2021-09-23",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD29": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1259,
+      "desde": "2021-09-27",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD38": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1245,
+      "desde": "2021-09-30",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD41": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1252,
+      "desde": "2021-09-30",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD46": {
+      "byma_cruce": {
+        "dias": 99,
+        "distintos": 0
+      },
+      "filas": 1220,
+      "desde": "2021-11-10",
+      "ultimo": "2026-12-02",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
     "alertas": [
-      "UST 6 Mo: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
-      "UST 1 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
-      "UST 2 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30).",
-      "UST 3 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-11-30)."
+      "UST 6 Mo: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-12-01).",
+      "UST 1 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-12-01).",
+      "UST 2 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-12-01).",
+      "UST 3 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-12-01).",
+      "UST 5 Yr: falló el CSV del Tesoro (RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2021/all?type=daily_treasury_yield_curve&field_tdr_date_value=2021&page=&_format=csv); se usó el H.15 de la Fed (último dato 2026-12-01)."
     ]
   },
   "agenda": {
     "calendario": {
-      "fecha": "2026-12-02",
+      "fecha": "2026-12-03",
       "estado": "ok",
       "bajado": null,
       "feriado_hoy": null,
@@ -806,9 +918,20 @@
             "https://www.argentina.gob.ar/economia/licitaciones"
           ],
           "fuente": "Finanzas"
+        },
+        {
+          "dia": "vie 11/12",
+          "hora": "",
+          "titulos": [
+            "Licitación del Tesoro — 11/12 (resultados el mismo día por la tarde)"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
         }
       ],
-      "hasta": "jue 10/12",
+      "hasta": "vie 11/12",
       "proxima": null
     },
     "publicaciones": {
@@ -1004,74 +1127,74 @@
         "clave": "Tipo de cambio real multilateral|28/01/26",
         "nombre": "Tipo de cambio real multilateral",
         "texto": "⏸ Tipo de cambio real multilateral: 28/01/26 · sin datos nuevos hace 10 meses · sin calendario oficial",
-        "dias": 308
+        "dias": 309
       },
       {
         "clave": "Compras netas de divisas por contraparte|may-26",
         "nombre": "Compras netas de divisas por contraparte",
         "texto": "⏸ Compras netas de divisas por contraparte: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 185
+        "dias": 186
       },
       {
         "clave": "Compras netas de divisas del BCRA|may-26",
         "nombre": "Compras netas de divisas del BCRA",
         "texto": "⏸ Compras netas de divisas del BCRA: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 185
+        "dias": 186
       },
       {
         "clave": "Asistencia monetaria del BCRA al Tesoro|may-26",
         "nombre": "Asistencia monetaria del BCRA al Tesoro",
         "texto": "⏸ Asistencia monetaria del BCRA al Tesoro: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 185
+        "dias": 186
       },
       {
         "clave": "Reservas ajustadas (swap China + organismos internacionales)|jun-26",
         "nombre": "Reservas ajustadas (swap China + organismos internacionales)",
         "texto": "⏸ Reservas ajustadas (swap China + organismos internacionales): jun-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 155
+        "dias": 156
       }
     ]
   },
   "dia5": {
-    "fecha": "2026-12-02",
-    "cierre": "2026-12-01",
-    "cabecera": "El día en 5 datos · cierre del mar 01/12",
-    "cabecera_en": "The day in 5 figures · Tue 01/12 close",
+    "fecha": "2026-12-03",
+    "cierre": "2026-12-02",
+    "cabecera": "El día en 5 datos · cierre del mié 02/12",
+    "cabecera_en": "The day in 5 figures · Wed 02/12 close",
     "items": [
       {
         "tipo": "fijo",
-        "texto": "El dólar oficial sube a $ 1.630 el 01/12",
-        "texto_en": "The official dollar rises to ARS 1,630 on 01/12",
+        "texto": "El dólar oficial sube a $ 1.645 el 02/12",
+        "texto_en": "The official dollar rises to ARS 1,645 on 02/12",
         "href": "serie/dolar-oficial/"
       },
       {
         "tipo": "fijo",
-        "texto": "La brecha cambiaria baja a 7,5% el 01/12",
-        "texto_en": "The FX gap falls to 7.5% on 01/12",
+        "texto": "La brecha cambiaria baja a 6,0% el 02/12",
+        "texto_en": "The FX gap falls to 6.0% on 02/12",
         "href": "serie/brecha-cambiaria/"
       },
       {
         "tipo": "fijo",
-        "texto": "El riesgo país sube a 985 puntos el 30/11",
-        "texto_en": "Country risk rises to 985 points on 30/11",
+        "texto": "El riesgo país baja a 969 puntos el 01/12",
+        "texto_en": "Country risk falls to 969 points on 01/12",
         "href": "serie/riesgo-pais/"
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar blue baja a $ 1.680 el 01/12",
-        "texto_en": "The blue dollar falls to ARS 1,680 on 01/12",
-        "href": "serie/dolar-blue/",
-        "puntaje": 1.91
+        "texto": "El dólar MEP baja a $ 1.654 el 02/12",
+        "texto_en": "The MEP dollar falls to ARS 1,654 on 02/12",
+        "href": "serie/dolar-mep/",
+        "puntaje": 1.53
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar MEP sube a $ 1.668 el 01/12",
-        "texto_en": "The MEP dollar rises to ARS 1,668 on 01/12",
-        "href": "serie/dolar-mep/",
-        "puntaje": 0.67
+        "texto": "El dólar blue baja a $ 1.670 el 02/12",
+        "texto_en": "The blue dollar falls to ARS 1,670 on 02/12",
+        "href": "serie/dolar-blue/",
+        "puntaje": 1.27
       }
     ],
-    "tuit": "El día en 5 datos · cierre del mar 01/12\n\n• El dólar oficial sube a $ 1.630 el 01/12\n• La brecha cambiaria baja a 7,5% el 01/12\n• El riesgo país sube a 985 puntos el 30/11\n• El dólar blue baja a $ 1.680 el 01/12\n• El dólar MEP sube a $ 1.668 el 01/12\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
-    "tuit_en": "The day in 5 figures · Tue 01/12 close\n\n• The official dollar rises to ARS 1,630\n• The FX gap falls to 7.5%\n• Country risk rises to 985 points on 30/11\n• The blue dollar falls to ARS 1,680\n• The MEP dollar rises to ARS 1,668\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
+    "tuit": "El día en 5 datos · cierre del mié 02/12\n\n• El dólar oficial sube a $ 1.645 el 02/12\n• La brecha cambiaria baja a 6,0% el 02/12\n• El riesgo país baja a 969 puntos el 01/12\n• El dólar MEP baja a $ 1.654 el 02/12\n• El dólar blue baja a $ 1.670 el 02/12\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
+    "tuit_en": "The day in 5 figures · Wed 02/12 close\n\n• The official dollar rises to ARS 1,645\n• The FX gap falls to 6.0%\n• Country risk falls to 969 points on 01/12\n• The MEP dollar falls to ARS 1,654\n• The blue dollar falls to ARS 1,670\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
   }
 }
