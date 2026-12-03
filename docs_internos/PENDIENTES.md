@@ -519,6 +519,12 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       encontraron los anuncios de licitación con la tasa y las fechas.
     - Para sumarlos: transcribir las condiciones del documento oficial a `fuentes/flujos_bonos_oficiales.yaml` (con
       `fuente:`) y agregarlos a `bonos_usd:` de indicadores.yaml. AO27/AO28/AO29 ya entraron así.
+34. **CSV del Tesoro de EE.UU. con 404** — anotado el 02/12/2026. `daily-treasury-rates.csv/{año}/all` (y la vista
+    XML) devuelven 404 para todos los años; la página `TextView` responde 200. El spread usa el respaldo del H.15 de
+    la Fed (mismos números, verificado en 5.673 fechas) y sale la alerta de respaldo. Ya pasaba en la corrida del
+    02/12/2026 en producción (`ust:*` con `fuente: h15` en `ultima_corrida.json`). Falta encontrar la URL nueva del
+    CSV (o pasar el H.15 a fuente principal, decisión de Pedro). El H.15 ahora se baja una vez por corrida y rango,
+    con hasta 3 intentos (a veces responde sin la fila 'Time Period').
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 

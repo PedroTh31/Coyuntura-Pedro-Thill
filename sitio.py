@@ -91,7 +91,14 @@ CSS_IDENTIDAD = """
   .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
   .autor-n { font-family:var(--fuente-titulares); font-size:40px; font-weight:700; color:var(--principal-1); line-height:1.1; margin:4px 0; }
   .autor-d { font-size:15px; color:var(--texto-2); }
-  @media (min-width:1100px) { nav.secciones .wrap { justify-content:center; } }
+  /* Centrado seguro: con justify-content:center, si los ítems no entran se cortan a los dos lados y el primero
+     (Pulso) queda inalcanzable; con márgenes automáticos se centra si entra y si no arranca en el borde. */
+  nav.secciones .wrap > a:first-child { margin-left:auto; } nav.secciones .wrap > a:last-child { margin-right:auto; }
+  @media (min-width:1100px) {
+    nav.secciones .wrap { gap:0 15px; flex-wrap:wrap; justify-content:center; overflow-x:visible; }
+    nav.secciones a { font-size:13px; }
+    nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  }
   /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
      notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
   [id] { scroll-margin-top:60px; }

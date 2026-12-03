@@ -123,5 +123,53 @@ class TestUniverso(unittest.TestCase):
         self.assertTrue(all(v == {"ARG", "NY"} for v in pares.values()), pares)
 
 
+FIX = Path(__file__).resolve().parent / "fixtures" / "mae_flujos_soberanos.json"
+
+
+class TestCondiciones2020(unittest.TestCase):
+    """Flujo reconstruido desde el Decreto 676/2020 contra el flujo del MAE guardado el 02/12/2026 (pagos futuros)."""
+
+    def test_coincide_con_el_mae(self):
+        import json
+        mae = json.loads(FIX.read_text(encoding="utf-8"))
+        c20 = B.cargar_condiciones_2020()
+        self.assertEqual(sorted(c20), sorted(["AL29", "AL30", "AL35", "AE38", "AL41",
+                                              "GD29", "GD30", "GD35", "GD38", "GD41", "GD46"]))
+        for t in c20:
+            self.assertEqual(B.diferencias_mae(B.flujos_2020(c20[t]), mae[t], pd.Timestamp("2026-12-02")), [], t)
+
+    def test_pagos_pasados_del_gd30(self):
+        fl = dict(B.flujos_2020(B.cargar_condiciones_2020()["GD30"]))
+        self.assertAlmostEqual(fl[pd.Timestamp("2021-07-09")], 0.125 * 305 / 360)     # desde la emisión, 4/9/2020
+        self.assertAlmostEqual(fl[pd.Timestamp("2022-01-09")], 0.25)
+        self.assertAlmostEqual(fl[pd.Timestamp("2024-07-09")], 4 + 0.375)            # primera cuota, 4%
+        self.assertAlmostEqual(fl[pd.Timestamp("2025-01-09")], 8 + 96 * 0.0075 / 2)  # saldo 96 al 0,75%
+        self.assertAlmostEqual(sum(1 for _ in fl), 19)
+
+    def test_fuente_oficial(self):
+        for t, c in B.cargar_condiciones_2020().items():
+            self.assertTrue(c["fuente"].startswith("https://www.argentina.gob.ar/normativa/341150_"), t)
+
+
+class TestHistoria(unittest.TestCase):
+    """data912 no ajusta los cierres: el precio cae el día hábil anterior al pago, cuando T+1 deja de incluirlo."""
+
+    def test_sin_salto_en_el_pago(self):
+        fl = B.flujos_2020(B.cargar_condiciones_2020()["GD30"])
+        # Cierres reales de GD30D en data912 alrededor del pago del 09/07/2026 (feriado; se paga el 10/07).
+        precios = pd.DataFrame({"fecha": pd.to_datetime(["2026-07-06", "2026-07-07", "2026-07-08", "2026-07-10"]),
+                                "precio": [66.19, 66.12, 57.43, 57.90]})
+        h = B.historia(precios, fl, {pd.Timestamp("2026-07-09").date()}, pd.Timestamp("2021-09-01"),
+                       pd.Timestamp("2026-07-10"))
+        self.assertEqual(len(h), 4)
+        self.assertLess(h["tir"].diff().abs().max(), 1.0)
+
+    def test_fuera_de_rango_y_fin_de_semana(self):
+        fl = B.flujos_2020(B.cargar_condiciones_2020()["GD30"])
+        precios = pd.DataFrame({"fecha": pd.to_datetime(["2026-07-11", "2026-07-13", "2026-07-14"]),
+                                "precio": [57.9, 0, None]})
+        self.assertTrue(B.historia(precios, fl, set(), pd.Timestamp("2021-09-01"), pd.Timestamp("2026-08-01")).empty)
+
+
 if __name__ == "__main__":
     unittest.main()

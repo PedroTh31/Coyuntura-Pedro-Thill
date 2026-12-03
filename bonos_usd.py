@@ -31,6 +31,9 @@ import i18n
 
 RAIZ = Path(__file__).resolve().parent
 OFICIALES = RAIZ / "fuentes" / "flujos_bonos_oficiales.yaml"
+COND_2020 = RAIZ / "fuentes" / "condiciones_bonos_2020.yaml"
+HIST_DESDE = "2021-09-01"   # data912 tiene cierres sin ajustar de los soberanos desde el 23-24/09/2021
+TOL_MAE = 0.01              # diferencia máxima por pago entre el flujo reconstruido y el del MAE (por 100 de VN)
 MONEDAS = ("mep", "ccl", "ars")
 TOL_BYMA = 0.01
 CORTE = {"Bopreales": 1.5}
@@ -67,6 +70,160 @@ def cargar_oficiales(ruta: Path = OFICIALES) -> dict:
     return yaml.safe_load(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
 
 
+def _semestres(desde: pd.Timestamp, hasta: pd.Timestamp) -> list[pd.Timestamp]:
+    """9 de enero y 9 de julio entre `desde` y `hasta` (inclusive), de 6 en 6 meses."""
+    out, f = [], pd.Timestamp(desde)
+    while f <= hasta:
+        out.append(f)
+        f = f + pd.DateOffset(months=6)
+    return out
+
+
+def flujos_2020(cond: dict) -> list[tuple[pd.Timestamp, float]]:
+    """Flujo COMPLETO (pagos hechos y futuros) por 100 de VN original de un bono del canje 2020, desde sus
+    condiciones de emisión (fuentes/condiciones_bonos_2020.yaml): pagos el 9/1 y el 9/7 desde el 9/7/2021;
+    interés = saldo × tasa vigente al inicio del período × días 30E/360 / 360 (el primero desde la emisión, 4/9/2020);
+    amortización en cuotas iguales desde `primera` (salvo `primera_pct`)."""
+    venc = pd.Timestamp(cond["vencimiento"])
+    pagos = _semestres(pd.Timestamp("2021-07-09"), venc)
+    am = cond["amortizacion"]
+    fechas_am = _semestres(pd.Timestamp(am["primera"]), venc)
+    if len(fechas_am) != am["cuotas"]:
+        raise ValueError(f"{len(fechas_am)} fechas de amortización para {am['cuotas']} cuotas")
+    if am.get("primera_pct") is not None:
+        resto = (100.0 - am["primera_pct"]) / (am["cuotas"] - 1)
+        pct = {f: resto for f in fechas_am[1:]}
+        pct[fechas_am[0]] = float(am["primera_pct"])
+    else:
+        pct = {f: 100.0 / am["cuotas"] for f in fechas_am}
+    tasas = sorted((pd.Timestamp(d), float(t)) for d, t in cond["tasas"])
+    saldo, ant, out = 100.0, pd.Timestamp("2020-09-04"), []
+    for f in pagos:
+        tasa = [t for d, t in tasas if d <= ant][-1]
+        interes = saldo * tasa / 100 * _dias_30e_360(ant, f) / 360
+        amort = pct.get(f, 0.0)
+        out.append((f, interes + amort))
+        saldo -= amort
+        ant = f
+    if abs(saldo) > 1e-9:
+        raise ValueError(f"la amortización no suma 100 (saldo {saldo})")
+    return out
+
+
+def cargar_condiciones_2020(ruta: Path = COND_2020) -> dict:
+    """{ticker: condiciones} de los bonos del canje 2020 (con la URL oficial en `fuente`)."""
+    if not ruta.exists():
+        return {}
+    y = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    out = {}
+    for c in y["bonos"].values():
+        for t, ley in c["tickers"].items():
+            out[t] = dict(c, fuente=y["fuentes"][ley])
+    return out
+
+
+def flujos_completos(ticker: str):
+    """(flujo con los pagos ya hechos, URL oficial) de un bono con condiciones transcriptas; (None, None) si no."""
+    c20 = cargar_condiciones_2020()
+    if ticker in c20:
+        return flujos_2020(c20[ticker]), c20[ticker]["fuente"]
+    of = cargar_oficiales()
+    if ticker in of:
+        return flujos_oficiales(of[ticker]), of[ticker]["fuente"]
+    return None, None
+
+
+def diferencias_mae(flujos, ff_mae: dict, hoy: pd.Timestamp) -> list[str]:
+    """Pagos futuros en que el flujo reconstruido y el del MAE difieren en más de TOL_MAE (o faltan de un lado)."""
+    mae = {f: cf for f, cf in fm.flujos_bono(ff_mae) if f > hoy}
+    nuestro = {f: cf for f, cf in flujos if f > hoy}
+    out = []
+    for f in sorted(set(mae) | set(nuestro)):
+        a, b = nuestro.get(f), mae.get(f)
+        if a is None or b is None or abs(a - b) > TOL_MAE:
+            out.append(f"{f:%d/%m/%Y}: {a} vs. MAE {b}")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------
+# Historia (data912, cierres sin ajustar)
+# ------------------------------------------------------------------------------------------------
+def historia(precios: pd.DataFrame, flujos, no_habiles: set, desde: pd.Timestamp, hoy: pd.Timestamp) -> pd.DataFrame:
+    """TIR y MD por día (función pura) con cierres SIN ajustar por pagos (data912). Liquidación T+1 hábil y sólo
+    pagos posteriores a la liquidación: el precio cae el día hábil anterior al pago (ex-cupón), que es justo cuando
+    la liquidación pasa a ser el día del pago o después; ese pago deja de contar el mismo día en que deja de estar
+    en el precio. Días sin pagos por delante o con precio fuera de rango: sin dato."""
+    filas = []
+    for f, p in zip(pd.to_datetime(precios["fecha"]), precios["precio"]):
+        if f < desde or f > hoy or pd.isna(p) or p <= 0 or f.weekday() >= 5 or f.date() in no_habiles:
+            continue
+        liq = pd.Timestamp(C.sumar_dias_habiles(f.date(), 1, no_habiles))
+        m = metricas(float(p), liq, flujos)
+        if m:
+            filas.append({"fecha": f, "tir": m["tir"], "md": m["md"]})
+    return pd.DataFrame(filas, columns=["fecha", "tir", "md"])
+
+
+_CACHE_HIST: dict = {}
+
+
+def serie(ticker: str, campo: str = "tir", desde: str | None = None, simbolo: str | None = None) -> pd.DataFrame:
+    """`fuente: bono_usd` -> fecha | valor ("tir" % anual o "md" años) desde 2021: cierres sin ajustar de data912
+    ("<símbolo>D") + flujo completo de las condiciones oficiales. Controles (warning; nunca inventa): el flujo futuro
+    reconstruido contra el del MAE y los cierres desde el último pago contra BYMA. Vacía si falta el flujo o falla
+    data912 (el histórico guardado queda como está)."""
+    if campo not in ("tir", "md"):
+        raise ValueError(f"bono_usd: campo {campo!r} (tir|md)")
+    clave = (ticker, desde)
+    if clave not in _CACHE_HIST:
+        import fetchers
+        res = {}
+        try:
+            flujos, origen = flujos_completos(ticker)
+            if flujos is None:
+                raise RuntimeError("sin condiciones de emisión transcriptas")
+            hoy = pd.Timestamp(fetchers.hoy_ar()).normalize()
+            no_habiles = C.feriados(C.cargar_config())
+            difs = []
+            if ticker in cargar_condiciones_2020():   # los AO no están en el MAE: su flujo es el del llamado
+                try:
+                    ff = fetchers.fetch_mae_flujofondos_ticker(ticker)
+                    difs = diferencias_mae(flujos, ff, hoy) if ff and ff.get("detalle") else ["el MAE no devolvió el flujo"]
+                except Exception as e:
+                    difs = [f"MAE: {type(e).__name__}"]
+            if difs:
+                print(f"::warning title=Bonos en dólares::{ticker}: el flujo oficial no coincide con el del MAE: {difs[:3]}")
+            sim = (simbolo or ticker) + "D"
+            datos = fetchers._get(f"https://data912.com/historical/bonds/{sim}").json()
+            if not isinstance(datos, list) or not datos:
+                raise RuntimeError(f"data912 sin historia de {sim}")
+            precios = pd.DataFrame({"fecha": pd.to_datetime([x["date"] for x in datos]),
+                                    "precio": [x.get("c") for x in datos]})
+            df = historia(precios, flujos, no_habiles, pd.Timestamp(desde or HIST_DESDE), hoy)
+            # Cruce con BYMA: desde el último pago sus cierres son los mismos que los de data912 (antes, BYMA los ajusta).
+            try:
+                ult = max(f for f, _ in flujos if f <= hoy)
+                b = fm.fetch_byma_cierres(simbolo or ticker, ult + pd.Timedelta(days=1)).set_index("fecha")["precio"]
+                j = pd.concat([b, precios.set_index("fecha")["precio"]], axis=1, join="inner").dropna()
+                malos = int(((j.iloc[:, 1] / j.iloc[:, 0] - 1).abs() > TOL_BYMA).sum())
+                if malos:
+                    print(f"::warning title=Bonos en dólares::{ticker}: {malos} cierres de data912 difieren de BYMA en más de 1%")
+                res["byma_cruce"] = {"dias": len(j), "distintos": malos}
+            except Exception as e:
+                res["byma_cruce"] = {"error": f"{type(e).__name__}: {e}"}
+            res.update({"filas": len(df), "desde": df["fecha"].min().date().isoformat() if len(df) else None,
+                        "ultimo": df["fecha"].max().date().isoformat() if len(df) else None,
+                        "flujo": origen, "difs_mae": len(difs)})
+        except Exception as e:
+            print(f"  [ADVERTENCIA] bono_usd {ticker}: {type(e).__name__}: {e}")
+            res = {"error": f"{type(e).__name__}: {e}"}
+            df = pd.DataFrame(columns=["fecha", "tir", "md"])
+        fm.RESUMEN[f"bono_usd:{ticker}"] = res
+        _CACHE_HIST[clave] = df
+    df = _CACHE_HIST[clave]
+    return df[["fecha", campo]].rename(columns={campo: "valor"}).reset_index(drop=True)
+
+
 # ------------------------------------------------------------------------------------------------
 # Métricas
 # ------------------------------------------------------------------------------------------------
@@ -78,7 +235,7 @@ def convexidad(tir_pct: float, liq: pd.Timestamp, flujos) -> float:
 
 
 def metricas(precio: float | None, liq: pd.Timestamp, flujos) -> dict | None:
-    if not precio or precio <= 0:
+    if precio is None or pd.isna(precio) or precio <= 0:
         return None
     try:
         tir = fm.tir_efectiva(precio, liq, flujos)

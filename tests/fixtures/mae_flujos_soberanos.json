@@ -1,0 +1,1516 @@
+{
+"AL29": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 0.3,
+"amortizacion": 10.0,
+"cashFlow": 10.3,
+"vr": 60.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 0.25,
+"amortizacion": 10.0,
+"cashFlow": 10.25,
+"vr": 50.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 0.2,
+"amortizacion": 10.0,
+"cashFlow": 10.2,
+"vr": 40.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 0.15,
+"amortizacion": 10.0,
+"cashFlow": 10.15,
+"vr": 30.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 0.1,
+"amortizacion": 10.0,
+"cashFlow": 10.1,
+"vr": 20.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 0.05,
+"amortizacion": 10.0,
+"cashFlow": 10.05,
+"vr": 10.0
+}
+]
+},
+"AL30": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 0.24,
+"amortizacion": 8.0,
+"cashFlow": 8.24,
+"vr": 64.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 0.21,
+"amortizacion": 8.0,
+"cashFlow": 8.21,
+"vr": 56.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 0.42,
+"amortizacion": 8.0,
+"cashFlow": 8.42,
+"vr": 48.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 0.35,
+"amortizacion": 8.0,
+"cashFlow": 8.35,
+"vr": 40.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 0.28,
+"amortizacion": 8.0,
+"cashFlow": 8.28,
+"vr": 32.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 0.21,
+"amortizacion": 8.0,
+"cashFlow": 8.21,
+"vr": 24.0
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 0.14,
+"amortizacion": 8.0,
+"cashFlow": 8.14,
+"vr": 16.0
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 0.07,
+"amortizacion": 8.0,
+"cashFlow": 8.07,
+"vr": 8.0
+}
+]
+},
+"AL35": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 2.06,
+"amortizacion": 0.0,
+"cashFlow": 2.06,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 2.06,
+"amortizacion": 0.0,
+"cashFlow": 2.06,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 2.38,
+"amortizacion": 0.0,
+"cashFlow": 2.38,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 2.38,
+"amortizacion": 0.0,
+"cashFlow": 2.38,
+"vr": 100.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 10.0,
+"cashFlow": 12.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 2.25,
+"amortizacion": 10.0,
+"cashFlow": 12.25,
+"vr": 90.0
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 2.0,
+"amortizacion": 10.0,
+"cashFlow": 12.0,
+"vr": 80.0
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 10.0,
+"cashFlow": 11.75,
+"vr": 70.0
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.5,
+"amortizacion": 10.0,
+"cashFlow": 11.5,
+"vr": 60.0
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.25,
+"amortizacion": 10.0,
+"cashFlow": 11.25,
+"vr": 50.0
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.0,
+"amortizacion": 10.0,
+"cashFlow": 11.0,
+"vr": 40.0
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 0.75,
+"amortizacion": 10.0,
+"cashFlow": 10.75,
+"vr": 30.0
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 0.5,
+"amortizacion": 10.0,
+"cashFlow": 10.5,
+"vr": 20.0
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 0.25,
+"amortizacion": 10.0,
+"cashFlow": 10.25,
+"vr": 10.0
+}
+]
+},
+"AE38": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 4.55,
+"cashFlow": 7.05,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 2.39,
+"amortizacion": 4.55,
+"cashFlow": 6.94,
+"vr": 95.4546
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 2.27,
+"amortizacion": 4.55,
+"cashFlow": 6.82,
+"vr": 90.9091
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 2.16,
+"amortizacion": 4.55,
+"cashFlow": 6.71,
+"vr": 86.3637
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 2.05,
+"amortizacion": 4.55,
+"cashFlow": 6.6,
+"vr": 81.8182
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 1.93,
+"amortizacion": 4.55,
+"cashFlow": 6.48,
+"vr": 77.2728
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 1.82,
+"amortizacion": 4.55,
+"cashFlow": 6.37,
+"vr": 72.7273
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 1.7,
+"amortizacion": 4.55,
+"cashFlow": 6.25,
+"vr": 68.1819
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 1.59,
+"amortizacion": 4.55,
+"cashFlow": 6.14,
+"vr": 63.6364
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 1.48,
+"amortizacion": 4.55,
+"cashFlow": 6.03,
+"vr": 59.091
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.36,
+"amortizacion": 4.55,
+"cashFlow": 5.91,
+"vr": 54.5455
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.25,
+"amortizacion": 4.55,
+"cashFlow": 5.8,
+"vr": 50.0001
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.14,
+"amortizacion": 4.55,
+"cashFlow": 5.69,
+"vr": 45.4546
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.02,
+"amortizacion": 4.55,
+"cashFlow": 5.57,
+"vr": 40.9092
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 0.91,
+"amortizacion": 4.55,
+"cashFlow": 5.46,
+"vr": 36.3637
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 0.8,
+"amortizacion": 4.55,
+"cashFlow": 5.35,
+"vr": 31.8183
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 0.68,
+"amortizacion": 4.55,
+"cashFlow": 5.23,
+"vr": 27.2728
+},
+{
+"fechaPago": "2036-01-09T00:00:00",
+"renta": 0.57,
+"amortizacion": 4.55,
+"cashFlow": 5.12,
+"vr": 22.7274
+},
+{
+"fechaPago": "2036-07-09T00:00:00",
+"renta": 0.45,
+"amortizacion": 4.55,
+"cashFlow": 5.0,
+"vr": 18.1819
+},
+{
+"fechaPago": "2037-01-09T00:00:00",
+"renta": 0.34,
+"amortizacion": 4.55,
+"cashFlow": 4.89,
+"vr": 13.6365
+},
+{
+"fechaPago": "2037-07-09T00:00:00",
+"renta": 0.23,
+"amortizacion": 4.55,
+"cashFlow": 4.78,
+"vr": 9.091
+},
+{
+"fechaPago": "2038-01-09T00:00:00",
+"renta": 0.11,
+"amortizacion": 4.55,
+"cashFlow": 4.66,
+"vr": 4.5455
+}
+]
+},
+"AL41": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 0.0,
+"cashFlow": 1.75,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 0.0,
+"cashFlow": 1.75,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 3.57,
+"cashFlow": 5.32,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 1.69,
+"amortizacion": 3.57,
+"cashFlow": 5.26,
+"vr": 96.4286
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 1.63,
+"amortizacion": 3.57,
+"cashFlow": 5.2,
+"vr": 92.8571
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 1.56,
+"amortizacion": 3.57,
+"cashFlow": 5.13,
+"vr": 89.2857
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 2.09,
+"amortizacion": 3.57,
+"cashFlow": 5.66,
+"vr": 85.7143
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 2.0,
+"amortizacion": 3.57,
+"cashFlow": 5.57,
+"vr": 82.1429
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 1.92,
+"amortizacion": 3.57,
+"cashFlow": 5.49,
+"vr": 78.5714
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 1.83,
+"amortizacion": 3.57,
+"cashFlow": 5.4,
+"vr": 75.0
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 1.74,
+"amortizacion": 3.57,
+"cashFlow": 5.31,
+"vr": 71.4286
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.65,
+"amortizacion": 3.57,
+"cashFlow": 5.22,
+"vr": 67.8571
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.57,
+"amortizacion": 3.57,
+"cashFlow": 5.14,
+"vr": 64.2857
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.48,
+"amortizacion": 3.57,
+"cashFlow": 5.05,
+"vr": 60.7143
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.39,
+"amortizacion": 3.57,
+"cashFlow": 4.96,
+"vr": 57.1429
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 1.31,
+"amortizacion": 3.57,
+"cashFlow": 4.88,
+"vr": 53.5714
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 1.22,
+"amortizacion": 3.57,
+"cashFlow": 4.79,
+"vr": 50.0
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 1.13,
+"amortizacion": 3.57,
+"cashFlow": 4.7,
+"vr": 46.4286
+},
+{
+"fechaPago": "2036-01-09T00:00:00",
+"renta": 1.04,
+"amortizacion": 3.57,
+"cashFlow": 4.61,
+"vr": 42.8571
+},
+{
+"fechaPago": "2036-07-09T00:00:00",
+"renta": 0.96,
+"amortizacion": 3.57,
+"cashFlow": 4.53,
+"vr": 39.2857
+},
+{
+"fechaPago": "2037-01-09T00:00:00",
+"renta": 0.87,
+"amortizacion": 3.57,
+"cashFlow": 4.44,
+"vr": 35.7143
+},
+{
+"fechaPago": "2037-07-09T00:00:00",
+"renta": 0.78,
+"amortizacion": 3.57,
+"cashFlow": 4.35,
+"vr": 32.1429
+},
+{
+"fechaPago": "2038-01-09T00:00:00",
+"renta": 0.7,
+"amortizacion": 3.57,
+"cashFlow": 4.27,
+"vr": 28.5714
+},
+{
+"fechaPago": "2038-07-09T00:00:00",
+"renta": 0.61,
+"amortizacion": 3.57,
+"cashFlow": 4.18,
+"vr": 25.0
+},
+{
+"fechaPago": "2039-01-09T00:00:00",
+"renta": 0.52,
+"amortizacion": 3.57,
+"cashFlow": 4.09,
+"vr": 21.4286
+},
+{
+"fechaPago": "2039-07-09T00:00:00",
+"renta": 0.44,
+"amortizacion": 3.57,
+"cashFlow": 4.01,
+"vr": 17.8571
+},
+{
+"fechaPago": "2040-01-09T00:00:00",
+"renta": 0.35,
+"amortizacion": 3.57,
+"cashFlow": 3.92,
+"vr": 14.2857
+},
+{
+"fechaPago": "2040-07-09T00:00:00",
+"renta": 0.26,
+"amortizacion": 3.57,
+"cashFlow": 3.83,
+"vr": 10.7143
+},
+{
+"fechaPago": "2041-01-09T00:00:00",
+"renta": 0.17,
+"amortizacion": 3.57,
+"cashFlow": 3.74,
+"vr": 7.1429
+},
+{
+"fechaPago": "2041-07-09T00:00:00",
+"renta": 0.09,
+"amortizacion": 3.57,
+"cashFlow": 3.66,
+"vr": 3.5714
+}
+]
+},
+"GD29": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 0.3,
+"amortizacion": 10.0,
+"cashFlow": 10.3,
+"vr": 60.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 0.25,
+"amortizacion": 10.0,
+"cashFlow": 10.25,
+"vr": 50.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 0.2,
+"amortizacion": 10.0,
+"cashFlow": 10.2,
+"vr": 40.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 0.15,
+"amortizacion": 10.0,
+"cashFlow": 10.15,
+"vr": 30.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 0.1,
+"amortizacion": 10.0,
+"cashFlow": 10.1,
+"vr": 20.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 0.05,
+"amortizacion": 10.0,
+"cashFlow": 10.05,
+"vr": 10.0
+}
+]
+},
+"GD30": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 0.24,
+"amortizacion": 8.0,
+"cashFlow": 8.24,
+"vr": 64.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 0.21,
+"amortizacion": 8.0,
+"cashFlow": 8.21,
+"vr": 56.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 0.42,
+"amortizacion": 8.0,
+"cashFlow": 8.42,
+"vr": 48.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 0.35,
+"amortizacion": 8.0,
+"cashFlow": 8.35,
+"vr": 40.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 0.28,
+"amortizacion": 8.0,
+"cashFlow": 8.28,
+"vr": 32.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 0.21,
+"amortizacion": 8.0,
+"cashFlow": 8.21,
+"vr": 24.0
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 0.14,
+"amortizacion": 8.0,
+"cashFlow": 8.14,
+"vr": 16.0
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 0.07,
+"amortizacion": 8.0,
+"cashFlow": 8.07,
+"vr": 8.0
+}
+]
+},
+"GD35": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 2.06,
+"amortizacion": 0.0,
+"cashFlow": 2.06,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 2.06,
+"amortizacion": 0.0,
+"cashFlow": 2.06,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 2.38,
+"amortizacion": 0.0,
+"cashFlow": 2.38,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 2.38,
+"amortizacion": 0.0,
+"cashFlow": 2.38,
+"vr": 100.0
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 10.0,
+"cashFlow": 12.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 2.25,
+"amortizacion": 10.0,
+"cashFlow": 12.25,
+"vr": 90.0
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 2.0,
+"amortizacion": 10.0,
+"cashFlow": 12.0,
+"vr": 80.0
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 10.0,
+"cashFlow": 11.75,
+"vr": 70.0
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.5,
+"amortizacion": 10.0,
+"cashFlow": 11.5,
+"vr": 60.0
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.25,
+"amortizacion": 10.0,
+"cashFlow": 11.25,
+"vr": 50.0
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.0,
+"amortizacion": 10.0,
+"cashFlow": 11.0,
+"vr": 40.0
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 0.75,
+"amortizacion": 10.0,
+"cashFlow": 10.75,
+"vr": 30.0
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 0.5,
+"amortizacion": 10.0,
+"cashFlow": 10.5,
+"vr": 20.0
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 0.25,
+"amortizacion": 10.0,
+"cashFlow": 10.25,
+"vr": 10.0
+}
+]
+},
+"GD38": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 0.0,
+"cashFlow": 2.5,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 2.5,
+"amortizacion": 4.55,
+"cashFlow": 7.05,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 2.39,
+"amortizacion": 4.55,
+"cashFlow": 6.94,
+"vr": 95.4546
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 2.27,
+"amortizacion": 4.55,
+"cashFlow": 6.82,
+"vr": 90.9091
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 2.16,
+"amortizacion": 4.55,
+"cashFlow": 6.71,
+"vr": 86.3637
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 2.05,
+"amortizacion": 4.55,
+"cashFlow": 6.6,
+"vr": 81.8182
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 1.93,
+"amortizacion": 4.55,
+"cashFlow": 6.48,
+"vr": 77.2728
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 1.82,
+"amortizacion": 4.55,
+"cashFlow": 6.37,
+"vr": 72.7273
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 1.7,
+"amortizacion": 4.55,
+"cashFlow": 6.25,
+"vr": 68.1819
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 1.59,
+"amortizacion": 4.55,
+"cashFlow": 6.14,
+"vr": 63.6364
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 1.48,
+"amortizacion": 4.55,
+"cashFlow": 6.03,
+"vr": 59.091
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.36,
+"amortizacion": 4.55,
+"cashFlow": 5.91,
+"vr": 54.5455
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.25,
+"amortizacion": 4.55,
+"cashFlow": 5.8,
+"vr": 50.0001
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.14,
+"amortizacion": 4.55,
+"cashFlow": 5.69,
+"vr": 45.4546
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.02,
+"amortizacion": 4.55,
+"cashFlow": 5.57,
+"vr": 40.9092
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 0.91,
+"amortizacion": 4.55,
+"cashFlow": 5.46,
+"vr": 36.3637
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 0.8,
+"amortizacion": 4.55,
+"cashFlow": 5.35,
+"vr": 31.8183
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 0.68,
+"amortizacion": 4.55,
+"cashFlow": 5.23,
+"vr": 27.2728
+},
+{
+"fechaPago": "2036-01-09T00:00:00",
+"renta": 0.57,
+"amortizacion": 4.55,
+"cashFlow": 5.12,
+"vr": 22.7274
+},
+{
+"fechaPago": "2036-07-09T00:00:00",
+"renta": 0.45,
+"amortizacion": 4.55,
+"cashFlow": 5.0,
+"vr": 18.1819
+},
+{
+"fechaPago": "2037-01-09T00:00:00",
+"renta": 0.34,
+"amortizacion": 4.55,
+"cashFlow": 4.89,
+"vr": 13.6365
+},
+{
+"fechaPago": "2037-07-09T00:00:00",
+"renta": 0.23,
+"amortizacion": 4.55,
+"cashFlow": 4.78,
+"vr": 9.091
+},
+{
+"fechaPago": "2038-01-09T00:00:00",
+"renta": 0.11,
+"amortizacion": 4.55,
+"cashFlow": 4.66,
+"vr": 4.55
+}
+]
+},
+"GD41": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 0.0,
+"cashFlow": 1.75,
+"vr": 100.0
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 0.0,
+"cashFlow": 1.75,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 1.75,
+"amortizacion": 3.57,
+"cashFlow": 5.32,
+"vr": 100.0
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 1.69,
+"amortizacion": 3.57,
+"cashFlow": 5.26,
+"vr": 96.4286
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 1.63,
+"amortizacion": 3.57,
+"cashFlow": 5.2,
+"vr": 92.8571
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 1.56,
+"amortizacion": 3.57,
+"cashFlow": 5.13,
+"vr": 89.2857
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 2.09,
+"amortizacion": 3.57,
+"cashFlow": 5.66,
+"vr": 85.7143
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 2.0,
+"amortizacion": 3.57,
+"cashFlow": 5.57,
+"vr": 82.1429
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 1.92,
+"amortizacion": 3.57,
+"cashFlow": 5.49,
+"vr": 78.5714
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 1.83,
+"amortizacion": 3.57,
+"cashFlow": 5.4,
+"vr": 75.0
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 1.74,
+"amortizacion": 3.57,
+"cashFlow": 5.31,
+"vr": 71.4286
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.65,
+"amortizacion": 3.57,
+"cashFlow": 5.22,
+"vr": 67.8571
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.57,
+"amortizacion": 3.57,
+"cashFlow": 5.14,
+"vr": 64.2857
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.48,
+"amortizacion": 3.57,
+"cashFlow": 5.05,
+"vr": 60.7143
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.39,
+"amortizacion": 3.57,
+"cashFlow": 4.96,
+"vr": 57.1429
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 1.31,
+"amortizacion": 3.57,
+"cashFlow": 4.88,
+"vr": 53.5714
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 1.22,
+"amortizacion": 3.57,
+"cashFlow": 4.79,
+"vr": 50.0
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 1.13,
+"amortizacion": 3.57,
+"cashFlow": 4.7,
+"vr": 46.4286
+},
+{
+"fechaPago": "2036-01-09T00:00:00",
+"renta": 1.04,
+"amortizacion": 3.57,
+"cashFlow": 4.61,
+"vr": 42.8571
+},
+{
+"fechaPago": "2036-07-09T00:00:00",
+"renta": 0.96,
+"amortizacion": 3.57,
+"cashFlow": 4.53,
+"vr": 39.2857
+},
+{
+"fechaPago": "2037-01-09T00:00:00",
+"renta": 0.87,
+"amortizacion": 3.57,
+"cashFlow": 4.44,
+"vr": 35.7143
+},
+{
+"fechaPago": "2037-07-09T00:00:00",
+"renta": 0.78,
+"amortizacion": 3.57,
+"cashFlow": 4.35,
+"vr": 32.1429
+},
+{
+"fechaPago": "2038-01-09T00:00:00",
+"renta": 0.7,
+"amortizacion": 3.57,
+"cashFlow": 4.27,
+"vr": 28.5714
+},
+{
+"fechaPago": "2038-07-09T00:00:00",
+"renta": 0.61,
+"amortizacion": 3.57,
+"cashFlow": 4.18,
+"vr": 25.0
+},
+{
+"fechaPago": "2039-01-09T00:00:00",
+"renta": 0.52,
+"amortizacion": 3.57,
+"cashFlow": 4.09,
+"vr": 21.4286
+},
+{
+"fechaPago": "2039-07-09T00:00:00",
+"renta": 0.44,
+"amortizacion": 3.57,
+"cashFlow": 4.01,
+"vr": 17.8571
+},
+{
+"fechaPago": "2040-01-09T00:00:00",
+"renta": 0.35,
+"amortizacion": 3.57,
+"cashFlow": 3.92,
+"vr": 14.2857
+},
+{
+"fechaPago": "2040-07-09T00:00:00",
+"renta": 0.26,
+"amortizacion": 3.57,
+"cashFlow": 3.83,
+"vr": 10.7143
+},
+{
+"fechaPago": "2041-01-09T00:00:00",
+"renta": 0.17,
+"amortizacion": 3.57,
+"cashFlow": 3.74,
+"vr": 7.1429
+},
+{
+"fechaPago": "2041-07-09T00:00:00",
+"renta": 0.09,
+"amortizacion": 3.57,
+"cashFlow": 3.66,
+"vr": 3.5714
+}
+]
+},
+"GD46": {
+"detalle": [
+{
+"fechaPago": "2027-01-09T00:00:00",
+"renta": 1.88,
+"amortizacion": 2.27,
+"cashFlow": 4.15,
+"vr": 90.9091
+},
+{
+"fechaPago": "2027-07-09T00:00:00",
+"renta": 1.83,
+"amortizacion": 2.27,
+"cashFlow": 4.1,
+"vr": 88.6364
+},
+{
+"fechaPago": "2028-01-09T00:00:00",
+"renta": 1.89,
+"amortizacion": 2.27,
+"cashFlow": 4.16,
+"vr": 86.3636
+},
+{
+"fechaPago": "2028-07-09T00:00:00",
+"renta": 1.84,
+"amortizacion": 2.27,
+"cashFlow": 4.11,
+"vr": 84.0909
+},
+{
+"fechaPago": "2029-01-09T00:00:00",
+"renta": 2.05,
+"amortizacion": 2.27,
+"cashFlow": 4.32,
+"vr": 81.8182
+},
+{
+"fechaPago": "2029-07-09T00:00:00",
+"renta": 1.99,
+"amortizacion": 2.27,
+"cashFlow": 4.26,
+"vr": 79.5455
+},
+{
+"fechaPago": "2030-01-09T00:00:00",
+"renta": 1.93,
+"amortizacion": 2.27,
+"cashFlow": 4.2,
+"vr": 77.2727
+},
+{
+"fechaPago": "2030-07-09T00:00:00",
+"renta": 1.88,
+"amortizacion": 2.27,
+"cashFlow": 4.15,
+"vr": 75.0
+},
+{
+"fechaPago": "2031-01-09T00:00:00",
+"renta": 1.82,
+"amortizacion": 2.27,
+"cashFlow": 4.09,
+"vr": 72.7273
+},
+{
+"fechaPago": "2031-07-09T00:00:00",
+"renta": 1.76,
+"amortizacion": 2.27,
+"cashFlow": 4.03,
+"vr": 70.4545
+},
+{
+"fechaPago": "2032-01-09T00:00:00",
+"renta": 1.7,
+"amortizacion": 2.27,
+"cashFlow": 3.97,
+"vr": 68.1818
+},
+{
+"fechaPago": "2032-07-09T00:00:00",
+"renta": 1.65,
+"amortizacion": 2.27,
+"cashFlow": 3.92,
+"vr": 65.9091
+},
+{
+"fechaPago": "2033-01-09T00:00:00",
+"renta": 1.59,
+"amortizacion": 2.27,
+"cashFlow": 3.86,
+"vr": 63.6364
+},
+{
+"fechaPago": "2033-07-09T00:00:00",
+"renta": 1.53,
+"amortizacion": 2.27,
+"cashFlow": 3.8,
+"vr": 61.3636
+},
+{
+"fechaPago": "2034-01-09T00:00:00",
+"renta": 1.48,
+"amortizacion": 2.27,
+"cashFlow": 3.75,
+"vr": 59.0909
+},
+{
+"fechaPago": "2034-07-09T00:00:00",
+"renta": 1.42,
+"amortizacion": 2.27,
+"cashFlow": 3.69,
+"vr": 56.8182
+},
+{
+"fechaPago": "2035-01-09T00:00:00",
+"renta": 1.36,
+"amortizacion": 2.27,
+"cashFlow": 3.63,
+"vr": 54.5455
+},
+{
+"fechaPago": "2035-07-09T00:00:00",
+"renta": 1.31,
+"amortizacion": 2.27,
+"cashFlow": 3.58,
+"vr": 52.2727
+},
+{
+"fechaPago": "2036-01-09T00:00:00",
+"renta": 1.25,
+"amortizacion": 2.27,
+"cashFlow": 3.52,
+"vr": 50.0
+},
+{
+"fechaPago": "2036-07-09T00:00:00",
+"renta": 1.19,
+"amortizacion": 2.27,
+"cashFlow": 3.46,
+"vr": 47.7273
+},
+{
+"fechaPago": "2037-01-09T00:00:00",
+"renta": 1.14,
+"amortizacion": 2.27,
+"cashFlow": 3.41,
+"vr": 45.4545
+},
+{
+"fechaPago": "2037-07-09T00:00:00",
+"renta": 1.08,
+"amortizacion": 2.27,
+"cashFlow": 3.35,
+"vr": 43.1818
+},
+{
+"fechaPago": "2038-01-09T00:00:00",
+"renta": 1.02,
+"amortizacion": 2.27,
+"cashFlow": 3.29,
+"vr": 40.9091
+},
+{
+"fechaPago": "2038-07-09T00:00:00",
+"renta": 0.97,
+"amortizacion": 2.27,
+"cashFlow": 3.24,
+"vr": 38.6364
+},
+{
+"fechaPago": "2039-01-09T00:00:00",
+"renta": 0.91,
+"amortizacion": 2.27,
+"cashFlow": 3.18,
+"vr": 36.3636
+},
+{
+"fechaPago": "2039-07-09T00:00:00",
+"renta": 0.85,
+"amortizacion": 2.27,
+"cashFlow": 3.12,
+"vr": 34.0909
+},
+{
+"fechaPago": "2040-01-09T00:00:00",
+"renta": 0.8,
+"amortizacion": 2.27,
+"cashFlow": 3.07,
+"vr": 31.8182
+},
+{
+"fechaPago": "2040-07-09T00:00:00",
+"renta": 0.74,
+"amortizacion": 2.27,
+"cashFlow": 3.01,
+"vr": 29.5455
+},
+{
+"fechaPago": "2041-01-09T00:00:00",
+"renta": 0.68,
+"amortizacion": 2.27,
+"cashFlow": 2.95,
+"vr": 27.2727
+},
+{
+"fechaPago": "2041-07-09T00:00:00",
+"renta": 0.62,
+"amortizacion": 2.27,
+"cashFlow": 2.89,
+"vr": 25.0
+},
+{
+"fechaPago": "2042-01-09T00:00:00",
+"renta": 0.57,
+"amortizacion": 2.27,
+"cashFlow": 2.84,
+"vr": 22.7273
+},
+{
+"fechaPago": "2042-07-09T00:00:00",
+"renta": 0.51,
+"amortizacion": 2.27,
+"cashFlow": 2.78,
+"vr": 20.4545
+},
+{
+"fechaPago": "2043-01-09T00:00:00",
+"renta": 0.45,
+"amortizacion": 2.27,
+"cashFlow": 2.72,
+"vr": 18.1818
+},
+{
+"fechaPago": "2043-07-09T00:00:00",
+"renta": 0.4,
+"amortizacion": 2.27,
+"cashFlow": 2.67,
+"vr": 15.9091
+},
+{
+"fechaPago": "2044-01-09T00:00:00",
+"renta": 0.34,
+"amortizacion": 2.27,
+"cashFlow": 2.61,
+"vr": 13.6364
+},
+{
+"fechaPago": "2044-07-09T00:00:00",
+"renta": 0.28,
+"amortizacion": 2.27,
+"cashFlow": 2.55,
+"vr": 11.3636
+},
+{
+"fechaPago": "2045-01-09T00:00:00",
+"renta": 0.23,
+"amortizacion": 2.27,
+"cashFlow": 2.5,
+"vr": 9.0909
+},
+{
+"fechaPago": "2045-07-09T00:00:00",
+"renta": 0.17,
+"amortizacion": 2.27,
+"cashFlow": 2.44,
+"vr": 6.8182
+},
+{
+"fechaPago": "2046-01-09T00:00:00",
+"renta": 0.11,
+"amortizacion": 2.27,
+"cashFlow": 2.38,
+"vr": 4.5455
+},
+{
+"fechaPago": "2046-07-09T00:00:00",
+"renta": 0.06,
+"amortizacion": 2.27,
+"cashFlow": 2.33,
+"vr": 2.2727
+}
+]
+}
+}

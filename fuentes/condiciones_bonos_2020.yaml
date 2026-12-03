@@ -1,0 +1,52 @@
+# Condiciones de emisión de los bonos en dólares del canje 2020, TRANSCRIPTAS de los documentos oficiales
+# (Bloque 2.2 de la ronda Twitter, 02/12/2026), para reconstruir los pagos ya hechos (el MAE sólo publica los
+# futuros) y calcular la TIR hacia atrás:
+#   - Globales (ley Nueva York): Decreto 676/2020, Anexo II "Condiciones de emisión de los títulos nuevos",
+#     rectificado por el Decreto 701/2020 (sólo "exclusive" -> "inclusive" en el primer período de interés y la
+#     referencia al Trust Indenture de 2005; no cambia tasas, fechas ni amortización).
+#   - Bonares (ley argentina): Decreto 676/2020, Anexo IV (reemplaza al Anexo III de la Ley 27.556; las fechas de
+#     pago pasan a 9 de enero y 9 de julio, iguales a las de los Globales).
+# Comunes: emisión 4/9/2020; intereses semestrales el 9 de enero y el 9 de julio desde el 9/7/2021, base 30/360,
+# sobre el saldo de capital; `tasas` = [desde (inclusive), tasa anual %], cada una vigente hasta la siguiente;
+# amortización en `cuotas` semestrales iguales desde `primera` (9/1 y 9/7), salvo `primera_pct` (la primera
+# cuota del 2030: 4%, y las 12 restantes 8%). Verificado contra el flujo del MAE (pagos futuros) en
+# tests/test_bonos_usd.py.
+
+fuentes:
+  globales: "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo"
+  bonares: "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo"
+
+bonos:
+  "2029":   # "1% 2029": Globales punto K; Bonares punto G
+    tickers: {GD29: globales, AL29: bonares}
+    vencimiento: "2029-07-09"
+    tasas: [["2020-09-04", 1.00]]
+    amortizacion: {cuotas: 10, primera: "2025-01-09"}
+  "2030":   # Step Up 2030: Globales punto A; Bonares punto A
+    tickers: {GD30: globales, AL30: bonares}
+    vencimiento: "2030-07-09"
+    tasas: [["2020-09-04", 0.125], ["2021-07-09", 0.50], ["2023-07-09", 0.75], ["2027-07-09", 1.75]]
+    amortizacion: {cuotas: 13, primera: "2024-07-09", primera_pct: 4.0}
+  "2035":   # Step Up 2035: Globales punto B; Bonares punto B
+    tickers: {GD35: globales, AL35: bonares}
+    vencimiento: "2035-07-09"
+    tasas: [["2020-09-04", 0.125], ["2021-07-09", 1.125], ["2022-07-09", 1.50], ["2023-07-09", 3.625],
+            ["2024-07-09", 4.125], ["2027-07-09", 4.75], ["2028-07-09", 5.00]]
+    amortizacion: {cuotas: 10, primera: "2031-01-09"}
+  "2038":   # Step Up 2038: Globales punto C; Bonares punto C
+    tickers: {GD38: globales, AE38: bonares}
+    vencimiento: "2038-01-09"
+    tasas: [["2020-09-04", 0.125], ["2021-07-09", 2.00], ["2022-07-09", 3.875], ["2023-07-09", 4.25],
+            ["2024-07-09", 5.00]]
+    amortizacion: {cuotas: 22, primera: "2027-07-09"}
+  "2041":   # Step Up 2041: Globales punto D; Bonares punto D
+    tickers: {GD41: globales, AL41: bonares}
+    vencimiento: "2041-07-09"
+    tasas: [["2020-09-04", 0.125], ["2021-07-09", 2.50], ["2022-07-09", 3.50], ["2029-07-09", 4.875]]
+    amortizacion: {cuotas: 28, primera: "2028-01-09"}
+  "2046":   # Step Up 2046: Globales punto E (sin Bonar)
+    tickers: {GD46: globales}
+    vencimiento: "2046-07-09"
+    tasas: [["2020-09-04", 0.125], ["2021-07-09", 1.125], ["2022-07-09", 1.50], ["2023-07-09", 3.625],
+            ["2024-07-09", 4.125], ["2027-07-09", 4.375], ["2028-07-09", 5.00]]
+    amortizacion: {cuotas: 44, primera: "2025-01-09"}

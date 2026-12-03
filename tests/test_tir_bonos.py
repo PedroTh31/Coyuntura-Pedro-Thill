@@ -156,7 +156,7 @@ class TestSpreadDuracion(unittest.TestCase):
         cfg = yaml.safe_load((RAIZ / "indicadores.yaml").read_text(encoding="utf-8"))
         sp = next(i for i in cfg["indicadores_financiera"] if i.get("calculo") == "spread_bono_ust")
         self.assertEqual(sp["nombre"], "Spread GD30 vs. Treasury de igual duración")
-        self.assertEqual(sp["ust_plazos"], ["6 Mo", "1 Yr", "2 Yr", "3 Yr"])
+        self.assertEqual(sp["ust_plazos"], ["6 Mo", "1 Yr", "2 Yr", "3 Yr", "5 Yr"])   # 5 años: historia desde 2021
         self.assertTrue(all(p in M.H15_SERIE for p in sp["ust_plazos"]))   # todos con respaldo en el H.15
         self.assertFalse(run.es_snapshot_diario(sp))
 

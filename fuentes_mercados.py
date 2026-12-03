@@ -26,6 +26,7 @@ Fuentes de la pestaña Mercados que necesitan más que un fetch suelto (bloque M
 from __future__ import annotations
 
 import io
+import time
 import json
 from pathlib import Path
 
@@ -150,9 +151,12 @@ URL_TESORO = ("https://home.treasury.gov/resource-center/data-chart-center/inter
 URL_H15 = "https://www.federalreserve.gov/datadownload/Output.aspx"
 H15_PAQUETE = "bf17364827e38702b42a58cf8eaa3f78"   # paquete H.15 de rendimientos del Tesoro (constant maturity)
 H15_SERIE = {"10 Yr": "RIFLGFCY10_N.B", "6 Mo": "RIFLGFCM06_N.B", "1 Yr": "RIFLGFCY01_N.B", "2 Yr": "RIFLGFCY02_N.B",
-             "3 Yr": "RIFLGFCY03_N.B"}   # ids verificados en la fila "Time Period" del CSV del H.15 (08/11/2026)
+             "3 Yr": "RIFLGFCY03_N.B", "5 Yr": "RIFLGFCY05_N.B"}
+# ids verificados en la fila "Time Period" del CSV del H.15 (08/11/2026; el de 5 años el 02/12/2026, para el spread con
+# historia desde 2021, cuando la duración del GD30 llegaba a 4,8 años)
 TESORO_INICIO = 1990   # primer año de la curva par diaria del Tesoro
 _CACHE_UST: dict = {}
+_CACHE_H15: dict = {}
 
 
 def parsear_tesoro(texto: str, plazo: str) -> pd.DataFrame:
@@ -200,10 +204,27 @@ def fetch_h15(plazo: str, start_date: str | None = None) -> pd.DataFrame:
     sin codificar: con `%2F`, o con sólo `from`, la Fed devuelve una respuesta vacía (verificado el 08/11/2026)."""
     desde = pd.Timestamp(start_date or "1990-01-01")
     hasta = fetchers.hoy_ar()
-    url = (f"{URL_H15}?rel=H15&series={H15_PAQUETE}&lastobs=&from={desde:%m/%d/%Y}&to={hasta:%m/%d/%Y}"
-           f"&filetype=csv&label=include&layout=seriescolumn")
-    r = fetchers._get(url)
-    df = parsear_h15(r.text, plazo)
+    clave = (desde, hasta)
+    if clave not in _CACHE_H15:
+        # El paquete trae todos los plazos: se baja una vez por corrida y rango. Con un rango nuevo la Fed arma el
+        # archivo aparte y mientras tanto responde 200 con el cuerpo vacío (las 2 primeras respuestas el 02/12/2026):
+        # hasta 6 intentos, 3 segundos entre uno y otro.
+        url = (f"{URL_H15}?rel=H15&series={H15_PAQUETE}&lastobs=&from={desde:%m/%d/%Y}&to={hasta:%m/%d/%Y}"
+               f"&filetype=csv&label=include&layout=seriescolumn")
+        error = None
+        for intento in range(6):
+            if intento:
+                time.sleep(3)
+            texto = fetchers._get(url).text
+            try:
+                parsear_h15(texto, plazo)
+                _CACHE_H15[clave] = texto
+                break
+            except ValueError as e:
+                error = e
+        else:
+            raise error
+    df = parsear_h15(_CACHE_H15[clave], plazo)
     return df[df["fecha"] >= desde].sort_values("fecha").reset_index(drop=True)
 
 

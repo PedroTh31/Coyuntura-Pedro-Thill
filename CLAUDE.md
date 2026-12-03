@@ -300,7 +300,15 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   si el MAE no lo publica, de `fuentes/flujos_bonos_oficiales.yaml` (condiciones transcriptas del llamado oficial, con
   link). TIR/MD con la convención del #28, convexidad, Nelson-Siegel por familia, spread de ley (Bonar − Global con el
   mismo `par`) y TIR mediana por tramo (corte 3 años; Bopreales 1,5). Selector MEP/CCL/Pesos en el navegador. Nunca
-  corta el pipeline. Tests: `tests/test_bonos_usd.py`. Historia larga (data912 sin ajustar, desde 2021): pendiente.
+  corta el pipeline. Tests: `tests/test_bonos_usd.py`. **Historia desde 2021** (`fuente: bono_usd`,
+  `bonos_usd.serie`): cierres SIN ajustar de data912 (`/historical/bonds/<símbolo>D`, desde sep-2021) + el flujo
+  completo (pagos ya hechos incluidos) de las condiciones oficiales: canje 2020 en `fuentes/condiciones_bonos_2020.yaml`
+  (Decreto 676/2020, Anexo II rectificado por el 701/2020 para Globales y Anexo IV para Bonares; `flujos_2020`) y los
+  AO en `flujos_bonos_oficiales.yaml`. En cada corrida, el flujo futuro reconstruido se compara con el del MAE (warning
+  si difiere > 0,01 por pago; fixture `tests/fixtures/mae_flujos_soberanos.json`) y los cierres desde el último pago
+  con BYMA (> 1%). Ex-cupón: el precio cae el día hábil anterior al pago, cuando la liquidación T+1 deja de incluirlo:
+  la serie no salta. TIR AL30/GD30/GD35 y el spread GD30 vs. Treasury (con el plazo de 5 años, `H15_SERIE`) usan
+  esta fuente desde el 02/12/2026; `byma_bono` quedó sin uso.
 - **Secciones del sitio** (ronda Twitter, Bloque 1, nombres opción A, 30/11/2026): nav = Pulso (home, `/`) · Agenda
   (`/calendario/`, la URL no cambia: la usan los mails) · Actividad · Precios · Dólar y reservas · Comercio exterior
   (slug `sector-externo`) · Tasas · Dinero · Crédito · Fiscal y deuda · Empleo y salarios · Mercado (slug

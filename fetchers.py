@@ -1202,6 +1202,10 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
     if fuente == "tesoro_ust":   # Tesoro de EE.UU., respaldo H.15 de la Fed (fuentes_mercados.py)
         import fuentes_mercados
         return fuentes_mercados.serie_ust(indicador.get("plazo", "10 Yr"), start_date)
+    if fuente == "bono_usd":   # TIR/MD desde 2021: cierres sin ajustar de data912 + condiciones oficiales (bonos_usd.py)
+        import bonos_usd
+        return bonos_usd.serie(indicador["ticker"], indicador.get("campo", "tir"), indicador.get("desde_historia"),
+                               indicador.get("simbolo"))
     if fuente == "byma_bono":   # TIR/MD con cierres de BYMA + flujo de fondos del MAE (fuentes_mercados.py, #28)
         import fuentes_mercados
         return fuentes_mercados.serie_bono(indicador["ticker"], indicador.get("campo", "tir"),

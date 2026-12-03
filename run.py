@@ -319,13 +319,13 @@ def _calcular(ind, start):
         return s[["fecha", "valor"]].dropna().sort_values("fecha").reset_index(drop=True)
     if tipo == "spread_bono_ust":
         # Spread del bono contra el Treasury de igual duración (#8/#28, decisión de Pedro del 08/11/2026): TIR
-        # del bono (cierres de BYMA + flujo del MAE, `byma_bono`) menos el rendimiento del Tesoro de EE.UU.
+        # del bono (cierres de data912 + condiciones oficiales, `bono_usd`) menos el rendimiento del Tesoro de EE.UU.
         # interpolado lineal en plazo a la duración modificada del bono, con los plazos `ust_plazos` del CSV del
         # Tesoro (respaldo H.15), en puntos básicos. NO es el EMBI+ (ver 'Riesgo país (EMBI)').
         ticker = ind["ticker_bono"]
         desde_bono = ind.get("desde_historia")
-        tir = fuentes_mercados.serie_bono(ticker, "tir", desde_bono)
-        md = fuentes_mercados.serie_bono(ticker, "md", desde_bono)
+        tir = bonos_usd.serie(ticker, "tir", desde_bono)
+        md = bonos_usd.serie(ticker, "md", desde_bono)
         if tir.empty:
             return pd.DataFrame(columns=["fecha", "valor"])
         inicio_ust = (tir["fecha"].min() - pd.Timedelta(days=15)).date().isoformat()
