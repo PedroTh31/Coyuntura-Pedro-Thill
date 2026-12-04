@@ -539,10 +539,21 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       Inicial y Aplicable). NO VERIFICADO, afuera.
     - TY30P (tasa fija 29,50% anual, cupón semestral): la ficha de BYMA no dice la base de cálculo del cupón. NO
       VERIFICADO, afuera.
-    - REM: el Excel histórico del BCRA tiene como última encuesta la de ago-2026 (al 04/12/2026). Los duales usan esa
-      (la fecha va en la nota). Ver si el BCRA publica la encuesta del mes en otro archivo, para usar la más nueva.
+    - ~~REM desactualizado~~: resuelto el 04/12/2026. El BCRA renombró el histórico: el archivo que leía el monitor
+      (`historico-relevamiento-expectativas-mercado.xlsx`) quedó congelado en la encuesta de ago-2026; la página del REM
+      linkea `relevamiento-expectativas-mercado-historico.xlsx` (encuesta del 30/10/2026). Ahora el link se toma de la
+      página (`fetchers.rem_links`) y se compara con el mes del archivo de tablas de la última encuesta (warning si el
+      histórico queda atrás). También destrabó la card "Inflación esperada (REM, próximo mes)", que estaba en jul-2026.
     - Etapa 2 hecha el 04/12/2026 (decisiones de Pedro: TIR ACT/365 única; TAMAR constante en su último valor;
       breakeven de los duales con el REM; supuestos en la nota y en los tooltips).
+
+36. **31/12 en el calendario del monitor (anotado el 04/12/2026)**: el 31/12 no hay A3500 ni rueda de futuros en A3
+    (verificado el 31/12/2025: el contrato DLR122025 venció y liquidó el 30/12). El calendario general
+    (`calendario_indec.feriados`) lo trata como hábil. `futuros.py` lo excluye por su cuenta (`DIAS_SIN_CAMBIOS`);
+    falta decidir si el 31/12 pasa a ser no hábil en todo el monitor (afecta frescura, agenda y liquidaciones T+1;
+    criterio de Pedro: no hábil si no operan el INDEC, el BCRA y BYMA). Decisión de Pedro.
+37. **Card "Dólar futuro (DDF)" del MAE (anotado el 04/12/2026)**: con /futuros/ (A3, el mercado principal) la card del
+    MAE en Mercado queda duplicada en parte. ¿Se saca, se muda a /futuros/ o queda? Decisión de Pedro.
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 

@@ -159,6 +159,12 @@ temas:
     secciones:
       - titulo: Panel del día
         items: ["Panel de bonos en pesos"]
+  # Bloque 2.4 de la ronda Twitter (04/12/2026): futuros de dólar de A3 Mercados (futuros.py).
+  - slug: futuros
+    titulo: Futuros
+    secciones:
+      - titulo: Panel del día
+        items: ["Futuros de dólar (A3)"]
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).

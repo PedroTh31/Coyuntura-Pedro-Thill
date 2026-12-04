@@ -854,7 +854,7 @@ def _usos_indec(ind, fuentes_indec):
 # INDEC cae al fallback, el encabezado lo refleja.
 FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos · BCRA"
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
-                 "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "Tesoro de EE.UU.", "data912"]
+                 "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
                    "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",

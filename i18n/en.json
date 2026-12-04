@@ -217,7 +217,9 @@
   "en_el_tiempo": "Over time",
   "riesgo_pais_tema": "Country risk",
   "hoy_en_el_mercado": "The market today",
-  "bonos_en_pesos": "Peso bonds"
+  "bonos_en_pesos": "Peso bonds",
+  "futuros_tema": "Futures",
+  "futuros_de_dolar_a3": "Dollar futures (A3)"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",

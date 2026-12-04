@@ -217,7 +217,9 @@
   "en_el_tiempo": "En el tiempo",
   "riesgo_pais_tema": "Riesgo país",
   "hoy_en_el_mercado": "Hoy en el mercado",
-  "bonos_en_pesos": "Bonos en pesos"
+  "bonos_en_pesos": "Bonos en pesos",
+  "futuros_tema": "Futuros",
+  "futuros_de_dolar_a3": "Futuros de dólar (A3)"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",

@@ -241,6 +241,22 @@ class TestDuales(unittest.TestCase):
         self.assertEqual(t["pago_final"], max(t["pago_tamar"], t["pago_fija"]))
 
 
+class TestRemLinks(unittest.TestCase):
+    def test_links_de_la_pagina(self):
+        import fetchers
+        html = ('<a href="/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-2026-10.pdf">'
+                '<a href="/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-historico.xlsx">'
+                '<a href="/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-ranking.xlsx">'
+                '<a href="/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-tablas-2026-09.xlsx">'
+                '<a href="/archivos/Pdfs/PublicacionesEstadisticas/informes/relevamiento-expectativas-mercado-tablas-2026-10.xlsx">')
+        l = fetchers.parsear_rem_links(html)
+        self.assertEqual(l["historico"], "https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/informes/"
+                                         "relevamiento-expectativas-mercado-historico.xlsx")
+        self.assertEqual(l["mes_tablas"], "2026-10")
+        self.assertTrue(l["tablas"].endswith("tablas-2026-10.xlsx"))
+        self.assertEqual(fetchers.parsear_rem_links("<p>sin links</p>"), {"historico": None, "tablas": None, "mes_tablas": None})
+
+
 class TestCondiciones(unittest.TestCase):
     def test_yaml_con_fuente(self):
         for ruta in (CP.TAMAR_COND, CP.CUPONES_COND):

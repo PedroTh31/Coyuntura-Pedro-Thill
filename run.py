@@ -27,6 +27,7 @@ import storage
 import bonos_usd
 import mercado_hoy
 import curva_pesos
+import futuros
 import fetchers
 import requests
 import dashboard
@@ -790,6 +791,7 @@ def main():
     panel_bonos = _panel_bonos(cfg, historico) if indicadores_financiera else None
     panel_mercado = _panel_mercado(cfg, historico, indicadores + indicadores_financiera) if indicadores_financiera else None
     panel_pesos = _panel_pesos(cfg, historico) if indicadores_financiera else None
+    panel_futuros = _panel_futuros(historico) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -802,7 +804,8 @@ def main():
     # Bloque E2: una página por tema (docs/<tema>/index.html), con las cards de las dos listas del yaml.
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
-                                            fuentes_csv, panel_bonos, panel_mercado, panel_pesos)
+                                            fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
+                                            panel_futuros)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -898,14 +901,14 @@ def _ctx_solo(ctx, indicadores):
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
-                   panel_pesos=None):
+                   panel_pesos=None, panel_futuros=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
     lista = indicadores + financiera_propios
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
-                 + ([temas.BONOS_PESOS] if panel_pesos else []))
+                 + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -933,14 +936,16 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.MERCADO_HOY] = panel_mercado
         if panel_pesos and temas.BONOS_PESOS in its:
             eh[temas.BONOS_PESOS] = panel_pesos
+        if panel_futuros and temas.FUTUROS in its:
+            eh[temas.FUTUROS] = panel_futuros
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
                 fuentes_indec=fuentes_por_indicador, fuentes_csv=fuentes_csv,
                 fuentes_pagina=dashboard.fuentes_de_pagina(
                     [i for i in inds if temas.item_de(i) in its], fuentes_por_indicador, todos,
-                    extra=(["MAE"] if ecs or temas.BONOS in eh else []) + (["data912"] if eh else [])
-                          + (["BYMA"] if temas.BONOS in eh else [])),
+                    extra=(["MAE"] if ecs or temas.BONOS in eh else [])
+                          + [f for k in eh for f in FUENTES_PANEL.get(k, ["data912"])]),
                 frescura_ctx=frescura_ctx, con_titulares=macro,
                 tema=dict(t, miga=f'<a href="../">{sitio.NAV_HOME}</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg),
                 temas_nav=temas_nav, raiz="../")
@@ -1006,6 +1011,41 @@ def _post_byma(url, cuerpo):
                       timeout=20, verify=False)
     r.raise_for_status()
     return r.json()
+
+
+# Fuentes del encabezado de cada panel inyectado (extra_html); sin entrada, data912 (tablas de acciones, Hoy en el mercado).
+FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
+                 temas.FUTUROS: ["A3 Mercados", "BCRA"]}
+
+
+def _panel_futuros(historico):
+    """Bloque 2.4: HTML del panel de /futuros/ (futuros.py, cierres de A3 Mercados). Nunca corta el pipeline."""
+    try:
+        def get(url, params):
+            r = requests.get(url, params=params, headers={**fetchers.HEADERS, "Accept": "application/json"}, timeout=30)
+            r.raise_for_status()
+            return r.json()
+        datos = futuros.bajar(get, hoy_ar().date())
+        if not datos:
+            print("::warning title=Futuros::A3 no devolvió cierres de dólar futuro")
+            return None
+        g = historico[historico["indicador"] == "Dólar mayorista (A3500)"].dropna(subset=["valor"])
+        a3500 = g.set_index(pd.to_datetime(g["fecha"]))["valor"].sort_index()
+        try:
+            rem = fetchers.fetch_rem_ultima_encuesta()
+        except Exception as e:
+            print(f"::warning title=Futuros::REM no disponible: {type(e).__name__}: {e}")
+            rem = None
+        no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
+        panel = futuros.armar(datos, no_habiles, a3500, rem)
+        if panel["verif_max"] is not None and panel["verif_max"] > futuros.TOLERANCIA_A3:
+            print(f"::warning title=Futuros::la tasa implícita no reproduce la de A3 (dif. {panel['verif_max']:.3f} pp): "
+                  "revisar días al vencimiento o spot")
+        print(f"Futuros A3: {len(panel['filas'])} contratos, cierre del {panel['fecha']}")
+        return futuros.html(panel)
+    except Exception as e:
+        print(f"::warning title=Futuros::no se pudo armar el panel: {type(e).__name__}: {e}")
+        return None
 
 
 def _panel_pesos(cfg, historico):

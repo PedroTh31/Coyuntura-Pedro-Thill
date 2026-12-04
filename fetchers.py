@@ -333,8 +333,13 @@ def fetch_bcra_historia(id_variable: int, start_date: str | None = None, anios_p
 # ---------------------------------------------------------------------------
 # 5) REM (BCRA) -> Relevamiento de Expectativas de Mercado
 # ---------------------------------------------------------------------------
+# El BCRA renombró el histórico: "historico-relevamiento-expectativas-mercado.xlsx" quedó congelado en la encuesta de
+# ago-2026 (última modificación 03/09/2026); la página del REM linkea "relevamiento-expectativas-mercado-historico.xlsx"
+# (verificado el 04/12/2026: mismo formato, encuesta del 30/10/2026). El link se toma de la página en cada descarga
+# (`rem_links`); esta URL es sólo el respaldo si la página no responde.
+REM_PAGINA = "https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/"
 REM_XLSX_URL = ("https://www.bcra.gob.ar/archivos/Pdfs/PublicacionesEstadisticas/"
-                "informes/historico-relevamiento-expectativas-mercado.xlsx")
+                "informes/relevamiento-expectativas-mercado-historico.xlsx")
 REM_FRESCURA_DIAS = 7  # el BCRA publica una encuesta nueva por mes: con 1 vez por semana alcanza de sobra
 _CACHE_DIR = Path(__file__).resolve().parent / "data"
 _REM_CACHE_CSV = _CACHE_DIR / "_cache_rem.csv"
@@ -345,10 +350,31 @@ _REM_ULTIMA_CSV = _CACHE_DIR / "_cache_rem_ultima.csv"
 _REM_ULTIMA_META = _CACHE_DIR / "_cache_rem_ultima_meta.json"
 
 
-def _leer_excel_rem() -> pd.DataFrame:
+def parsear_rem_links(html_pagina: str) -> dict:
+    """Links de la página del REM: el histórico ("...-historico.xlsx") y las tablas de la última encuesta
+    ("...-tablas-AAAA-MM.xlsx"), con el mes de esa encuesta ("AAAA-MM")."""
+    base = "https://www.bcra.gob.ar"
+    hrefs = re.findall(r'href="([^"]+\.xlsx)"', html_pagina, re.I)
+    abs_ = lambda h: h if h.startswith("http") else base + h   # noqa: E731
+    hist = next((abs_(h) for h in hrefs if re.search(r"expectativas-mercado-historico\.xlsx$", h)), None)
+    tablas = sorted((m.group(1), abs_(h)) for h in hrefs if (m := re.search(r"-tablas-(\d{4}-\d{2})\.xlsx$", h)))
+    return {"historico": hist, "tablas": tablas[-1][1] if tablas else None,
+            "mes_tablas": tablas[-1][0] if tablas else None}
+
+
+def rem_links() -> dict:
+    """`parsear_rem_links` sobre la página del REM; si la página falla, el histórico de respaldo y sin mes."""
+    try:
+        return parsear_rem_links(_get(REM_PAGINA).text)
+    except Exception as e:   # noqa: BLE001 - la página es sólo para ubicar el archivo
+        print(f"::warning title=REM::no se pudo leer la página del REM ({type(e).__name__}); uso {REM_XLSX_URL}")
+        return {"historico": None, "tablas": None, "mes_tablas": None}
+
+
+def _leer_excel_rem(url: str | None = None) -> pd.DataFrame:
     """Hoja "Base de Datos Completa" del Excel histórico del REM, tal cual: encuesta, variable, referencia, periodo
-    (fecha de un mes, un año "2027" o "Próx. 12 meses") y mediana."""
-    r = _get(REM_XLSX_URL)
+    (fecha de un mes, un año "2027" o "Próx. 12 meses") y mediana. Sin `url`, la que linkea la página del REM."""
+    r = _get(url or rem_links().get("historico") or REM_XLSX_URL)
     with io.BytesIO(r.content) as buf:
         df = pd.read_excel(buf, sheet_name="Base de Datos Completa", skiprows=1, engine="openpyxl")
     df = df.iloc[:, :5]
@@ -359,14 +385,21 @@ def _leer_excel_rem() -> pd.DataFrame:
 def fetch_rem_ultima_encuesta() -> pd.DataFrame:
     """Todas las filas de la encuesta MÁS RECIENTE del REM (Bloque 2.3: trayectoria esperada de inflación para los
     duales CER/TAMAR). Columnas: encuesta, variable, referencia, periodo (texto: "AAAA-MM-01", "AAAA" o
-    "Próx. 12 meses"), valor. Caché propia (data/_cache_rem_ultima.csv), misma frescura que la del REM a un mes."""
+    "Próx. 12 meses"), valor. En cada corrida mira la página del REM (liviana): si el archivo de tablas de la última
+    encuesta es de un mes posterior a la caché, vuelve a bajar el histórico aunque la caché sea de esta semana. Si
+    el histórico sigue atrás de las tablas, avisa (warning): la fecha de la encuesta usada va siempre en la nota."""
+    links = rem_links()
+    mes_tablas = links.get("mes_tablas")
     try:
         meta = json.loads(_REM_ULTIMA_META.read_text(encoding="utf-8"))
-        if (hoy_ar() - pd.to_datetime(meta.get("descargado"))).days < REM_FRESCURA_DIAS:
-            return pd.read_csv(_REM_ULTIMA_CSV, dtype={"periodo": str}, parse_dates=["encuesta"])
-    except (ValueError, KeyError, OSError, TypeError):
+        cache = pd.read_csv(_REM_ULTIMA_CSV, dtype={"periodo": str}, parse_dates=["encuesta"])
+        mes_cache = cache["encuesta"].iloc[0].strftime("%Y-%m")
+        fresca = (hoy_ar() - pd.to_datetime(meta.get("descargado"))).days < REM_FRESCURA_DIAS
+        if fresca and (mes_tablas is None or mes_cache >= mes_tablas):
+            return cache
+    except (ValueError, KeyError, OSError, TypeError, IndexError):
         pass
-    df = _leer_excel_rem()
+    df = _leer_excel_rem(links.get("historico"))
     df["encuesta"] = pd.to_datetime(df["encuesta"], errors="coerce")
     df = df.dropna(subset=["encuesta"])
     df = df[df["encuesta"] == df["encuesta"].max()].copy()
@@ -378,9 +411,14 @@ def fetch_rem_ultima_encuesta() -> pd.DataFrame:
     df = df.dropna(subset=["valor"])[["encuesta", "variable", "referencia", "periodo", "valor"]].reset_index(drop=True)
     if df.empty:
         raise RuntimeError("REM: la última encuesta vino vacía")
+    mes = df["encuesta"].iloc[0].strftime("%Y-%m")
+    if mes_tablas and mes < mes_tablas:
+        print(f"::warning title=REM::el histórico llega a la encuesta de {mes} pero la página ya publica la de "
+              f"{mes_tablas} ({links.get('tablas')}); se usa la de {mes}")
     _CACHE_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(_REM_ULTIMA_CSV, index=False)
-    _REM_ULTIMA_META.write_text(json.dumps({"descargado": hoy_ar().isoformat()}), encoding="utf-8")
+    _REM_ULTIMA_META.write_text(json.dumps({"descargado": hoy_ar().isoformat(), "mes_tablas": mes_tablas}),
+                                encoding="utf-8")
     return df
 
 

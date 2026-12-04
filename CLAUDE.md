@@ -321,6 +321,18 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   inflación mensual constante que iguala las patas. Dual fija/TAMAR (TTD26) va con los TAMAR. CER con cupón (TX28,
   TX31, `fuentes/cupones_pesos.yaml`): TIR real con todos los flujos. Supuestos en la nota y en los tooltips. Afuera
   (PENDIENTES #35): TMVE8 (dual TAMAR/DL) y TY30P. Tests: `tests/test_curva_pesos.py`.
+- **Futuros de dólar** (ronda Twitter, Bloque 2.4, 04/12/2026): tema `/futuros/` (en el nav después de Bonos en pesos),
+  "Futuros de dólar (A3)" (`temas.FUTUROS`) de `futuros.py` desde `run._panel_futuros`. Fuente: la API pública de
+  cierres que usa el sitio de A3 Mercados (`apicem.matbarofex.com.ar/api/v2/closing-prices` y `spot-prices`, sin
+  clave ni documentación): ajuste, cierre, variación, volumen, interés abierto y la `impliedRate` de A3. Contratos
+  DLRMMAAAA: vencen el último hábil del mes y liquidan al A3500 (verificado: DLR122025 = A3500 del 30/12/2025); **el
+  31/12 no hay A3500 ni rueda** (`futuros.DIAS_SIN_CAMBIOS`; el calendario general lo trata como hábil, PENDIENTES
+  #36). Tasa directa/TNA/TEM contra el A3500 de la fecha de los cierres; verificación en cada corrida: con el spot de
+  A3 ("UST$T/CI", mayorista contado) la fórmula reproduce la `impliedRate` (dif. < 0,0001 pp el 03/12/2026; warning
+  si pasa de 0,05). Devaluación mensual implícita por tramo (30 días equivalentes) vs. la variación del tipo de cambio
+  PROMEDIO mensual del REM (verificado en el informe del REM: promedio simple de días hábiles del A3500; no es la
+  misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE sigue en Mercado. Tests:
+  `tests/test_futuros.py` (fixture real `tests/fixtures/a3_dlr_2026-12-03.json`).
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde
@@ -539,7 +551,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   mostrar el mismo indicador macro (ej. Dólar oficial, TAMAR) también en `indicadores_financiera`
   sin duplicar el fetch ni las filas del CSV.
 - `fuente: rem_bcra` + `variable: "..."` + `referencia: "..."` → Relevamiento de Expectativas de
-  Mercado (BCRA), a partir del único Excel histórico que publica el BCRA en una URL fija. Arma la
+  Mercado (BCRA), a partir del Excel histórico que linkea la página del REM (`fetchers.rem_links`; el BCRA lo
+  renombró en 2026 y el nombre viejo quedó congelado en ago-2026; la URL fija es sólo el respaldo). Arma la
   serie de "expectativa a un mes vista, siempre la encuesta más reciente disponible para cada
   mes": para cada encuesta se queda con el pronóstico cuyo Período es el mes inmediato siguiente
   al de la encuesta, indexado por ese Período (no por la fecha de la encuesta), normalizado a fin
