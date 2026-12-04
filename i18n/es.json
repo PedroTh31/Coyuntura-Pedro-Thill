@@ -224,7 +224,11 @@
   "hoy_en_el_mercado": "Hoy en el mercado",
   "bonos_en_pesos": "Bonos en pesos",
   "futuros_tema": "Futuros",
-  "futuros_de_dolar_a3": "Futuros de dólar (A3)"
+  "futuros_de_dolar_a3": "Futuros de dólar (A3)",
+  "pagos_tema": "Pagos",
+  "calendario_de_pagos": "Calendario de pagos",
+  "calendario_pagos_titulos": "Calendario de pagos de los títulos públicos",
+  "panel_lider_acciones": "Panel líder de acciones"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",
@@ -622,5 +626,25 @@
   "c08": "No hay datos demorados.",
   "c_finanzas": "Finanzas",
   "c_estado": "Estado"
+ },
+ "feriados": {
+  "fer_ano_nuevo": "Año Nuevo",
+  "fer_carnaval": "Carnaval",
+  "fer_dia_nacional_de_la_memoria_por_la_verdad_y_la_just": "Día Nacional de la Memoria por la Verdad y la Justicia",
+  "fer_dia_del_veterano_y_de_los_caidos_en_la_guerra_de_m": "Día del Veterano y de los Caídos en la Guerra de Malvinas",
+  "fer_viernes_santo_festividad_cristiana": "Viernes Santo Festividad Cristiana",
+  "fer_viernes_santo": "Viernes Santo",
+  "fer_dia_del_trabajador": "Día del Trabajador",
+  "fer_dia_de_la_revolucion_de_mayo": "Día de la Revolución de Mayo",
+  "fer_paso_a_la_inmortalidad_del_gral_don_martin_miguel_": "Paso a la Inmortalidad del Gral. Don Martín Miguel de Güemes (17/6)",
+  "fer_paso_a_la_inmortalidad_del_gral_manuel_belgrano": "Paso a la Inmortalidad del Gral. Manuel Belgrano",
+  "fer_dia_de_la_independencia": "Día de la Independencia",
+  "fer_paso_a_la_inmortalidad_del_gral_jose_de_san_martin": "Paso a la Inmortalidad del Gral. José de San Martín",
+  "fer_navidad": "Navidad",
+  "fer_paso_a_la_inmortalidad_del_general_martin_guemes": "Paso a la Inmortalidad del General Martín Güemes",
+  "fer_paso_a_la_inmortalidad_del_general_manuel_belgrano": "Paso a la Inmortalidad del General Manuel Belgrano",
+  "fer_dia_del_respeto_a_la_diversidad_cultural": "Día del Respeto a la Diversidad Cultural",
+  "fer_dia_de_la_soberania_nacional": "Día de la Soberanía Nacional",
+  "fer_dia_de_la_inmaculada_concepcion_de_maria": "Día de la Inmaculada Concepción de María"
  }
 }

@@ -29,6 +29,7 @@ import mercado_hoy
 import acciones
 import curva_pesos
 import futuros
+import pagos
 import fetchers
 import requests
 import dashboard
@@ -794,6 +795,7 @@ def main():
     panel_pesos = _panel_pesos(cfg, historico) if indicadores_financiera else None
     panel_futuros = _panel_futuros(historico) if indicadores_financiera else None
     panel_lider = _panel_lider(historico) if indicadores_financiera else None
+    panel_pagos = _panel_pagos(cfg) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -807,7 +809,7 @@ def main():
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
-                                            panel_futuros, panel_lider)
+                                            panel_futuros, panel_lider, panel_pagos)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -903,7 +905,7 @@ def _ctx_solo(ctx, indicadores):
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
-                   panel_pesos=None, panel_futuros=None, panel_lider=None):
+                   panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -911,7 +913,7 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
                  + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
-                 + ([temas.PANEL_LIDER] if panel_lider else []))
+                 + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -943,6 +945,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.FUTUROS] = panel_futuros
         if panel_lider and temas.PANEL_LIDER in its:
             eh[temas.PANEL_LIDER] = panel_lider
+        if panel_pagos and temas.PAGOS in its:
+            eh[temas.PAGOS] = panel_pagos
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1020,7 +1024,34 @@ def _post_byma(url, cuerpo):
 
 # Fuentes del encabezado de cada panel inyectado (extra_html); sin entrada, data912 (tablas de acciones, Hoy en el mercado).
 FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
-                 temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"]}
+                 temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"],
+                 temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"]}
+# Paneles ya armados en esta corrida que usa otro panel (el calendario de pagos usa los títulos del de bonos en pesos).
+_PANELES: dict = {}
+
+
+def _panel_pagos(cfg):
+    """Bloque 2.6: HTML del calendario de pagos de /pagos/ (pagos.py). Nunca corta el pipeline."""
+    try:
+        cal = calendario_indec.cargar_config()
+        nombres = calendario_indec.nombres_feriados(cal)
+        provisorios = {int(a) for a, v in cal["feriados"].items() if not v.get("verificado")}
+        hoy = hoy_ar().date()
+        hasta = (pd.Timestamp(hoy) + pd.DateOffset(months=pagos.MESES)).date()
+        ev_usd, faltan = pagos.eventos_usd(cfg.get("bonos_usd") or [], fetchers.fetch_mae_flujofondos_ticker,
+                                           bonos_usd.cargar_oficiales(), hoy, hasta)
+        pp = _PANELES.get("pesos")
+        ev_ars = pagos.eventos_pesos(pp["filas"], curva_pesos.cargar_condiciones(curva_pesos.CUPONES_COND), hoy, hasta) if pp else []
+        if not pp:
+            print("::warning title=Calendario de pagos::sin el panel de bonos en pesos: sólo bonos en dólares")
+        for f in faltan:
+            print(f"::warning title=Calendario de pagos::{f['ticker']}: {f['motivo']}")
+        panel = pagos.armar(ev_usd + ev_ars, nombres, provisorios, hoy, hasta)
+        print(f"Calendario de pagos: {len(ev_usd)} pagos en dólares, {len(ev_ars)} en pesos, {len(panel['sin_rueda'])} días sin rueda")
+        return pagos.html(panel, faltan)
+    except Exception as e:
+        print(f"::warning title=Calendario de pagos::no se pudo armar: {type(e).__name__}: {e}")
+        return None
 
 
 def _panel_lider(historico):
@@ -1139,6 +1170,7 @@ def _panel_pesos(cfg, historico):
             print(f"::warning title=Bonos en pesos::{f['ticker']}: {f['motivo']}")
         if sin_ficha:
             print(f"  [bonos en pesos] sin ficha de BYMA (afuera): {', '.join(sin_ficha)}")
+        _PANELES["pesos"] = panel
         print(f"Bonos en pesos: {len(panel['filas'])} títulos, cierre del {fecha:%d/%m/%Y}")
         return curva_pesos.html(panel)
     except Exception as e:

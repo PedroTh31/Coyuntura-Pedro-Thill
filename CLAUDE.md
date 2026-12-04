@@ -333,6 +333,15 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   PROMEDIO mensual del REM (verificado en el informe del REM: promedio simple de días hábiles del A3500; no es la
   misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE sigue en Mercado. Tests:
   `tests/test_futuros.py` (fixture real `tests/fixtures/a3_dlr_2026-12-03.json`).
+- **Calendario de pagos** (ronda Twitter, Bloque 2.6, 04/12/2026): tema `/pagos/` (en el nav después de Futuros),
+  "Calendario de pagos" (`temas.PAGOS`) de `pagos.py` desde `run._panel_pagos`, próximos 12 meses. Dólares: el
+  universo de `bonos_usd:` con renta y amortización del flujo del MAE (`emisiones/flujofondos/{ticker}`, campos
+  `renta`/`amortizacion`) o, para los AO, de `fuentes/flujos_bonos_oficiales.yaml`. Pesos: los títulos del panel de
+  bonos en pesos de la MISMA corrida (`run._PANELES["pesos"]`, por eso `_panel_pagos` va después de `_panel_pesos`):
+  tasa fija con su pago por 100 VN, CER/TAMAR/duales/DL sólo el concepto (sin monto: dependen de índices futuros) y
+  los CER con cupón con renta y amortización por 100 VN original "× CER". Días sin rueda ni liquidación = feriados de
+  `calendario.yaml` de lunes a viernes (los de un año `verificado: false`, "provisorio"). Un pago en día no hábil se
+  marca, sin mover la fecha. Filtros por moneda, familia y título en el navegador. Tests: `tests/test_pagos.py`.
 - **FX y acciones** (ronda Twitter, Bloque 2.5, 04/12/2026). FX: el A3500 (BCRA idVariable 5) trae su historia completa
   desde el 04/03/2002 (`desde_historia:` en una `fuente: bcra` -> `fetch_bcra_historia` diaria, sin mensualizar) y
   tiene página de serie propia (`pagina_serie: dolar-y-reservas`, titular "El dólar mayorista"). `resumen_diario:

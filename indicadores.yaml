@@ -165,6 +165,12 @@ temas:
     secciones:
       - titulo: Panel del día
         items: ["Futuros de dólar (A3)"]
+  # Bloque 2.6 de la ronda Twitter (04/12/2026): calendario de pagos de los títulos públicos (pagos.py).
+  - slug: pagos
+    titulo: Pagos
+    secciones:
+      - titulo: Calendario de pagos de los títulos públicos
+        items: ["Calendario de pagos"]
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).

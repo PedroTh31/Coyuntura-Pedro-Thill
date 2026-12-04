@@ -224,7 +224,11 @@
   "hoy_en_el_mercado": "The market today",
   "bonos_en_pesos": "Peso bonds",
   "futuros_tema": "Futures",
-  "futuros_de_dolar_a3": "Dollar futures (A3)"
+  "futuros_de_dolar_a3": "Dollar futures (A3)",
+  "pagos_tema": "Payments",
+  "calendario_de_pagos": "Payment calendar",
+  "calendario_pagos_titulos": "Government bond payment calendar",
+  "panel_lider_acciones": "Leading stock panel"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
@@ -622,5 +626,25 @@
   "c08": "No delayed data.",
   "c_finanzas": "Finance",
   "c_estado": "Status"
+ },
+ "feriados": {
+  "fer_ano_nuevo": "New Year's Day",
+  "fer_carnaval": "Carnival",
+  "fer_dia_nacional_de_la_memoria_por_la_verdad_y_la_just": "National Day of Remembrance for Truth and Justice",
+  "fer_dia_del_veterano_y_de_los_caidos_en_la_guerra_de_m": "Malvinas War Veterans and Fallen Day",
+  "fer_viernes_santo_festividad_cristiana": "Good Friday",
+  "fer_viernes_santo": "Good Friday",
+  "fer_dia_del_trabajador": "Labour Day",
+  "fer_dia_de_la_revolucion_de_mayo": "May Revolution Day",
+  "fer_paso_a_la_inmortalidad_del_gral_don_martin_miguel_": "Anniversary of the death of General Martín Miguel de Güemes (17/6)",
+  "fer_paso_a_la_inmortalidad_del_gral_manuel_belgrano": "Anniversary of the death of General Manuel Belgrano",
+  "fer_dia_de_la_independencia": "Independence Day",
+  "fer_paso_a_la_inmortalidad_del_gral_jose_de_san_martin": "Anniversary of the death of General José de San Martín",
+  "fer_navidad": "Christmas Day",
+  "fer_paso_a_la_inmortalidad_del_general_martin_guemes": "Anniversary of the death of General Martín Güemes",
+  "fer_paso_a_la_inmortalidad_del_general_manuel_belgrano": "Anniversary of the death of General Manuel Belgrano",
+  "fer_dia_del_respeto_a_la_diversidad_cultural": "Day of Respect for Cultural Diversity",
+  "fer_dia_de_la_soberania_nacional": "National Sovereignty Day",
+  "fer_dia_de_la_inmaculada_concepcion_de_maria": "Immaculate Conception Day"
  }
 }
