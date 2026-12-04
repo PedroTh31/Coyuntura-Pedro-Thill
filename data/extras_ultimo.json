@@ -5,7 +5,7 @@
         "bloque": "mercados",
         "grupo": "Dólar futuro",
         "marca_fecha": null,
-        "maxv": "2.084",
+        "maxv": "2.200",
         "minv": "0",
         "neutral": true,
         "nombre": "Dólar futuro (DDF)",
@@ -14,7 +14,7 @@
         "sube_es_bueno": false,
         "subtitulo": "Curva de contratos por vencimiento mensual",
         "unidad": "$",
-        "valor": "1.639"
+        "valor": "1.640"
       },
       "nota": "Curva de contratos de dólar futuro (DDF) por vencimiento mensual, Mercado Abierto Electrónico (MAE, endpoint emisiones/resumen/DDF, no documentado oficialmente por el MAE, datos delayed 5-15 min intradía). Snapshot del día -- no es una serie histórica (los contratos cambian de nombre mes a mes).",
       "serie_js": {
@@ -33,20 +33,22 @@
           "ago/2027",
           "sep/2027",
           "oct/2027",
+          "nov/2027",
           "DLR/PF0"
         ],
         "y": [
-          1639.0,
-          1673.5,
-          1707.0,
-          1746.5,
+          1640.5,
+          1675.5,
+          1709.5,
+          1751.5,
           1785.5,
-          1822.0,
-          1858.0,
-          1894.0,
-          1946.0,
-          1996.0,
-          2084.0,
+          1831.0,
+          1869.0,
+          1905.0,
+          1955.0,
+          2015.0,
+          2110.0,
+          2200.0,
           0.0
         ]
       }
