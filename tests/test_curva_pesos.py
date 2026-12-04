@@ -97,6 +97,15 @@ class TestArmar(unittest.TestCase):
         self.assertAlmostEqual(t["TZX27"]["capital_ajustado"], 100 * ref / base, places=3)
         self.assertEqual(t["D31M7"]["dias"], (date(2027, 3, 31) - date(2026, 12, 3)).days)
 
+    def test_operaciones_y_poca_liquidez(self):
+        vivo = dict(self.vivo, D31M7={"c": 160500.0, "q_op": 25.0}, S26F7={"c": 102.1, "q_op": 589.0})
+        p = CP.armar(vivo, self.cache, date(2026, 12, 2), set(), self.cer, 1617.59, {})
+        t = {f["ticker"]: f for f in p["filas"]}
+        self.assertEqual((t["D31M7"]["ops"], t["S26F7"]["ops"], t["TZX27"]["ops"]), (25.0, 589.0, None))
+        self.assertEqual(p["min_ops"], CP.MIN_OPERACIONES)
+        p["tasas"] = []
+        self.assertIn("menos de 50 operaciones", CP.html(p))
+
     def test_tem_transcripta(self):
         p = CP.armar(self.vivo, self.cache, date(2026, 12, 2), set(), self.cer, 1617.59,
                      {"S29E7": {"tem": 2.25, "fuente": "https://www.argentina.gob.ar/x"}})

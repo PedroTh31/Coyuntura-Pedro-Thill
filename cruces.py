@@ -90,7 +90,10 @@ def armar(pesos: dict | None, fut: dict | None, inflacion_rem: dict, tc_rem: dic
             "rem_encuesta": (pesos or {}).get("rem_encuesta") or (fut or {}).get("rem_encuesta"),
             "ipc": None if not ipc_ultimo else {"periodo": ipc_ultimo[0], "valor": ipc_ultimo[1]},
             "n": {"fija": len(fija), "cer": len(real), "dl": len(dl), "futuros": len(fut_pts)},
-            "plazos": plazos, "carry": carry}
+            "plazos": plazos, "carry": carry,
+            "poca_liquidez": [] if (pesos or {}).get("hora") else
+            [f["ticker"] for f in filas if f.get("clase") in ("tasa_fija", "cer", "dl") and f.get("ops") is not None
+             and f["ops"] < (pesos or {}).get("min_ops", 50)]}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -155,7 +158,8 @@ NOTA_ES = ("Precios del {fp} (bonos en pesos: {nf} de tasa fija, {nc} CER cero c
            "promedio del tipo de cambio promedio esperado entre el mes en curso y el del plazo. Último IPC: {ipc}. "
            "Devaluación implícita de los bonos = (1 + TEM tasa fija) / (1 + TEM en dólares de los dollar linked) − 1; de los "
            "futuros = (1 + tasa directa contra el A3500)^(30 / días) − 1. Carry cubierto = (1 + TEM de la LECAP interpolada "
-           "al vencimiento del contrato) / (1 + TEM del futuro) − 1, antes de costos, impuestos y márgenes de garantía.")
+           "al vencimiento del contrato) / (1 + TEM del futuro) − 1, antes de costos, impuestos y márgenes de garantía. Los "
+           "títulos con poca liquidez (◦ en Bonos en pesos) entran igual en las curvas{liq}.")
 NOTA_EN = ("Prices of {fp} (peso bonds: {nf} fixed-rate, {nc} zero-coupon CER and {nd} dollar-linked from the Peso bonds "
            "panel) and A3 closes of {ff} ({nu} contracts). Today's snapshot only: data912 does not publish history for these "
            "securities. Each curve is linearly interpolated in days at 1, 3, 6 and 12 months, without extrapolation (outside "
@@ -166,7 +170,7 @@ NOTA_EN = ("Prices of {fp} (peso bonds: {nf} fixed-rate, {nc} zero-coupon CER an
            "month and the term's month. Latest CPI: {ipc}. Implied depreciation from bonds = (1 + fixed-rate monthly) / (1 + "
            "dollar-linked USD monthly) − 1; from futures = (1 + direct rate against the A3500)^(30 / days) − 1. Covered "
            "carry = (1 + LECAP monthly rate interpolated at the contract's expiry) / (1 + futures monthly rate) − 1, before "
-           "costs, taxes and margin requirements.")
+           "costs, taxes and margin requirements. Low-liquidity securities (◦ in Peso bonds) are still used in the curves{liq_en}.")
 
 
 def html(panel: dict | None, link_fiscal: str | None = None) -> str:
@@ -180,6 +184,9 @@ def html(panel: dict | None, link_fiscal: str | None = None) -> str:
     n = panel["n"]
     kw = dict(fp=fd(panel.get("fecha_pesos")), ff=fd(panel.get("fecha_futuros")), nf=n["fija"], nc=n["cer"], nd=n["dl"],
               nu=n["futuros"])
+    liq = panel.get("poca_liquidez") or []
+    kw["liq"] = f"; hoy: {', '.join(liq)}" if liq else ""
+    kw["liq_en"] = f"; today: {', '.join(liq)}" if liq else ""
     nota = NOTA_ES.format(rem=f"encuesta del {fd(r)}" if r else "no disponible", ipc=ipc_es, **kw)
     nota_en = NOTA_EN.format(rem=f"survey of {fd(r)}" if r else "not available", ipc=ipc_en, **kw)
     h3 = lambda es, en: f'<h3 class="sub"{i18n.attr_en(en)}>{es}</h3>'   # noqa: E731

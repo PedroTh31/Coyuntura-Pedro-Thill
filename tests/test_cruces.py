@@ -22,7 +22,7 @@ class TestInterpolar(unittest.TestCase):
 
 class TestArmar(unittest.TestCase):
     def test_breakeven_devaluacion_y_carry(self):
-        filas = ([{"clase": "tasa_fija", "dias": d, "tem": 2.0} for d in (20, 400)]
+        filas = ([{"clase": "tasa_fija", "dias": d, "tem": 2.0, "ticker": f"F{d}"} for d in (20, 400)]
                  + [{"clase": "cer", "dias": d, "tem": 0.5} for d in (20, 400)]
                  + [{"clase": "dl", "dias": d, "tem": 0.2} for d in (20, 400)])
         fut = {"fecha": "2026-12-03", "filas": [{"contrato": "DLR122026", "dias": 27, "directa": 1.25},
@@ -44,7 +44,14 @@ class TestArmar(unittest.TestCase):
         self.assertAlmostEqual(c["tem_futuro"], tf)
         self.assertAlmostEqual(c["carry_mensual"], (1.02 / (1 + tf / 100) - 1) * 100)
         self.assertAlmostEqual(c["carry_total"], (1.02 ** (27 / 30) / 1.0125 - 1) * 100)
+        self.assertEqual(p["poca_liquidez"], [])
         self.assertIn('id="cruces-dia"', X.html(p, "../serie/x/"))
+        filas[0]["ops"] = 12
+        q = X.armar({"fecha": "2026-12-04", "filas": filas, "min_ops": 50}, fut, inf, tc, {}, None, hoy)
+        self.assertEqual(q["poca_liquidez"], ["F20"])
+        self.assertIn("hoy: ", X.html(q))
+        q2 = X.armar({"fecha": "2026-12-04", "hora": "12:00", "filas": filas, "min_ops": 50}, fut, inf, tc, {}, None, hoy)
+        self.assertEqual(q2["poca_liquidez"], [])          # rueda en curso: no se marca
         self.assertIsNone(X.armar(None, None, {}, {}, {}, None, hoy))
 
 

@@ -56,6 +56,11 @@ CLASES = (  # orden: la primera que matchea (los duales mencionan CER/TAMAR/dól
     ("cer_cupon", r"(CON AJUSTE|AJUSTADO) POR CER \d"),
     ("dl", r"VINCULAD[OA] AL D[OÓ]LAR"),
 )
+# Poca liquidez (pedido de Pedro del 04/12/2026): un título con menos de MIN_OPERACIONES operaciones en la rueda
+# (campo q_op de data912) se marca en la tabla y en el gráfico; su precio puede no reflejar el mercado. Sólo con el
+# cierre: con la rueda en curso el conteo es parcial y no se marca.
+MIN_OPERACIONES = 50
+
 CLASES_PANEL = ("tasa_fija", "cer", "cer_cupon", "tamar", "dual", "dl")
 TAMAR_COND = RAIZ / "fuentes" / "tamar_pesos.yaml"
 CUPONES_COND = RAIZ / "fuentes" / "cupones_pesos.yaml"
@@ -135,7 +140,7 @@ def universo(vivo: dict, cache: dict) -> list[dict]:
         actual = por_isin.get(isin)
         if actual is None or float(x["c"]) > actual["precio"]:
             por_isin[isin] = {"ticker": s, "clase": k, "ficha": f, "precio": float(x["c"]),
-                              "var": x.get("pct_change")}
+                              "var": x.get("pct_change"), "ops": x.get("q_op")}
     return sorted(por_isin.values(), key=lambda b: (b["clase"], b["ficha"]["fechaVencimiento"]))
 
 
@@ -360,7 +365,7 @@ def armar(vivo: dict, cache: dict, fecha_cierre: date, no_habiles: set, cer: pd.
         if pago <= liq:
             continue
         fila = {"ticker": b["ticker"], "clase": b["clase"], "vencimiento": vto.isoformat(), "precio": b["precio"],
-                "var": b["var"], "nombre": f["denominacion"]}
+                "var": b["var"], "ops": b.get("ops"), "nombre": f["denominacion"]}
         if b["clase"] in ("tamar", "dual"):
             r = _armar_tamar(b, fila, emi, vto, pago, liq, no_habiles, cer, tamar, ipc_real, esperada,
                              _condicion(cond_tamar, b, cache))
@@ -410,7 +415,8 @@ def armar(vivo: dict, cache: dict, fecha_cierre: date, no_habiles: set, cer: pd.
     return {"fecha": fecha_cierre.isoformat(), "hora": hora, "liquidacion": liq.isoformat(), "filas": filas,
             "faltan": faltan, "cer_ref": ref_cer, "a3500": a3500,
             "tamar_ultimo": None if s_t.empty else float(s_t.iloc[-1]),
-            "tamar_fecha": None if s_t.empty else s_t.index[-1].strftime("%Y-%m-%d"), "rem_encuesta": rem_fecha}
+            "tamar_fecha": None if s_t.empty else s_t.index[-1].strftime("%Y-%m-%d"), "rem_encuesta": rem_fecha,
+            "min_ops": MIN_OPERACIONES}
 
 
 def _condicion(tabla: dict, b: dict, cache: dict) -> dict | None:
@@ -547,6 +553,7 @@ CSS = """
   .cp-t td, .cp-t th { white-space:nowrap; text-align:left; font-weight:400; }
   .cp-t td.num, .cp-t th.num { text-align:right; }
   .cp-t td.sec { font-weight:700; } .cp-t td.neg { color:var(--negativo); }
+  .cp-liq { color:var(--texto-2); font-weight:700; font-size:1.25em; line-height:1; cursor:help; }
   .cp-bajada { font-size:13px; color:var(--texto-2); margin:0 0 8px; }
   @media (max-width:760px) { .cp-box { height:270px; } }
 </style>"""
@@ -595,16 +602,21 @@ window.addEventListener('load', function () {
     cer_cupon: [['Cupón', 'Coupon', x => pct(x.tasa_cupon, 2)], ['Residual', 'Outstanding', x => pct(x.residual, 0), '% del valor nominal original que falta amortizar.', '% of original face value still outstanding.'],
                 ['Capital ajustado', 'Adjusted principal', x => n(x.capital_ajustado, 2)], ['Duración mod.', 'Mod. duration', x => n(x.md, 2), 'En años.', 'In years.']]
   };
+  const poca = x => !P.hora && x.ops != null && x.ops < P.min_ops;
+  const LIQ = [`Poca liquidez: #N# operaciones en la rueda (menos de ${P.min_ops}); el precio puede no reflejar el mercado.`,
+               `Low liquidity: #N# trades in the session (fewer than ${P.min_ops}); the price may not reflect the market.`];
+  const liqTxt = x => L(...LIQ).replace('#N#', n(x.ops, 0));
   let cl = 'tasa_fija', ch = null;
   const root = document.getElementById('curva-pesos');
   function grafico() {
     const f = P.filas.filter(x => x.clase === cl).sort((a, b) => a.dias - b.dias);
     if (ch) ch.destroy();
     const sup = cl === 'tamar' ? ' · ' + L(...SUP_T) : cl === 'dual' ? ' · ' + L('TIR esperada con el REM y TAMAR constante', 'expected yield with REM and constant TAMAR') : '';
-    ch = new Chart(root.querySelector('#cp-curva'), { type:'line', data:{ datasets:[{ data:f.map(x => ({x:x.dias, y:x.tem, t:x.ticker})),
-      borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:1.5, pointRadius:4, pointHoverRadius:6, tension:0 }] },
+    ch = new Chart(root.querySelector('#cp-curva'), { type:'line', data:{ datasets:[{ data:f.map(x => ({x:x.dias, y:x.tem, t:x.ticker, liq:poca(x) ? liqTxt(x) : ''})),
+      borderColor:TEMA.principal_1, backgroundColor:f.map(x => poca(x) ? '#fff' : TEMA.principal_1), pointBorderWidth:1.5,
+      borderWidth:1.5, pointRadius:4, pointHoverRadius:6, tension:0 }] },
       options:{ responsive:true, maintainAspectRatio:false, animation:false, locale:loc(), plugins:{ legend:{ display:false },
-        tooltip:{ callbacks:{ label:c => `${c.raw.t}: ${L(...CL[cl].tem)} ${n(c.raw.y, 2)}% · ${n(c.raw.x, 0)} ${L('días', 'days')}`, afterLabel:() => sup } } },
+        tooltip:{ callbacks:{ label:c => `${c.raw.t}: ${L(...CL[cl].tem)} ${n(c.raw.y, 2)}% · ${n(c.raw.x, 0)} ${L('días', 'days')}`, afterLabel:c => [sup, c.raw.liq].filter(Boolean).join('\n') } } },
         scales:{ x:{ type:'linear', title:{ display:true, text:L('Días al vencimiento', 'Days to maturity') } },
                  y:{ title:{ display:true, text:L(...CL[cl].tem) + ' (%)' } } } } });
   }
@@ -615,13 +627,14 @@ window.addEventListener('load', function () {
     const tt = c => c[3] ? ` title="${L(c[3], c[4]).replace(/"/g, '&quot;')}"` : '';
     const neg = v => v != null && v < 0 ? ' neg' : '';
     root.querySelector('.cp-t').innerHTML = `<thead><tr><th>${L('Título', 'Security')}</th><th>${L('Vencimiento', 'Maturity')}</th><th class="num">${L('Días', 'Days')}</th>
-      <th class="num">${L('Precio', 'Price')} (${u})</th><th class="num">${L('Var. diaria', 'Daily chg.')}</th>${ext.map(c => `<th class="num"${tt(c)}>${L(c[0], c[1])}</th>`).join('')}
+      <th class="num">${L('Precio', 'Price')} (${u})</th><th class="num">${L('Var. diaria', 'Daily chg.')}</th><th class="num">${L('Operaciones', 'Trades')}</th>${ext.map(c => `<th class="num"${tt(c)}>${L(c[0], c[1])}</th>`).join('')}
       <th class="num"${cl === 'dual' ? tt([0, 0, 0, SUP_T[0] + ' ' + SUP_R[0], SUP_T[1] + ' ' + SUP_R[1]]) : cl === 'tamar' ? tt([0, 0, 0, ...SUP_T]) : ''}>${L(...CL[cl].tir)}</th><th class="num">${L(...CL[cl].tem)}</th><th class="num">${L('TNA', 'APR')}</th></tr></thead><tbody>` +
-      f.map(x => `<tr><td class="sec">${x.ticker}</td><td>${fecha(x.vencimiento)}</td><td class="num">${x.dias}</td>
-        <td class="num">${n(x.precio, cl === 'dl' ? 0 : 2)}</td><td class="num${neg(x.var)}">${pct(x.var, 2)}</td>
+      f.map(x => `<tr><td class="sec">${x.ticker}${poca(x) ? ` <span class="cp-liq" title="${liqTxt(x)}">◦</span>` : ''}</td><td>${fecha(x.vencimiento)}</td><td class="num">${x.dias}</td>
+        <td class="num">${n(x.precio, cl === 'dl' ? 0 : 2)}</td><td class="num${neg(x.var)}">${pct(x.var, 2)}</td><td class="num">${n(x.ops, 0)}</td>
         ${ext.map(c => `<td class="num">${c[2](x)}</td>`).join('')}
         <td class="num${neg(x.tir)}">${pct(x.tir, 2)}</td><td class="num${neg(x.tem)}">${pct(x.tem, 2)}</td><td class="num${neg(x.tna)}">${pct(x.tna, 2)}</td></tr>`).join('') + '</tbody>';
-    root.querySelector('.cp-bajada').textContent = L(...CL[cl].bajada);
+    root.querySelector('.cp-bajada').textContent = L(...CL[cl].bajada) + (f.some(poca)
+      ? L(` ◦ = poca liquidez (menos de ${P.min_ops} operaciones en la rueda; punto hueco en el gráfico).`, ` ◦ = low liquidity (fewer than ${P.min_ops} trades in the session; hollow dot in the chart).`) : '');
   }
   function tasas() {
     const t = root.querySelector('.cp-tasas'); if (!P.tasas.length) return;
@@ -657,7 +670,8 @@ NOTA_ES = ("{momento} (data912: último precio de la línea en pesos; liquidaci�
            "día a día). Breakeven: la inflación mensual constante con la que las dos patas pagan lo mismo. CER con cupón "
            "(TX28, TX31): TIR real con todos los flujos que faltan (cupón semestral 30/360 y amortizaciones, capital "
            "ajustado al CER de la liquidación; fuentes/cupones_pesos.yaml). Tasas de referencia (BCRA y MAE): TEM = (1 + "
-           "TNA × plazo / 365)^(30 / plazo) − 1.{faltan}")
+           "TNA × plazo / 365)^(30 / plazo) − 1. Poca liquidez (◦, punto hueco): menos de {min_ops} operaciones en la rueda "
+           "(data912); su precio puede no reflejar el mercado. Con la rueda en curso no se marca.{faltan}")
 NOTA_EN = ("{momento} (data912: last price of the peso line; T+1 settlement, on {liq}). Universe: the National "
            "Treasury securities listed by data912, classified by BYMA's official term sheet (name, issue and maturity "
            "dates). Fixed rate (LECAP, BONCAP): final payment = 100 × (1 + issue monthly rate)^(30/360 days / 30), "
@@ -681,7 +695,8 @@ NOTA_EN = ("{momento} (data912: last price of the peso line; T+1 settlement, on 
            "Breakeven: the constant monthly inflation at which both legs pay the same. CER with coupon (TX28, TX31): real "
            "yield with all remaining cash flows (semiannual 30/360 coupon and amortizations, principal adjusted to the "
            "settlement CER; fuentes/cupones_pesos.yaml). Reference rates (BCRA and MAE): monthly rate = (1 + APR × term / "
-           "365)^(30 / term) − 1.{faltan}")
+           "365)^(30 / term) − 1. Low liquidity (◦, hollow dot): fewer than {min_ops} trades in the session (data912); its "
+           "price may not reflect the market. Not marked while the market is open.{faltan}")
 
 
 def _f(iso: str) -> str:
@@ -710,10 +725,10 @@ def html(panel: dict | None) -> str:
     r = panel.get("rem_encuesta")
     rem = f"encuesta del {_f(r)}" if r else "REM no disponible en esta corrida"
     rem_en = f"survey of {_f(r)}" if r else "REM not available in this run"
-    nota = NOTA_ES.format(momento=enc_es, liq=_f(panel["liquidacion"]), cer=cer, a3500=a, tamar=tam, rem=rem,
+    nota = NOTA_ES.format(min_ops=MIN_OPERACIONES, momento=enc_es, liq=_f(panel["liquidacion"]), cer=cer, a3500=a, tamar=tam, rem=rem,
                           faltan=f" Afuera por no tener sus condiciones verificadas (NO VERIFICADO): {', '.join(faltan)}."
                           if faltan else "")
-    nota_en = NOTA_EN.format(momento=enc_en, liq=_f(panel["liquidacion"]), cer=cer_en, a3500=a_en, tamar=tam_en, rem=rem_en,
+    nota_en = NOTA_EN.format(min_ops=MIN_OPERACIONES, momento=enc_en, liq=_f(panel["liquidacion"]), cer=cer_en, a3500=a_en, tamar=tam_en, rem=rem_en,
                              faltan=f" Left out because their terms are not verified: {', '.join(faltan)}." if faltan else "")
     hay = [c for c in CLASES_PANEL if any(x["clase"] == c for x in panel["filas"])]
     nombres = {"tasa_fija": ("Tasa fija", "Fixed rate"), "cer": ("CER", "CER"), "cer_cupon": ("CER con cupón", "CER with coupon"),
