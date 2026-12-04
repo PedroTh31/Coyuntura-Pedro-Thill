@@ -26,7 +26,9 @@ from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
 import storage
 import bonos_usd
 import mercado_hoy
+import curva_pesos
 import fetchers
+import requests
 import dashboard
 import dia5
 import frescura
@@ -787,6 +789,7 @@ def main():
     cedears = _ranking_data912("/live/arg_cedears")[:15] if indicadores_financiera else []
     panel_bonos = _panel_bonos(cfg, historico) if indicadores_financiera else None
     panel_mercado = _panel_mercado(cfg, historico, indicadores + indicadores_financiera) if indicadores_financiera else None
+    panel_pesos = _panel_pesos(cfg, historico) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -799,7 +802,7 @@ def main():
     # Bloque E2: una página por tema (docs/<tema>/index.html), con las cards de las dos listas del yaml.
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
-                                            fuentes_csv, panel_bonos, panel_mercado)
+                                            fuentes_csv, panel_bonos, panel_mercado, panel_pesos)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -894,13 +897,15 @@ def _ctx_solo(ctx, indicadores):
 
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
-                   extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None):
+                   extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
+                   panel_pesos=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
     lista = indicadores + financiera_propios
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
-                 + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else []))
+                 + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
+                 + ([temas.BONOS_PESOS] if panel_pesos else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -926,6 +931,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.BONOS] = panel_bonos
         if panel_mercado and temas.MERCADO_HOY in its:
             eh[temas.MERCADO_HOY] = panel_mercado
+        if panel_pesos and temas.BONOS_PESOS in its:
+            eh[temas.BONOS_PESOS] = panel_pesos
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -990,6 +997,53 @@ def _panel_bonos(cfg, historico):
         return bonos_usd.html(panel)
     except Exception as e:
         print(f"::warning title=Bonos en dólares::no se pudo armar el panel: {type(e).__name__}: {e}")
+        return None
+
+
+def _post_byma(url, cuerpo):
+    """POST a la API libre de BYMA (mismo criterio de certificado que fetchers.fetch_byma_indice)."""
+    r = requests.post(url, json=cuerpo, headers={**fetchers.HEADERS, "Content-Type": "application/json"},
+                      timeout=20, verify=False)
+    r.raise_for_status()
+    return r.json()
+
+
+def _panel_pesos(cfg, historico):
+    """Bloque 2.3: HTML del panel de /bonos-en-pesos/ (curva_pesos.py). Misma fecha de precios que el panel de bonos
+    en dólares. Nunca corta el pipeline: si falla, el tema sale sin panel y queda el warning."""
+    try:
+        no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
+        ahora = datetime.now(ZONA_AR)
+        fecha, hora = ahora.date(), None
+        if calendario_indec.es_habil(fecha, no_habiles) and 11 <= ahora.hour < 17:
+            hora = f"{ahora:%H:%M}"
+        if not (calendario_indec.es_habil(fecha, no_habiles) and ahora.hour >= 11):
+            fecha -= timedelta(days=1)
+            while not calendario_indec.es_habil(fecha, no_habiles):
+                fecha -= timedelta(days=1)
+        vivo = {}
+        for ep in ("/live/arg_notes", "/live/arg_bonds"):
+            for x in fetch_data912(ep) or []:
+                vivo.setdefault(x.get("symbol"), x)
+        if not vivo:
+            print("::warning title=Bonos en pesos::data912 no devolvió precios")
+            return None
+        cache, sin_ficha = curva_pesos.fichas(sorted(vivo), curva_pesos.cargar_cache(), _post_byma)
+        curva_pesos.guardar_cache(cache)
+        cer = fetchers.fetch_bcra_historia(30, "2023-06-01")
+        cer = cer.set_index(pd.to_datetime(cer["fecha"]))["valor"] if len(cer) else pd.Series(dtype=float)
+        g = historico[historico["indicador"] == "Dólar mayorista (A3500)"].dropna(subset=["valor"]).sort_values("fecha")
+        a3500 = float(g["valor"].iloc[-1]) if len(g) else None
+        panel = curva_pesos.armar(vivo, cache, fecha, no_habiles, cer, a3500, curva_pesos.cargar_transcriptas(), hora)
+        panel["tasas"] = curva_pesos.tasas_referencia(historico, (cfg.get("bonos_pesos") or {}).get("tasas") or [])
+        for f in panel["faltan"]:
+            print(f"::warning title=Bonos en pesos::{f['ticker']}: {f['motivo']}")
+        if sin_ficha:
+            print(f"  [bonos en pesos] sin ficha de BYMA (afuera): {', '.join(sin_ficha)}")
+        print(f"Bonos en pesos: {len(panel['filas'])} títulos, cierre del {fecha:%d/%m/%Y}")
+        return curva_pesos.html(panel)
+    except Exception as e:
+        print(f"::warning title=Bonos en pesos::no se pudo armar el panel: {type(e).__name__}: {e}")
         return None
 
 

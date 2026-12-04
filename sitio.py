@@ -194,7 +194,7 @@ _MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
 TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y reservas", "dolar-y-reservas"),
              ("Comercio exterior", "sector-externo"), ("Tasas", "tasas"), ("Dinero", "dinero"), ("Crédito", "credito"),
              ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"), ("Mercado", "mercados"),
-             ("Bonos en dólares", "bonos-en-dolares")]
+             ("Bonos en dólares", "bonos-en-dolares"), ("Bonos en pesos", "bonos-en-pesos")]
 # Nombres propios de las secciones fijas (ronda Twitter, opción A): la home es "Pulso" y el calendario "Agenda".
 # Sólo cambia el rótulo: las URLs (/, /calendario/) quedan, las usan los mails ya enviados.
 NAV_HOME, NAV_AGENDA = "Pulso", "Agenda"

@@ -136,7 +136,12 @@
   "caucion_1_dia_mh": "Caución 1 día",
   "tamar_mh": "TAMAR",
   "cer_mh": "CER",
-  "merval_mh": "MERVAL"
+  "merval_mh": "MERVAL",
+  "caucion_en_pesos_a_1_dia_cp": "Caución en pesos a 1 día",
+  "plazo_fijo_a_30_dias_cp": "Plazo fijo a 30 días",
+  "tamar_total_bancos_cp": "TAMAR (total bancos)",
+  "tamar_bancos_privados_cp": "TAMAR (bancos privados)",
+  "badlar_bancos_privados_cp": "BADLAR (bancos privados)"
  },
  "meses": {
   "ene": "ene",
@@ -211,7 +216,8 @@
   "panel_del_dia": "Panel del día",
   "en_el_tiempo": "En el tiempo",
   "riesgo_pais_tema": "Riesgo país",
-  "hoy_en_el_mercado": "Hoy en el mercado"
+  "hoy_en_el_mercado": "Hoy en el mercado",
+  "bonos_en_pesos": "Bonos en pesos"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",

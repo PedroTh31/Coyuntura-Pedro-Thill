@@ -300,6 +300,18 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   armada por reglas en ES/EN ("(dato del dd/mm)" si la fecha difiere). Series nuevas del BCRA (verificadas en el
   catálogo v4.0 el 02/12/2026): A3500 (idVariable 5) y la banda (1187 inferior, 1188 superior), card "Dólar mayorista y
   banda cambiaria" en Dólar y reservas. Tests: `tests/test_mercado_hoy.py`.
+- **Bonos en pesos** (ronda Twitter, Bloque 2.3, primera etapa, 03/12/2026): tema `/bonos-en-pesos/` (en el nav después
+  de Bonos en dólares), "Panel de bonos en pesos" (`temas.BONOS_PESOS`) de `curva_pesos.py` desde `run._panel_pesos`.
+  Universo NO hardcodeado: lo que data912 lista en `/live/arg_notes` y `/live/arg_bonds`, clasificado por la ficha
+  técnica oficial de BYMA (`bnown/fichatecnica/especies/general`, emisor "Gobierno Nacional", clase por la
+  denominación), una línea por ISIN (la de pesos). Caché permanente de fichas en `data/fichas_byma.json`. Tasa fija:
+  pago = 100 × (1 + TEM)^(días 30/360 / 30) con la TEM de la ficha o de `fuentes/tem_lecaps.yaml` (transcripta con
+  link; sin TEM verificada, afuera). CER cero cupón: capital × CER(liq − 10 hábiles) / CER(emisión − 10 hábiles),
+  TIR real. Dollar linked: 100 USD al último A3500, TIR en USD. TIR ACT/365, liquidación T+1. Verificado contra
+  resultados de licitación de Finanzas (T15E7 pago 161,10; TZX28 10,54% vs. 10,50%; D15E7 4,76% vs. 4,77%; Finanzas
+  publica la TIREA en 30/360). Tabla de tasas de referencia en TNA y TEM (`bonos_pesos: tasas:` del yaml). El MAE NO
+  sirve para estos flujos (T15E7: 153,91, mal). Falta la etapa 2 (TAMAR, duales, con cupón; PENDIENTES #35).
+  Tests: `tests/test_curva_pesos.py`.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde

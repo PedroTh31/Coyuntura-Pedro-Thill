@@ -525,6 +525,16 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     02/12/2026 en producción (`ust:*` con `fuente: h15` en `ultima_corrida.json`). Falta encontrar la URL nueva del
     CSV (o pasar el H.15 a fuente principal, decisión de Pedro). El H.15 ahora se baja una vez por corrida y rango,
     con hasta 3 intentos (a veces responde sin la fila 'Time Period').
+35. **Bonos en pesos fuera del panel (Bloque 2.3, anotado el 03/12/2026)**:
+    - S29E7 (LECAP): la ficha de BYMA no trae la TEM de emisión y no se encontró el resultado de la licitación del
+      27/08/2026 (la Resolución de emisión la deja "a determinar en la licitación"). Las reaperturas del 14/10 y del
+      11/11/2026 implican 2,25% con la TIREA 30/360 de Finanzas: es una inferencia, NO VERIFICADO. Para sumarla:
+      transcribirla con link en `fuentes/tem_lecaps.yaml`.
+    - Sin ficha técnica en BYMA el 03/12/2026 (emisiones nuevas): S16F7, S16L7, D12M7, M10Y7. Entran solas cuando
+      BYMA las cargue (la caché vuelve a pedir las vacías).
+    - Etapa 2 (decisiones de Pedro pendientes): TAMAR (LETAMAR/BONTAM: ¿TAMAR constante?), duales (breakeven con
+      el REM), los que pagan cupón (TY30P, TX28, TX31) y la convención de la TIR (ACT/365 del monitor vs. 30/360 de
+      la TIREA de Finanzas, 0,1-0,2 pp).
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 

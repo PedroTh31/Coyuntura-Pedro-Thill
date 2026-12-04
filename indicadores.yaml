@@ -153,6 +153,12 @@ temas:
       - titulo: En el tiempo
         items: ["Curva de rendimientos (AL30/GD30/GD35)", "Spread GD30 vs. Treasury de igual duración",
                 "Muro de vencimientos (AL30/GD30/GD35)"]
+  # Bloque 2.3 de la ronda Twitter (03/12/2026): panel del día de los títulos del Tesoro en pesos (curva_pesos.py).
+  - slug: bonos-en-pesos
+    titulo: Bonos en pesos
+    secciones:
+      - titulo: Panel del día
+        items: ["Panel de bonos en pesos"]
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).
@@ -173,6 +179,17 @@ mercado_hoy:
     - {serie: "Tasa TAMAR (total bancos)", etiqueta: "TAMAR", var: pp, sufijo: "%"}
     - {serie: "CER (Coeficiente de Estabilización de Referencia)", etiqueta: "CER", dec: 4}
     - {serie: "S&P MERVAL", etiqueta: "MERVAL", dec: 0}
+
+# Bonos en pesos (curva_pesos.py, Bloque 2.3 de la ronda Twitter, 03/12/2026). El universo NO va acá: sale de
+# data912 + la ficha técnica de BYMA en cada corrida. `tasas`: tasas de referencia de la tabla de TNA y TEM (`serie` =
+# nombre en el histórico, `plazo` = días de la operación, para pasar de TNA a TEM). Las etiquetas van en i18n (ui).
+bonos_pesos:
+  tasas:
+    - {serie: "Caución en pesos (1 día)", etiqueta: "Caución en pesos a 1 día", plazo: 1}
+    - {serie: "Tasa de plazo fijo a 30 días", etiqueta: "Plazo fijo a 30 días", plazo: 30}
+    - {serie: "Tasa TAMAR (total bancos)", etiqueta: "TAMAR (total bancos)", plazo: 30}
+    - {serie: "Tasa TAMAR bancos privados (bonos duales)", etiqueta: "TAMAR (bancos privados)", plazo: 30}
+    - {serie: "Tasa BADLAR (bancos privados)", etiqueta: "BADLAR (bancos privados)", plazo: 30}
 
 # Bonos en dólares (bonos_usd.py, Bloque 2.2 de la ronda Twitter, 02/12/2026): panel del día de /bonos-en-dolares/.
 # Tickers verificados el 02/12/2026 contra BYMA, data912 y el MAE. `simbolo`: raíz del precio en data912/BYMA

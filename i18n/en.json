@@ -136,7 +136,12 @@
   "caucion_1_dia_mh": "1-day repo",
   "tamar_mh": "TAMAR",
   "cer_mh": "CER",
-  "merval_mh": "MERVAL"
+  "merval_mh": "MERVAL",
+  "caucion_en_pesos_a_1_dia_cp": "1-day peso repo",
+  "plazo_fijo_a_30_dias_cp": "30-day time deposit",
+  "tamar_total_bancos_cp": "TAMAR (all banks)",
+  "tamar_bancos_privados_cp": "TAMAR (private banks)",
+  "badlar_bancos_privados_cp": "BADLAR (private banks)"
  },
  "meses": {
   "ene": "Jan",
@@ -211,7 +216,8 @@
   "panel_del_dia": "Today's panel",
   "en_el_tiempo": "Over time",
   "riesgo_pais_tema": "Country risk",
-  "hoy_en_el_mercado": "The market today"
+  "hoy_en_el_mercado": "The market today",
+  "bonos_en_pesos": "Peso bonds"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",

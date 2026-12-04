@@ -1,0 +1,5 @@
+# TEM de emisión de LECAP/BONCAP que la ficha técnica de BYMA no trae (curva_pesos.py, Bloque 2.3).
+# Sólo valores transcriptos de un documento oficial (resultado de la licitación de emisión o Resolución Conjunta),
+# con su link. Un título sin TEM acá ni en la ficha queda afuera del panel (NO VERIFICADO).
+# Formato:  S29E7: {tem: 2.25, fuente: "https://www.argentina.gob.ar/..."}
+tem: {}
