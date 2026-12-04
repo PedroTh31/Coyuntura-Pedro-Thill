@@ -1051,6 +1051,7 @@
 2026-12-01,Banda cambiaria: límite inferior,monetario_financiero,$/USD,697.94
 2026-12-02,Banda cambiaria: límite inferior,monetario_financiero,$/USD,697.44
 2026-12-03,Banda cambiaria: límite inferior,monetario_financiero,$/USD,696.94
+2026-12-04,Banda cambiaria: límite inferior,monetario_financiero,$/USD,696.44
 2025-04-14,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.0
 2025-04-15,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.46
 2025-04-16,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.93
@@ -1446,6 +1447,7 @@
 2026-12-01,Banda cambiaria: límite superior,monetario_financiero,$/USD,1990.51
 2026-12-02,Banda cambiaria: límite superior,monetario_financiero,$/USD,1991.91
 2026-12-03,Banda cambiaria: límite superior,monetario_financiero,$/USD,1993.31
+2026-12-04,Banda cambiaria: límite superior,monetario_financiero,$/USD,1994.71
 2004-01-01,Base monetaria,monetario_financiero,millones de $,46991.9
 2004-02-01,Base monetaria,monetario_financiero,millones de $,46884.862068965514
 2004-03-01,Base monetaria,monetario_financiero,millones de $,44566.48387096774
@@ -7626,6 +7628,7 @@
 2026-11-30,Brecha cambiaria (CCL/oficial),monetario_financiero,%,7.772307692307701
 2026-12-01,Brecha cambiaria (CCL/oficial),monetario_financiero,%,7.521472392638029
 2026-12-02,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.951367781155015
+2026-12-03,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.41945288753798
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -8450,6 +8453,7 @@
 2026-12-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,880.85757785067
 2026-12-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,881.4967688165
 2026-12-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,882.13642360883
+2026-12-04,CER (Coeficiente de Estabilización de Referencia),mercados,índice,882.77654256423
 2018-10-29,Canje MEP/CCL,mercados,%,-0.43278333784148026
 2018-10-30,Canje MEP/CCL,mercados,%,1.228501228501222
 2018-10-31,Canje MEP/CCL,mercados,%,2.0873921514055205
@@ -11407,6 +11411,7 @@
 2026-11-30,Canje MEP/CCL,mercados,%,5.379385041217866
 2026-12-01,Canje MEP/CCL,mercados,%,5.046751378566272
 2026-12-02,Canje MEP/CCL,mercados,%,5.406713032960386
+2026-12-03,Canje MEP/CCL,mercados,%,5.311917223124585
 2025-07-02,Caución en dólares (1 día),mercados,% TNA,2.0
 2025-08-04,Caución en dólares (1 día),mercados,% TNA,0.9208
 2025-08-05,Caución en dólares (1 día),mercados,% TNA,1.5
@@ -11729,6 +11734,7 @@
 2026-11-30,Caución en dólares (1 día),mercados,% TNA,1.0194
 2026-12-01,Caución en dólares (1 día),mercados,% TNA,1.0036
 2026-12-02,Caución en dólares (1 día),mercados,% TNA,0.8611
+2026-12-03,Caución en dólares (1 día),mercados,% TNA,0.9314
 2024-01-02,Caución en pesos (1 día),mercados,% TNA,87.1355
 2024-01-03,Caución en pesos (1 día),mercados,% TNA,87.1638
 2024-01-04,Caución en pesos (1 día),mercados,% TNA,87.0258
@@ -12433,6 +12439,7 @@
 2026-11-30,Caución en pesos (1 día),mercados,% TNA,23.8087
 2026-12-01,Caución en pesos (1 día),mercados,% TNA,22.9862
 2026-12-02,Caución en pesos (1 día),mercados,% TNA,24.0255
+2026-12-03,Caución en pesos (1 día),mercados,% TNA,23.795
 2004-01-01,Combustibles y energía,externo,millones de USD,441.656186
 2004-02-01,Combustibles y energía,externo,millones de USD,410.790303
 2004-03-01,Combustibles y energía,externo,millones de USD,513.388286
@@ -20151,6 +20158,7 @@
 2026-11-30,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2026-12-01,Dólar CCL,monetario_financiero,$/USD (venta),1752.6
 2026-12-02,Dólar CCL,monetario_financiero,$/USD (venta),1742.9
+2026-12-03,Dólar CCL,monetario_financiero,$/USD (venta),1750.6
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -23108,6 +23116,7 @@
 2026-11-30,Dólar MEP,monetario_financiero,$/USD (venta),1661.9
 2026-12-01,Dólar MEP,monetario_financiero,$/USD (venta),1668.4
 2026-12-02,Dólar MEP,monetario_financiero,$/USD (venta),1653.5
+2026-12-03,Dólar MEP,monetario_financiero,$/USD (venta),1662.3
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -28921,6 +28930,7 @@
 2026-11-30,Dólar blue,monetario_financiero,$/USD (venta),1695.0
 2026-12-01,Dólar blue,monetario_financiero,$/USD (venta),1680.0
 2026-12-02,Dólar blue,monetario_financiero,$/USD (venta),1670.0
+2026-12-03,Dólar blue,monetario_financiero,$/USD (venta),1665.0
 2024-12-03,Dólar mayorista (A3500),monetario_financiero,$/USD,1013.1667
 2024-12-04,Dólar mayorista (A3500),monetario_financiero,$/USD,1013.25
 2024-12-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1013.8333
@@ -35214,6 +35224,7 @@
 2026-11-30,Dólar oficial,monetario_financiero,$/USD (venta),1625.0
 2026-12-01,Dólar oficial,monetario_financiero,$/USD (venta),1630.0
 2026-12-02,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
+2026-12-03,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -57677,6 +57688,7 @@
 2026-11-27,Riesgo país (EMBI),monetario_financiero,puntos básicos,960.0
 2026-11-30,Riesgo país (EMBI),monetario_financiero,puntos básicos,985.0
 2026-12-01,Riesgo país (EMBI),monetario_financiero,puntos básicos,969.0
+2026-12-02,Riesgo país (EMBI),monetario_financiero,puntos básicos,996.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
@@ -58223,6 +58235,7 @@
 2026-11-30,S&P MERVAL,mercados,puntos,85708.19
 2026-12-01,S&P MERVAL,mercados,puntos,83894.14
 2026-12-02,S&P MERVAL,mercados,puntos,83528.19
+2026-12-03,S&P MERVAL,mercados,puntos,81288.41
 2016-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,100.0
 2017-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.96155281207378
 2017-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.23180116781083
@@ -60231,7 +60244,8 @@
 2026-11-27,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1028.7071999999998
 2026-11-30,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1211.638
 2026-12-01,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1123.0625
-2026-12-02,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1070.955
+2026-12-02,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1068.492
+2026-12-03,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,997.395
 2021-09-23,TIR AL30 (USD),mercados,% anual,20.4514
 2021-09-24,TIR AL30 (USD),mercados,% anual,20.661
 2021-09-27,TIR AL30 (USD),mercados,% anual,20.7733
@@ -61496,6 +61510,7 @@
 2026-11-30,TIR AL30 (USD),mercados,% anual,18.2497
 2026-12-01,TIR AL30 (USD),mercados,% anual,18.3421
 2026-12-02,TIR AL30 (USD),mercados,% anual,17.6576
+2026-12-03,TIR AL30 (USD),mercados,% anual,16.9847
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -62759,6 +62774,7 @@
 2026-11-30,TIR GD30 (USD),mercados,% anual,16.8083
 2026-12-01,TIR GD30 (USD),mercados,% anual,16.0002
 2026-12-02,TIR GD30 (USD),mercados,% anual,15.4801
+2026-12-03,TIR GD30 (USD),mercados,% anual,14.766
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -64021,6 +64037,7 @@
 2026-11-30,TIR GD35 (USD),mercados,% anual,13.5751
 2026-12-01,TIR GD35 (USD),mercados,% anual,14.1556
 2026-12-02,TIR GD35 (USD),mercados,% anual,14.143
+2026-12-03,TIR GD35 (USD),mercados,% anual,13.9136
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75

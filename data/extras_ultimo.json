@@ -5,8 +5,8 @@
         "bloque": "mercados",
         "grupo": "Dólar futuro",
         "marca_fecha": null,
-        "maxv": "2.155",
-        "minv": "1.640",
+        "maxv": "2.084",
+        "minv": "0",
         "neutral": true,
         "nombre": "Dólar futuro (DDF)",
         "pct": null,
@@ -14,7 +14,7 @@
         "sube_es_bueno": false,
         "subtitulo": "Curva de contratos por vencimiento mensual",
         "unidad": "$",
-        "valor": "1.640"
+        "valor": "1.639"
       },
       "nota": "Curva de contratos de dólar futuro (DDF) por vencimiento mensual, Mercado Abierto Electrónico (MAE, endpoint emisiones/resumen/DDF, no documentado oficialmente por el MAE, datos delayed 5-15 min intradía). Snapshot del día -- no es una serie histórica (los contratos cambian de nombre mes a mes).",
       "serie_js": {
@@ -33,25 +33,25 @@
           "ago/2027",
           "sep/2027",
           "oct/2027",
-          "nov/2027"
+          "DLR/PF0"
         ],
         "y": [
-          1640.0,
-          1674.0,
-          1706.5,
-          1745.0,
-          1782.0,
-          1818.0,
-          1852.5,
-          1890.0,
-          1933.0,
-          1980.0,
-          2060.0,
-          2155.0
+          1639.0,
+          1673.5,
+          1707.0,
+          1746.5,
+          1785.5,
+          1822.0,
+          1858.0,
+          1894.0,
+          1946.0,
+          1996.0,
+          2084.0,
+          0.0
         ]
       }
     },
-    "fecha": "2026-12-03"
+    "fecha": "2026-12-04"
   },
   "Muro de vencimientos (AL30/GD30/GD35)": {
     "extra": {
@@ -132,6 +132,6 @@
         ]
       }
     },
-    "fecha": "2026-12-03"
+    "fecha": "2026-12-04"
   }
 }
