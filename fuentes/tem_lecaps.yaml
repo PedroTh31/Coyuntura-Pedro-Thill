@@ -2,4 +2,7 @@
 # Sólo valores transcriptos de un documento oficial (resultado de la licitación de emisión o Resolución Conjunta),
 # con su link. Un título sin TEM acá ni en la ficha queda afuera del panel (NO VERIFICADO).
 # Formato:  S29E7: {tem: 2.25, fuente: "https://www.argentina.gob.ar/..."}
-tem: {}
+tem:
+  # Resultado de la licitación del 27/08/2026: "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE
+  # ENERO DE 2027 (nueva) ... 2,25% (**)", (**) = "tasa efectiva mensual capitalizable desde la fecha de emisión".
+  S29E7: {tem: 2.25, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-11"}

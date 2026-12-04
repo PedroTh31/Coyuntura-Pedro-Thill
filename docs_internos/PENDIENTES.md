@@ -525,16 +525,24 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     02/12/2026 en producción (`ust:*` con `fuente: h15` en `ultima_corrida.json`). Falta encontrar la URL nueva del
     CSV (o pasar el H.15 a fuente principal, decisión de Pedro). El H.15 ahora se baja una vez por corrida y rango,
     con hasta 3 intentos (a veces responde sin la fila 'Time Period').
-35. **Bonos en pesos fuera del panel (Bloque 2.3, anotado el 03/12/2026)**:
-    - S29E7 (LECAP): la ficha de BYMA no trae la TEM de emisión y no se encontró el resultado de la licitación del
-      27/08/2026 (la Resolución de emisión la deja "a determinar en la licitación"). Las reaperturas del 14/10 y del
-      11/11/2026 implican 2,25% con la TIREA 30/360 de Finanzas: es una inferencia, NO VERIFICADO. Para sumarla:
-      transcribirla con link en `fuentes/tem_lecaps.yaml`.
-    - Sin ficha técnica en BYMA el 03/12/2026 (emisiones nuevas): S16F7, S16L7, D12M7, M10Y7. Entran solas cuando
-      BYMA las cargue (la caché vuelve a pedir las vacías).
-    - Etapa 2 (decisiones de Pedro pendientes): TAMAR (LETAMAR/BONTAM: ¿TAMAR constante?), duales (breakeven con
-      el REM), los que pagan cupón (TY30P, TX28, TX31) y la convención de la TIR (ACT/365 del monitor vs. 30/360 de
-      la TIREA de Finanzas, 0,1-0,2 pp).
+    **04/12/2026: el CSV volvió con la misma URL** (corrida de producción del 04/12: `ust:*` con `fuente: tesoro`,
+    último dato 03/12; responde 200 también desde local). El 404 fue transitorio; la cadena Tesoro -> H.15 quedó como
+    estaba. Pedro pidió FRED como principal: NO se hizo, porque FRED no responde desde GitHub Actions (#8, Akamai
+    retiene la conexión); queda a su decisión.
+35. **Bonos en pesos fuera del panel (Bloque 2.3, anotado el 03/12/2026, actualizado el 04/12/2026)**:
+    - ~~S29E7~~: resuelto el 04/12/2026 (TEM 2,25% del resultado de la licitación del 27/08/2026, transcripta en
+      `fuentes/tem_lecaps.yaml`).
+    - Sin ficha técnica en BYMA el 04/12/2026 (emisiones nuevas): S16F7, S16L7, D12M7, M10Y7. Entran solas cuando
+      BYMA las cargue (la caché vuelve a pedir las vacías). M10Y7 es una LETAMAR: al entrar necesita su margen en
+      `fuentes/tamar_pesos.yaml` (4,00% según el resultado de su licitación; transcribir con link).
+    - TMVE8 (dual TAMAR / dólar linked, 31/01/2028): no se encontró la Resolución Conjunta de emisión (Tipo de Cambio
+      Inicial y Aplicable). NO VERIFICADO, afuera.
+    - TY30P (tasa fija 29,50% anual, cupón semestral): la ficha de BYMA no dice la base de cálculo del cupón. NO
+      VERIFICADO, afuera.
+    - REM: el Excel histórico del BCRA tiene como última encuesta la de ago-2026 (al 04/12/2026). Los duales usan esa
+      (la fecha va en la nota). Ver si el BCRA publica la encuesta del mes en otro archivo, para usar la más nueva.
+    - Etapa 2 hecha el 04/12/2026 (decisiones de Pedro: TIR ACT/365 única; TAMAR constante en su último valor;
+      breakeven de los duales con el REM; supuestos en la nota y en los tooltips).
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 

@@ -310,8 +310,17 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   TIR real. Dollar linked: 100 USD al último A3500, TIR en USD. TIR ACT/365, liquidación T+1. Verificado contra
   resultados de licitación de Finanzas (T15E7 pago 161,10; TZX28 10,54% vs. 10,50%; D15E7 4,76% vs. 4,77%; Finanzas
   publica la TIREA en 30/360). Tabla de tasas de referencia en TNA y TEM (`bonos_pesos: tasas:` del yaml). El MAE NO
-  sirve para estos flujos (T15E7: 153,91, mal). Falta la etapa 2 (TAMAR, duales, con cupón; PENDIENTES #35).
-  Tests: `tests/test_curva_pesos.py`.
+  sirve para estos flujos (T15E7: 153,91, mal). **Etapa 2** (04/12/2026, decisiones de Pedro): **TIR ACT/365 en todo
+  el monitor** (una sola; la TIREA 30/360 de Finanzas no se muestra). TAMAR (LETAMAR/BONTAM): fórmula de las
+  Resoluciones Conjuntas (TAMAR TEM = [(1 + (TAMAR + margen)/(365/32))^(365/32)]^(1/12) − 1, TAMAR de bancos privados
+  promediada de emisión − 10 hábiles a vencimiento − 10 hábiles), margen de la licitación de emisión en
+  `fuentes/tamar_pesos.yaml` (con link; sin margen, afuera); **supuesto: la TAMAR que falta publicar queda constante en
+  su último valor**. Duales CER/TAMAR + 3%: pagan el mayor; la pata CER se proyecta con el IPC publicado y después con
+  la última encuesta del REM (`fetchers.fetch_rem_ultima_encuesta`, `curva_pesos.inflacion_rem`) con la metodología
+  del BCRA (verificada: del 15 al 15 el CER crece con el IPC del mes anterior, geométrico día a día); breakeven =
+  inflación mensual constante que iguala las patas. Dual fija/TAMAR (TTD26) va con los TAMAR. CER con cupón (TX28,
+  TX31, `fuentes/cupones_pesos.yaml`): TIR real con todos los flujos. Supuestos en la nota y en los tooltips. Afuera
+  (PENDIENTES #35): TMVE8 (dual TAMAR/DL) y TY30P. Tests: `tests/test_curva_pesos.py`.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde

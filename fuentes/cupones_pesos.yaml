@@ -1,0 +1,18 @@
+# Bonos en pesos con cupón (curva_pesos.py, Bloque 2.3, etapa 2, 04/12/2026). Condiciones transcriptas de la ficha
+# técnica oficial de BYMA de cada título (campos "Interés" y "Forma de amortización"), que cita la norma de emisión.
+# Capital ajustado por CER (10 días hábiles antes de la emisión y de cada vencimiento); intereses 30/360 sobre el saldo
+# ajustado: cada cupón semestral = tasa / 2 × saldo. Amortización en cuotas iguales (% del valor nominal original).
+# NO VERIFICADO (afuera): TY30P (tasa fija 29,50% anual, semestral): la ficha no dice la base de cálculo del cupón.
+titulos:
+  TX28:
+    tasa: 2.25
+    fechas_pago: ["05-09", "11-09"]        # MM-DD: 9 de mayo y 9 de noviembre
+    primer_interes: "2021-05-09"
+    amortizacion: {cuotas: 10, desde: "2024-05-09"}
+    fuente: "https://open.bymadata.com.ar (ficha técnica de TX28; cita la Resolución 381/2020 del MEcon, BO 18/08/2020)"
+  TX31:
+    tasa: 2.50
+    fechas_pago: ["05-30", "11-30"]
+    primer_interes: "2022-11-30"
+    amortizacion: {cuotas: 10, desde: "2027-05-30"}
+    fuente: "https://open.bymadata.com.ar (ficha técnica de TX31)"

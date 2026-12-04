@@ -1,0 +1,32 @@
+# Condiciones de los títulos en pesos a TAMAR y duales (curva_pesos.py, Bloque 2.3, etapa 2, 04/12/2026).
+# Sólo valores transcriptos de un documento oficial, con su link. Un título TAMAR o dual sin entrada acá queda afuera
+# del panel (NO VERIFICADO).
+#
+# Fórmula común (Resoluciones Conjuntas de emisión, ej. RC 16/2026, BO 31/03/2026, art. 6):
+#   VPV = VNO × (1 + TAMAR TEM)^((DÍAS 30/360 / 360) × 12)
+#   TAMAR TEM = [(1 + (TAMAR + MARGEN) / (365/32))^(365/32)]^(1/12) − 1
+#   TAMAR = promedio aritmético simple de la TAMAR de bancos privados publicada por el BCRA desde 10 días hábiles
+#           antes de la emisión hasta 10 días hábiles antes del vencimiento.
+# Duales CER/TAMAR: pagan el máximo entre el capital ajustado por CER (10 días hábiles antes de la emisión y del
+# vencimiento) y la pata TAMAR con margen. Dual tasa fija/TAMAR (TTD26): máximo entre la tasa fija (TEM capitalizable,
+# 30/360) y la pata TAMAR sin margen.
+#
+# margen: % anual que se suma a la TAMAR (TNA). tasa_fija: TEM (%) de la pata fija de un dual fija/TAMAR.
+# RC 16/2026: https://www.boletinoficial.gob.ar/pdf/aviso/primera/340193/20260331
+titulos:
+  TMF27: {margen: 6.50, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-1"}
+  TMG27: {margen: 6.00, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-en"}
+  TML27: {margen: 5.40, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-5"}
+  TMF28: {margen: 6.50, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-0"}
+  TMG28: {margen: 6.90, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-1"}
+  M30A7: {margen: 2.50, fuente: "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-17"}
+  # Duales CER/TAMAR: "más un margen del tres por ciento (3%)".
+  TXMJ8: {margen: 3.00, fuente: "https://www.argentina.gob.ar/normativa/nacional/norma-425834/texto"}            # RC 25/2026
+  TXMJ9: {margen: 3.00, fuente: "https://www.boletinoficial.gob.ar/pdf/aviso/primera/341303/20260429"}           # RC 23/2026
+  TXD8D: {margen: 3.00, fuente: "https://www.boletinoficial.gob.ar/pdf/aviso/primera/343013/20260611"}           # RC 32/2026
+  TXD9D: {margen: 3.00, fuente: "https://www.boletinoficial.gob.ar/pdf/aviso/primera/343013/20260611"}           # RC 32/2026
+  TXJ0D: {margen: 3.00, fuente: "https://www.boletinoficial.gob.ar/pdf/aviso/primera/343013/20260611"}           # RC 32/2026
+  # Dual tasa fija/TAMAR, vencimiento 15/12/2026 (RC 4/2025): pata fija TEM 2,14%, pata TAMAR sin margen.
+  TTD26: {margen: 0.00, tasa_fija: 2.14, fuente: "https://www.argentina.gob.ar/normativa/nacional/norma-408727/texto"}
+# NO VERIFICADO (afuera): TMVE8, dual TAMAR / dólar linked (31/01/2028): no se encontró la Resolución Conjunta de
+# emisión (Tipo de Cambio Inicial y Aplicable).

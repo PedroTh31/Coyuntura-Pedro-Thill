@@ -1030,11 +1030,25 @@ def _panel_pesos(cfg, historico):
             return None
         cache, sin_ficha = curva_pesos.fichas(sorted(vivo), curva_pesos.cargar_cache(), _post_byma)
         curva_pesos.guardar_cache(cache)
-        cer = fetchers.fetch_bcra_historia(30, "2023-06-01")
+        cer = fetchers.fetch_bcra_historia(30, "2020-06-01")   # TX28 emitido el 04/09/2020
         cer = cer.set_index(pd.to_datetime(cer["fecha"]))["valor"] if len(cer) else pd.Series(dtype=float)
         g = historico[historico["indicador"] == "Dólar mayorista (A3500)"].dropna(subset=["valor"]).sort_values("fecha")
         a3500 = float(g["valor"].iloc[-1]) if len(g) else None
-        panel = curva_pesos.armar(vivo, cache, fecha, no_habiles, cer, a3500, curva_pesos.cargar_transcriptas(), hora)
+        # Etapa 2: TAMAR de bancos privados (pata TAMAR, constante en su último valor), IPC publicado y la última
+        # encuesta del REM (pata CER de los duales). Sin REM, los duales salen igual, sin la comparación.
+        g = historico[historico["indicador"] == "Tasa TAMAR bancos privados (bonos duales)"].dropna(subset=["valor"])
+        tamar = g.set_index(pd.to_datetime(g["fecha"]))["valor"].sort_index()
+        g = historico[historico["indicador"] == "Inflación mensual (IPC)"].dropna(subset=["valor"])
+        ipc_real = {pd.Timestamp(f).to_period("M"): float(v) for f, v in zip(g["fecha"], g["valor"])}
+        try:
+            rem = fetchers.fetch_rem_ultima_encuesta()
+        except Exception as e:
+            print(f"::warning title=Bonos en pesos::REM no disponible, duales sin comparación: {type(e).__name__}: {e}")
+            rem = None
+        panel = curva_pesos.armar(vivo, cache, fecha, no_habiles, cer, a3500, curva_pesos.cargar_transcriptas(), hora,
+                                  tamar=tamar, ipc_real=ipc_real, rem=rem,
+                                  cond_tamar=curva_pesos.cargar_condiciones(curva_pesos.TAMAR_COND),
+                                  cond_cupon=curva_pesos.cargar_condiciones(curva_pesos.CUPONES_COND))
         panel["tasas"] = curva_pesos.tasas_referencia(historico, (cfg.get("bonos_pesos") or {}).get("tasas") or [])
         for f in panel["faltan"]:
             print(f"::warning title=Bonos en pesos::{f['ticker']}: {f['motivo']}")

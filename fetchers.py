@@ -341,6 +341,49 @@ _REM_CACHE_CSV = _CACHE_DIR / "_cache_rem.csv"
 _REM_CACHE_META = _CACHE_DIR / "_cache_rem_meta.json"
 
 
+_REM_ULTIMA_CSV = _CACHE_DIR / "_cache_rem_ultima.csv"
+_REM_ULTIMA_META = _CACHE_DIR / "_cache_rem_ultima_meta.json"
+
+
+def _leer_excel_rem() -> pd.DataFrame:
+    """Hoja "Base de Datos Completa" del Excel histórico del REM, tal cual: encuesta, variable, referencia, periodo
+    (fecha de un mes, un año "2027" o "Próx. 12 meses") y mediana."""
+    r = _get(REM_XLSX_URL)
+    with io.BytesIO(r.content) as buf:
+        df = pd.read_excel(buf, sheet_name="Base de Datos Completa", skiprows=1, engine="openpyxl")
+    df = df.iloc[:, :5]
+    df.columns = ["encuesta", "variable", "referencia", "periodo", "mediana"]
+    return df
+
+
+def fetch_rem_ultima_encuesta() -> pd.DataFrame:
+    """Todas las filas de la encuesta MÁS RECIENTE del REM (Bloque 2.3: trayectoria esperada de inflación para los
+    duales CER/TAMAR). Columnas: encuesta, variable, referencia, periodo (texto: "AAAA-MM-01", "AAAA" o
+    "Próx. 12 meses"), valor. Caché propia (data/_cache_rem_ultima.csv), misma frescura que la del REM a un mes."""
+    try:
+        meta = json.loads(_REM_ULTIMA_META.read_text(encoding="utf-8"))
+        if (hoy_ar() - pd.to_datetime(meta.get("descargado"))).days < REM_FRESCURA_DIAS:
+            return pd.read_csv(_REM_ULTIMA_CSV, dtype={"periodo": str}, parse_dates=["encuesta"])
+    except (ValueError, KeyError, OSError, TypeError):
+        pass
+    df = _leer_excel_rem()
+    df["encuesta"] = pd.to_datetime(df["encuesta"], errors="coerce")
+    df = df.dropna(subset=["encuesta"])
+    df = df[df["encuesta"] == df["encuesta"].max()].copy()
+    df["periodo"] = [p.strftime("%Y-%m-01") if isinstance(p, (pd.Timestamp, datetime.datetime)) else str(p).strip()
+                     for p in df["periodo"]]
+    df["valor"] = pd.to_numeric(df["mediana"], errors="coerce")
+    for c in ("variable", "referencia"):
+        df[c] = df[c].astype(str).str.strip()
+    df = df.dropna(subset=["valor"])[["encuesta", "variable", "referencia", "periodo", "valor"]].reset_index(drop=True)
+    if df.empty:
+        raise RuntimeError("REM: la última encuesta vino vacía")
+    _CACHE_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(_REM_ULTIMA_CSV, index=False)
+    _REM_ULTIMA_META.write_text(json.dumps({"descargado": hoy_ar().isoformat()}), encoding="utf-8")
+    return df
+
+
 def _descargar_y_transformar_rem() -> pd.DataFrame:
     """
     Descarga el Excel histórico ÚNICO del REM (misma URL fija, ~1,5 MB) y
@@ -351,11 +394,7 @@ def _descargar_y_transformar_rem() -> pd.DataFrame:
     sola pasada (no sólo la pedida) para que la caché sirva de una sola
     descarga a cualquier indicador REM que se agregue más adelante.
     """
-    r = _get(REM_XLSX_URL)
-    with io.BytesIO(r.content) as buf:
-        df = pd.read_excel(buf, sheet_name="Base de Datos Completa", skiprows=1, engine="openpyxl")
-    df = df.iloc[:, :5]
-    df.columns = ["encuesta", "variable", "referencia", "periodo", "mediana"]
+    df = _leer_excel_rem()
     df["encuesta"] = pd.to_datetime(df["encuesta"], errors="coerce")
     df["periodo"] = pd.to_datetime(df["periodo"], errors="coerce")
     df = df.dropna(subset=["encuesta", "periodo"])
