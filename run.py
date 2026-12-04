@@ -26,6 +26,7 @@ from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
 import storage
 import bonos_usd
 import mercado_hoy
+import acciones
 import curva_pesos
 import futuros
 import fetchers
@@ -792,6 +793,7 @@ def main():
     panel_mercado = _panel_mercado(cfg, historico, indicadores + indicadores_financiera) if indicadores_financiera else None
     panel_pesos = _panel_pesos(cfg, historico) if indicadores_financiera else None
     panel_futuros = _panel_futuros(historico) if indicadores_financiera else None
+    panel_lider = _panel_lider(historico) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -805,7 +807,7 @@ def main():
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
-                                            panel_futuros)
+                                            panel_futuros, panel_lider)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -901,14 +903,15 @@ def _ctx_solo(ctx, indicadores):
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
-                   panel_pesos=None, panel_futuros=None):
+                   panel_pesos=None, panel_futuros=None, panel_lider=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
     lista = indicadores + financiera_propios
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
-                 + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else []))
+                 + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
+                 + ([temas.PANEL_LIDER] if panel_lider else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -938,6 +941,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.BONOS_PESOS] = panel_pesos
         if panel_futuros and temas.FUTUROS in its:
             eh[temas.FUTUROS] = panel_futuros
+        if panel_lider and temas.PANEL_LIDER in its:
+            eh[temas.PANEL_LIDER] = panel_lider
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1015,7 +1020,47 @@ def _post_byma(url, cuerpo):
 
 # Fuentes del encabezado de cada panel inyectado (extra_html); sin entrada, data912 (tablas de acciones, Hoy en el mercado).
 FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
-                 temas.FUTUROS: ["A3 Mercados", "BCRA"]}
+                 temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"]}
+
+
+def _panel_lider(historico):
+    """Bloque 2.5: HTML del panel líder de acciones (acciones.py) de /mercados/. Nunca corta el pipeline."""
+    try:
+        try:
+            r = requests.post(acciones.URL_BYMA, json={"excludeZeroPxAndQty": False}, timeout=20, verify=False,
+                              headers={**fetchers.HEADERS, "Content-Type": "application/json"})
+            r.raise_for_status()
+            datos_byma = r.json().get("data") or []
+        except Exception as e:
+            print(f"::warning title=Panel líder::BYMA no respondió ({type(e).__name__}: {e}); uso el último universo válido")
+            datos_byma = []
+        univ = acciones.universo(datos_byma, hoy_ar().strftime("%Y-%m-%d"))
+        if univ is None:
+            print("::warning title=Panel líder::sin universo (BYMA no respondió y no hay caché)")
+            return None
+        historias = {}
+        for sim in univ["simbolos"]:
+            try:
+                h = requests.get(acciones.URL_HIST.format(sim), headers=fetchers.HEADERS, timeout=30)
+                h.raise_for_status()
+                historias[sim] = h.json()
+            except Exception as e:
+                print(f"::warning title=Panel líder::data912 {sim}: {type(e).__name__}: {e}")
+        fx = {}
+        for k, nombre in (("mep", "Dólar MEP"), ("ccl", "Dólar CCL")):
+            g = historico[historico["indicador"] == nombre].dropna(subset=["valor"])
+            fx[k] = g.set_index(pd.to_datetime(g["fecha"]))["valor"].sort_index()
+        panel = acciones.armar(univ, historias, fx)
+        if panel is None:
+            print("::warning title=Panel líder::data912 no devolvió cierres")
+            return None
+        for sim in panel["fuera_tolerancia"]:
+            print(f"::warning title=Panel líder::{sim}: el cierre de data912 difiere más de {acciones.TOLERANCIA_BYMA}% del de BYMA")
+        print(f"Panel líder: {len(panel['filas'])} acciones ({univ['fuente']}), cierre del {panel['fecha']}")
+        return acciones.html(panel)
+    except Exception as e:
+        print(f"::warning title=Panel líder::no se pudo armar el panel: {type(e).__name__}: {e}")
+        return None
 
 
 def _panel_futuros(historico):

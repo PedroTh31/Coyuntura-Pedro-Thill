@@ -20,7 +20,8 @@ BONOS = "Panel de bonos en dólares"   # bonos_usd.py (Bloque 2.2)
 MERCADO_HOY = "Hoy en el mercado"     # mercado_hoy.py (Bloque 2.1)
 BONOS_PESOS = "Panel de bonos en pesos"   # curva_pesos.py (Bloque 2.3)
 FUTUROS = "Futuros de dólar (A3)"   # futuros.py (Bloque 2.4)
-EXTRAS = (MURO, DDF, ACCIONES, BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS)
+PANEL_LIDER = "Panel líder de acciones"   # acciones.py (Bloque 2.5)
+EXTRAS = (MURO, DDF, ACCIONES, BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS, PANEL_LIDER)
 SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",

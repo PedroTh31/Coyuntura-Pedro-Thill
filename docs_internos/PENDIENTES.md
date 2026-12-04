@@ -555,6 +555,12 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
 37. **Card "Dólar futuro (DDF)" del MAE (anotado el 04/12/2026)**: con /futuros/ (A3, el mercado principal) la card del
     MAE en Mercado queda duplicada en parte. ¿Se saca, se muda a /futuros/ o queda? Decisión de Pedro.
 
+38. **Cierres de acciones sin ajustar por desdoblamientos (anotado el 04/12/2026)**: data912 (`/historical/stocks`)
+    no ajusta los cierres ni su campo `dr` (YPFD: 83.000 el 31/07/2026 y 8.105 el 03/08/2026, −90,2%). El panel líder
+    (`acciones.py`) NO lo ajusta: las variaciones cuyo período cruza un salto de más de −50% / +100% van sin dato y la
+    nota lo dice ("posible desdoblamiento, no verificado"). Para ajustarlo hace falta verificar el evento (hecho
+    relevante en CNV/BYMA) y decidir de dónde se toman los factores. Decisión de Pedro.
+
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 
 F1. **Agenda ampliada en el calendario (internacional + BCRA)** — anotado el 08/11/2026. **IMPLEMENTADO el

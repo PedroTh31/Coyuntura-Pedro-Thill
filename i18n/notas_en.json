@@ -266,5 +266,25 @@
  "c30005a2793f": {
   "serie": "Dólar mayorista y banda cambiaria",
   "en": "Benchmark wholesale exchange rate (A3500, BCRA idVariable 5) and the lower and upper limits of the exchange-rate band regime (idVariables 1187 and 1188), all three from the BCRA Monetary Statistics API v4.0, daily, in pesos per dollar. The band starts on 14/04/2025. The distance to the ceiling shown on the Market page is (upper limit / A3500 − 1) × 100, using the latest value of each series."
+ },
+ "ef2e2ffd54cc": {
+  "serie": "Dólar oficial",
+  "en": "Daily selling rate from ArgentinaDatos (api.argentinadatos.com, \"oficial\" rate; ArgentinaDatos lists DolarApi as its source), since 03/01/2011 (first data point in the source). A single source for the whole series, no splicing by the monitor. In 5Y and Max the chart switches to a log scale; on the series page the scale can be chosen."
+ },
+ "a630942aaef5": {
+  "serie": "Dólar blue",
+  "en": "Daily selling rate from ArgentinaDatos (api.argentinadatos.com, \"blue\" rate; ArgentinaDatos lists DolarApi as its source), since 03/01/2011 (first data point in the source). A single source for the whole series, no splicing by the monitor. In 5Y and Max the chart switches to a log scale; on the series page the scale can be chosen."
+ },
+ "e361b9eea2b1": {
+  "serie": "Dólar MEP",
+  "en": "Daily selling rate from ArgentinaDatos (api.argentinadatos.com, \"bolsa\" rate; ArgentinaDatos lists DolarApi as its source), since 29/10/2018 (first data point in the source). A single source for the whole series, no splicing by the monitor. In 5Y and Max the chart switches to a log scale; on the series page the scale can be chosen."
+ },
+ "05efdb82a69c": {
+  "serie": "Dólar CCL",
+  "en": "Daily selling rate from ArgentinaDatos (api.argentinadatos.com, \"contadoconliqui\" rate; ArgentinaDatos lists DolarApi as its source), since 02/01/2013 (first data point in the source). A single source for the whole series, no splicing by the monitor. In 5Y and Max the chart switches to a log scale; on the series page the scale can be chosen."
+ },
+ "38682cf91ebc": {
+  "serie": "Dólar mayorista (A3500)",
+  "en": "Wholesale reference exchange rate (BCRA Communication \"A\" 3500), in pesos per dollar, daily. BCRA Monetary Statistics API v4.0 (idVariable 5, \"Tipo de cambio mayorista de referencia\", category 'Principales Variables'), full history since 04/03/2002 (first data point in the API), downloaded in 4-year windows. A single source for the whole series, no splicing. It is the rate used to settle dollar futures and dollar-linked bonds."
  }
 }

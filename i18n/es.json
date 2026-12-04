@@ -141,7 +141,12 @@
   "plazo_fijo_a_30_dias_cp": "Plazo fijo a 30 días",
   "tamar_total_bancos_cp": "TAMAR (total bancos)",
   "tamar_bancos_privados_cp": "TAMAR (bancos privados)",
-  "badlar_bancos_privados_cp": "BADLAR (bancos privados)"
+  "badlar_bancos_privados_cp": "BADLAR (bancos privados)",
+  "escala": "Escala:",
+  "automatica": "Automática",
+  "lineal": "Lineal",
+  "log_btn": "Log",
+  "resumen_diario": "Resumen diario"
  },
  "meses": {
   "ene": "ene",
@@ -602,7 +607,8 @@
   "s31": "sin cambios",
   "s32": "Mensual",
   "s38": "Desempleo",
-  "s39": "Informalidad"
+  "s39": "Informalidad",
+  "s_mayorista": "El dólar mayorista"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

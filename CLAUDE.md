@@ -333,6 +333,20 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   PROMEDIO mensual del REM (verificado en el informe del REM: promedio simple de días hábiles del A3500; no es la
   misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE sigue en Mercado. Tests:
   `tests/test_futuros.py` (fixture real `tests/fixtures/a3_dlr_2026-12-03.json`).
+- **FX y acciones** (ronda Twitter, Bloque 2.5, 04/12/2026). FX: el A3500 (BCRA idVariable 5) trae su historia completa
+  desde el 04/03/2002 (`desde_historia:` en una `fuente: bcra` -> `fetch_bcra_historia` diaria, sin mensualizar) y
+  tiene página de serie propia (`pagina_serie: dolar-y-reservas`, titular "El dólar mayorista"). `resumen_diario:
+  pct|pp` en el yaml -> la página de la serie lleva "Resumen diario" (`dashboard.resumen_diario`: último, var. contra
+  el dato anterior y en 30 días corridos, máx./mín. del mes del último dato); hoy en oficial, blue, MEP, CCL, A3500,
+  brecha y canje. Las series con escala log en 5A/Máx tienen en su página el selector "Escala: Automática · Lineal ·
+  Log" (`ESCALA_FORZADA` en el JS). Notas del dólar: ArgentinaDatos (que declara a DolarApi como fuente), sin
+  empalmes. Acciones: "Panel líder de acciones" (`temas.PANEL_LIDER`, arriba de Acciones en /mercados/) de
+  `acciones.py` desde `run._panel_lider`: universo = `leading-equity` de la API libre de BYMA (19 símbolos el
+  04/12/2026; caché `data/panel_lider.json` si BYMA no responde), cierres de data912 (`/historical/stocks/<s>`,
+  cruzados con el cierre de 24 hs de BYMA: warning > 1%), precio en pesos/MEP/CCL, variación 1 rueda/5 ruedas/1
+  mes/en el año y mapa de calor (azul sube, bordó baja). ECOG está en el panel de BYMA pero data912 no tiene su
+  historia: va afuera y la nota lo dice. Tests: `tests/test_acciones.py`, `TestResumenDiario` en
+  `tests/test_identidad_visual.py`.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde
@@ -857,7 +871,7 @@ disponible en el MAE). Canje MEP/CCL (`calculo: brecha` sobre CCL/MEP en vez de 
 Pendiente de rondas siguientes (ver `PROMPT_pestana_financiera (1).md` sección 8):
 LECAPs/BONCAPs/ONs en la curva de rendimientos, fiscal dentro de esta misma pestaña,
 combinadas (tasa real vs. EMAE, TAMAR vs. CER ex-post, etc.), divisas internacionales, FED,
-licitaciones, panel líder completo (20 símbolos) más allá del ranking por volumen actual.
+licitaciones (el panel líder completo ya está: Bloque 2.5 de la ronda Twitter).
 
 ## Pendientes / a mejorar
 Ver el prompt de tareas. En general: filtros de años por gráfico, más desagregados, y series que

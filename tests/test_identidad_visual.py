@@ -101,7 +101,8 @@ class TestEscalaLarga(unittest.TestCase):
     def test_js_cambia_la_escala_en_5a_y_max(self):
         s = (RAIZ / "dashboard.py").read_text(encoding="utf-8")
         self.assertIn("if (serie.escala_larga === 'log') {", s)
-        self.assertIn("const log = rango === '5a' || rango === 'todo';", s)
+        self.assertIn("const log = forz ? forz === 'logarithmic' : (rango === '5a' || rango === 'todo');", s)
+        self.assertIn("data-escala=\"logarithmic\"", s)   # selector de escala de la página de serie (Bloque 2.5)
         self.assertEqual(D.RANGOS_LOG, ("5a", "todo"))
 
     def test_yaml_marca_las_series_nominales(self):
@@ -128,6 +129,22 @@ class TestFirma(unittest.TestCase):
         self.assertIn('<div class="autor-n">Pedro Thill</div>', h)
         self.assertNotIn("FRED", h)
         self.assertIn("H.15", h)
+
+
+
+class TestResumenDiario(unittest.TestCase):
+    def test_pct_y_pp(self):
+        import pandas as pd
+        idx = pd.to_datetime(["2026-10-30", "2026-11-02", "2026-11-28", "2026-12-01", "2026-12-02", "2026-12-03"])
+        s = pd.Series([100.0, 101.0, 104.0, 110.0, 108.0, 109.0], index=idx)
+        r = D.resumen_diario(s, "pct")
+        self.assertAlmostEqual(r["var_dia"], (109 / 108 - 1) * 100)
+        self.assertEqual(r["fecha_30"], pd.Timestamp("2026-11-02"))     # último dato <= 03/11
+        self.assertAlmostEqual(r["var_30"], (109 / 101 - 1) * 100)
+        self.assertEqual(r["max"], (110.0, pd.Timestamp("2026-12-01")))  # sólo diciembre
+        self.assertEqual(r["min"], (108.0, pd.Timestamp("2026-12-02")))
+        self.assertAlmostEqual(D.resumen_diario(s, "pp")["var_dia"], 1.0)
+        self.assertIsNone(D.resumen_diario(s.iloc[:1], "pct"))
 
 
 if __name__ == "__main__":

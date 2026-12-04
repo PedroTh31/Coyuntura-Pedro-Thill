@@ -1260,6 +1260,8 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
         if indicador.get("agregacion_mensual"):   # serie mensual armada desde la diaria, historia completa
             return agregar_mensual(fetch_bcra_historia(indicador["id_variable"], start_date),
                                    indicador["agregacion_mensual"])
+        if indicador.get("desde_historia"):   # serie diaria con historia completa (ej. A3500 desde 2002)
+            return fetch_bcra_historia(indicador["id_variable"], indicador["desde_historia"])
         return fetch_bcra(indicador["id_variable"], start_date)
     if fuente == "rem_bcra":
         return fetch_rem_variable(indicador["variable"], indicador["referencia"], start_date)

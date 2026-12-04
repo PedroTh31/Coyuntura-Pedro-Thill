@@ -1515,6 +1515,13 @@ def _card_cell(c, solo_grafico=False):
         fs_btn += '<button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button>'
     rotulo_log = (f'<span class="escala-log" data-idx="{i}" hidden>escala logarítmica</span>'
                   if c.get("escala_larga") == "log" else "")
+    # Bloque 2.5 de la ronda Twitter: en la página de la serie se puede forzar la escala (lineal o log); "Automática"
+    # es la de siempre (log sólo en 5A y Máx).
+    if solo_grafico and c.get("escala_larga") == "log" and filtros:
+        filtros += (f'<div class="filtros escala-sel" data-idx="{i}"><span class="vista">Escala:</span>'
+                    '<button class="filtro active" data-escala="">Automática</button>'
+                    '<button class="filtro" data-escala="linear">Lineal</button>'
+                    '<button class="filtro" data-escala="logarithmic">Log</button></div>')
     return (f'<div class="{cell_cls}"{ancla}>{fs_btn}{cabeza}{subtitulo_html}{fila}{frescura_html}{marca_html}'
             f'<div class="cdesc" data-idx="{i}"></div>'
             f'<div class="{cbox_cls}">{rotulo_log}<canvas id="ch{i}"></canvas></div>{filtros}{rezago_btns}{pie_html}</div>')
@@ -1766,6 +1773,52 @@ def _tabla_ultimos(ind, historico, por_nombre, n=13):
             f'<p class="nota">{unidades}</p>')
 
 
+def resumen_diario(serie: pd.Series, modo: str) -> dict | None:
+    """Resumen de una serie diaria (Bloque 2.5 de la ronda Twitter, `resumen_diario: pct|pp` en el yaml): último dato,
+    variación contra el dato anterior y contra el último dato de 30 días corridos antes (pct = %, pp = diferencia),
+    y máximo y mínimo del mes del último dato, con sus fechas. Sólo datos guardados, nada estimado."""
+    s = serie.dropna().sort_index()
+    if len(s) < 2:
+        return None
+    f, v = s.index[-1], float(s.iloc[-1])
+    var = (lambda a, b: (a / b - 1) * 100 if b else None) if modo == "pct" else (lambda a, b: a - b)
+    previo = s[s.index <= f - pd.Timedelta(days=30)]
+    mes = s[s.index.to_period("M") == f.to_period("M")]
+    return {"fecha": f, "valor": v, "var_dia": var(v, float(s.iloc[-2])), "fecha_ant": s.index[-2],
+            "var_30": var(v, float(previo.iloc[-1])) if not previo.empty else None,
+            "fecha_30": previo.index[-1] if not previo.empty else None,
+            "max": (float(mes.max()), mes.idxmax()), "min": (float(mes.min()), mes.idxmin())}
+
+
+def _resumen_diario_html(ind, historico):
+    modo = (ind or {}).get("resumen_diario")
+    if modo not in ("pct", "pp"):
+        return ""
+    r = resumen_diario(_serie_hist(historico, _serie_resumen(ind)), modo)
+    if r is None:
+        return ""
+    u = ind.get("unidad", "")
+    # 2 decimales siempre: con el formato de la card (0 decimales arriba de 1.000) el máximo y el mínimo del mes del
+    # dólar saldrían iguales.
+    fv = lambda x: f"{x:,.2f}".replace(",", "@").replace(".", ",").replace("@", ".")   # noqa: E731
+    def fvar(x):
+        if x is None:
+            return "s/d"
+        t = f"{x:+.2f}".replace("-", "−").replace(".", ",")
+        return t + ("%" if modo == "pct" else " pp")
+    d = lambda t: t.strftime("%d/%m")   # noqa: E731
+    filas = [("Último dato", "Latest", f'{fv(r["valor"])} <span class="s-res-f">({r["fecha"]:%d/%m/%Y})</span>'),
+             ("Var. contra el dato anterior", "Change vs. previous", f'{fvar(r["var_dia"])} <span class="s-res-f">({d(r["fecha_ant"])})</span>'),
+             ("Var. en 30 días", "30-day change", fvar(r["var_30"]) + (f' <span class="s-res-f">({d(r["fecha_30"])})</span>' if r["fecha_30"] is not None else "")),
+             ("Máximo del mes", "Month high", f'{fv(r["max"][0])} <span class="s-res-f">({d(r["max"][1])})</span>'),
+             ("Mínimo del mes", "Month low", f'{fv(r["min"][0])} <span class="s-res-f">({d(r["min"][1])})</span>')]
+    cuerpo = "".join(f'<tr><td class="sec"{i18n.attr_en(en)}>{es}</td><td class="num">{val}</td></tr>' for es, en, val in filas)
+    return (f'<h3 class="grupo"{i18n.attr_en("Daily summary")}>Resumen diario</h3>'
+            f'<table class="tabla s-res"><tbody>{cuerpo}</tbody></table>'
+            f'<p class="nota"{i18n.attr_en(f"{i18n.traducir(u) or u}. Month high and low: calendar month of the latest data point; 30-day change against the last data point on or before 30 calendar days earlier.")}>'
+            f'{u}. Máximo y mínimo: mes calendario del último dato; variación en 30 días contra el último dato de 30 días corridos antes o más.</p>')
+
+
 def _contexto_serie(ind, historico, ctx, cal_cfg):
     """"Último dato, en contexto" (E4): las mismas filas del "Dato nuevo" del mail (agenda.armar_apertura,
     sin recalcular nada) de la publicación del INDEC cuya serie está en esta card."""
@@ -1831,7 +1884,8 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
         # Descargas (Bloque 1 de la ronda Twitter): las series de la card son todas del yaml, así que las que
         # tienen datos en el histórico son justo las que descargas.py publica en CSV.
         csv_links = (descargas.links_serie(_series_de_card(ind), "../../", con_datos) if ind is not None else "")
-        despues = (_contexto_serie(ind, historico, ctx, tema.get("cal_cfg")) + _tabla_ultimos(ind, historico, por_nombre)
+        despues = (_resumen_diario_html(ind, historico)
+                   + _contexto_serie(ind, historico, ctx, tema.get("cal_cfg")) + _tabla_ultimos(ind, historico, por_nombre)
                    + csv_links
                    + (f'<h3 class="grupo">También en {tema["titulo"]}</h3><ul class="s-otras">{otras}</ul>' if otras else ""))
         tit = c.get("titular") or c["nombre"]
@@ -2186,6 +2240,7 @@ const charts = {};
 // Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
 // historia" consumen un idx sin agregar serie.
 const SERIE_POR_I = {};
+const ESCALA_FORZADA = {};   // página de serie: escala elegida a mano ('linear' | 'logarithmic'); sin clave = automática
 SERIES.forEach(s => { SERIE_POR_I[s.i] = s; });
 
 /* ---------- C1: tema único. Todos los gráficos heredan de acá; ninguno se estiliza por separado ---------- */
@@ -2898,12 +2953,30 @@ function aplicarFiltro(idx, serie, rango, datFiltrados) {
   }
   // 5A y Máx en escala logarítmica para las nominales en pesos (escala_larga en Python), con rótulo visible.
   if (serie.escala_larga === 'log') {
-    const log = rango === '5a' || rango === 'todo';
+    const forz = ESCALA_FORZADA[idx];
+    const log = forz ? forz === 'logarithmic' : (rango === '5a' || rango === 'todo');
     charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
     const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
   }
   charts[idx].update('none');
 }
+
+// Selector de escala de la página de serie (Bloque 2.5): fija la escala y vuelve a aplicar el rango activo.
+document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.escala-sel'), idx = parseInt(cont.dataset.idx);
+    if (!charts[idx]) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
+    const act = document.querySelector(`.filtros[data-idx='${idx}']:not(.escala-sel) .filtro.active`);
+    const rango = act ? act.dataset.rango : 'default';
+    const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+    charts[idx].update('none');
+  });
+});
 
 // Event listeners para botones de filtro (rango de fecha). Selector acotado a
 // '.filtro[data-rango]' (no todo '.filtro') por si en el futuro se reusa la misma

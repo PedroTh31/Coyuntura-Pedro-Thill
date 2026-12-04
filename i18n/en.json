@@ -141,7 +141,12 @@
   "plazo_fijo_a_30_dias_cp": "30-day time deposit",
   "tamar_total_bancos_cp": "TAMAR (all banks)",
   "tamar_bancos_privados_cp": "TAMAR (private banks)",
-  "badlar_bancos_privados_cp": "BADLAR (private banks)"
+  "badlar_bancos_privados_cp": "BADLAR (private banks)",
+  "escala": "Scale:",
+  "automatica": "Automatic",
+  "lineal": "Linear",
+  "log_btn": "Log",
+  "resumen_diario": "Daily summary"
  },
  "meses": {
   "ene": "Jan",
@@ -602,7 +607,8 @@
   "s31": "unchanged",
   "s32": "Monthly",
   "s38": "Unemployment",
-  "s39": "Informality"
+  "s39": "Informality",
+  "s_mayorista": "The wholesale dollar"
  },
  "calendario": {
   "c00": "✓ already in the monitor",

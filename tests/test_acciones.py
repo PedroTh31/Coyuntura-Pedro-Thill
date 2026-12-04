@@ -1,0 +1,82 @@
+"""Panel líder de acciones (acciones.py, Bloque 2.5 de la ronda Twitter). Sin red."""
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import acciones as A  # noqa: E402
+
+
+def _hist(precios):
+    return [{"date": d, "c": c} for d, c in precios]
+
+
+class TestUniverso(unittest.TestCase):
+    def test_byma_y_cache(self):
+        with tempfile.TemporaryDirectory() as t:
+            cache = Path(t) / "panel_lider.json"
+            datos = [{"symbol": "GGAL", "settlementType": "2", "closingPrice": 0, "previousClosingPrice": 4612.5},
+                     {"symbol": "GGAL", "settlementType": "1", "closingPrice": 0, "previousClosingPrice": 4590},
+                     {"symbol": "ALUA", "settlementType": "2", "closingPrice": 856, "previousClosingPrice": 852}]
+            u = A.universo(datos, "2026-12-04", cache)
+            self.assertEqual(u["simbolos"], ["ALUA", "GGAL"])
+            self.assertEqual(u["byma"]["GGAL"], [4612.5])          # sólo 24 hs, sin ceros
+            self.assertEqual(json.loads(cache.read_text(encoding="utf-8"))["simbolos"], ["ALUA", "GGAL"])
+            v = A.universo([], "2026-12-05", cache)                   # BYMA vacío: último universo válido
+            self.assertEqual((v["fuente"], v["fecha"]), ("cache", "2026-12-04"))
+            self.assertIsNone(A.universo([], "2026-12-05", Path(t) / "no.json"))
+
+    def test_cruce(self):
+        self.assertAlmostEqual(A.cruzar_byma(4625, [4612.5]), (4625 / 4612.5 - 1) * 100)
+        self.assertIsNone(A.cruzar_byma(4625, []))
+
+
+class TestCalculo(unittest.TestCase):
+    def setUp(self):
+        dias = pd.bdate_range("2025-12-29", "2026-12-03")
+        self.hist = _hist([(d.strftime("%Y-%m-%d"), 100.0 + i) for i, d in enumerate(dias)])
+        self.s = A.serie_de(self.hist)
+        self.fx = {"mep": pd.Series(1000.0, index=dias), "ccl": pd.Series(2000.0, index=dias[:-1])}
+
+    def test_variaciones(self):
+        f = A.fila("X", self.s, self.fx)
+        u = float(self.s.iloc[-1])
+        self.assertAlmostEqual(f["var"]["ars"]["d"], (u / (u - 1) - 1) * 100)
+        self.assertAlmostEqual(f["var"]["ars"]["s"], (u / (u - 5) - 1) * 100)
+        base_m = float(self.s[self.s.index <= pd.Timestamp("2026-11-03")].iloc[-1])
+        self.assertAlmostEqual(f["var"]["ars"]["m"], (u / base_m - 1) * 100)
+        self.assertAlmostEqual(f["var"]["ars"]["a"], (u / 102.0 - 1) * 100)   # cierre del 31/12/2025 (29/12 = 100)
+        self.assertAlmostEqual(f["precio"]["mep"], u / 1000)
+        self.assertAlmostEqual(f["precio"]["ccl"], u / 2000)               # sin dato del día: el anterior
+
+    def test_salto_sin_ajustar(self):
+        # YPFD el 03/08/2026: 83.000 -> 8.105 en los cierres de data912 (posible desdoblamiento, no verificado)
+        dias = pd.bdate_range("2025-12-29", "2026-08-07")
+        precios = [83000.0 if d < pd.Timestamp("2026-08-03") else 8105.0 for d in dias]
+        s = A.serie_de(_hist([(d.strftime("%Y-%m-%d"), c) for d, c in zip(dias, precios)]))
+        f = A.fila("YPFD", s, self.fx)
+        self.assertIsNone(f["var"]["ars"]["a"])        # el año cruza el salto
+        self.assertIsNone(f["var"]["ars"]["s"])        # 5 ruedas también
+        self.assertAlmostEqual(f["var"]["ars"]["d"], 0.0)
+        self.assertEqual(f["saltos"], [("2026-08-03", -90.2)])
+        h = A.html(A.armar({"simbolos": ["YPFD"], "fecha": "2026-08-07", "fuente": "byma", "byma": {}},
+                           {"YPFD": _hist([(d.strftime("%Y-%m-%d"), c) for d, c in zip(dias, precios)])}, self.fx))
+        self.assertIn("posible desdoblamiento", h)
+
+    def test_data912_sin_simbolo(self):
+        self.assertTrue(A.serie_de({"Error": "no tengo ese ticker"}).empty)
+        p = A.armar({"simbolos": ["X", "ECOG"], "fecha": "2026-12-04", "fuente": "byma", "byma": {"X": [999.0]}},
+                    {"X": self.hist, "ECOG": {"Error": "x"}}, self.fx)
+        self.assertEqual(p["faltan"], ["ECOG"])
+        self.assertEqual(p["fuera_tolerancia"], ["X"])
+        h = A.html(p)
+        self.assertIn('id="panel-lider"', h)
+        self.assertIn("ECOG", h)
+
+
+if __name__ == "__main__":
+    unittest.main()
