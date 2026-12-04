@@ -228,7 +228,11 @@
   "pagos_tema": "Payments",
   "calendario_de_pagos": "Payment calendar",
   "calendario_pagos_titulos": "Government bond payment calendar",
-  "panel_lider_acciones": "Leading stock panel"
+  "panel_lider_acciones": "Leading stock panel",
+  "cruces_tema": "Crossovers",
+  "cruces_del_dia": "Today's crossovers",
+  "hoy_en_las_curvas": "Today, in the curves",
+  "tasa_real_e_inflacion_esperada": "Real rate and expected inflation"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
@@ -254,7 +258,8 @@
   "indice_2004_100": "index 2004=100",
   "indice_base_100_al_inicio": "index, start = 100",
   "indice_ene_2026_100": "index, Jan-2026 = 100",
-  "usd": "ARS/USD"
+  "usd": "ARS/USD",
+  "pct_anual_efectiva": "% effective annual"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -432,7 +437,14 @@
   "dolar_mayorista_y_banda_cambiaria": "Wholesale dollar and exchange-rate band",
   "piso": "Floor",
   "techo": "Ceiling",
-  "a3500": "A3500"
+  "a3500": "A3500",
+  "tre_ante": "Ex ante real rate (TAMAR vs. REM 12 months)",
+  "tre_post": "Ex post real rate (TAMAR vs. year-on-year inflation, Fisher)",
+  "tre_card": "Ex ante and ex post real rate (TAMAR)",
+  "inf_esp12": "Expected inflation next 12 months (REM)",
+  "inf_esp_card": "Expected (REM, 12 months) and observed inflation",
+  "ex_ante": "Ex ante",
+  "ex_post": "Ex post"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",
@@ -612,7 +624,9 @@
   "s32": "Monthly",
   "s38": "Unemployment",
   "s39": "Informality",
-  "s_mayorista": "The wholesale dollar"
+  "s_mayorista": "The wholesale dollar",
+  "s_tasa_real_ex_ante": "The ex ante real rate",
+  "s_infl_esp_12m": "12-month expected inflation"
  },
  "calendario": {
   "c00": "✓ already in the monitor",

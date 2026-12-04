@@ -856,7 +856,7 @@ FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos �
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
                  "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
-                   "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA",
+                   "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA", "rem_12m": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
                    "byma": "BYMA", "mae_bono": "MAE", "mae_resumen": "MAE", "mae_caucion": "MAE",
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
@@ -867,7 +867,7 @@ ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.
                       "argentinadatos": "ArgentinaDatos"}
 # Fuentes que un `calculo:` usa por fuera de sus ids de datos.gob (ver _calcular en run.py).
 FUENTES_CALCULO = {"brecha": ["ArgentinaDatos"], "reservas_ajustadas": ["BCRA"],
-                   "tasa_real_expost": ["BCRA"], "spread_bono_ust": ["data912", "MAE", "BYMA", "Tesoro de EE.UU."],
+                   "tasa_real_expost": ["BCRA"], "tasa_real_fisher": ["BCRA"], "spread_bono_ust": ["data912", "MAE", "BYMA", "Tesoro de EE.UU."],
                    "deuda_pbi": ["Secretaría de Finanzas", "ArgentinaDatos"]}
 CAMPOS_ID_DG = ("id", "base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id",
                 "minuendo_id", "sustraendo_id", "pbi_id", "ipc_base_id")

@@ -286,5 +286,13 @@
  "38682cf91ebc": {
   "serie": "Dólar mayorista (A3500)",
   "en": "Wholesale reference exchange rate (BCRA Communication \"A\" 3500), in pesos per dollar, daily. BCRA Monetary Statistics API v4.0 (idVariable 5, \"Tipo de cambio mayorista de referencia\", category 'Principales Variables'), full history since 04/03/2002 (first data point in the API), downloaded in 4-year windows. A single source for the whole series, no splicing. It is the rate used to settle dollar futures and dollar-linked bonds."
+ },
+ "9544a76ac72e": {
+  "serie": "Tasa real ex ante y ex post (TAMAR)",
+  "en": "Main line: EX ANTE real rate = (1 + TAMAR effective annual rate) / (1 + expected inflation for the next 12 months) − 1, using the median of each BCRA REM survey (month-end) and the all-banks TAMAR (BCRA, idVariable 135, APR) of the last day of the month, compounded over 30 days: EAR = (1 + APR × 30 / 365)^(365 / 30) − 1. Context line: EX POST real rate with the same formula against the observed year-on-year CPI inflation (INDEC). Fisher equation, not the point difference of the \"Real interest rate (TAMAR - year-on-year inflation)\" card in Rates, so the values differ slightly. TAMAR starts in Oct-2024 in the BCRA API."
+ },
+ "c8d79c0f5331": {
+  "serie": "Inflación esperada (REM, 12 meses) y observada",
+  "en": "Expected inflation for the next 12 months: median of the BCRA Market Expectations Survey (REM), one per survey (month-end), from the historical Excel linked on the REM page (\"Próx. 12 meses\" row of \"Precios minoristas (IPC nivel general; INDEC)\"), since Jun-2016; if the historical file does not yet include the latest survey, the one from its results file is added. Against the observed year-on-year CPI inflation (INDEC) of the same month: the expectation looks 12 months ahead and the observed one 12 months back."
  }
 }

@@ -422,6 +422,47 @@ def fetch_rem_ultima_encuesta() -> pd.DataFrame:
     return df
 
 
+_REM_12M_CSV = _CACHE_DIR / "_cache_rem_12m.csv"
+
+
+def rem_proximos_12m(df: pd.DataFrame, variable: str) -> pd.DataFrame:
+    """De la hoja "Base de Datos Completa" del REM: la mediana de "Próx. 12 meses" de `variable` en cada encuesta,
+    fechada a fin del mes de la encuesta (fecha | valor)."""
+    v = df[(df["variable"].astype(str).str.strip() == variable) & (df["periodo"].astype(str).str.strip() == "Próx. 12 meses")]
+    out = pd.DataFrame({"fecha": pd.to_datetime(v["encuesta"], errors="coerce"),
+                        "valor": pd.to_numeric(v["mediana"], errors="coerce")}).dropna()
+    out["fecha"] = out["fecha"].dt.to_period("M").dt.to_timestamp("M")
+    return out.drop_duplicates("fecha", keep="last").sort_values("fecha").reset_index(drop=True)
+
+
+def fetch_rem_12m(variable: str = "Precios minoristas (IPC nivel general; INDEC)",
+                  start_date: str | None = None) -> pd.DataFrame:
+    """Expectativa del REM para los próximos 12 meses (mediana, desde jun-2016), una fila por encuesta (Bloque 2.7,
+    tasa real ex ante). Caché `data/_cache_rem_12m.csv` con todas las variables; se vuelve a bajar el Excel histórico
+    sólo si la última encuesta publicada (fetch_rem_ultima_encuesta) es más nueva que la caché. Si el histórico
+    todavía no la tiene, se suma la fila "Próx. 12 meses" de esa última encuesta."""
+    ultima = fetch_rem_ultima_encuesta()
+    fin_ultima = ultima["encuesta"].iloc[0].to_period("M").to_timestamp("M")
+    try:
+        cache = pd.read_csv(_REM_12M_CSV, parse_dates=["fecha"])
+        if cache["fecha"].max() < fin_ultima:
+            raise ValueError("caché atrás de la última encuesta")
+    except (ValueError, KeyError, OSError):
+        df = _leer_excel_rem(rem_links().get("historico"))
+        filas = [rem_proximos_12m(df, var).assign(variable=var)
+                 for var in df["variable"].dropna().astype(str).str.strip().unique()]
+        cache = pd.concat(filas, ignore_index=True)
+        _CACHE_DIR.mkdir(parents=True, exist_ok=True)
+        cache[["variable", "fecha", "valor"]].to_csv(_REM_12M_CSV, index=False)
+    s = cache[cache["variable"] == variable][["fecha", "valor"]].copy()
+    u = ultima[(ultima["variable"] == variable) & (ultima["periodo"] == "Próx. 12 meses")]
+    if len(u) and fin_ultima not in set(s["fecha"]):
+        s = pd.concat([s, pd.DataFrame({"fecha": [fin_ultima], "valor": [float(u["valor"].iloc[0])]})])
+    if start_date:
+        s = s[s["fecha"] >= pd.to_datetime(start_date)]
+    return s.sort_values("fecha").reset_index(drop=True)
+
+
 def _descargar_y_transformar_rem() -> pd.DataFrame:
     """
     Descarga el Excel histórico ÚNICO del REM (misma URL fija, ~1,5 MB) y
@@ -1263,6 +1304,8 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
         if indicador.get("desde_historia"):   # serie diaria con historia completa (ej. A3500 desde 2002)
             return fetch_bcra_historia(indicador["id_variable"], indicador["desde_historia"])
         return fetch_bcra(indicador["id_variable"], start_date)
+    if fuente == "rem_12m":
+        return fetch_rem_12m(indicador.get("variable", "Precios minoristas (IPC nivel general; INDEC)"), start_date)
     if fuente == "rem_bcra":
         return fetch_rem_variable(indicador["variable"], indicador["referencia"], start_date)
     if fuente == "bcra_morosidad_lineas":

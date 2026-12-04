@@ -27,6 +27,7 @@ import storage
 import bonos_usd
 import mercado_hoy
 import acciones
+import cruces
 import curva_pesos
 import futuros
 import pagos
@@ -361,6 +362,28 @@ def _calcular(ind, start):
         s = pd.DataFrame({"tasa": tasa_m}).join(ipc_m.rename("ipc"), how="inner")
         s["valor"] = s["tasa"] - s["ipc"]
         return s.reset_index().rename(columns={"index": "fecha"})[["fecha", "valor"]].dropna()
+    if tipo == "tasa_real_fisher":
+        # Bloque 2.7 de la ronda Twitter (decisión de Pedro del 04/12/2026): tasa real con la ecuación de Fisher,
+        # (1 + TEA) / (1 + inflación) − 1, con la TEA de la tasa nominal capitalizada a su plazo
+        # (TEA = (1 + TNA × plazo / 365)^(365 / plazo) − 1, TAMAR: 30 días). `inflacion: rem_12m` = ex ante (mediana
+        # del REM para los próximos 12 meses, una por encuesta); `inflacion: interanual` = ex post (la interanual
+        # observada del IPC). La tasa se toma al último dato de cada fin de mes (la encuesta del REM es de fin de mes).
+        tasa = fetchers.fetch_bcra_historia(ind["tasa_id_variable"], ind.get("desde_historia")).sort_values("fecha")
+        if tasa.empty:
+            return pd.DataFrame(columns=["fecha", "valor"])
+        plazo = ind.get("plazo_tasa", 30)
+        tna = tasa.set_index("fecha")["valor"].resample("ME").last().dropna()
+        tea = ((1 + tna / 100 * plazo / 365) ** (365 / plazo) - 1) * 100
+        if ind["inflacion"] == "rem_12m":
+            inf = fetchers.fetch_rem_12m().set_index("fecha")["valor"]
+        else:
+            ipc = _calcular({"calculo": "interanual", "base_id": ind["ipc_base_id"],
+                             "nombre": f"{ind['nombre']} (IPC interanual, auxiliar)"}, start)
+            inf = ipc.set_index("fecha")["valor"]
+            inf.index = inf.index.to_period("M").to_timestamp("M")
+        d = pd.DataFrame({"tea": tea}).join(inf.rename("inf"), how="inner").dropna()
+        d["valor"] = ((1 + d["tea"] / 100) / (1 + d["inf"] / 100) - 1) * 100
+        return d.reset_index().rename(columns={"index": "fecha"})[["fecha", "valor"]]
     raise ValueError(f"cálculo desconocido: {tipo}")
 
 
@@ -796,6 +819,7 @@ def main():
     panel_futuros = _panel_futuros(historico) if indicadores_financiera else None
     panel_lider = _panel_lider(historico) if indicadores_financiera else None
     panel_pagos = _panel_pagos(cfg) if indicadores_financiera else None
+    panel_cruces = _panel_cruces(cfg, historico) if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -809,7 +833,7 @@ def main():
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
-                                            panel_futuros, panel_lider, panel_pagos)
+                                            panel_futuros, panel_lider, panel_pagos, panel_cruces)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -905,7 +929,7 @@ def _ctx_solo(ctx, indicadores):
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
-                   panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None):
+                   panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -913,7 +937,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
     presentes = ([ec["card"]["nombre"] for ec in extra_charts] + ([temas.ACCIONES] if tablas_acciones else [])
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
                  + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
-                 + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else []))
+                 + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else [])
+                 + ([temas.CRUCES] if panel_cruces else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -947,6 +972,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.PANEL_LIDER] = panel_lider
         if panel_pagos and temas.PAGOS in its:
             eh[temas.PAGOS] = panel_pagos
+        if panel_cruces and temas.CRUCES in its:
+            eh[temas.CRUCES] = panel_cruces
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1025,9 +1052,41 @@ def _post_byma(url, cuerpo):
 # Fuentes del encabezado de cada panel inyectado (extra_html); sin entrada, data912 (tablas de acciones, Hoy en el mercado).
 FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
                  temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"],
-                 temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"]}
+                 temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],
+                 temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"]}
 # Paneles ya armados en esta corrida que usa otro panel (el calendario de pagos usa los títulos del de bonos en pesos).
 _PANELES: dict = {}
+
+
+def _panel_cruces(cfg, historico):
+    """Bloque 2.7: HTML de los cruces del día de /cruces/ (cruces.py), con las curvas de bonos en pesos y de futuros
+    que ya armó esta corrida. Nunca corta el pipeline."""
+    try:
+        pesos, fut = _PANELES.get("pesos"), _PANELES.get("futuros")
+        if not pesos and not fut:
+            print("::warning title=Cruces::sin paneles de bonos en pesos ni de futuros en esta corrida")
+            return None
+        g = historico[historico["indicador"] == "Inflación mensual (IPC)"].dropna(subset=["valor"]).sort_values("fecha")
+        ipc_real = {pd.Timestamp(f).to_period("M"): float(v) for f, v in zip(g["fecha"], g["valor"])}
+        ipc_ult = (f"{pd.Timestamp(g['fecha'].iloc[-1]):%m/%Y}", float(g["valor"].iloc[-1])) if len(g) else None
+        try:
+            rem = fetchers.fetch_rem_ultima_encuesta()
+        except Exception as e:
+            print(f"::warning title=Cruces::REM no disponible: {type(e).__name__}: {e}")
+            rem = None
+        a = historico[historico["indicador"] == "Dólar mayorista (A3500)"].dropna(subset=["valor"])
+        a3500 = a.set_index(pd.to_datetime(a["fecha"]))["valor"].sort_index()
+        panel = cruces.armar(pesos, fut, curva_pesos.inflacion_rem(rem, ipc_real), futuros.tc_rem(rem),
+                             futuros.promedios_a3500(a3500), ipc_ult, pd.Timestamp(hoy_ar().date()))
+        if panel is None:
+            return None
+        ind = next((i for i in cfg.get("indicadores", []) if i["nombre"] == "¿El mercado premia la mejora fiscal?"), None)
+        link = f"../serie/{sitio.slug(ind['nombre'], ind)}/" if ind else None
+        print(f"Cruces: curvas {panel['n']}, {len(panel['carry'])} contratos para el carry")
+        return cruces.html(panel, link)
+    except Exception as e:
+        print(f"::warning title=Cruces::no se pudo armar: {type(e).__name__}: {e}")
+        return None
 
 
 def _panel_pagos(cfg):
@@ -1114,6 +1173,7 @@ def _panel_futuros(historico):
             rem = None
         no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
         panel = futuros.armar(datos, no_habiles, a3500, rem)
+        _PANELES["futuros"] = panel
         if panel["verif_max"] is not None and panel["verif_max"] > futuros.TOLERANCIA_A3:
             print(f"::warning title=Futuros::la tasa implícita no reproduce la de A3 (dif. {panel['verif_max']:.3f} pp): "
                   "revisar días al vencimiento o spot")

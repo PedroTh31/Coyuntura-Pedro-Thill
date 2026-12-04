@@ -228,7 +228,11 @@
   "pagos_tema": "Pagos",
   "calendario_de_pagos": "Calendario de pagos",
   "calendario_pagos_titulos": "Calendario de pagos de los títulos públicos",
-  "panel_lider_acciones": "Panel líder de acciones"
+  "panel_lider_acciones": "Panel líder de acciones",
+  "cruces_tema": "Cruces",
+  "cruces_del_dia": "Cruces del día",
+  "hoy_en_las_curvas": "Hoy, en las curvas",
+  "tasa_real_e_inflacion_esperada": "Tasa real e inflación esperada"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",
@@ -254,7 +258,8 @@
   "indice_2004_100": "índice 2004=100",
   "indice_base_100_al_inicio": "índice base 100 al inicio",
   "indice_ene_2026_100": "índice, ene-2026 = 100",
-  "usd": "$/USD"
+  "usd": "$/USD",
+  "pct_anual_efectiva": "% anual efectiva"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -432,7 +437,14 @@
   "dolar_mayorista_y_banda_cambiaria": "Dólar mayorista y banda cambiaria",
   "piso": "Piso",
   "techo": "Techo",
-  "a3500": "A3500"
+  "a3500": "A3500",
+  "tre_ante": "Tasa real ex ante (TAMAR vs. REM 12 meses)",
+  "tre_post": "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",
+  "tre_card": "Tasa real ex ante y ex post (TAMAR)",
+  "inf_esp12": "Inflación esperada próximos 12 meses (REM)",
+  "inf_esp_card": "Inflación esperada (REM, 12 meses) y observada",
+  "ex_ante": "Ex ante",
+  "ex_post": "Ex post"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
@@ -612,7 +624,9 @@
   "s32": "Mensual",
   "s38": "Desempleo",
   "s39": "Informalidad",
-  "s_mayorista": "El dólar mayorista"
+  "s_mayorista": "El dólar mayorista",
+  "s_tasa_real_ex_ante": "La tasa real ex ante",
+  "s_infl_esp_12m": "La inflación esperada a 12 meses"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

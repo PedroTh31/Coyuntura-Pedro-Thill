@@ -333,6 +333,18 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   PROMEDIO mensual del REM (verificado en el informe del REM: promedio simple de días hábiles del A3500; no es la
   misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE sigue en Mercado. Tests:
   `tests/test_futuros.py` (fixture real `tests/fixtures/a3_dlr_2026-12-03.json`).
+- **Cruces macro-finanzas** (ronda Twitter, Bloque 2.7, decisiones de Pedro del 04/12/2026): tema `/cruces/` (en el nav
+  después de Pagos). "Cruces del día" (`temas.CRUCES`, `cruces.py` desde `run._panel_cruces`): SÓLO la foto del día
+  (decisión de Pedro; data912 no tiene historia de LECAP/CER/DL), con las curvas que ya armó la corrida
+  (`run._PANELES["pesos"]` y `["futuros"]`, por eso va después de esos paneles), interpoladas lineal en días a 1, 3, 6
+  y 12 meses sin extrapolar: breakeven (fija vs. CER) vs. REM e IPC, devaluación implícita (fija vs. DL y futuros) vs.
+  REM, y carry cubierto por contrato de A3 (LECAP interpolada vs. TEM del futuro). Riesgo país vs. fiscal: el combo
+  "¿El mercado premia la mejora fiscal?" queda en Fiscal y el panel lo linkea. Series nuevas (macro, `grupo: Cruces`):
+  `fuente: rem_12m` (`fetchers.fetch_rem_12m`: mediana "Próx. 12 meses" de cada encuesta del REM desde jun-2016, caché
+  `data/_cache_rem_12m.csv` renovada sólo con una encuesta nueva) y `calculo: tasa_real_fisher` ((1 + TEA) / (1 +
+  inflación) − 1, TEA de la TAMAR capitalizada a 30 días; `inflacion: rem_12m` = ex ante, `interanual` = ex post),
+  en las cards "Tasa real ex ante y ex post (TAMAR)" e "Inflación esperada (REM, 12 meses) y observada". La card vieja
+  "Tasa de interés real (TAMAR - inflación interanual)" de Tasas (resta en pp) no cambia. Tests: `tests/test_cruces.py`.
 - **Calendario de pagos** (ronda Twitter, Bloque 2.6, 04/12/2026): tema `/pagos/` (en el nav después de Futuros),
   "Calendario de pagos" (`temas.PAGOS`) de `pagos.py` desde `run._panel_pagos`, próximos 12 meses. Dólares: el
   universo de `bonos_usd:` con renta y amortización del flujo del MAE (`emisiones/flujofondos/{ticker}`, campos

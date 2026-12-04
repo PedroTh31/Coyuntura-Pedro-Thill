@@ -171,6 +171,14 @@ temas:
     secciones:
       - titulo: Calendario de pagos de los títulos públicos
         items: ["Calendario de pagos"]
+  # Bloque 2.7 de la ronda Twitter (04/12/2026): cruces macro-finanzas (cruces.py + series del yaml).
+  - slug: cruces
+    titulo: Cruces
+    secciones:
+      - titulo: Hoy, en las curvas
+        items: ["Cruces del día"]
+      - titulo: Tasa real e inflación esperada
+        items: ["Tasa real ex ante y ex post (TAMAR)", "Inflación esperada (REM, 12 meses) y observada"]
 # Datos clave de la home (decisión de Pedro D1 + EMAE por D3). `card`: el nombre de la card (valor y
 # variación salen de ella, idénticos a su tema; la línea de frescura y el mini gráfico son los de la serie
 # que resume la card, sin las otras series de una card combinada). `serie` + `tema`: un dato sin card (EMAE general, `solo_componente`).
@@ -333,6 +341,12 @@ indicadores:
   #    nota) -- reutiliza TAMAR (ya en el dashboard) e IPC interanual (ya calculado), sin
   #    fuente nueva.
   - {nombre: "Tasa de interés real (TAMAR - inflación interanual)", bloque: monetario_financiero, grupo: "Tasas de interés", titular_regla: signo, titular_sujeto: "La tasa real", comparar: anterior, calculo: tasa_real_expost, tasa_id_variable: 135, ipc_base_id: "148.3_INIVELNAL_DICI_M_26", unidad: "% anual", neutral: true, nota: "Tasa real EX-POST: TAMAR (% TNA, BCRA, idVariable 135, resampleada a fin de mes) menos inflación interanual (IPC Nacional, variación interanual publicada por el INDEC en su API), en puntos porcentuales. Mide lo que YA rindió la tasa contra la inflación pasada, no lo que el mercado espera hacia adelante (esa lectura ex-ante requeriría inflación esperada del REM del BCRA, dejada para una ronda futura). Opción A (ex-post) implementada por default -- confirmar con Pedro si se prefiere la variante ex-ante antes de dar este indicador por cerrado."}
+  # Bloque 2.7 de la ronda Twitter (cruces macro-finanzas, decisiones de Pedro del 04/12/2026): tema /cruces/.
+  - {nombre: "Inflación esperada próximos 12 meses (REM)", bloque: monetario_financiero, grupo: "Cruces", fuente: rem_12m, unidad: "%", desde: "2017-01-01", solo_componente: true}
+  - {nombre: "Tasa real ex ante (TAMAR vs. REM 12 meses)", bloque: monetario_financiero, grupo: "Cruces", calculo: tasa_real_fisher, tasa_id_variable: 135, desde_historia: "2024-10-01", plazo_tasa: 30, inflacion: rem_12m, unidad: "% anual efectiva", desde: "2024-10-01", solo_componente: true, etiqueta: "Ex ante"}
+  - {nombre: "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)", bloque: monetario_financiero, grupo: "Cruces", calculo: tasa_real_fisher, tasa_id_variable: 135, desde_historia: "2024-10-01", plazo_tasa: 30, inflacion: interanual, ipc_base_id: "148.3_INIVELNAL_DICI_M_26", unidad: "% anual efectiva", desde: "2024-10-01", solo_componente: true, etiqueta: "Ex post"}
+  - {nombre: "Tasa real ex ante y ex post (TAMAR)", bloque: monetario_financiero, grupo: "Cruces", vista: overlay, series: ["Tasa real ex post (TAMAR vs. inflación interanual, Fisher)", "Tasa real ex ante (TAMAR vs. REM 12 meses)"], titular_regla: signo, titular_sujeto: "La tasa real ex ante", comparar: anterior, unidad: "% anual efectiva", desde: "2024-10-01", neutral: true, nota: "Línea protagonista: tasa real EX ANTE = (1 + TEA de la TAMAR) / (1 + inflación esperada para los próximos 12 meses) − 1, con la mediana del REM del BCRA de cada encuesta (fin de mes) y la TAMAR total bancos (BCRA, idVariable 135, TNA) del último día del mes, capitalizada a 30 días: TEA = (1 + TNA × 30 / 365)^(365 / 30) − 1. Línea de contexto: tasa real EX POST con la misma fórmula contra la inflación interanual observada del IPC (INDEC). Ecuación de Fisher, no la resta en puntos de la card \"Tasa de interés real (TAMAR - inflación interanual)\" de Tasas, por eso los valores difieren un poco. La TAMAR empieza en oct-2024 en la API del BCRA."}
+  - {nombre: "Inflación esperada (REM, 12 meses) y observada", bloque: monetario_financiero, grupo: "Cruces", vista: overlay, series: ["Inflación interanual (IPC)", "Inflación esperada próximos 12 meses (REM)"], titular_regla: direccion, titular_sujeto: "La inflación esperada a 12 meses", comparar: anterior, unidad: "%", desde: "2017-01-01", neutral: true, nota: "Inflación esperada para los próximos 12 meses: mediana del Relevamiento de Expectativas de Mercado (REM) del BCRA, una por encuesta (fin de mes), del Excel histórico que linkea la página del REM (fila \"Próx. 12 meses\" de \"Precios minoristas (IPC nivel general; INDEC)\"), desde jun-2016; si el histórico todavía no tiene la última encuesta, se suma la de su archivo de resultados. Contra la inflación interanual observada del IPC (INDEC) del mismo mes: la expectativa mira 12 meses hacia adelante y la observada 12 meses hacia atrás."}
 
   # ---------------- ACTIVIDAD REAL (EMAE con serie larga + semáforo) ----------------
   # Tarjeta sacada del dashboard a pedido de Pedro (Punto 7, ronda "burbujas/limpieza"), pero
