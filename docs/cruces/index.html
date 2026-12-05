@@ -1,0 +1,1307 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cruces · Monitor de coyuntura · Argentina</title>
+<meta name="description" content="Cruces: Tasa real ex ante y ex post (TAMAR), Inflación esperada (REM, 12 meses) y observada.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Monitor de coyuntura · Argentina">
+<meta property="og:title" content="Cruces · Monitor de coyuntura · Argentina">
+<meta property="og:description" content="Cruces: Tasa real ex ante y ex post (TAMAR), Inflación esperada (REM, 12 meses) y observada.">
+<meta property="og:url" content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/cruces/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Monitor de coyuntura · Argentina, por Pedro Thill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Cruces · Monitor de coyuntura · Argentina">
+<meta name="twitter:description" content="Cruces: Tasa real ex ante y ex post (TAMAR), Inflación esperada (REM, 12 meses) y observada.">
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/cruces/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=19f93968a9"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
+  :root {
+    --principal-1: #1F3A5F;
+    --principal-2: #4A6FA5;
+    --principal-3: #7696C2;
+    --principal-contexto: #DCE5F0;
+    --texto: #111111;
+    --texto-2: #4A5A68;
+    --texto-3: #677987;
+    --negativo: #A3505C;
+    --atrasado: #2E3A45;
+    --franja-fondo: #EEF1F4;
+    --franja-borde: #4A5A68;
+    --fondo: #FFFFFF;
+    --fuente-titulares: Georgia, "Times New Roman", Times, serif;
+    --linea:#E3E8ED; --grilla:#EEEEEE;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  a { color:var(--principal-2); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+  main.wrap { padding-bottom:60px; }
+  header.masthead { border-top:4px solid var(--principal-1); padding:26px 0 16px; }
+  header h1 { font-size:30px; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.01em; }
+  nav.secciones { position:sticky; top:0; z-index:20; background:var(--fondo); border-bottom:1px solid var(--linea); }
+  nav.secciones .wrap { display:flex; align-items:center; gap:22px; overflow-x:auto; scrollbar-width:none; }
+  nav.secciones .wrap::-webkit-scrollbar { display:none; }
+  nav.secciones a { flex:none; font-size:14px; color:var(--texto-2); padding:12px 0 10px; border-bottom:3px solid transparent; }
+  nav.secciones a.activo { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones a:hover { color:var(--texto); text-decoration:none; }
+  nav.secciones a.nav-pagina { margin-left:auto; color:var(--principal-2); font-weight:600; }
+  nav.secciones a.nav-pagina + a.nav-pagina { margin-left:0; }
+  header h1 a.h1-link { color:inherit; } header h1 a.h1-link:hover { text-decoration:none; }
+  /* Bloque E3: página de tema (cards compactas) y de serie (card completa a todo el ancho). */
+  .miga { font-size:12px; color:var(--texto-3); padding-top:10px; }
+  .miga a { color:var(--texto-2); }
+  section.bloque .miga + h2 { margin-top:6px; }
+  section.bloque.serie { border:0; }
+  .tema-bajada { font-size:14px; color:var(--texto-2); margin:8px 0 0; max-width:820px; }
+  .grid.ccgrid { grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:34px; }
+  .grid.una { grid-template-columns:minmax(0, 1fr); }
+  .s-cab { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); column-gap:40px; padding:10px 0 4px; }
+  .s-tit { font-size:26px; line-height:1.2; margin:6px 0 0; }
+  .s-desc { font-size:14px; color:var(--texto-2); margin:8px 0 0; }
+  .s-val .cv { font-size:34px; }
+  .s-der .chg { margin-top:2px; } .s-der .cf { margin-top:6px; font-size:12px; }
+  .s-prox { margin-top:10px; padding:8px 10px; border-left:3px solid var(--principal-1); background:var(--franja-fondo); font-size:13px; color:var(--texto-2); }
+  .s-prox-l { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); margin-bottom:2px; }
+  .s-prox b { color:var(--texto); }
+  .grid.una .cell { border-top:0; padding-top:0; }
+  .s-ctx-tit { font-size:16px; font-weight:700; margin:8px 0 2px; }
+  .tabla.s-ctx td, .tabla.s-ult td { font-weight:400; }
+  .tabla.s-ult { max-width:760px; }
+  .s-otras { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:30px; margin:8px 0 0; padding-left:18px; font-size:14px; }
+  .s-otras li { margin:3px 0; }
+  .grid.una .cbox { height:420px; }
+  a.cc { display:flex; flex-direction:column; color:inherit; border-top:1px solid var(--linea); padding:14px 0 18px; min-width:0; }
+  a.cc:hover { text-decoration:none; } a.cc:hover .ct { color:var(--principal-2); }
+  a.cc .ct { font-size:16px; margin-top:4px; padding-right:0; }
+  a.cc .cn { padding-right:0; }
+  a.cc .cv { font-size:22px; }
+  .mbox { position:relative; height:84px; margin:10px 0 6px; }
+  .mtexto { font-size:12px; color:var(--texto-3); background:var(--franja-fondo); padding:12px 10px; margin:10px 0 6px; }
+  a.cc .cf { margin-top:2px; }
+  .cc-pie { display:flex; justify-content:space-between; gap:10px; font-size:11px; color:var(--texto-3); margin-top:auto; padding-top:8px; }
+  .cc-ver { color:var(--principal-2); font-weight:600; white-space:nowrap; }   /* Calendario + Financiera/Macro, juntos a la derecha */
+  section.bloque { padding-top:34px; scroll-margin-top:44px; }
+  section.bloque > h2 { font-size:24px; margin:0; padding-top:10px; border-top:1px solid var(--texto); font-weight:700; }
+  h3.grupo { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; margin:26px 0 0; }
+  .sub { font-size:14px; font-weight:700; margin:26px 0 8px; color:var(--texto); }
+  .ref { color:var(--texto-3); font-weight:400; font-size:13px; }
+  header .sub { font-size:14px; color:var(--texto-2); margin:6px 0 0; font-weight:400; }   /* después de .sub (notas) */
+  .nota { color:var(--texto-2); font-size:12px; margin:4px 0 12px; }
+  .notas-list { margin:10px 0 14px 20px; padding:0; font-size:12px; color:var(--texto-2); }
+  .notas-list li { margin:6px 0; scroll-margin-top:50px; }
+  .notas-list strong { color:var(--texto); }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:44px; }
+  .cell { position:relative; border-top:1px solid var(--linea); padding:16px 0 22px; min-width:0; background:var(--fondo); }
+  .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:24px; height:24px; padding:0; border:0;
+    background:none; color:var(--texto-3); font-size:13px; line-height:1; cursor:pointer; opacity:.7; }
+  .fs-btn:hover { opacity:1; color:var(--texto); }
+  .png-btn { position:absolute; top:12px; right:30px; z-index:5; height:24px; padding:0 4px; border:0; background:none;
+    color:var(--texto-3); font-size:11px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
+  .png-btn:hover { opacity:1; color:var(--texto); }
+  .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
+  .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
+  .cell.fs-fallback { position:fixed; inset:12px; z-index:1000; overflow:auto; display:flex; flex-direction:column;
+    padding:16px; box-shadow:0 4px 24px rgba(0,0,0,.25); }
+  .cell.fs-fallback .cbox { flex:1 1 auto; height:auto !important; }
+  .cn { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; padding-right:30px; }
+  .ct { font-size:18px; line-height:1.28; font-weight:700; margin:5px 0 0; color:var(--texto); padding-right:30px; }
+  .csub { font-size:13px; color:var(--texto-2); margin-top:3px; line-height:1.35; }
+  .cm { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:8px; }
+  .cv { font-size:26px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .uni { font-size:13px; color:var(--texto-2); }
+  /* D3: variación en gris azulado, sin juicio (el color `negativo` queda reservado a los valores negativos). */
+  .chg { font-size:13px; color:var(--texto-2); font-variant-numeric:tabular-nums; }
+  .chg .tri { font-size:11px; margin-right:3px; }
+  /* Línea de frescura (Bloque B2, frescura.py). Grises de la paleta del Bloque C + principal_2 para
+     "al día". NUNCA el color `negativo` de tema.py (en el Bloque C es el de los valores negativos) ni rojo.
+     El estado nunca va sólo en color: lleva ícono y texto. */
+  .cf { font-size:11px; color:var(--texto-3); margin-top:5px; line-height:1.35; }
+  .cf .per { color:var(--texto-2); font-weight:600; }
+  .cf .ok { color:var(--principal-2); font-weight:600; }
+  .cf .atr { color:var(--atrasado); font-weight:700; }
+  .cf.grave { color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde); padding:4px 8px; border-radius:0 4px 4px 0; }
+  .cf.grave .per { color:var(--atrasado); }
+  .aviso-card { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .marca-fecha { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .cdesc { font-size:13px; line-height:1.4; color:var(--texto-2); margin:10px 0 4px; }
+  .cdesc:empty { display:none; }
+  .ley { display:inline-block; max-width:100%; margin-right:12px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:5px; vertical-align:-1px; }
+  .sw.sw-l { width:18px; height:0; vertical-align:middle; margin-bottom:2px; }
+  .ley-x { display:inline-block; }
+  .acumulando { color:var(--texto-2); font-size:12px; text-align:center; padding:20px 14px; background:var(--franja-fondo); margin-top:10px; }
+  .cbox { position:relative; height:250px; margin-top:4px; }
+  .escala-log { position:absolute; top:0; left:0; z-index:1; font-size:11px; line-height:1; color:var(--texto-2);
+    background:var(--franja-fondo); padding:2px 6px; letter-spacing:.02em; }
+  .escala-log[hidden] { display:none; }
+  /* Pedro quiere TODAS las tarjetas del mismo tamaño por ahora (flags grande/sin_filtros siguen en el yaml):
+     .cbox-grande { height:400px; } .cell-ancha { grid-column: span 2; } */
+  .filtros, .rezago-btns { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px; font-size:12px; color:var(--texto-3); margin-top:6px; }
+  .vista { margin-right:6px; }
+  .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
+  .filtro:hover, .rezago-btn:hover { color:var(--texto); }
+  .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
+  .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
+  .rango-aplicar { font:inherit; font-size:12px; background:var(--principal-1); color:#fff; border:0; padding:3px 10px; cursor:pointer; }
+  .fuente-pie { font-size:11px; color:var(--texto-3); line-height:1.45; margin-top:6px; }
+  .fuente-pie a { color:var(--texto-3); text-decoration:underline; text-decoration-color:#C9D3DC; }
+  .fuente-tabla { margin:4px 0 14px; }
+  .tabla { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+  .tabla th { text-align:right; color:var(--texto-3); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:6px 10px; border-bottom:1px solid var(--texto); }
+  .tabla th:first-child { text-align:left; }
+  .tabla td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--linea); font-weight:600; }
+  .tabla td.sec { text-align:left; font-weight:400; }
+  .tabla td.num { color:var(--texto); font-weight:400; }
+  footer { margin:40px 0 0; padding-top:12px; border-top:1px solid var(--texto); font-size:11px; color:var(--texto-3); }
+  @media (max-width:980px) and (min-width:761px) { .grid.ccgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:760px) {
+    .wrap { padding:0 16px; }
+    header.masthead { padding:18px 0 12px; }
+    header h1 { font-size:23px; }
+    header .sub { font-size:13px; }
+    .grid, .grid.ccgrid { grid-template-columns:minmax(0, 1fr); }
+    .grid.una .cbox { height:300px; }
+    .s-cab { grid-template-columns:minmax(0, 1fr); row-gap:10px; }
+    .s-tit { font-size:21px; } .s-val .cv { font-size:28px; }
+    .s-otras { grid-template-columns:minmax(0, 1fr); }
+    section.bloque { padding-top:24px; }
+    section.bloque > h2 { font-size:21px; }
+    .ct { font-size:17px; }
+    .cv { font-size:24px; }
+    .cbox { height:220px; }
+    nav.secciones a { font-size:13px; }
+    .tabla { font-size:12px; } .tabla td, .tabla th { padding:6px 5px; }
+  }
+
+  /* --- E5 · A+B: cabecera en principal-1 con título en serif y filete doble --- */
+  header.masthead { background:var(--principal-1); color:#fff; border-top:0; padding:22px 0 14px; text-align:center; }
+  header.masthead .wrap { padding-bottom:12px; border-bottom:3px double rgba(255,255,255,.65); }
+  header.masthead h1 { font-family:var(--fuente-titulares); font-size:38px; letter-spacing:-.005em; color:#fff; }
+  header.masthead h1 a { color:#fff; } header.masthead h1 a:hover { text-decoration:none; }
+  header.masthead .sub { color:rgba(255,255,255,.82); }
+  header.masthead .sub a { color:#fff; }
+  /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
+  header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
+  header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
+  header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
+    letter-spacing:.06em; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.6); border-radius:3px;
+    padding:2px 7px; margin-left:10px; vertical-align:3px; cursor:pointer; }
+  header.masthead .firma .idioma:hover { background:rgba(255,255,255,.15); border-color:#fff; }
+  /* C3: el nombre como encabezado de Acerca. */
+  .autor { border-top:3px double var(--principal-1); border-bottom:1px solid var(--linea); padding:18px 0 16px; margin:8px 0 22px; }
+  .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
+  .autor-n { font-family:var(--fuente-titulares); font-size:40px; font-weight:700; color:var(--principal-1); line-height:1.1; margin:4px 0; }
+  .autor-d { font-size:15px; color:var(--texto-2); }
+  /* Centrado seguro: con justify-content:center, si los ítems no entran se cortan a los dos lados y el primero
+     (Pulso) queda inalcanzable; con márgenes automáticos se centra si entra y si no arranca en el borde. */
+  nav.secciones .wrap > a:first-child { margin-left:auto; } nav.secciones .wrap > a:last-child { margin-right:auto; }
+  @media (min-width:1100px) {
+    nav.secciones .wrap { gap:0 15px; flex-wrap:wrap; justify-content:center; overflow-x:visible; }
+    nav.secciones a { font-size:13px; }
+    nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  }
+  /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
+     notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
+  [id] { scroll-margin-top:60px; }
+  /* --- E5 · A: titulares y títulos de página en serif; kickers, valores y datos siguen en sans --- */
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3 {
+    font-family:var(--fuente-titulares); letter-spacing:0; }
+  .ct { font-weight:700; }
+  /* --- E5 · B: pie en principal-1 a todo el ancho (sin scroll horizontal: box-shadow + clip-path) --- */
+  main.wrap { padding-bottom:0; }
+  footer, footer.pie { background:var(--principal-1); color:rgba(255,255,255,.85); border-top:0; margin-top:48px;
+    padding:18px 0 22px; box-shadow:0 0 0 100vmax var(--principal-1); clip-path:inset(0 -100vmax); font-size:12px; }
+  footer a, footer.pie a { color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* --- E5 · C: estampillas de fecha (franja Hoy/Esta semana de la home y calendario) --- */
+  .tile { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:40px; flex:none;
+    border:1px solid var(--principal-1); background:var(--fondo); color:var(--principal-1); line-height:1; padding:3px 0 4px; }
+  .tile-d { font-size:9px; text-transform:uppercase; letter-spacing:.06em; }
+  .tile-n { font-size:16px; font-weight:700; margin:2px 0 1px; }
+  .tile-m { font-size:9px; text-transform:uppercase; color:var(--texto-3); }
+  /* --- E5 · C: sello de frescura en la card del tema (mismo código que la línea del B2: borde lleno = al
+     día, punteado = atrasado, gris con fondo = sin datos nuevos, gris claro = sin calendario) --- */
+  .cc-cab { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .cc-tx { min-width:0; }
+  a.cc.con-sello > .cf:not(.grave) { display:none; }   /* la línea completa sigue en la página de la serie */
+  .sello { flex:none; display:flex; flex-direction:column; align-items:flex-end; width:max-content; max-width:118px;
+    border:1px solid var(--principal-1); background:var(--fondo); padding:3px 6px 4px; font-size:10px; line-height:1.25; text-align:right; }
+  .sello .se-per { font-size:13px; font-weight:700; color:var(--principal-1); letter-spacing:.02em; }
+  .sello .se-est { color:var(--principal-2); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:9px; }
+  .sello .se-det { color:var(--texto-3); }
+  .sello-atr { border-style:dashed; border-color:var(--atrasado); } .sello-atr .se-est { color:var(--atrasado); }
+  .sello-grave { border-color:var(--franja-borde); background:var(--franja-fondo); }
+  .sello-grave .se-per, .sello-grave .se-est { color:var(--atrasado); }
+  .sello-neutro { border-color:var(--linea); } .sello-neutro .se-per { color:var(--texto-2); }
+  .s-prox { background:var(--fondo); border:1px solid var(--principal-1); }
+  /* Revisión en celular (ronda Twitter, Bloque 1, 02/12/2026): en la página de serie los botones PNG y pantalla
+     completa flotan a la derecha y la leyenda los rodea (en posición absoluta la tapaban); tablas con scroll propio. */
+  .cell:has(> .png-btn) > .fs-btn, .cell > .png-btn { position:static; float:right; margin-left:2px; }
+  .cell > .png-btn ~ .cbox { clear:both; }
+  .tabla-scroll { overflow-x:auto; }
+  @media (max-width:760px) {
+    header.masthead { padding:16px 0 10px; }
+    header.masthead h1 { font-size:27px; }
+    header.masthead .firma { font-size:16px; }
+    .autor-n { font-size:30px; }
+    /* botones de al menos ~32 px de alto para el dedo; nada de letra de 9 px */
+    header.masthead .firma .idioma { padding:6px 10px; }
+    .filtro, .rezago-btn { padding:7px 7px; }
+    .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
+  }
+
+</style></head>
+<body>
+<header class="masthead"><div class="wrap">
+  <h1><a href="../" class="h1-link">Monitor de coyuntura · Argentina</a></h1>
+  <div class="firma">por <a href="../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
+  <div class="sub">Actualizado 05/12/2026 15:37 · fuentes: BCRA · BYMA · A3 Mercados · data912</div>
+</div></header>
+<nav class="secciones"><div class="wrap"><a href="../">Pulso</a><a href="../calendario/">Agenda</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../sector-externo/">Comercio exterior</a><a href="../tasas/">Tasas</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../mercados/">Mercado</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../pagos/">Pagos</a><a href="../cruces/" class="activo">Cruces</a><a href="../descargas/">Descargas</a></div></nav>
+<main class="wrap">
+  <section class="bloque" id="cruces"><div class="miga"><a href="../">Pulso</a> › Cruces</div><h2>Cruces</h2><p class="tema-bajada">2 series · próxima publicación del INDEC: IPC de noviembre, mar 15/12, 16 h</p><h3 class="grupo">Hoy, en las curvas</h3>
+<style>
+  .cx-box { position:relative; height:280px; margin-bottom:6px; }
+  .cx-t td, .cx-t th { white-space:nowrap; text-align:left; font-weight:400; }
+  .cx-t td.num, .cx-t th.num { text-align:right; }
+  .cx-t td.sec { font-weight:700; } .cx-t td.neg { color:var(--negativo); }
+  @media (max-width:760px) { .cx-box { height:240px; } }
+</style><div id="cruces-dia"><h3 class="sub" data-en="Breakeven inflation vs. REM and CPI">Inflación breakeven vs. REM e IPC</h3><div class="cx-box"><canvas id="cx-be"></canvas></div><div class="tabla-scroll"><table class="tabla cx-t cx-be"></table></div><h3 class="sub" data-en="Implied depreciation: bonds, futures and REM">Devaluación implícita: bonos, futuros y REM</h3><div class="cx-box"><canvas id="cx-dev"></canvas></div><div class="tabla-scroll"><table class="tabla cx-t cx-dev"></table></div><h3 class="sub" data-en="Carry trade covered with futures">Carry trade cubierto con futuros</h3><div class="cx-box"><canvas id="cx-carry"></canvas></div><div class="tabla-scroll"><table class="tabla cx-t cx-carry"></table></div><p class="bajada" data-en-html="Country risk against the fiscal result: see &amp;lt;a href=&amp;quot;../serie/el-mercado-premia-la-mejora-fiscal/&amp;quot;&amp;gt;Does the market reward the fiscal improvement?&amp;lt;/a&amp;gt; in Fiscal and debt.">Riesgo país contra resultado fiscal: ver <a href="../serie/el-mercado-premia-la-mejora-fiscal/">¿El mercado premia la mejora fiscal?</a> en Fiscal y deuda.</p><p class="nota" data-en-html="Prices of 04/12/2026 (peso bonds: 6 fixed-rate, 14 zero-coupon CER and 7 dollar-linked from the Peso bonds panel) and A3 closes of 04/12/2026 (12 contracts). Today&amp;#x27;s snapshot only: data912 does not publish history for these securities. Each curve is linearly interpolated in days at 1, 3, 6 and 12 months, without extrapolation (outside a curve&amp;#x27;s range, no data). Breakeven = (1 + fixed-rate monthly rate) / (1 + CER real monthly rate) − 1; it does not correct for the CER lag (10 business days) or the CPI lag. REM (survey of 30/11/2026): average (geometric) monthly inflation expected for the months of the term from the current month, with already published CPI instead of the forecast; depreciation: average monthly change of the expected average exchange rate between the current month and the term&amp;#x27;s month. Latest CPI: 2.2% in 10/2026. Implied depreciation from bonds = (1 + fixed-rate monthly) / (1 + dollar-linked USD monthly) − 1; from futures = (1 + direct rate against the A3500)^(30 / days) − 1. Covered carry = (1 + LECAP monthly rate interpolated at the contract&amp;#x27;s expiry) / (1 + futures monthly rate) − 1, before costs, taxes and margin requirements. Low-liquidity securities (◦ in Peso bonds) are still used in the curves; today: TZXD8, TZXM9, D10Y7, TZV28, TZVD8.">Precios del 04/12/2026 (bonos en pesos: 6 de tasa fija, 14 CER cero cupón y 7 dollar linked del panel de Bonos en pesos) y cierres de A3 del 04/12/2026 (12 contratos). Sólo la foto del día: data912 no publica historia de estos títulos. Cada curva se interpola linealmente en días a 1, 3, 6 y 12 meses, sin extrapolar (fuera del rango de una curva, sin dato). Breakeven = (1 + TEM tasa fija) / (1 + TEM real CER) − 1; no corrige el rezago del CER (10 días hábiles) ni el del IPC. REM (encuesta del 30/11/2026): inflación mensual promedio (geométrica) esperada para los meses del plazo desde el mes en curso, con los IPC ya publicados en lugar del pronóstico; devaluación: variación mensual promedio del tipo de cambio promedio esperado entre el mes en curso y el del plazo. Último IPC: 2,2% en 10/2026. Devaluación implícita de los bonos = (1 + TEM tasa fija) / (1 + TEM en dólares de los dollar linked) − 1; de los futuros = (1 + tasa directa contra el A3500)^(30 / días) − 1. Carry cubierto = (1 + TEM de la LECAP interpolada al vencimiento del contrato) / (1 + TEM del futuro) − 1, antes de costos, impuestos y márgenes de garantía. Los títulos con poca liquidez (◦ en Bonos en pesos) entran igual en las curvas; hoy: TZXD8, TZXM9, D10Y7, TZV28, TZVD8.</p></div>
+<script>
+window.addEventListener('load', function () {
+  const P = {"fecha_pesos": "2026-12-04", "fecha_futuros": "2026-12-04", "rem_encuesta": "2026-11-30", "ipc": {"periodo": "10/2026", "valor": 2.2}, "n": {"fija": 6, "cer": 14, "dl": 7, "futuros": 12}, "plazos": [{"dias": 30, "tem_fija": null, "tem_real": -0.2341866666666667, "tem_dl": null, "tem_futuro": 1.5710064903209158, "breakeven": null, "rem_inflacion": 1.9428864589963402, "dev_bonos": null, "dev_futuros": 1.5710064903209158, "rem_dev": 1.7865577739442307}, {"dias": 90, "tem_fija": 2.1137650793650793, "tem_real": 0.3138737704918033, "tem_dl": 0.1973032786885246, "tem_futuro": 1.9883034775312927, "breakeven": 1.7942595986186527, "rem_inflacion": 1.8142467057814304, "dev_bonos": 1.9126880045325256, "dev_futuros": 1.9883034775312927, "rem_dev": 1.7331912662360782}, {"dias": 180, "tem_fija": 2.314783333333333, "tem_real": 0.30191333333333337, "tem_dl": 0.14892745098039217, "tem_futuro": 2.072578925316783, "breakeven": 2.00681116950443, "rem_inflacion": 1.757090921954907, "dev_bonos": 2.162635124987289, "dev_futuros": 2.072578925316783, "rem_dev": null}, {"dias": 365, "tem_fija": null, "tem_real": 0.7109787234042553, "tem_dl": 0.5460049180327868, "tem_futuro": null, "breakeven": null, "rem_inflacion": 1.7681709259013356, "dev_bonos": null, "dev_futuros": null, "rem_dev": null}], "carry": [{"contrato": "DLR122026", "dias": 26, "tem_lecap": null, "tem_futuro": 1.5278024138189128, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR012027", "dias": 56, "tem_lecap": 2.099989285714286, "tem_futuro": 1.8518329875839346, "carry_mensual": 0.24364441056314856, "carry_total": 0.45528302522286346}, {"contrato": "DLR022027", "dias": 84, "tem_lecap": 2.095184126984127, "tem_futuro": 1.9809904504011877, "carry_mensual": 0.11197545354149074, "carry_total": 0.3138473345153381}, {"contrato": "DLR032027", "dias": 117, "tem_lecap": 2.197379365079365, "tem_futuro": 2.021212099616765, "carry_mensual": 0.17267709512269747, "carry_total": 0.6751286885226193}, {"contrato": "DLR042027", "dias": 147, "tem_lecap": 2.2786709677419354, "tem_futuro": 2.0167661371330414, "carry_mensual": 0.2567272425169964, "carry_total": 1.2642767293189472}, {"contrato": "DLR052027", "dias": 178, "tem_lecap": 2.310216666666667, "tem_futuro": 2.0711977134954873, "carry_mensual": 0.23416885323721548, "carry_total": 1.3974519591041012}, {"contrato": "DLR062027", "dias": 208, "tem_lecap": null, "tem_futuro": 2.0919158908149216, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR072027", "dias": 238, "tem_lecap": null, "tem_futuro": 2.0811352209696876, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR082027", "dias": 270, "tem_lecap": null, "tem_futuro": 2.1168716307516267, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR092027", "dias": 300, "tem_lecap": null, "tem_futuro": 2.211692646957908, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR102027", "dias": 329, "tem_lecap": null, "tem_futuro": 2.3998679172907655, "carry_mensual": null, "carry_total": null}, {"contrato": "DLR112027", "dias": 361, "tem_lecap": null, "tem_futuro": 2.580634808009963, "carry_mensual": null, "carry_total": null}], "poca_liquidez": ["TZXD8", "TZXM9", "D10Y7", "TZV28", "TZVD8"]}, en = () => document.documentElement.lang === 'en', L = (es, eng) => en() ? eng : es;
+  const loc = () => window.LOC || 'es-AR';
+  const n = (v, d) => v == null ? '–' : v.toLocaleString(loc(), {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+  const pct = v => v == null ? '–' : n(v, 2) + '%';
+  const neg = v => v != null && v < 0 ? ' neg' : '';
+  const plazo = d => ({30:L('1 mes', '1 month'), 90:L('3 meses', '3 months'), 180:L('6 meses', '6 months'), 365:L('12 meses', '12 months')})[d] || d + L(' días', ' days');
+  const root = document.getElementById('cruces-dia');
+  const COL = [TEMA.principal_1, TEMA.principal_3, TEMA.principal_contexto];
+  function barras(cv, labels, series) {
+    new Chart(root.querySelector(cv), { type:'bar', data:{ labels, datasets:series.map((s, i) => ({ label:s[0], data:s[1],
+        backgroundColor:s[1].map(v => v != null && v < 0 ? TEMA.negativo : COL[i]) })) },
+      options:{ responsive:true, maintainAspectRatio:false, animation:false, locale:loc(),
+        plugins:{ legend:{ display:true, position:'top' }, tooltip:{ callbacks:{ label:c => `${c.dataset.label}: ${pct(c.raw)}` } } },
+        scales:{ y:{ title:{ display:true, text:L('% mensual', '% monthly') } } } } });
+  }
+  const p = P.plazos;
+  barras('#cx-be', p.map(x => plazo(x.dias)), [[L('Breakeven (bonos)', 'Breakeven (bonds)'), p.map(x => x.breakeven)],
+    [L('REM', 'REM'), p.map(x => x.rem_inflacion)], [L('Último IPC', 'Latest CPI'), p.map(() => P.ipc ? P.ipc.valor : null)]]);
+  root.querySelector('.cx-be').innerHTML = `<thead><tr><th>${L('Plazo', 'Term')}</th><th class="num">${L('TEM tasa fija', 'Fixed-rate monthly')}</th>
+    <th class="num">${L('TEM real (CER)', 'Real monthly (CER)')}</th><th class="num">Breakeven</th><th class="num">REM</th></tr></thead><tbody>` +
+    p.map(x => `<tr><td class="sec">${plazo(x.dias)}</td><td class="num">${pct(x.tem_fija)}</td><td class="num${neg(x.tem_real)}">${pct(x.tem_real)}</td>
+      <td class="num${neg(x.breakeven)}">${pct(x.breakeven)}</td><td class="num">${pct(x.rem_inflacion)}</td></tr>`).join('') + '</tbody>';
+  barras('#cx-dev', p.map(x => plazo(x.dias)), [[L('Bonos (fija vs. DL)', 'Bonds (fixed vs. DL)'), p.map(x => x.dev_bonos)],
+    [L('Futuros A3', 'A3 futures'), p.map(x => x.dev_futuros)], ['REM', p.map(x => x.rem_dev)]]);
+  root.querySelector('.cx-dev').innerHTML = `<thead><tr><th>${L('Plazo', 'Term')}</th><th class="num">${L('TEM en dólares (DL)', 'USD monthly (DL)')}</th>
+    <th class="num">${L('Bonos', 'Bonds')}</th><th class="num">${L('Futuros', 'Futures')}</th><th class="num">REM</th></tr></thead><tbody>` +
+    p.map(x => `<tr><td class="sec">${plazo(x.dias)}</td><td class="num${neg(x.tem_dl)}">${pct(x.tem_dl)}</td><td class="num${neg(x.dev_bonos)}">${pct(x.dev_bonos)}</td>
+      <td class="num">${pct(x.dev_futuros)}</td><td class="num">${pct(x.rem_dev)}</td></tr>`).join('') + '</tbody>';
+  const c = P.carry.filter(x => x.carry_mensual != null);
+  if (c.length) barras('#cx-carry', c.map(x => x.contrato), [[L('Carry cubierto (TEM)', 'Covered carry (monthly)'), c.map(x => x.carry_mensual)]]);
+  root.querySelector('.cx-carry').innerHTML = `<thead><tr><th>${L('Contrato', 'Contract')}</th><th class="num">${L('Días', 'Days')}</th>
+    <th class="num">${L('TEM LECAP', 'LECAP monthly')}</th><th class="num">${L('TEM futuro', 'Futures monthly')}</th><th class="num">${L('Carry mensual', 'Monthly carry')}</th>
+    <th class="num">${L('Carry al vencimiento', 'Carry to expiry')}</th></tr></thead><tbody>` +
+    P.carry.map(x => `<tr><td class="sec">${x.contrato}</td><td class="num">${x.dias}</td><td class="num">${pct(x.tem_lecap)}</td><td class="num">${pct(x.tem_futuro)}</td>
+      <td class="num${neg(x.carry_mensual)}">${pct(x.carry_mensual)}</td><td class="num${neg(x.carry_total)}">${pct(x.carry_total)}</td></tr>`).join('') + '</tbody>';
+});
+</script><h3 class="grupo">Tasa real e inflación esperada</h3><div class="grid ccgrid"><a class="cc con-sello" id="tasa-real-ex-ante-y-ex-post" href="../serie/tasa-real-ex-ante-y-ex-post/"><div class="cc-cab"><div class="cc-tx"><div class="cn">Tasa real ex ante y ex post (TAMAR)</div><div class="ct" data-en="The ex ante real rate remains positive: 3.7% in October (25th straight month)">La tasa real ex ante sigue positiva: 3,7% en octubre (25.º mes seguido)</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">oct-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">3,7</span><span class="uni">% anual efectiva</span><span class="chg"><span class="tri">▼</span>−0,8 pp vs. sep-26</span></div><div class="mbox"><canvas data-mini="0" aria-label="Tasa real ex ante y ex post (TAMAR)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">oct-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>Fuente: INDEC · *1</span><span class="cc-ver">Ver serie →</span></div></a><a class="cc con-sello" id="inflacion-esperada-y-observada" href="../serie/inflacion-esperada-y-observada/"><div class="cc-cab"><div class="cc-tx"><div class="cn">Inflación esperada (REM, 12 meses) y observada</div><div class="ct" data-en="12-month expected inflation rises to 21.8% in October">La inflación esperada a 12 meses sube a 21,8% en octubre</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">oct-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">21,8</span><span class="uni">%</span><span class="chg"><span class="tri">▲</span>+0,8 pp vs. sep-26</span></div><div class="mbox"><canvas data-mini="1" aria-label="Inflación esperada (REM, 12 meses) y observada"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">oct-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>Fuente: INDEC · *2</span><span class="cc-ver">Ver serie →</span></div></a></div></section><script>(function(){
+const T = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"}, MINIS = (window.i18nDatos || (x => x))({"0": {"x": ["nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26"], "u": "% anual efectiva", "ds": [{"label": "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)", "y": [-44.78, -35.872, -26.969, -19.955, -11.977, -4.136, -3.611, -0.11, 8.445, 39.248, 12.735, 11.6, 2.856, -0.616, 2.142, 0.864, -3.055, -5.724, -7.035, -6.901, -7.452, -5.404, -5.159, -5.12], "rol": 1, "bar": false, "signo": true}, {"label": "Tasa real ex ante (TAMAR vs. REM 12 meses)", "y": [13.513, 10.938, 10.535, 9.326, 10.223, 11.803, 14.407, 15.318, 22.325, 53.827, 21.941, 21.314, 11.658, 8.773, 11.791, 9.771, 3.836, 0.541, 0.415, 1.624, 1.666, 4.368, 4.517, 3.682], "rol": 0, "bar": false, "signo": true}]}, "1": {"x": ["nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26"], "u": "%", "ds": [{"label": "Inflación interanual (IPC)", "y": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null], "rol": 1, "bar": false, "signo": true}, {"label": "Inflación esperada próximos 12 meses (REM)", "y": [29.4, 25.9, 21.9, 22.2, 24.5, 26.3, 20.9, 20.75, 21.1, 20.938, 21.85, 20.786, 21.042, 20.149, 20.972, 22.3, 23.8, 24.15, 23.317, 22.3, 21.8, 21.0, 21.05, 21.8], "rol": 0, "bar": false, "signo": true}]}});
+const ROL = [T.principal_1, T.principal_2, T.principal_3, T.principal_contexto];
+const esPP = u => u === 'p.p.' || u === 'pp';
+const esPct = u => !!u && (u.includes('%') || esPP(u));
+function decDe(u, v) { if (esPct(u)) return esPP(u) ? 2 : 1; if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
+  const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2; }
+const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
+document.querySelectorAll('canvas[data-mini]').forEach(cv => {
+  const m = MINIS[cv.dataset.mini]; if (!m) return;
+  const hayBar = m.ds.some(d => d.bar);
+  const ds = m.ds.map(d => {
+    const col = ROL[d.rol];
+    if (d.bar) return { type:'bar', label:d.label, data:d.y, order:2, stack:m.apilado ? 's' : undefined,
+      backgroundColor:d.signo ? d.y.map(v => v != null && v < 0 ? T.negativo : col) : col,
+      barPercentage:.85, categoryPercentage:.9, borderRadius:0 };
+    const n = d.y.length;
+    return { type:'line', label:d.label, data:d.y, order:1, borderColor:col, borderWidth:d.rol === 0 ? 1.75 : 1.25,
+      borderDash:d.rol === 2 && !hayBar ? [4, 2] : [], tension:0, spanGaps:false,
+      pointRadius:d.rol === 0 && !m.categorias ? d.y.map((v, k) => k === n - 1 ? 2.5 : 0) : 0,
+      pointBackgroundColor:col, pointHoverRadius:3 };
+  });
+  new Chart(cv, { type:hayBar ? 'bar' : 'line', data:{ labels:m.x, datasets:ds },
+    options:{ responsive:true, maintainAspectRatio:false, animation:false,
+      interaction:{ mode:'index', intersect:false }, layout:{ padding:{ top:3, right:4, bottom:1, left:1 } },
+      scales:{ x:{ display:false, stacked:!!m.apilado }, y:{ display:false, stacked:!!m.apilado, grace:'4%' } },
+      plugins:{ legend:{ display:false }, etiquetasDirectas:false, tramoSinDatos:false, lineaCero:false,
+        tooltip:{ displayColors:ds.length > 1, backgroundColor:'#FFFFFF', borderColor:T.principal_contexto, borderWidth:1,
+          titleColor:T.texto, bodyColor:T.texto_2, padding:6, cornerRadius:2, boxWidth:8, boxHeight:8,
+          filter:it => it.raw != null,
+          callbacks:{ label:c => (ds.length > 1 ? c.dataset.label + ': ' : '') + fmt(c.raw, m.u) + ' ' + m.u } } } } });
+});
+})();</script>
+  <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="Main line: EX ANTE real rate = (1 + TAMAR effective annual rate) / (1 + expected inflation for the next 12 months) − 1, using the median of each BCRA REM survey (month-end) and the all-banks TAMAR (BCRA, idVariable 135, APR) of the last day of the month, compounded over 30 days: EAR = (1 + APR × 30 / 365)^(365 / 30) − 1. Context line: EX POST real rate with the same formula against the observed year-on-year CPI inflation (INDEC). Fisher equation, not the point difference of the &quot;Real interest rate (TAMAR - year-on-year inflation)&quot; card in Rates, so the values differ slightly. TAMAR starts in Oct-2024 in the BCRA API. Source: INDEC (&lt;a href=&quot;https://api.indec.gob.ar/docs&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;INDEC API&lt;/a&gt;, table &lt;a href=&quot;https://api.indec.gob.ar/datasets/ipc_nacional&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;code&gt;ipc_nacional&lt;/code&gt;&lt;/a&gt;).">Línea protagonista: tasa real EX ANTE = (1 + TEA de la TAMAR) / (1 + inflación esperada para los próximos 12 meses) − 1, con la mediana del REM del BCRA de cada encuesta (fin de mes) y la TAMAR total bancos (BCRA, idVariable 135, TNA) del último día del mes, capitalizada a 30 días: TEA = (1 + TNA × 30 / 365)^(365 / 30) − 1. Línea de contexto: tasa real EX POST con la misma fórmula contra la inflación interanual observada del IPC (INDEC). Ecuación de Fisher, no la resta en puntos de la card "Tasa de interés real (TAMAR - inflación interanual)" de Tasas, por eso los valores difieren un poco. La TAMAR empieza en oct-2024 en la API del BCRA. Fuente: INDEC (<a href="https://api.indec.gob.ar/docs" target="_blank" rel="noopener">API del INDEC</a>, tabla <a href="https://api.indec.gob.ar/datasets/ipc_nacional" target="_blank" rel="noopener"><code>ipc_nacional</code></a>).</span></li><li id="nota-2"><strong>*2</strong> <span data-en-html="Expected inflation for the next 12 months: median of the BCRA Market Expectations Survey (REM), one per survey (month-end), from the historical Excel linked on the REM page (&quot;Próx. 12 meses&quot; row of &quot;Precios minoristas (IPC nivel general; INDEC)&quot;), since Jun-2016; if the historical file does not yet include the latest survey, the one from its results file is added. Against the observed year-on-year CPI inflation (INDEC) of the same month: the expectation looks 12 months ahead and the observed one 12 months back. Source: INDEC (&lt;a href=&quot;https://api.indec.gob.ar/docs&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;INDEC API&lt;/a&gt;, table &lt;a href=&quot;https://api.indec.gob.ar/datasets/ipc_nacional&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;&lt;code&gt;ipc_nacional&lt;/code&gt;&lt;/a&gt;).">Inflación esperada para los próximos 12 meses: mediana del Relevamiento de Expectativas de Mercado (REM) del BCRA, una por encuesta (fin de mes), del Excel histórico que linkea la página del REM (fila "Próx. 12 meses" de "Precios minoristas (IPC nivel general; INDEC)"), desde jun-2016; si el histórico todavía no tiene la última encuesta, se suma la de su archivo de resultados. Contra la inflación interanual observada del IPC (INDEC) del mismo mes: la expectativa mira 12 meses hacia adelante y la observada 12 meses hacia atrás. Fuente: INDEC (<a href="https://api.indec.gob.ar/docs" target="_blank" rel="noopener">API del INDEC</a>, tabla <a href="https://api.indec.gob.ar/datasets/ipc_nacional" target="_blank" rel="noopener"><code>ipc_nacional</code></a>).</span></li></ul>
+  <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br>Monitor de coyuntura · Argentina. Proyecto iniciado el <a href="https://github.com/PedroTh31/Coyuntura-Pedro-Thill/commit/730dd39">9 de julio de 2026</a>. <a href="../acerca/">Acerca del monitor</a> · <a href="../descargas/">Descargas (CSV)</a> · Contacto: <a href="#" class="mail">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a><script>document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const r=x=>x.split('').reverse().join('');location.href='mailto:'+r('13llihtordep')+'@'+r('moc.liamg');}));</script></footer>
+</main>
+<script>
+const SERIES = (window.i18nDatos || (x => x))([]);   // inglés: unidades y nombres traducidos (i18n.py)
+const TEMA = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"};
+const COLOR_NEG = "bordó";   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
+const ETIQUETAS = {"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "Banda cambiaria: límite inferior": "Piso", "Banda cambiaria: límite superior": "Techo", "Tasa real ex ante (TAMAR vs. REM 12 meses)": "Ex ante", "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": "Ex post", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT"};
+const charts = {};
+// Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
+// historia" consumen un idx sin agregar serie.
+const SERIE_POR_I = {};
+const ESCALA_FORZADA = {};   // página de serie: escala elegida a mano ('linear' | 'logarithmic'); sin clave = automática
+SERIES.forEach(s => { SERIE_POR_I[s.i] = s; });
+
+/* ---------- C1: tema único. Todos los gráficos heredan de acá; ninguno se estiliza por separado ---------- */
+const FUENTE = TEMA.fuente;
+const GRILLA = '#EEEEEE';
+const NIVEL = [TEMA.principal_1, TEMA.principal_2, TEMA.principal_3, TEMA.principal_contexto];   // jerarquía: 0 = protagonista
+const ANCHO = [2.5, 1.75, 1.75, 1.25];
+const TRAZO = [[], [], [5, 3], [2, 2]];
+const alfa = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const esPP = u => u === 'p.p.' || u === 'pp';
+const esPct = u => !!u && (u.includes('%') || esPP(u));
+// Decimales según la unidad (D4, mismo criterio que titulares.decimales en Python)
+function decDe(u, v) {
+  if (esPct(u)) return esPP(u) ? 2 : 1;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
+  const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
+}
+const sufijo = u => esPP(u) ? ' pp' : (esPct(u) ? '%' : '');
+const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const fmtU = (v, u) => fmtN(v, decDe(u, v));
+const nivel = (i, n) => Math.min(n - 1 - i, 3);   // overlays: la ÚLTIMA serie es la protagonista (resume la card)
+function ultimoIdx(arr) { let k = (arr || []).length - 1; while (k >= 0 && arr[k] == null) k--; return k; }
+const colorSigno = (pos, neg) => c => (c.raw != null && c.raw < 0) ? neg : pos;
+const tieneNeg = arr => (arr || []).some(v => v != null && v < 0);
+
+Chart.defaults.font.family = FUENTE;
+Chart.defaults.font.size = 11;
+Chart.defaults.color = TEMA.texto_3;
+Chart.defaults.responsive = true;
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.animation = false;
+Chart.defaults.plugins.legend.display = false;          // leyenda en prosa, sobre el gráfico (.cdesc)
+Chart.defaults.elements.point.radius = 0;
+Chart.defaults.elements.point.hoverRadius = 3;
+Chart.defaults.elements.point.hitRadius = 8;
+Chart.defaults.elements.line.borderWidth = 2;
+Chart.defaults.elements.line.tension = 0;
+Chart.defaults.elements.bar.borderWidth = 0;
+Chart.defaults.interaction = { mode:'index', intersect:false };
+Chart.defaults.scale.grid.color = GRILLA;
+Chart.defaults.scale.border.display = false;
+Chart.defaults.scale.ticks.color = TEMA.texto_3;
+Object.assign(Chart.defaults.plugins.tooltip, {
+  backgroundColor:'#FFFFFF', borderColor:TEMA.principal_contexto, borderWidth:1, titleColor:TEMA.texto,
+  bodyColor:TEMA.texto_2, footerColor:TEMA.texto_2, padding:8, cornerRadius:2, boxWidth:8, boxHeight:8,
+  titleFont:{ weight:'700' }, filter: it => it.raw != null,
+});
+const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
+const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
+  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
+const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
+
+// Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
+// sobre la barra destacada, con anti-superposición vertical simple. Reemplazan a la leyenda.
+function textoEtiqueta(e, v) { return (e.texto ? e.texto + ' ' : '') + fmtU(v, e.u) + sufijo(e.u); }
+const etiquetasDirectas = {
+  id:'etiquetasDirectas',
+  beforeUpdate(chart) {
+    const x = chart.options.scales && chart.options.scales.x;
+    if (x && x.ticks && chart.width && chart.width < 500) x.ticks.maxTicksLimit = 4;   // pantallas angostas
+    const ctx = chart.ctx; let ancho = 0;
+    ctx.save(); ctx.font = `700 12px ${FUENTE}`;
+    chart.data.datasets.forEach(ds => {
+      const e = ds.etiqueta; if (!e || e.arriba !== undefined) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data); if (k < 0) return;
+      const w = ctx.measureText(textoEtiqueta(e, ds.data[k])).width;
+      // barra: la etiqueta va centrada sobre la barra, sólo necesita media etiqueta de margen
+      ancho = Math.max(ancho, e.barra ? w / 2 : w);
+    });
+    ctx.restore();
+    chart.options.layout.padding = { top:18, right: ancho ? ancho + 12 : 8, left:0, bottom:0 };
+  },
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart, items = [];
+    chart.data.datasets.forEach((ds, i) => {
+      const e = ds.etiqueta; if (!e || !chart.isDatasetVisible(i)) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data);
+      if (k < 0 || ds.data[k] == null) return;
+      const el = chart.getDatasetMeta(i).data[k]; if (!el) return;
+      const txt = textoEtiqueta(e, ds.data[k]);
+      if (e.barra) items.push({ x:el.x, y: ds.data[k] < 0 ? el.y + 11 : el.y - 8, txt, color:TEMA.texto, align:'center', bold:true });
+      else if (e.arriba !== undefined) items.push({ x:el.x - 2, y:el.y + e.arriba, txt, color:e.color || ds.borderColor, align:'right', bold:e.bold });
+      else items.push({ x:el.x + 6, y:el.y, txt, color:e.color || ds.borderColor, align:'left', bold:e.bold });
+    });
+    items.filter(o => o.align === 'left').sort((a, b) => a.y - b.y).forEach((o, j, arr) => {
+      if (j && o.y - arr[j - 1].y < 13) o.y = arr[j - 1].y + 13;
+    });
+    ctx.save(); ctx.textBaseline = 'middle';
+    items.forEach(o => {
+      ctx.font = `${o.bold ? '700' : '400'} 12px ${FUENTE}`;
+      ctx.textAlign = o.align;
+      const w = ctx.measureText(o.txt).width;
+      const x0 = o.align === 'left' ? o.x - 2 : o.align === 'right' ? o.x - w - 2 : o.x - w / 2 - 2;
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0, o.y - 7, w + 4, 14);
+      ctx.fillStyle = o.color; ctx.fillText(o.txt, o.x, o.y);
+    });
+    ctx.restore();
+  },
+};
+// Serie frenada (franja ⏸ del B2, D9): el eje sigue hasta hoy y se sombrea el tramo sin datos.
+const tramoSinDatos = {
+  id:'tramoSinDatos',
+  beforeDatasetsDraw(chart, _a, opts) {
+    if (!opts || !opts.activo) return;
+    const d = chart.data.datasets[0].data, k = ultimoIdx(d);
+    if (k < 0 || k >= d.length - 1) return;
+    const a = chart.chartArea, x0 = chart.scales.x.getPixelForValue(k), { ctx } = chart;
+    ctx.save();
+    ctx.fillStyle = TEMA.franja_fondo; ctx.fillRect(x0, a.top, a.right - x0, a.bottom - a.top);
+    ctx.fillStyle = TEMA.texto_3; ctx.font = `11px ${FUENTE}`; ctx.textAlign = 'center';
+    ctx.fillText('sin datos', (x0 + a.right) / 2, a.top + 10);
+    ctx.restore();
+  },
+};
+// Línea del cero, fina y oscura, en todo gráfico con negativos.
+const lineaCero = {
+  id:'lineaCero',
+  beforeDatasetsDraw(chart) {
+    const y = chart.scales.y; if (!y || y.type === 'logarithmic' || !(y.min < 0 && y.max > 0)) return;
+    const p = y.getPixelForValue(0), a = chart.chartArea, { ctx } = chart;
+    ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
+  },
+};
+Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero);
+
+// Leyenda en prosa (C1): muestras con el color real de cada serie, sobre el gráfico.
+function escribirLeyenda(i, items, extra) {
+  const el = document.querySelector(`.cdesc[data-idx='${i}']`); if (!el) return;
+  const partes = items.filter(it => it.label).map(it => {
+    const sw = it.linea
+      ? `<span class="sw sw-l" style="border-top:${it.ancho || 2}px ${it.dash ? 'dashed' : 'solid'} ${it.color}"></span>`
+      : `<span class="sw" style="background:${it.color}"></span>`;
+    return `<span class="ley">${sw}${it.label}</span>`;
+  });
+  if (extra) partes.push(`<span class="ley-x">${extra}</span>`);
+  el.innerHTML = partes.join('');
+}
+
+// 'eventos' (opcional): [{fecha:"dd/mm/yy", texto:"..."}, ...] -- anotaciones de eventos puntuales
+// dibujadas por eventosPlugin; el texto sale en el tooltip normal (afterBody).
+function eventoTooltip(eventos) {
+  return (items) => {
+    if (!eventos || !eventos.length || !items.length) return [];
+    const ev = eventos.find(e => e.fecha === items[0].label);
+    return ev ? [`▾ ${ev.texto}`] : [];
+  };
+}
+
+function eventosPlugin(eventos) {
+  return {
+    id:'eventosPolitica',
+    afterDatasetsDraw(chart) {
+      if (!eventos || !eventos.length) return;
+      const { ctx, chartArea, scales } = chart;
+      eventos.forEach(ev => {
+        const i = chart.data.labels.indexOf(ev.fecha);
+        if (i === -1) return;
+        const x = scales.x.getPixelForValue(i);
+        ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `10px ${FUENTE}`; ctx.textAlign = 'center';
+        ctx.fillText('▾', x, chartArea.top - 1); ctx.restore();
+      });
+    }
+  };
+}
+
+function calcFechaCorte(rango) {
+  const hoy = new Date();
+  const hace = (meses) => new Date(hoy.getFullYear(), hoy.getMonth() - meses, hoy.getDate()).toISOString().split('T')[0];
+  switch(rango) {
+    case '6m': return hace(6);
+    case '1a': return hace(12);
+    case '5a': return hace(60);
+    case 'todo': return '1900-01-01';
+    default: return null;
+  }
+}
+
+function filtrarDatos(s, rango) {
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    if (rango === 'default') {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) }))
+    };
+  }
+  if (s.kind === 'espejo') {
+    if (rango === 'default') {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    if (rango === 'default') {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    if (rango === 'default') {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    if (rango === 'default') {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  if (rango === 'default') {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  const fechaCorte = calcFechaCorte(rango);
+  const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+  if (indices.length === 0) {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+// Percentil con interpolación lineal (mismo método que pandas .quantile() por defecto),
+// para que el eje calculado en el navegador para un rango "Personalizado" arbitrario sea
+// consistente con el que ya viene precalculado en Python para Default/1A/5A/2008/Todo.
+function percentil(arr, p) {
+  if (!arr.length) return null;
+  const orden = [...arr].sort((a, b) => a - b);
+  const idx = p * (orden.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return orden[lo];
+  return orden[lo] + (orden[hi] - orden[lo]) * (idx - lo);
+}
+
+// Recalcula el eje (percentil 95 + atípicos) de incidencia_stack para un rango de fechas
+// arbitrario (ver Punto 6): mismo mecanismo que _serie_incidencia en Python, pero aplicado a
+// los índices que caen dentro del rango "Personalizado" que eligió el usuario, ya que ese rango
+// no es uno de los 5 precalculados server-side.
+function calcularEjeIncidencia(s, indices) {
+  const MARGEN = 1.15;
+  const totales = indices.map(i => {
+    let pos = 0, neg = 0;
+    s.datasets.forEach(d => { const v = d.full_y[i]; if (v > 0) pos += v; else if (v < 0) neg += v; });
+    return [pos, neg];
+  });
+  const positivos = totales.filter(([p]) => p > 0).map(([p]) => p);
+  const negativos = totales.filter(([, n]) => n < 0).map(([, n]) => Math.abs(n));
+  const yMax = positivos.length ? Math.round(percentil(positivos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const yMin = negativos.length ? Math.round(-percentil(negativos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const atipicos = {};
+  indices.forEach((i, k) => {
+    const [pos, neg] = totales[k];
+    if ((yMax !== undefined && pos > yMax) || (yMin !== undefined && neg < yMin)) {
+      atipicos[s.full_x[i]] = Math.round((pos + neg) * 100) / 100;
+    }
+  });
+  return { y_max: yMax, y_min: yMin, atipicos };
+}
+
+// Filtro de rango personalizado (Punto 6): reutiliza los mismos arrays full_* que ya alimentan
+// filtrarDatos(), sólo cambia el criterio de selección de índices (desde/hasta elegidos por el
+// usuario en vez de uno de los 5 rangos fijos).
+function filtrarDatosPersonalizado(s, desde, hasta) {
+  const hastaCmp = hasta + 'T23:59:59';
+  const indices = s.full_dates.map((d, i) => (d >= desde && d <= hastaCmp) ? i : -1).filter(i => i >= 0);
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    const resultado = { x: indices.map(i => s.full_x[i]), datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) })) };
+    if (s.kind === 'incidencia') resultado.eje = calcularEjeIncidencia(s, indices);
+    return resultado;
+  }
+  if (s.kind === 'espejo') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+const tooltipU = (unidad) => (c) => ` ${c.dataset.label ? c.dataset.label + ': ' : ''}${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, unidad)} ${unidad || ''}`;
+
+const baseOpts = (s) => ({
+  plugins:{ tramoSinDatos:{ activo: !!s.frenada },
+    tooltip:{ callbacks:{ label: tooltipU(s.unidad), afterBody: eventoTooltip(s.eventos) } } },
+  scales:{ x: ejeX(s.x && s.x.length < 30 && !s.full_dates ? { ticks:{ maxRotation:0, autoSkip:true } } : undefined),
+           y: s.kind === 'bar' ? { display:false, grace:'8%' } : ejeY() },
+});
+
+const espejoOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      const v = c.dataset.type === 'line' ? c.parsed.y : Math.abs(c.parsed.y);
+      return ` ${c.dataset.label}: ${v == null ? 's/d' : fmtU(v, unidad)} ${unidad}`;
+    } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString(window.LOC || 'es-AR') } }) },
+});
+
+const overlayOpts = (s) => ({
+  // spanGaps: series superpuestas de frecuencias distintas (ej. trimestral + diaria) dejan huecos (null)
+  // en el eje compartido; sin esto la de menor frecuencia no se dibuja como línea.
+  spanGaps: true,
+  plugins:{ tooltip:{ callbacks:{ label: tooltipU(s.unidad),
+      afterBody:(items) => (s.cruce && items.length && items[0].label === s.cruce.fecha) ? [`◆ ${s.cruce.texto}`] : [] } } },
+  scales:{ x: ejeX(), y: ejeY({ type: s.escala_log ? 'logarithmic' : 'linear' }) },
+  elements:{ point:{ radius: s.radio_punto || 0 } },
+});
+
+// Barras AGRUPADAS (no apiladas): cada bono amortiza en % de SU PROPIO valor nominal.
+const muroOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label: tooltipU(unidad) } } },
+  scales:{ x:{ grid:{ display:false } }, y: ejeY() },
+});
+
+// Marca vertical de "cambio de liderazgo" en un overlay (ver 'cruce' en _serie_overlay).
+function cruceOverlayPlugin(cruce) {
+  return {
+    id:'cruceOverlay',
+    afterDatasetsDraw(chart) {
+      if (!cruce) return;
+      const i = chart.data.labels.indexOf(cruce.fecha);
+      if (i === -1) return;
+      const { ctx, chartArea, scales } = chart;
+      const x = scales.x.getPixelForValue(i);
+      ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `bold 11px ${FUENTE}`; ctx.textAlign = 'center';
+      ctx.fillText('◆', x, chartArea.top - 2); ctx.restore();
+    }
+  };
+}
+
+const comboOpts = (unidad, unidadLinea, tituloBarras) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? (unidadLinea || unidad) : unidad;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(tituloBarras || 'Var. mensual') }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje('Stock') }) },
+});
+
+// Combo genérico de 1-2 barras + 1 línea (ver _serie_combo_barras_linea en Python).
+const comboBLOpts = (unidadBarras, unidadLinea) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadLinea : unidadBarras;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadBarras) }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadLinea) }) },
+});
+
+// Alinea el cero de los ejes 'y' e 'y1' del gráfico de eventos (decisión de Pedro): ver _planCero.
+const N_INTERVALOS_CERO = 6;
+function _pasoRedondo(x) {
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  const m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+function _planCero(chart) {
+  const rangos = { y: { min: 0, max: 0 }, y1: { min: 0, max: 0 } };  // el 0 siempre entra
+  chart.data.datasets.forEach(d => {
+    const r = rangos[d.yAxisID || 'y'];
+    if (!r || chart.getDatasetMeta(chart.data.datasets.indexOf(d)).hidden) return;
+    (d.data || []).forEach(v => { if (v != null && isFinite(v)) { r.min = Math.min(r.min, v); r.max = Math.max(r.max, v); } });
+  });
+  const N = N_INTERVALOS_CERO;
+  let mejor = null;
+  for (let k = 0; k <= N; k++) {  // k = cantidad de intervalos debajo del cero
+    let costo = 0, pasos = {}, posible = true;
+    for (const [id, r] of Object.entries(rangos)) {
+      if (r.max === r.min) { pasos[id] = null; continue; }  // eje sin rango: se resuelve abajo
+      const abajo = r.min < 0 ? (k ? -r.min / k : Infinity) : 0;
+      const arriba = r.max > 0 ? (k < N ? r.max / (N - k) : Infinity) : 0;
+      const necesario = Math.max(abajo, arriba);
+      if (!isFinite(necesario)) { posible = false; break; }
+      pasos[id] = _pasoRedondo(necesario);
+      costo += N * pasos[id] / (r.max - r.min);  // 1 = sin desperdicio
+    }
+    if (posible && (!mejor || costo < mejor.costo)) mejor = { k, pasos, costo };
+  }
+  if (!mejor) return null;
+  // Eje sin rango (todo en 0): toma el paso del otro eje en vez de una escala 0..N inventada
+  // (en este gráfico los dos ejes están en la misma unidad); 1 si ninguno tiene rango.
+  const otroPaso = Object.values(mejor.pasos).find(p => p !== null) || 1;
+  for (const id of Object.keys(mejor.pasos)) if (mejor.pasos[id] === null) mejor.pasos[id] = otroPaso;
+  return { k: mejor.k, N, pasos: mejor.pasos };
+}
+function alinearCeroLimites(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.min = -plan.k * paso || 0;  // "|| 0": evita un -0 en el eje
+  scale.max = (plan.N - plan.k) * paso;
+}
+function alinearCeroTicks(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.ticks = Array.from({ length: plan.N + 1 }, (_, i) => ({ value: (i - plan.k) * paso || 0 }));
+}
+
+const comboEventoOpts = (unidadBarra, unidadEvento) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      if (c.parsed.y == null) return null;
+      const u = c.dataset.yAxisID === 'y1' ? unidadEvento : unidadBarra;
+      return ` ${c.dataset.label}: ${fmtU(c.parsed.y, u)} ${u}`;
+    } } } },
+  scales:{ x: ejeX(),
+           y:{ position:'left', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ color:GRILLA, drawTicks:false }, title: tituloEje(unidadBarra) },
+           y1:{ position:'right', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ display:false }, title: tituloEje(unidadEvento) } },
+});
+
+// Combo de DOS líneas en dos ejes (ver _serie_combo_2lineas en Python).
+const combo2LOpts = (unidadIzq, unidadDer) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadDer : unidadIzq;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadIzq) }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadDer) }) },
+});
+
+const incidenciaOpts = (unidad, yMax, yMin) => ({
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtN(c.parsed.y, 2)} pp`,
+      afterBody:(items) => {
+        if (!items.length) return [];
+        const lineas = [];
+        const atipicos = items[0].chart.$atipicos;
+        const total = atipicos ? atipicos[items[0].label] : undefined;
+        if (total !== undefined) {
+          lineas.push(`⚠ Valor atípico, fuera de escala del gráfico — total real: ${total > 0 ? '+' : ''}${fmtN(total, 2)} pp`);
+        }
+        // Detalle de "Resto": qué divisiones lo componen y cuánto aportó cada una ESE mes.
+        const restoDetalle = items[0].chart.$restoDetalle;
+        const detalle = restoDetalle ? restoDetalle[items[0].label] : null;
+        if (detalle && detalle.length) {
+          lineas.push('Detalle de "Resto":');
+          detalle.forEach(d => lineas.push(`  ${d.nombre}: ${d.valor > 0 ? '+' : ''}${fmtN(d.valor, 2)} pp`));
+        }
+        return lineas;
+      } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, max: yMax ?? undefined, min: yMin ?? undefined }) },
+});
+
+// Marca los meses "atípicos" (fuera del rango normal del eje) con un ⚠ arriba o abajo de la barra recortada.
+const atipicosIncidenciaPlugin = {
+  id:'atipicosIncidencia',
+  afterDatasetsDraw(chart) {
+    const atipicos = chart.$atipicos;
+    if (!atipicos || !Object.keys(atipicos).length) return;
+    const { ctx, chartArea, scales } = chart;
+    ctx.save(); ctx.font = `bold 12px ${FUENTE}`; ctx.fillStyle = TEMA.texto_2; ctx.textAlign = 'center';
+    chart.data.labels.forEach((label, i) => {
+      if (atipicos[label] === undefined) return;
+      const x = scales.x.getPixelForValue(i);
+      ctx.fillText('⚠', x, atipicos[label] >= 0 ? chartArea.top - 2 : chartArea.bottom + 16);
+    });
+    ctx.restore();
+  }
+};
+
+// "Actividad por sector": una columna por sector, ordenadas por la variación de actividad, con burbuja
+// de % del empleo en la punta (radio ~ raíz del %, para que el ÁREA sea proporcional al peso).
+const sectorBarOpts = (empleoPct) => ({
+  layout:{ padding:{ top:18 } },
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => [`Actividad (EMAE, i.a.): ${c.parsed.y > 0 ? '+' : ''}${fmtN(c.parsed.y, 1)}%`,
+                    `% del empleo total: ${fmtN(empleoPct[c.dataIndex], 1)}%`] } } },
+  scales:{ x:{ grid:{ display:false }, ticks:{ font:{ size:9 }, maxRotation:60, minRotation:60 } },
+           y: ejeY({ title: tituloEje('Variación % interanual de actividad (EMAE)') }) },
+});
+function burbujaSectorPlugin(empleoPct) {
+  return {
+    id:'burbujaSector',
+    afterDatasetsDraw(chart) {
+      const meta = chart.getDatasetMeta(0), { ctx } = chart;
+      ctx.save();
+      meta.data.forEach((bar, i) => {
+        const r = Math.max(3, Math.sqrt(empleoPct[i] || 0) * 6);
+        ctx.beginPath(); ctx.arc(bar.x, bar.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = alfa(TEMA.principal_1, .55); ctx.strokeStyle = TEMA.principal_1; ctx.lineWidth = 1;
+        ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+    }
+  };
+}
+
+const NEG_TXT = `Valores negativos en ${COLOR_NEG}.`;
+SERIES.forEach(s => {
+  const el = document.getElementById('ch' + s.i);
+  if (!el) return;
+  const ctx = el.getContext('2d');
+  let ley = [], extra = '';
+  if (s.kind === 'combo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label: s.label_barras || 'Variación mensual', data:s.flujo, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:'Stock', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, yAxisID:'y1', order:0,
+          etiqueta:{ u:s.unidad_linea || s.unidad, arriba:-12, bold:true } }
+      ]}, options: comboOpts(s.unidad, s.unidad_linea, s.titulo_barras) });
+    ley = [{ label:'Stock (eje derecho)', color:TEMA.principal_1, linea:true },
+           { label: (s.label_barras ? s.label_barras.toLowerCase() + ', ' + s.unidad : 'variación mensual') + ' (eje izquierdo)', color:TEMA.principal_3 }];
+    if (tieneNeg(s.full_flujo || s.flujo)) extra = s.label_barras ? `Ventas netas (negativos) en ${COLOR_NEG}.` : `Caídas en ${COLOR_NEG}.`;
+  } else if (s.kind === 'overlay') {
+    const n = s.datasets.length;
+    const dss = s.datasets.map((d, i) => {
+      const r = nivel(i, n), col = NIVEL[r];
+      if (s.barras) {
+        const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
+        return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
+      }
+      return { label:d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
+               etiqueta:{ texto: ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
+                          color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
+    });
+    charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
+      options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
+    ley = s.datasets.map((d, i) => { const r = nivel(i, n);
+      return { label:d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
+    if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
+    if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';
+  } else if (s.kind === 'incidencia') {
+    const dss = s.datasets.map((d, i) => {
+      const r = d.label.startsWith('Resto') ? 3 : Math.min(i, 2);
+      return { label:d.label, data:d.y, backgroundColor: colorSigno(NIVEL[r], TEMA.negativo), stack:'incidencia' };
+    });
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets:dss },
+      options: incidenciaOpts(s.unidad, s.y_max, s.y_min), plugins:[atipicosIncidenciaPlugin] });
+    charts[s.i].$atipicos = s.atipicos;
+    charts[s.i].$restoDetalle = s.resto_detalle;
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[d.label.startsWith('Resto') ? 3 : Math.min(i, 2)] }));
+    extra = `Aportes negativos en ${COLOR_NEG}.`;
+  } else if (s.kind === 'espejo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:'Exportaciones', data:s.expo, backgroundColor:TEMA.principal_3, stack:'comercio', order:2 },
+        { type:'bar', label:'Importaciones', data:s.impo, backgroundColor:TEMA.principal_contexto, stack:'comercio', order:2 },
+        { type:'line', label:'Saldo comercial', data:s.saldo, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.25, order:1,
+          segment:{ borderColor: g => (g.p0.parsed.y < 0 || g.p1.parsed.y < 0) ? TEMA.negativo : undefined },
+          etiqueta:{ texto:'Saldo', u:s.unidad, bold:true } },
+      ]}, options: espejoOpts(s.unidad) });
+    ley = [{ label:'Exportaciones (arriba)', color:TEMA.principal_3 }, { label:'importaciones (abajo)', color:TEMA.principal_contexto },
+           { label:'saldo', color:TEMA.principal_1, linea:true }];
+    if (tieneNeg(s.full_saldo || s.saldo)) extra = `Saldo negativo en ${COLOR_NEG}.`;
+  } else if (s.kind === 'bar') {
+    const dest = s.destacar;
+    const bg = (c) => {
+      const k = (dest !== undefined && dest !== null) ? dest : ultimoIdx(c.chart.data.datasets[0].data);
+      const ult = c.dataIndex === k;
+      if (c.raw != null && c.raw < 0) return ult ? TEMA.negativo : alfa(TEMA.negativo, .45);
+      return ult ? TEMA.principal_1 : TEMA.principal_contexto;
+    };
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor:bg, categoryPercentage:.85, barPercentage:.9,
+                                     etiqueta:{ barra:true, idx:dest, u:s.unidad } }] },
+      options: baseOpts(s) });
+    extra = (dest !== undefined && dest !== null) ? 'En el color más oscuro, el contrato más cercano.' : 'En el color más oscuro, el último dato.';
+    if (tieneNeg(s.full_y || s.y)) extra += ' ' + NEG_TXT;
+  } else if (s.kind === 'bar_sectores') {
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo) }] },
+      options: sectorBarOpts(s.empleo_pct), plugins:[burbujaSectorPlugin(s.empleo_pct)] });
+    extra = `Barras: variación interanual de la actividad (caídas en ${COLOR_NEG}). Burbujas: peso de cada sector en el empleo.`;
+  } else if (s.kind === 'combo_bl') {
+    const nb = s.barras.length;
+    const datasets = s.barras.map((b, i) => ({ type:'bar', label:b.label, data:b.y, yAxisID:'y', order:1,
+        backgroundColor: nb === 1 ? colorSigno(TEMA.principal_3, TEMA.negativo) : (i === 0 ? TEMA.principal_3 : TEMA.principal_contexto) }));
+    datasets.push({ type:'line', label:s.linea_label, data:s.linea, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1,
+        yAxisID:'y1', order:0, etiqueta:{ u:s.unidad_linea, arriba:-12, bold:true } });
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets }, options: comboBLOpts(s.unidad_barras, s.unidad_linea) });
+    ley = s.barras.map((b, i) => ({ label: b.label + (i === nb - 1 ? ' (eje izquierdo)' : ''), color: nb === 1 || i === 0 ? TEMA.principal_3 : TEMA.principal_contexto }))
+          .concat([{ label: s.linea_label + ' (eje derecho)', color:TEMA.principal_1, linea:true }]);
+    if (nb === 1 && tieneNeg(s.barras[0].full_y || s.barras[0].y)) extra = NEG_TXT;
+  } else if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    const v0 = s.kind === 'combo_rezago' ? s.variantes[String(s.rezago_default)] : s;
+    charts[s.i] = new Chart(ctx, { data:{ labels:v0.x, datasets:[
+        { type:'line', label:s.label_izq, data:v0.izq, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.5, yAxisID:'y',
+          etiqueta:{ u:s.unidad_izq, arriba:-12, bold:true } },
+        { type:'line', label:s.label_der, data:v0.der, borderColor:TEMA.principal_3, backgroundColor:TEMA.principal_3, borderWidth:1.75, borderDash:[5, 3], yAxisID:'y1',
+          etiqueta:{ u:s.unidad_der, arriba:13, color:TEMA.principal_2 } },   // texto: principal_3 no llega a 4,5:1
+      ]}, options: combo2LOpts(s.unidad_izq, s.unidad_der) });
+    ley = [{ label: s.label_izq + ' (eje izquierdo)', color:TEMA.principal_1, linea:true, ancho:2.5 },
+           { label: s.label_der + ' (eje derecho)', color:TEMA.principal_3, linea:true, dash:true }];
+  } else if (s.kind === 'combo_evento') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:s.label_barra, data:s.barra, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:s.label_evento, data:s.evento, showLine:false, pointRadius:6, pointHoverRadius:8,
+          pointBackgroundColor:TEMA.principal_1, pointBorderColor:'#fff', pointBorderWidth:1.5, yAxisID:'y1', order:0 },
+      ]}, options: comboEventoOpts(s.unidad_barra, s.unidad_evento) });
+    ley = [{ label: s.label_barra + ' (barras, eje izquierdo)', color:TEMA.principal_3 }, { label: s.label_evento + ' (puntos, eje derecho)', color:TEMA.principal_1 }];
+    if (tieneNeg(s.full_barra || s.barra)) extra = NEG_TXT;
+  } else if (s.kind === 'muro') {
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets: s.datasets.map((d, i) => (
+        { label:d.label, data:d.y, backgroundColor: NIVEL[Math.min(i, 3)] }
+      )) }, options: muroOpts(s.unidad) });
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[Math.min(i, 3)] }));
+  } else {
+    charts[s.i] = new Chart(ctx, { type:'line',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, fill:false,
+                                     etiqueta:{ u:s.unidad, bold:true } }] },
+      options: baseOpts(s), plugins: s.eventos ? [eventosPlugin(s.eventos)] : [] });
+    if (s.eventos && s.eventos.length) extra = '▾ marca eventos (detalle en el tooltip).';
+  }
+  if (s.frenada) extra = (extra ? extra + ' ' : '') + 'El tramo sombreado no tiene datos de la fuente.';
+  escribirLeyenda(s.i, ley, extra);
+});
+
+// Redibuja un chart ya creado con los datos ya filtrados (por un botón de rango fijo o por
+// el rango "Personalizado"). Los colores son funciones del valor (tema), no hace falta recolorear.
+function aplicarFiltro(idx, serie, rango, datFiltrados) {
+  charts[idx].data.labels = datFiltrados.x;
+  if (serie.kind === 'combo') {
+    charts[idx].data.datasets[0].data = datFiltrados.flujo;
+    charts[idx].data.datasets[1].data = datFiltrados.y;
+  } else if (serie.kind === 'overlay' || serie.kind === 'incidencia') {
+    datFiltrados.datasets.forEach((d, i) => { charts[idx].data.datasets[i].data = d.y; });
+    if (serie.kind === 'incidencia') {
+      // Rangos fijos usan el eje precalculado en Python (serie.ejes); "Personalizado" trae el
+      // suyo ya calculado en JS (ver calcularEjeIncidencia) dentro de datFiltrados.eje.
+      const eje = (serie.ejes && serie.ejes[rango]) || datFiltrados.eje;
+      if (eje) {
+        charts[idx].options.scales.y.max = eje.y_max ?? undefined;
+        charts[idx].options.scales.y.min = eje.y_min ?? undefined;
+        charts[idx].$atipicos = eje.atipicos;
+      }
+    }
+  } else if (serie.kind === 'espejo') {
+    charts[idx].data.datasets[0].data = datFiltrados.expo;
+    charts[idx].data.datasets[1].data = datFiltrados.impo;
+    charts[idx].data.datasets[2].data = datFiltrados.saldo;
+  } else if (serie.kind === 'combo_bl') {
+    datFiltrados.barras.forEach((b, i) => { charts[idx].data.datasets[i].data = b.y; });
+    charts[idx].data.datasets[datFiltrados.barras.length].data = datFiltrados.linea;
+  } else if (serie.kind === 'combo_2lineas' || serie.kind === 'combo_rezago') {
+    charts[idx].data.datasets[0].data = datFiltrados.izq;
+    charts[idx].data.datasets[1].data = datFiltrados.der;
+  } else if (serie.kind === 'combo_evento') {
+    charts[idx].data.datasets[0].data = datFiltrados.barra;
+    charts[idx].data.datasets[1].data = datFiltrados.evento;
+  } else {
+    charts[idx].data.datasets[0].data = datFiltrados.y;
+  }
+  // 5A y Máx en escala logarítmica para las nominales en pesos (escala_larga en Python), con rótulo visible.
+  if (serie.escala_larga === 'log') {
+    const forz = ESCALA_FORZADA[idx];
+    const log = forz ? forz === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+  }
+  charts[idx].update('none');
+}
+
+// Selector de escala de la página de serie (Bloque 2.5): fija la escala y vuelve a aplicar el rango activo.
+document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.escala-sel'), idx = parseInt(cont.dataset.idx);
+    if (!charts[idx]) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
+    const act = document.querySelector(`.filtros[data-idx='${idx}']:not(.escala-sel) .filtro.active`);
+    const rango = act ? act.dataset.rango : 'default';
+    const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+    charts[idx].update('none');
+  });
+});
+
+// Event listeners para botones de filtro (rango de fecha). Selector acotado a
+// '.filtro[data-rango]' (no todo '.filtro') por si en el futuro se reusa la misma
+// clase visual con otro atributo data-* para un mecanismo distinto.
+document.querySelectorAll('.filtro[data-rango]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const filtrosContainer = this.closest('.filtros');
+    const idx = parseInt(filtrosContainer.dataset.idx);
+    const rango = this.dataset.rango;
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+
+    // Actualizar estado del botón
+    filtrosContainer.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+
+    const customDiv = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+    if (rango === 'personalizado') {
+      // Sólo despliega el selector de fechas; el filtrado real ocurre al tocar "Aplicar".
+      if (customDiv) customDiv.style.display = 'flex';
+      return;
+    }
+    if (customDiv) customDiv.style.display = 'none';
+
+    aplicarFiltro(idx, serie, rango, filtrarDatos(serie, rango));
+  });
+});
+
+// Selector de rezago (Punto 2.1 storytelling): swap de qué variante precalculada (0/3/6/12
+// meses de desplazamiento) se muestra -- todo el cálculo ya vino hecho de Python, acá sólo
+// se reemplazan labels/datasets del chart ya creado, mismo patrón liviano que aplicarFiltro.
+document.querySelectorAll('.rezago-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rezago-btns');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const variante = serie.variantes[this.dataset.rezago];
+    if (!variante) return;
+    container.querySelectorAll('.rezago-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    // La variante elegida pasa a ser la "serie" que filtran los botones de fecha (mismos
+    // campos x/izq/der/full_* que combo_2lineas), y se reaplica el rango de fecha activo
+    // para que cambiar de rezago no resetee el período que el usuario estaba mirando.
+    Object.assign(serie, variante);
+    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro.active`);
+    const rango = rangoBtn ? rangoBtn.dataset.rango : 'default';
+    if (rango === 'personalizado') {
+      const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+      const desde = custom && custom.querySelector('.rango-desde').value;
+      const hasta = custom && custom.querySelector('.rango-hasta').value;
+      if (desde && hasta && desde <= hasta) {
+        aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+        return;
+      }
+    }
+    aplicarFiltro(idx, serie, rango === 'personalizado' ? 'default' : rango,
+                  filtrarDatos(serie, rango === 'personalizado' ? 'default' : rango));
+  });
+});
+
+// "Aplicar" del rango personalizado (Punto 6)
+document.querySelectorAll('.rango-aplicar').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rango-custom');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const desde = container.querySelector('.rango-desde').value;
+    const hasta = container.querySelector('.rango-hasta').value;
+    if (!desde || !hasta || desde > hasta) return;
+    aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+  });
+});
+
+// Ícono de pantalla completa (Punto 11): implementado UNA sola vez acá para las ~38
+// tarjetas -- cada botón .fs-btn expande el .cell que lo contiene entero (no sólo el
+// <canvas>) para que título/valor/filtros también se vean grandes. Usa la Fullscreen API
+// nativa del navegador; si no existe (Safari iOS históricamente irregular), cae a un
+// fallback con position:fixed (.fs-fallback en el CSS) controlado a mano.
+function redimensionarChartDe(cell) {
+  const canvas = cell.querySelector('canvas');
+  if (!canvas) return;
+  const idx = parseInt(canvas.id.replace('ch', ''));
+  if (charts[idx]) charts[idx].resize();
+}
+
+const tieneFullscreenNativo = !!(document.documentElement.requestFullscreen);
+
+// Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
+// nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
+// un pie con las fuentes de la página + la marca chica del sitio (la dirección de esta misma página).
+function lineasDe(ctx, texto, ancho) {
+  const out = []; let linea = '';
+  texto.split(/\s+/).filter(Boolean).forEach(p => {
+    const prueba = linea ? linea + ' ' + p : p;
+    if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+  });
+  if (linea) out.push(linea);
+  return out;
+}
+function descargarPNG(cell) {
+  const cv = cell.querySelector('canvas');
+  if (!cv || !cv.width) return;
+  // En pantallas angostas (celular) el gráfico se redibuja un instante a 1000 px de ancho: la imagen para
+  // compartir sale siempre apaisada. Después vuelve a su tamaño.
+  const ch = window.Chart && Chart.getChart(cv);
+  if (ch && cv.clientWidth < 900) {
+    const anim = ch.options.animation;
+    ch.options.animation = false;
+    ch.resize(1000, 520);
+    try { armarPNG(cell, cv); } finally { ch.resize(); ch.options.animation = anim; }
+    return;
+  }
+  armarPNG(cell, cv);
+}
+function armarPNG(cell, cv) {
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const s = cv.width / (cv.clientWidth || cv.width);
+  const kicker = txt(cell.querySelector('.cn') || document.querySelector('.s-izq .cn'));
+  const titulo = txt(cell.querySelector('.ct') || document.querySelector('.s-tit')) || document.title;
+  const desc = txt(cell.querySelector('.cdesc'));
+  const sub = txt(document.querySelector('header .sub'));
+  const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
+  const marca = 'Monitor de coyuntura · Argentina · por Pedro Thill · ' + location.host + location.pathname;
+  const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
+  const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
+  const m = document.createElement('canvas').getContext('2d');
+  const bloques = [];
+  if (kicker) bloques.push({ t: [kicker.toUpperCase()], f: `600 ${11 * s}px ${sans}`, c: TEMA.texto_3, h: 15 * s });
+  m.font = `700 ${21 * s}px ${serif}`;
+  bloques.push({ t: lineasDe(m, titulo, ancho), f: m.font, c: TEMA.texto, h: 27 * s });
+  if (desc) { m.font = `${13 * s}px ${sans}`; bloques.push({ t: lineasDe(m, desc, ancho), f: m.font, c: TEMA.texto_2, h: 18 * s }); }
+  m.font = `${11 * s}px ${sans}`;
+  const pie = [fuentes ? lineasDe(m, fuentes, ancho) : [], lineasDe(m, marca, ancho)];
+  const altoCab = bloques.reduce((a, b) => a + b.t.length * b.h, 0) + 10 * s;
+  const altoPie = (pie[0].length + pie[1].length) * 15 * s + 12 * s;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = pad + altoCab + cv.height + altoPie + pad;
+  const c = out.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, out.width, out.height);
+  c.fillStyle = TEMA.principal_1; c.fillRect(0, 0, out.width, 4 * s);
+  let y = pad; c.textBaseline = 'top';
+  bloques.forEach(b => { c.font = b.f; c.fillStyle = b.c; b.t.forEach(l => { c.fillText(l, pad, y); y += b.h; }); });
+  y += 10 * s;
+  c.drawImage(cv, pad, y); y += cv.height + 12 * s;
+  c.font = `${11 * s}px ${sans}`;
+  c.fillStyle = TEMA.texto_2; pie[0].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  c.fillStyle = TEMA.texto_3; pie[1].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  const nombreArchivo = (location.pathname.split('/').filter(Boolean).pop() || 'grafico') + '.png';
+  out.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
+document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
+}));
+
+document.querySelectorAll('.fs-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cell = this.closest('.cell');
+    if (!cell) return;
+    if (tieneFullscreenNativo) {
+      if (document.fullscreenElement === cell) {
+        document.exitFullscreen();
+      } else {
+        cell.requestFullscreen().catch(() => {});
+      }
+    } else {
+      // Fallback sin Fullscreen API: el mismo botón alterna la clase a mano.
+      cell.classList.toggle('fs-fallback');
+      redimensionarChartDe(cell);
+    }
+  });
+});
+
+if (tieneFullscreenNativo) {
+  let cellFullscreenAnterior = null;
+  document.addEventListener('fullscreenchange', () => {
+    // Chart.js no redimensiona solo si el contenedor cambia de tamaño por la Fullscreen
+    // API (no dispara resize del window) -- hay que llamarlo a mano, tanto al entrar como
+    // al salir (document.fullscreenElement es null al salir, por eso se guarda la anterior).
+    const actual = document.fullscreenElement;
+    if (actual && actual.classList.contains('cell')) {
+      redimensionarChartDe(actual);
+      cellFullscreenAnterior = actual;
+    } else if (cellFullscreenAnterior) {
+      redimensionarChartDe(cellFullscreenAnterior);
+      cellFullscreenAnterior = null;
+    }
+  });
+}
+
+// Barra de secciones: resalta la sección que se está leyendo.
+const navLinks = [...document.querySelectorAll('nav.secciones a[href^="#"]')];
+function marcarNav() {
+  let activo = navLinks[0];
+  navLinks.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.getBoundingClientRect().top < 90) activo = a; });
+  navLinks.forEach(a => a.classList.toggle('activo', a === activo));
+}
+window.addEventListener('scroll', marcarNav, { passive:true });
+marcarNav();
+</script>
+<script>window.i18nAplicar&&window.i18nAplicar();</script>
+</body></html>

@@ -1,74 +1,74 @@
 encuesta,variable,referencia,periodo,valor
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2026-10-01,1.8
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2026-11-01,1.7
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2026-12-01,1.84
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-01-01,1.7
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-02-01,1.6
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-03-01,1.7
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-04-01,1.659749399731315
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; oct-27,Próx. 12 meses,21.8
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; oct-28,Próx. 24 meses,17.29578974
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-26,2026,30.36
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-27,2027,21.9
-2026-10-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-28,2028,15.34473120912931
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2026-10-01,1.68744798836632
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2026-11-01,1.6
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2026-12-01,1.8
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-01-01,1.7
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-02-01,1.6
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-03-01,1.630491543516168
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-04-01,1.55
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; oct-27,Próx. 12 meses,21.9
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; oct-28,Próx. 24 meses,16.0
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-26,2026,28.06891726881075
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-27,2027,21.4
-2026-10-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-28,2028,14.5
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2026-11-01,23.9
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2026-12-01,24.0
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2027-01-01,23.95
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2027-02-01,23.25
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2027-03-01,23.54
-2026-10-30,Tasa de interés (TAMAR),TNA; %,2027-04-01,23.2
-2026-10-30,Tasa de interés (TAMAR),TNA; %; oct-27,Próx. 12 meses,26.27040108488353
-2026-10-30,Tasa de interés (TAMAR),TNA; %; dic-26,2026,24.0
-2026-10-30,Tasa de interés (TAMAR),TNA; %; dic-27,2027,21.97
-2026-10-30,Tipo de cambio nominal,$/USD,2026-11-01,1558.48182714
-2026-10-30,Tipo de cambio nominal,$/USD,2026-12-01,1590.0
-2026-10-30,Tipo de cambio nominal,$/USD,2027-01-01,1618.832072225041
-2026-10-30,Tipo de cambio nominal,$/USD,2027-02-01,1649.178803651718
-2026-10-30,Tipo de cambio nominal,$/USD,2027-03-01,1676.892247642103
-2026-10-30,Tipo de cambio nominal,$/USD,2027-04-01,1701.541776591087
-2026-10-30,Tipo de cambio nominal,$/USD; oct-27,Próx. 12 meses,1984.906562289537
-2026-10-30,Tipo de cambio nominal,$/USD; dic-26,2026,1590.0
-2026-10-30,Tipo de cambio nominal,$/USD; dic-27,2027,1993.508048205643
-2026-10-30,Exportaciones,millones de USD,2026-10-01,9020.02
-2026-10-30,Exportaciones,millones de USD,2026-11-01,8561.0
-2026-10-30,Exportaciones,millones de USD,2026-12-01,8338.435801929114
-2026-10-30,Exportaciones,millones de USD,2027-01-01,7769.15
-2026-10-30,Exportaciones,millones de USD,2027-02-01,7607.25
-2026-10-30,Exportaciones,millones de USD,2027-03-01,8800.1624984378
-2026-10-30,Exportaciones,millones de USD,2027-04-01,9183.0
-2026-10-30,Exportaciones,millones de USD,2026,103434.0
-2026-10-30,Exportaciones,millones de USD,2027,107859.0
-2026-10-30,Importaciones,millones de USD,2026-10-01,6947.863191936922
-2026-10-30,Importaciones,millones de USD,2026-11-01,6466.193657087912
-2026-10-30,Importaciones,millones de USD,2026-12-01,6159.965
-2026-10-30,Importaciones,millones de USD,2027-01-01,6130.667949329011
-2026-10-30,Importaciones,millones de USD,2027-02-01,5919.216320908178
-2026-10-30,Importaciones,millones de USD,2027-03-01,6608.010572012206
-2026-10-30,Importaciones,millones de USD,2027-04-01,6621.85
-2026-10-30,Importaciones,millones de USD,2026,75673.0
-2026-10-30,Importaciones,millones de USD,2027,82120.41387221555
-2026-10-30,Resultado primario del SPNF,miles de millones $,2026,15107.7590978568
-2026-10-30,Resultado primario del SPNF,miles de millones $,2027,18386.0
-2026-10-30,Desocupación abierta,% de la PEA,Trim. III-26,7.6
-2026-10-30,Desocupación abierta,% de la PEA,Trim. IV-26,7.75
-2026-10-30,Desocupación abierta,% de la PEA,Trim. I-27,7.925000000000001
-2026-10-30,Desocupación abierta,% de la PEA,2026,7.75
-2026-10-30,Desocupación abierta,% de la PEA,2027,7.775
-2026-10-30,PIB a precios constantes,var. % trim. s.e.,Trim. III-26,-2.3
-2026-10-30,PIB a precios constantes,var. % trim. s.e.,Trim. IV-26,1.965
-2026-10-30,PIB a precios constantes,var. % trim. s.e.,Trim. I-27,0.8917225176785533
-2026-10-30,PIB a precios constantes,var. % prom. anual,2026,0.7
-2026-10-30,PIB a precios constantes,var. % prom. anual,2027,2.085914202478212
-2026-10-30,PIB a precios constantes,var. % prom. anual,2028,2.9125298417223
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2026-11-01,1.8
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2026-12-01,1.942886458996332
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-01-01,1.8
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-02-01,1.7
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-03-01,1.8
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-04-01,1.7
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % mensual,2027-05-01,1.6
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; nov-27,próx. 12 meses,23.5
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; nov-28,próx. 24 meses,17.6
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-26,2026,31.08
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-27,2027,23.21
+2026-11-30,Precios minoristas (IPC nivel general; INDEC),var. % i.a.; dic-28,2028,17.05
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2026-11-01,1.75
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2026-12-01,1.824483722815656
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-01-01,1.76625
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-02-01,1.7
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-03-01,1.705
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-04-01,1.62
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % mensual,2027-05-01,1.6
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; nov-27,próx. 12 meses,22.33103718980816
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; nov-28,próx. 24 meses,16.52
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-26,2026,28.0
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-27,2027,22.53806119201843
+2026-11-30,Precios minoristas (IPC núcleo; INDEC),var. % i.a.; dic-28,2028,16.025
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2026-12-01,24.0
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2027-01-01,24.07509157509158
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2027-02-01,23.9286503678941
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2027-03-01,23.8
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2027-04-01,23.67
+2026-11-30,Tasa de interés (TAMAR),TNA; %,2027-05-01,23.5
+2026-11-30,Tasa de interés (TAMAR),TNA; %; nov-27,próx. 12 meses,26.0
+2026-11-30,Tasa de interés (TAMAR),TNA; %; dic-26,2026,24.0
+2026-11-30,Tasa de interés (TAMAR),TNA; %; dic-27,2027,22.45
+2026-11-30,Tipo de cambio nominal,$/USD,2026-12-01,1616.0
+2026-11-30,Tipo de cambio nominal,$/USD,2027-01-01,1644.870773626939
+2026-11-30,Tipo de cambio nominal,$/USD,2027-02-01,1674.347374787992
+2026-11-30,Tipo de cambio nominal,$/USD,2027-03-01,1701.48984208
+2026-11-30,Tipo de cambio nominal,$/USD,2027-04-01,1729.786903286338
+2026-11-30,Tipo de cambio nominal,$/USD,2027-05-01,1760.735458646716
+2026-11-30,Tipo de cambio nominal,$/USD; nov-27,próx. 12 meses,2008.261562870603
+2026-11-30,Tipo de cambio nominal,$/USD; dic-26,2026,1616.0
+2026-11-30,Tipo de cambio nominal,$/USD; dic-27,2027,2028.415
+2026-11-30,Exportaciones,millones de USD,2026-11-01,9046.5
+2026-11-30,Exportaciones,millones de USD,2026-12-01,8777.308614835005
+2026-11-30,Exportaciones,millones de USD,2027-01-01,7924.795716407627
+2026-11-30,Exportaciones,millones de USD,2027-02-01,7784.676823827489
+2026-11-30,Exportaciones,millones de USD,2027-03-01,9021.082123141885
+2026-11-30,Exportaciones,millones de USD,2027-04-01,9386.71510969253
+2026-11-30,Exportaciones,millones de USD,2027-05-01,10028.3557003085
+2026-11-30,Exportaciones,millones de USD,2026,105000.1384865155
+2026-11-30,Exportaciones,millones de USD,2027,110029.0
+2026-11-30,Importaciones,millones de USD,2026-11-01,6202.287724751128
+2026-11-30,Importaciones,millones de USD,2026-12-01,6058.7
+2026-11-30,Importaciones,millones de USD,2027-01-01,5989.89800418893
+2026-11-30,Importaciones,millones de USD,2027-02-01,5715.629481903265
+2026-11-30,Importaciones,millones de USD,2027-03-01,6566.411890531135
+2026-11-30,Importaciones,millones de USD,2027-04-01,6618.135
+2026-11-30,Importaciones,millones de USD,2027-05-01,6841.005461740309
+2026-11-30,Importaciones,millones de USD,2026,75009.45289252757
+2026-11-30,Importaciones,millones de USD,2027,80677.20550653704
+2026-11-30,Resultado Primario del SPNF,miles de millones $,2026,15220.0
+2026-11-30,Resultado Primario del SPNF,miles de millones $,2027,18479.00082726702
+2026-11-30,Desocupación abierta,% de la PEA,Trim. III-26,7.7
+2026-11-30,Desocupación abierta,% de la PEA,Trim. IV-26,7.8
+2026-11-30,Desocupación abierta,% de la PEA,Trim. I-27,8.0
+2026-11-30,Desocupación abierta,% de la PEA; Trim. IV-26,2026,7.8
+2026-11-30,Desocupación abierta,% de la PEA; Trim. IV-27,2027,7.894176486708687
+2026-11-30,PIB a precios constantes,var. % trim. s.e.,Trim. III-26,-1.8
+2026-11-30,PIB a precios constantes,var. % trim. s.e.,Trim. IV-26,1.5
+2026-11-30,PIB a precios constantes,var. % trim. s.e.,Trim. I-27,0.9148235758083907
+2026-11-30,PIB a precios constantes,var. % prom. anual,2026,0.6
+2026-11-30,PIB a precios constantes,var. % prom. anual,2027,1.7
+2026-11-30,PIB a precios constantes,var. % prom. anual,2028,2.85

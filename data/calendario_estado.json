@@ -1,57 +1,59 @@
 {
-  "alertas_hoy": [],
+  "alertas_hoy": [
+    "El calendario de BCRA no tiene fechas anunciadas entre hoy y fin de 01/2027 (https://www.bcra.gob.ar/calendario-de-informes/): ¿no las publicó todavía o cambió el formato?"
+  ],
   "avisos": {
-    "externo:bcra:sin_futuros": "2026-11-16"
+    "externo:bcra:sin_futuros": "2026-12-05"
   },
   "externos": {
     "bce": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 17,
         "fuente": "pagina"
       }
     },
     "bcra": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 15,
         "fuente": "pagina"
       }
     },
     "boe": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "boj": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "fed": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 24,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "fuente": "feed",
         "items": 8
       }
     },
     "tesoro": {
       "anunciados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "eventos": 69,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-04T15:31:59-03:00",
+        "bajado": "2026-12-05T15:30:50-03:00",
         "fuente": "feed",
         "items": 9
       }
@@ -59,41 +61,41 @@
   },
   "meses": {
     "2026-08": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2026-09": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2026-10": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2026-11": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2026-12": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2027-01": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2027-02": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2027-03": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     },
     "2027-04": {
-      "bajado": "2026-12-04T15:31:48-03:00",
+      "bajado": "2026-12-05T15:30:36-03:00",
       "fuente": "endpoint"
     }
   },
-  "ultima_verificacion": "2026-12-04T15:32:12-03:00"
+  "ultima_verificacion": "2026-12-05T15:30:54-03:00"
 }

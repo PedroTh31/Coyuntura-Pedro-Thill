@@ -1,6 +1,6 @@
 {
-  "fecha": "2026-12-04",
-  "hora": "15:38:32",
+  "fecha": "2026-12-05",
+  "hora": "15:37:03",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "disparo": "schedule",
@@ -73,6 +73,10 @@
       "ok": 1,
       "falla": 0
     },
+    "calculo:tasa_real_fisher": {
+      "ok": 2,
+      "falla": 0
+    },
     "calculo:variacion_real_mensual": {
       "ok": 1,
       "falla": 0
@@ -95,6 +99,10 @@
     },
     "mae_caucion": {
       "ok": 2,
+      "falla": 0
+    },
+    "rem_12m": {
+      "ok": 1,
       "falla": 0
     }
   },
@@ -237,6 +245,14 @@
       }
     ],
     "Tasa de interés real (TAMAR - inflación interanual)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
+        "fuente": "indec_api",
+        "tabla": "ipc_nacional",
+        "motivo": null
+      }
+    ],
+    "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
         "fuente": "indec_api",
@@ -484,7 +500,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 60
+      "racha": 61
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -492,42 +508,42 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 60
+      "racha": 61
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 38
+      "racha": 39
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 38
+      "racha": 39
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 38
+      "racha": 39
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 33
+      "racha": 34
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 33
+      "racha": 34
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -535,14 +551,14 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 33
+      "racha": 34
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 60
+      "racha": 61
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -550,56 +566,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -607,70 +623,70 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 7
+      "racha": 8
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 7
+      "racha": 8
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 38
+      "racha": 39
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 38
+      "racha": 39
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 38
+      "racha": 39
     },
     "91.1_DETALLE_PRDOC_0_0_47": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 38
+      "racha": 39
     },
     "91.1_PEFPC_0_0_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -678,21 +694,21 @@
         "Préstamos al sector privado",
         "Préstamos al sector privado, variación % real mensual"
       ],
-      "racha": 38
+      "racha": 39
     },
     "91.1_PEFPC_0_0_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 38
+      "racha": 39
     },
     "91.1_PEFPD_0_0_45": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Empresas (Comerciales)"
       ],
-      "racha": 38
+      "racha": 39
     }
   },
   "datos_gob_csv_descartados": {
@@ -719,34 +735,34 @@
   "mercados": {
     "bono_usd:AL30": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD30": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1264,
+      "filas": 1265,
       "desde": "2021-09-24",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD35": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1263,
+      "filas": 1264,
       "desde": "2021-09-27",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -778,89 +794,89 @@
     },
     "bono_usd:AL29": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:AL35": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:AE38": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1264,
+      "filas": 1265,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:AL41": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1264,
+      "filas": 1265,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD29": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1260,
+      "filas": 1261,
       "desde": "2021-09-27",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD38": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1246,
+      "filas": 1247,
       "desde": "2021-09-30",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD41": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1253,
+      "filas": 1254,
       "desde": "2021-09-30",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
     "bono_usd:GD46": {
       "byma_cruce": {
-        "dias": 100,
+        "dias": 101,
         "distintos": 0
       },
-      "filas": 1221,
+      "filas": 1222,
       "desde": "2021-11-10",
-      "ultimo": "2026-12-03",
+      "ultimo": "2026-12-04",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -868,19 +884,12 @@
   },
   "agenda": {
     "calendario": {
-      "fecha": "2026-12-04",
+      "fecha": "2026-12-05",
       "estado": "ok",
       "bajado": null,
       "feriado_hoy": null,
       "primer_habil_semana": false,
-      "hoy": [
-        {
-          "titulo": "Relevamiento de Expectativas de Mercado (REM)",
-          "fuente": "BCRA",
-          "hora": "",
-          "externo": true
-        }
-      ],
+      "hoy": [],
       "semana": [
         {
           "dia": "mié 09/12",
@@ -914,9 +923,27 @@
             "https://www.argentina.gob.ar/economia/licitaciones"
           ],
           "fuente": "Finanzas"
+        },
+        {
+          "dia": "mar 15/12",
+          "hora": "16 h",
+          "titulos": [
+            "IPC de noviembre"
+          ]
+        },
+        {
+          "dia": "mar 15/12",
+          "hora": "",
+          "titulos": [
+            "Liquidación de la licitación del Tesoro — 11/12"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
         }
       ],
-      "hasta": "lun 14/12",
+      "hasta": "mar 15/12",
       "proxima": null
     },
     "publicaciones": {
@@ -1112,74 +1139,74 @@
         "clave": "Tipo de cambio real multilateral|28/01/26",
         "nombre": "Tipo de cambio real multilateral",
         "texto": "⏸ Tipo de cambio real multilateral: 28/01/26 · sin datos nuevos hace 10 meses · sin calendario oficial",
-        "dias": 310
+        "dias": 311
       },
       {
         "clave": "Compras netas de divisas por contraparte|may-26",
         "nombre": "Compras netas de divisas por contraparte",
         "texto": "⏸ Compras netas de divisas por contraparte: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 187
+        "dias": 188
       },
       {
         "clave": "Compras netas de divisas del BCRA|may-26",
         "nombre": "Compras netas de divisas del BCRA",
         "texto": "⏸ Compras netas de divisas del BCRA: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 187
+        "dias": 188
       },
       {
         "clave": "Asistencia monetaria del BCRA al Tesoro|may-26",
         "nombre": "Asistencia monetaria del BCRA al Tesoro",
         "texto": "⏸ Asistencia monetaria del BCRA al Tesoro: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 187
+        "dias": 188
       },
       {
         "clave": "Reservas ajustadas (swap China + organismos internacionales)|jun-26",
         "nombre": "Reservas ajustadas (swap China + organismos internacionales)",
         "texto": "⏸ Reservas ajustadas (swap China + organismos internacionales): jun-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 157
+        "dias": 158
       }
     ]
   },
   "dia5": {
-    "fecha": "2026-12-04",
-    "cierre": "2026-12-04",
-    "cabecera": "El día en 5 datos · cierre del vie 04/12",
-    "cabecera_en": "The day in 5 figures · Fri 04/12 close",
+    "fecha": "2026-12-05",
+    "cierre": "2026-12-05",
+    "cabecera": "El día en 5 datos · cierre del sáb 05/12",
+    "cabecera_en": "The day in 5 figures · Sat 05/12 close",
     "items": [
       {
         "tipo": "fijo",
-        "texto": "El dólar oficial se mantiene en $ 1.645 el 04/12",
-        "texto_en": "The official dollar holds at ARS 1,645 on 04/12",
+        "texto": "El dólar oficial se mantiene en $ 1.645 el 05/12",
+        "texto_en": "The official dollar holds at ARS 1,645 on 05/12",
         "href": "serie/dolar-oficial/"
       },
       {
         "tipo": "fijo",
-        "texto": "La brecha cambiaria se mantiene en 6,4% el 04/12",
-        "texto_en": "The FX gap holds at 6.4% on 04/12",
+        "texto": "La brecha cambiaria baja a 6,3% el 05/12",
+        "texto_en": "The FX gap falls to 6.3% on 05/12",
         "href": "serie/brecha-cambiaria/"
       },
       {
         "tipo": "fijo",
-        "texto": "El riesgo país baja a 984 puntos el 03/12",
-        "texto_en": "Country risk falls to 984 points on 03/12",
+        "texto": "El riesgo país baja a 923 puntos el 04/12",
+        "texto_en": "Country risk falls to 923 points on 04/12",
         "href": "serie/riesgo-pais/"
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar blue se mantiene en $ 1.665 el 04/12",
-        "texto_en": "The blue dollar holds at ARS 1,665 on 04/12",
+        "texto": "El dólar blue baja a $ 1.660 el 05/12",
+        "texto_en": "The blue dollar falls to ARS 1,660 on 05/12",
         "href": "serie/dolar-blue/",
-        "puntaje": 0.0
+        "puntaje": 0.64
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar MEP se mantiene en $ 1.662 el 04/12",
-        "texto_en": "The MEP dollar holds at ARS 1,662 on 04/12",
+        "texto": "El dólar MEP baja a $ 1.659 el 05/12",
+        "texto_en": "The MEP dollar falls to ARS 1,659 on 05/12",
         "href": "serie/dolar-mep/",
-        "puntaje": 0.0
+        "puntaje": 0.3
       }
     ],
-    "tuit": "El día en 5 datos · cierre del vie 04/12\n\n• El dólar oficial se mantiene en $ 1.645\n• La brecha cambiaria se mantiene en 6,4%\n• El riesgo país baja a 984 puntos el 03/12\n• El dólar blue se mantiene en $ 1.665\n• El dólar MEP se mantiene en $ 1.662\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
-    "tuit_en": "The day in 5 figures · Fri 04/12 close\n\n• The official dollar holds at ARS 1,645\n• The FX gap holds at 6.4%\n• Country risk falls to 984 points on 03/12\n• The blue dollar holds at ARS 1,665\n• The MEP dollar holds at ARS 1,662\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
+    "tuit": "El día en 5 datos · cierre del sáb 05/12\n\n• El dólar oficial se mantiene en $ 1.645\n• La brecha cambiaria baja a 6,3%\n• El riesgo país baja a 923 puntos el 04/12\n• El dólar blue baja a $ 1.660\n• El dólar MEP baja a $ 1.659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
+    "tuit_en": "The day in 5 figures · Sat 05/12 close\n\n• The official dollar holds at ARS 1,645\n• The FX gap falls to 6.3%\n• Country risk falls to 923 points on 04/12\n• The blue dollar falls to ARS 1,660\n• The MEP dollar falls to ARS 1,659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
   }
 }

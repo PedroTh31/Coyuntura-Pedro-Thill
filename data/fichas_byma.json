@@ -1189,6 +1189,16 @@
 "interes": "Devengan por el período 31.12.03 al 31.03.09 (exclusive) el 0,63%; por el período 31.03.09 al 31.03.19 (exclusive) el 1,18%; por el período 31.03.19 al 31.03.29 (exclusive) el 1,77% y por el período 31.03.29 al 31.12.38 (exclusive) el 2,48%. Las fechas de pago son el 31 de marzo y el 30 de setiembre de cada año y el 31 de diciembre de 2038. Se calculan sobre la base de un año de 360 días integrado por 12 meses de 30 días cada uno. Los intereses devengados desde el 31.12.03 al 31.03.05, exclusive, se pagarán en efectivo en la Fecha de Liquidación (prevista para el 01.04.05). En la primera fecha de pago de intereses siguiente a la Fecha de Liquidación se pagarán los intereses devengados al 31.03.05, inclusive, hasta pero sin incluir esa fecha de pago.",
 "moneda": "Pesos"
 },
+"PAY0": {
+"codigoIsin": "XS0501195647",
+"denominacion": "BONOS INTERNACION. DE LA REP. ARGENTINA A LA PAR EN DOL. ESTADOUN. REGIDOS POR LA LEY DE N.Y. (canjeados por Tit. Elegibles pre-2005 o Descuento 2005)",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2003-12-31 00:00:00.0",
+"fechaVencimiento": "2038-12-31 00:00:00.0",
+"formaAmortizacion": "En 20 cuotas semestrales iguales. Las primeras 19 se pagaran el 31 de marzo y el 30 de septiembre de cada año, comenzando el 30.09.29 y la ultima cuota el 31.12.38",
+"interes": "Semestral por período vencido, calculado sobre la base de un año de 360 dias, a las siguientes tasas anuales: 30.09.09 al 31.03.19 exclusive: 2,50%; 31.03.19 al 31.03.29 exclusive: 3,75% y del 31.03.29 al 31.12.38 exclusive: 5,25%. Fechas de pago: 31 de marzo y 30 de septiembre de cada año y el 31 de diciembre de 2038.",
+"moneda": "Dólares"
+},
 "PAY0D": {
 "codigoIsin": "XS0501195647",
 "denominacion": "BONOS INTERNACION. DE LA REP. ARGENTINA A LA PAR EN DOL. ESTADOUN. REGIDOS POR LA LEY DE N.Y. (canjeados por Tit. Elegibles pre-2005 o Descuento 2005)",

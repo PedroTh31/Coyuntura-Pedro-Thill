@@ -7,13 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "schedule",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-11-21",
-      "hora": "14:11:07"
-    },
-    {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -229,6 +222,13 @@
       "fallbacks": [],
       "fecha": "2026-12-04",
       "hora": "15:36:48"
+    },
+    {
+      "disparo": "schedule",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-05",
+      "hora": "15:34:51"
     }
   ],
   "fallback_dg_vacios": [],
@@ -639,6 +639,14 @@
       }
     ],
     "Tasa de interés real (TAMAR - inflación interanual)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
         "fuente": "indec_api",
