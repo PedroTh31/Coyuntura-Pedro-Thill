@@ -172,8 +172,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   otras publicaciones" oculto de entrada, reemplaza al checkbox D6) y por tipo (`TIPOS`/`TIPO_DE`), estado en la URL
   (`?vista=&ocultar=&mes=`, "Copiar enlace"), "Descargar .ics" de lo visible (JS) y `docs/calendario/agenda.ics` con
   todo (suscripción; horas AR pasadas a UTC). BLS y FMI siguen afuera por bloqueo anti-bot (decisión de Pedro: no se
-  esquiva; PENDIENTES #31/#32); ISM pide login. Etapas siguientes: 3b Argentina (BCRA, Hacienda), 3c EE.UU. (BEA,
-  Census), 3d Copom, Banxico, BCCh.
+  esquiva; PENDIENTES #31/#32); ISM pide login. **Etapa 3b** (Argentina, decisiones de Pedro del 06/12/2026): del mismo
+  calendario de informes del BCRA, además del REM y el IPOM, el Informe Monetario Mensual, el del Mercado de Cambios y
+  Balance Cambiario, el Informe sobre Bancos y el IEF (`url:` por evento en el yaml = página oficial de cada informe;
+  `calendario_externo.eventos` lo usa de link antes que `url_general`). Hacienda (`cal_hacienda.py`): resultado fiscal y
+  recaudación, de la lista `const holidaysAAAA` embebida en su "Calendario de publicaciones" (sin hora). Finanzas
+  (`cal_deuda.py`, organismo id `deuda`, chip "Finanzas: deuda"): reporte mensual de la deuda pública, del PDF que
+  linkea datos-mensuales-de-la-deuda (16 h). Los tres en mail, home y página; títulos con `{periodo}` ("Resultado
+  fiscal de noviembre"). `sin_calendario_externo:` del yaml = organismos sin calendario verificable (BLS, FMI,
+  comunicaciones del BCRA, Secretaría de Comercio), listados en /calendario/ con motivo y link, nunca con fecha.
+  Tests: `tests/test_agenda_argentina.py`. Etapas siguientes: 3c EE.UU. (BEA, Census), 3d Copom, Banxico, BCCh.
 - `frescura.py` — línea de frescura bajo el valor de cada card (Bloque B2, sólo `index.html`;
   `run.py` le pasa `frescura_ctx` a `dashboard.generar`): período del último dato, estado y próximo
   dato. Con calendario (indicador en `calendario.yaml`): "✓ al día · próximo DD/MM, 16 h", "X

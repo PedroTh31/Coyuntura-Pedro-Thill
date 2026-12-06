@@ -490,6 +490,13 @@
   "ejemplo_titular": "“La inflación mensual sube a 1,9% en septiembre”"
  },
  "publicaciones": {
+  "informe_monetario_mensual": "Informe Monetario Mensual",
+  "informe_mercado_de_cambios": "Informe del Mercado de Cambios y Balance Cambiario",
+  "informe_sobre_bancos": "Informe sobre Bancos",
+  "informe_de_estabilidad_financiera_ief": "Informe de Estabilidad Financiera (IEF)",
+  "recaudacion_pub": "Recaudación",
+  "reporte_mensual_deuda": "Reporte mensual de la deuda pública",
+  "org_hacienda": "Hacienda",
   "ipc": "IPC",
   "comercio_exterior_ica": "Comercio exterior (ICA)",
   "indice_de_salarios": "Índice de salarios",

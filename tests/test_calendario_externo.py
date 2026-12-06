@@ -224,7 +224,8 @@ class TestActualizar(unittest.TestCase):
         futuro = [{"tipo": "decision", "fecha": "2026-12-17", "hora": None}]
         cache = {"anunciados": {"bce": {"bajado": "2026-11-01T06:00:00-03:00", "eventos": futuro}}, "publicados": {}}
         modulos = {"fed": FalsoOk(futuro, pubs=[]), "bce": FalsoMal(), "boj": FalsoOk(futuro),
-                   "boe": FalsoOk(futuro), "bcra": FalsoOk([]), "tesoro": FalsoOk(futuro, pubs=[])}
+                   "boe": FalsoOk(futuro), "bcra": FalsoOk([]), "tesoro": FalsoOk(futuro, pubs=[]),
+                   "hacienda": FalsoOk(futuro), "deuda": FalsoOk(futuro)}
         diarios, semanales, estado = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)
         self.assertEqual(cache["anunciados"]["bce"]["eventos"], futuro)
         self.assertEqual(estado["bce"]["anunciados"]["fuente"], "cache")
@@ -233,7 +234,7 @@ class TestActualizar(unittest.TestCase):
 
     def test_publicados_fallidos_avisan(self):
         ev = [{"tipo": "decision", "fecha": "2026-12-09", "hora": None}]
-        modulos = {k: FalsoOk(ev) for k in ("fed", "bce", "boj", "boe", "bcra")}
+        modulos = {k: FalsoOk(ev) for k in ("fed", "bce", "boj", "boe", "bcra", "hacienda", "deuda")}
         modulos["tesoro"] = FalsoOk(ev, pubs=[])
         cache = {"anunciados": {}, "publicados": {}}
         diarios, _, _ = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)
@@ -296,8 +297,9 @@ class TestRender(unittest.TestCase):
         self.assertIn('<a href="https://fed/m">Minutas del FOMC</a>', h)
         self.assertIn('<span class="org">BoE</span><span>Decisión de tasa (BoE)</span> <span class="an" data-en="· announced">· anunciado</span>', h)
         self.assertIn("Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les "
-                      "estima fecha. Las publicaciones del BCRA con fecha anunciada (IPOM, REM) figuran en el calendario, "
-                      "igual que las licitaciones del Tesoro", h)
+                      "estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, "
+                      "mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado "
+                      "fiscal y la recaudación (Secretaría de Hacienda)", h)
         self.assertIn('<span class="org">FED</span><b>Decisión de tasa (FOMC)</b> · 16:00 AR (14:00 ET)', h)   # esta semana
         self.assertIn("https://www.federalreserve.gov/feeds/press_monetary.xml", h)
         self.assertNotIn('id="ver-otras-ext"', h)   # sin checkbox para los externos

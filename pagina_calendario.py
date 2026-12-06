@@ -206,8 +206,10 @@ def _bajada_en(bajado_txt: str) -> str:
             + (f" (downloaded on {bajado_txt.replace(' a las ', ' at ')})" if bajado_txt else "")
             + ", and the rate decisions of the Fed, the ECB, the BoJ and the BoE, with the dates each one announces. "
             "The daily series of the BCRA, the Ministry of Economy and markets have no official calendar: no date is "
-            "estimated for them. BCRA releases with an announced date (IPOM, REM) appear in the calendar, as do Treasury "
-            "auctions (call, auction and settlement), from the Finance Secretariat's schedule.")
+            "estimated for them. BCRA releases with an announced date (REM, IPOM, Monthly Monetary Report, foreign exchange "
+            "market report, Report on Banks, Financial Stability Report) appear in the calendar, as do the fiscal result and "
+            "tax collection (Treasury Secretariat), the monthly public debt report and Treasury auctions (call, auction and "
+            "settlement), from the Finance Secretariat's schedules.")
 
 def _tile(d: date) -> str:
     return sitio.tile(A.DIAS_SEMANA[d.weekday()], d.day, MESES_CORTOS[d.month - 1])
@@ -306,12 +308,13 @@ def _estado(cfg: dict, publicaciones: dict, prox: dict) -> str:
 # Bloque 3 (Agenda): filtros por organismo y por tipo. Grupo = organismo (las publicaciones del INDEC que no usa el
 # monitor son un grupo aparte, oculto de entrada); tipo = qué clase de evento es.
 GRUPOS = [("indec", "INDEC", "INDEC"), ("indec_otras", "INDEC: otras publicaciones", "INDEC: other releases"),
-          ("bcra", "BCRA", "BCRA"), ("tesoro", "Finanzas", "Finance Secretariat"), ("pagos", "Deuda", "Debt"),
+          ("bcra", "BCRA", "BCRA"), ("hacienda", "Hacienda", "Treasury Secretariat"),
+          ("tesoro", "Finanzas", "Finance Secretariat"), ("deuda", "Finanzas: deuda", "Finance: debt"), ("pagos", "Deuda", "Debt"),
           ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE")]
 TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary policy"), ("informes", "Informes", "Reports"),
          ("licitaciones", "Licitaciones", "Auctions"), ("pagos", "Pagos de deuda", "Debt payments")]
 TIPO_DE = {"indec": "datos", "indec_otras": "datos", "fed": "tasas", "bce": "tasas", "boj": "tasas", "boe": "tasas",
-           "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos"}
+           "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos", "hacienda": "datos", "deuda": "datos"}
 
 
 def grupo(p: dict) -> str:
@@ -327,8 +330,11 @@ def _attrs(p: dict) -> str:
 
 def _item_mes(p: dict) -> str:
     if p.get("externo"):   # Bloque F1
-        tit = _link(p["titulo"], p.get("url"))
         en = i18n.attr_en(p["titulo_en"]) if p.get("titulo_en") else ""
+        if en and p.get("url"):   # data-en reemplaza el texto del elemento: va en el <a> para no perder el link
+            tit, en = f'<a href="{escape(p["url"])}"{en}>{escape(p["titulo"])}</a>', ""
+        else:
+            tit = _link(p["titulo"], p.get("url"))
         hora = f' <span class="hx">· {escape(p["hora"])}</span>' if p["hora"] else ""
         an = ' <span class="an" data-en="· announced">· anunciado</span>' if p["estado_ext"] == "anunciado" else ""
         return (f'<div class="m-ext e-{p["estado_ext"]}"{_attrs(p)}><span class="org">{escape(p["organismo"])}</span>'
@@ -461,7 +467,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
 <h2 class="cal-h2">Calendario de publicaciones</h2>
 <p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
 y las decisiones de tasa de la FED, el BCE, el BoJ y el BoE, con las fechas que anuncia cada uno.
-Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (IPOM, REM) figuran en el calendario, igual que las licitaciones del Tesoro (llamado, licitación y liquidación), del cronograma de la Secretaría de Finanzas.</p>
+Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado fiscal y la recaudación (Secretaría de Hacienda), el reporte mensual de la deuda pública y las licitaciones del Tesoro (llamado, licitación y liquidación), de los cronogramas de la Secretaría de Finanzas.</p>
 {aviso}
 <div class="c-top">
   <section><h3 class="grupo">Hoy · {A.dia_corto(ctx.hoy)}</h3>{_hoy(cal, ctx)}</section>
@@ -483,6 +489,7 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
 <script type="application/json" id="eventos-json">{ev_json}</script>
 <section id="demorados"><h3 class="grupo">Datos demorados</h3>{demorados}</section>
 {f'<section><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
+{_sin_calendario_externo(cfg)}
 """
     externos = " · ".join(f'<a href="{escape(o["url"])}">{escape(o["organismo"])}</a>' for o in cfg.get("externos") or [])
     pie = (f'Fechas: <a href="{URL_CALENDARIO_INDEC}">calendario oficial del INDEC</a>'
@@ -501,6 +508,23 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
     return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
                         sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
                         ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
+
+
+def _sin_calendario_externo(cfg: dict) -> str:
+    """Organismos sin calendario verificable (`sin_calendario_externo:` de calendario.yaml): nombre con link a su
+    página oficial y el motivo; nunca una fecha estimada (Bloque 3)."""
+    orgs = cfg.get("sin_calendario_externo") or []
+    if not orgs:
+        return ""
+    def li(o, en=False):
+        nombre = (o.get("organismo_en") or o["organismo"]) if en else o["organismo"]
+        return f'<li><a href="{escape(o["url"])}">{escape(nombre)}</a>: {escape(o["motivo_en"] if en else o["motivo"])}</li>'
+    es = "".join(li(o) for o in orgs)
+    en = ("<p>We do not show dates for them or estimate any; see each one on its official page:</p><ul>"
+          + "".join(li(o, True) for o in orgs) + "</ul>")
+    return (f'<section id="sin-calendario"><h3 class="grupo"{i18n.attr_en("Agencies without a verifiable calendar")}>'
+            f'Organismos sin calendario verificable</h3><div{i18n.attr_en_html(en)}><p>No mostramos fechas ni las '
+            f'estimamos; cada uno en su página oficial:</p><ul>{es}</ul></div></section>')
 
 
 def _ics_texto(s: str) -> str:

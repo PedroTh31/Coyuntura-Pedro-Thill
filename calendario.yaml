@@ -279,10 +279,24 @@ externos:
     # Calendario de informes del BCRA (tabla "Publicaciones | Fecha", sin hora). El IPOM figura con dos
     # nombres ("Informe de Política Monetaria (IPOM)" e "Informe de Política Monetaria").
     url: "https://www.bcra.gob.ar/calendario-de-informes/"
+    # Bloque 3b (decisión de Pedro del 06/12/2026): además, los 4 informes de coyuntura. `url` = página oficial de
+    # cada informe (verificadas el 06/12/2026), el link del evento. Algunos figuran con dos grafías ("Informe Sobre
+    # Bancos", "Informe de la Evolución del Mercado de Cambios..."): las regex toman las dos.
     eventos:
       - {tipo: rem, titulo: "Relevamiento de Expectativas de Mercado (REM)",
-         regex: "^Relevamiento de Expectativas de Mercado\\b"}
-      - {tipo: ipom, titulo: "Informe de Política Monetaria (IPOM)", regex: "^Informe de Política Monetaria\\b"}
+         regex: "^Relevamiento de Expectativas de Mercado\\b",
+         url: "https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/"}
+      - {tipo: ipom, titulo: "Informe de Política Monetaria (IPOM)", regex: "^Informe de Política Monetaria\\b",
+         url: "https://www.bcra.gob.ar/informe-de-politica-monetaria/"}
+      - {tipo: monetario, titulo: "Informe Monetario Mensual", regex: "^Informe Monetario Mensual\\b",
+         url: "https://www.bcra.gob.ar/informe-monetario-mensual/"}
+      - {tipo: cambiario, titulo: "Informe del Mercado de Cambios y Balance Cambiario",
+         regex: "^Informe de (la )?Evolución del Mercado de Cambios",
+         url: "https://www.bcra.gob.ar/informe-de-la-evolucion-del-mercado-de-cambios-y-balance-cambiario/"}
+      - {tipo: bancos, titulo: "Informe sobre Bancos", regex: "(?i)^Informe sobre Bancos\\b",
+         url: "https://www.bcra.gob.ar/informe-sobre-bancos/"}
+      - {tipo: ief, titulo: "Informe de Estabilidad Financiera (IEF)", regex: "^Informe de Estabilidad Financiera\\b",
+         url: "https://www.bcra.gob.ar/informe-de-estabilidad-financiera/"}
   - id: tesoro
     organismo: "Finanzas"
     zona: "America/Argentina/Buenos_Aires"
@@ -304,6 +318,43 @@ externos:
         - {tipo: llamado, titulo: "Llamado a licitación del Tesoro — {ciclo}", regex: "^Llamado a licitación de instrumentos del Tesoro"}
         - {tipo: licitacion, titulo: "Licitación del Tesoro — {ciclo} (resultados el mismo día por la tarde)",
            regex: "^Resultado de la licitación por efectivo"}
+  - id: hacienda
+    organismo: "Hacienda"
+    zona: "America/Argentina/Buenos_Aires"
+    meses_alerta: 2
+    # Bloque 3b (decisión de Pedro del 06/12/2026; en mail y home). "Calendario de publicaciones de resultados
+    # fiscales y recaudación <año>" de la Secretaría de Hacienda: lista embebida en la página (ver cal_hacienda.py),
+    # sin hora. `tipo_fuente` = el campo "type" de cada ítem.
+    url: "https://www.argentina.gob.ar/economia/sechacienda/calendariodepublicacion"
+    eventos:
+      - {tipo: resultado_fiscal, tipo_fuente: "Resultado Fiscal", titulo: "Resultado fiscal de {periodo}",
+         url: "https://www.argentina.gob.ar/economia/sechacienda/noticias"}
+      - {tipo: recaudacion, tipo_fuente: "Recaudación", titulo: "Recaudación de {periodo}",
+         url: "https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion"}
+  - id: deuda
+    organismo: "Finanzas"
+    zona: "America/Argentina/Buenos_Aires"
+    meses_alerta: 2
+    # Bloque 3b: "Calendario de publicaciones <año>: reporte mensual de la deuda pública" (PDF que linkea esta página,
+    # con la hora de publicación; ver cal_deuda.py). {periodo} = mes de la "Serie mensual al".
+    url: "https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda"
+    eventos:
+      - {tipo: deuda_mensual, titulo: "Reporte mensual de la deuda pública de {periodo}",
+         url: "https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda"}
+
+# Organismos SIN calendario verificable (Bloque 3, decisiones de Pedro del 04/12 y 06/12/2026): no se bajan ni se
+# les estima fecha; /calendario/ los lista con el motivo y el link a su página oficial.
+sin_calendario_externo:
+  - {organismo: "BLS (EE.UU.)", organismo_en: "BLS (US)", url: "https://www.bls.gov/schedule/",
+     motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
+  - {organismo: "FMI", organismo_en: "IMF", url: "https://www.imf.org/en/News",
+     motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
+  - {organismo: "BCRA: comunicaciones", organismo_en: "BCRA: communications",
+     url: "https://www.bcra.gob.ar/buscador-de-comunicaciones/",
+     motivo: "salen sin fecha anunciada", motivo_en: "issued without an announced date"}
+  - {organismo: "Secretaría de Comercio", organismo_en: "Trade Secretariat",
+     url: "https://www.argentina.gob.ar/economia/comercio",
+     motivo: "no publica un calendario", motivo_en: "does not publish a calendar"}
 
 # Feriados: días no hábiles para "próximo día hábil" (series diarias) y para "fecha + 1 día hábil"
 # (criterio de atrasado). Criterio de Pedro: cuenta un día si en él NO operan el INDEC, el BCRA y

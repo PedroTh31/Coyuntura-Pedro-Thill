@@ -490,6 +490,13 @@
   "ejemplo_titular": "“Monthly inflation rises to 1.9% in September”"
  },
  "publicaciones": {
+  "informe_monetario_mensual": "Monthly Monetary Report",
+  "informe_mercado_de_cambios": "Foreign Exchange Market and Exchange Balance Report",
+  "informe_sobre_bancos": "Report on Banks",
+  "informe_de_estabilidad_financiera_ief": "Financial Stability Report (IEF)",
+  "recaudacion_pub": "Tax collection",
+  "reporte_mensual_deuda": "Monthly public debt report",
+  "org_hacienda": "Treasury",
   "ipc": "CPI",
   "comercio_exterior_ica": "Foreign trade (ICA)",
   "indice_de_salarios": "Wage index",

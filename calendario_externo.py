@@ -16,7 +16,9 @@ Modelo:
     mismo tipo y CICLO (no de la misma fecha) y queda la fecha real de publicación (decisión A de Pedro,
     11/11/2026: el llamado del 11/11 salió el 05/11 y el cronograma decía 09/11). El título puede llevar
     "{ciclo}" (DD/MM del ciclo) y cada evento tiene `link`: su propia página si se publicó; si no, la página
-    publicada más reciente de su ciclo; si no, `url_general` del yaml (None si el organismo no la declara).
+    publicada más reciente de su ciclo; si no, el `url` de su tipo en el yaml (la página oficial de esa publicación,
+    Bloque 3); si no, `url_general` del yaml; si no, el calendario oficial del organismo (`url`): todo evento lleva link. `periodo` (opcional, Hacienda y
+    deuda) reemplaza "{periodo}" en el título ("Resultado fiscal de noviembre").
   - la hora se muestra en AR con la local entre paréntesis, "16:00 AR (14:00 ET)" (zoneinfo, con horario de
     verano). Sin hora en la fuente, sin hora: nunca estimada.
 
@@ -96,9 +98,12 @@ def _modulos() -> dict:
     import cal_bcra
     import cal_boe
     import cal_boj
+    import cal_deuda
     import cal_fed
+    import cal_hacienda
     import cal_tesoro
-    return {"fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro}
+    return {"fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro,
+            "hacienda": cal_hacienda, "deuda": cal_deuda}
 
 
 # ---------------------------------------------------------------------------------------------
@@ -227,6 +232,7 @@ def eventos(cache: dict, cfg: dict, hoy: date) -> list[dict]:
     for org in organismos(cfg):
         oid = org["id"]
         titulos = {e["tipo"]: e["titulo"] for e in org["eventos"]}
+        urls_tipo = {e["tipo"]: e.get("url") for e in org["eventos"]}   # Bloque 3: página oficial de cada publicación
         tipos_pub = {}
         if org.get("publicados"):
             tipos_pub = {t["tipo"]: t["titulo"] for t in org["publicados"]["tipos"]}
@@ -245,9 +251,10 @@ def eventos(cache: dict, cfg: dict, hoy: date) -> list[dict]:
             a = anunciados.pop((p["tipo"], p.get("ciclo") or p["fecha"]), None)
             unidos.append({"tipo": p["tipo"], "fecha": p["fecha"], "hora": p.get("hora") or (a or {}).get("hora"),
                            "titulo": titulos.get(p["tipo"]) or tipos_pub[p["tipo"]], "estado": "publicado",
-                           "url": p["url"], "ciclo": p.get("ciclo")})
+                           "url": p["url"], "ciclo": p.get("ciclo"), "periodo": p.get("periodo") or (a or {}).get("periodo")})
         unidos += [{"tipo": a["tipo"], "fecha": a["fecha"], "hora": a.get("hora"), "titulo": titulos[a["tipo"]],
-                    "estado": "anunciado", "url": None, "ciclo": a.get("ciclo")} for a in anunciados.values()]
+                    "estado": "anunciado", "url": None, "ciclo": a.get("ciclo"), "periodo": a.get("periodo")}
+                   for a in anunciados.values()]
         # link: la propia página; si no, la publicada más reciente del mismo ciclo; si no, la general del yaml
         # y un publicado con `fechas_ciclo` (el llamado del Tesoro dice la licitación y la liquidación reales)
         # corrige la fecha de los eventos todavía anunciados de su ciclo (decisión A)
@@ -259,7 +266,10 @@ def eventos(cache: dict, cfg: dict, hoy: date) -> list[dict]:
         for e in unidos:
             if e["estado"] == "anunciado" and e["ciclo"]:
                 e["fecha"] = fechas_ciclo.get(e["ciclo"], {}).get(e["tipo"], e["fecha"])
-            e["link"] = e["url"] or por_ciclo.get(e["ciclo"]) or org.get("url_general")
+            e["link"] = (e["url"] or por_ciclo.get(e["ciclo"]) or urls_tipo.get(e["tipo"]) or org.get("url_general")
+                         or org["url"])   # Bloque 3: todo evento con link (último recurso: el calendario oficial)
+            if e["periodo"]:   # Bloque 3b: "Resultado fiscal de {periodo}"
+                e["titulo"] = e["titulo"].replace("{periodo}", e["periodo"])
             if e["ciclo"]:
                 c = date.fromisoformat(e["ciclo"])
                 e["titulo"] = e["titulo"].replace("{ciclo}", f"{c:%d/%m}")

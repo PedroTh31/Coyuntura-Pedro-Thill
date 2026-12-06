@@ -260,8 +260,8 @@ def armar_meses(cache: dict, cfg: dict, ctx: F.Contexto, publicaciones: dict, me
             por_dia.setdefault(f, []).append(item)
         # Bloque F1: otros organismos, por fecha AR. Estado: 'publicado' (con link), 'proximo' (todavía no
         # llegó su momento) o 'anunciado' (pasó sin publicación encontrada: decisión B4 de Pedro, sin afirmar
-        # que pasó). Link: el `link` del evento (calendario_externo.eventos): sólo los publicados, salvo un
-        # organismo con `ciclo`/`url_general` (Tesoro), cuyos eventos linkean siempre.
+        # que pasó). Link: el `link` del evento (calendario_externo.eventos; Bloque 3: todos lo tienen, el de un
+        # anunciado es la página oficial de la publicación o el calendario del organismo, no afirma que salió).
         for e in ctx.externos:
             f = date.fromisoformat(e["fecha_ar"])
             if (f.year, f.month) != (anio, mes):
