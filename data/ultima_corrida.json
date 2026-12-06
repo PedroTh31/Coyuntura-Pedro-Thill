@@ -1,9 +1,9 @@
 {
-  "fecha": "2026-12-05",
-  "hora": "15:37:03",
+  "fecha": "2026-12-06",
+  "hora": "06:38:13",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
-  "disparo": "schedule",
+  "disparo": "workflow_dispatch",
   "por_fuente": {
     "argentinadatos": {
       "ok": 1,
@@ -500,7 +500,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 61
+      "racha": 62
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -508,42 +508,42 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 61
+      "racha": 62
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 39
+      "racha": 40
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 39
+      "racha": 40
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 39
+      "racha": 40
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 34
+      "racha": 35
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 34
+      "racha": 35
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -551,14 +551,14 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 34
+      "racha": 35
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 61
+      "racha": 62
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -566,56 +566,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -623,70 +623,70 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 8
+      "racha": 9
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 8
+      "racha": 9
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 39
+      "racha": 40
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 39
+      "racha": 40
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 39
+      "racha": 40
     },
     "91.1_DETALLE_PRDOC_0_0_47": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 39
+      "racha": 40
     },
     "91.1_PEFPC_0_0_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -694,21 +694,21 @@
         "Préstamos al sector privado",
         "Préstamos al sector privado, variación % real mensual"
       ],
-      "racha": 39
+      "racha": 40
     },
     "91.1_PEFPC_0_0_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Familias (Consumo + Garantía real)"
       ],
-      "racha": 39
+      "racha": 40
     },
     "91.1_PEFPD_0_0_45": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Préstamos a Empresas (Comerciales)"
       ],
-      "racha": 39
+      "racha": 40
     }
   },
   "datos_gob_csv_descartados": {
@@ -884,7 +884,7 @@
   },
   "agenda": {
     "calendario": {
-      "fecha": "2026-12-05",
+      "fecha": "2026-12-06",
       "estado": "ok",
       "bajado": null,
       "feriado_hoy": null,
@@ -1139,50 +1139,50 @@
         "clave": "Tipo de cambio real multilateral|28/01/26",
         "nombre": "Tipo de cambio real multilateral",
         "texto": "⏸ Tipo de cambio real multilateral: 28/01/26 · sin datos nuevos hace 10 meses · sin calendario oficial",
-        "dias": 311
+        "dias": 312
       },
       {
         "clave": "Compras netas de divisas por contraparte|may-26",
         "nombre": "Compras netas de divisas por contraparte",
         "texto": "⏸ Compras netas de divisas por contraparte: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 188
+        "dias": 189
       },
       {
         "clave": "Compras netas de divisas del BCRA|may-26",
         "nombre": "Compras netas de divisas del BCRA",
         "texto": "⏸ Compras netas de divisas del BCRA: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 188
+        "dias": 189
       },
       {
         "clave": "Asistencia monetaria del BCRA al Tesoro|may-26",
         "nombre": "Asistencia monetaria del BCRA al Tesoro",
         "texto": "⏸ Asistencia monetaria del BCRA al Tesoro: may-26 · sin datos nuevos hace 6 meses · sin calendario oficial",
-        "dias": 188
+        "dias": 189
       },
       {
         "clave": "Reservas ajustadas (swap China + organismos internacionales)|jun-26",
         "nombre": "Reservas ajustadas (swap China + organismos internacionales)",
         "texto": "⏸ Reservas ajustadas (swap China + organismos internacionales): jun-26 · sin datos nuevos hace 5 meses · sin calendario oficial",
-        "dias": 158
+        "dias": 159
       }
     ]
   },
   "dia5": {
-    "fecha": "2026-12-05",
-    "cierre": "2026-12-05",
-    "cabecera": "El día en 5 datos · cierre del sáb 05/12",
-    "cabecera_en": "The day in 5 figures · Sat 05/12 close",
+    "fecha": "2026-12-06",
+    "cierre": "2026-12-06",
+    "cabecera": "El día en 5 datos · cierre del dom 06/12",
+    "cabecera_en": "The day in 5 figures · Sun 06/12 close",
     "items": [
       {
         "tipo": "fijo",
-        "texto": "El dólar oficial se mantiene en $ 1.645 el 05/12",
-        "texto_en": "The official dollar holds at ARS 1,645 on 05/12",
+        "texto": "El dólar oficial se mantiene en $ 1.645 el 06/12",
+        "texto_en": "The official dollar holds at ARS 1,645 on 06/12",
         "href": "serie/dolar-oficial/"
       },
       {
         "tipo": "fijo",
-        "texto": "La brecha cambiaria baja a 6,3% el 05/12",
-        "texto_en": "The FX gap falls to 6.3% on 05/12",
+        "texto": "La brecha cambiaria se mantiene en 6,3% el 06/12",
+        "texto_en": "The FX gap holds at 6.3% on 06/12",
         "href": "serie/brecha-cambiaria/"
       },
       {
@@ -1193,20 +1193,20 @@
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar blue baja a $ 1.660 el 05/12",
-        "texto_en": "The blue dollar falls to ARS 1,660 on 05/12",
+        "texto": "El dólar blue se mantiene en $ 1.660 el 06/12",
+        "texto_en": "The blue dollar holds at ARS 1,660 on 06/12",
         "href": "serie/dolar-blue/",
-        "puntaje": 0.64
+        "puntaje": 0.0
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar MEP baja a $ 1.659 el 05/12",
-        "texto_en": "The MEP dollar falls to ARS 1,659 on 05/12",
+        "texto": "El dólar MEP se mantiene en $ 1.659 el 06/12",
+        "texto_en": "The MEP dollar holds at ARS 1,659 on 06/12",
         "href": "serie/dolar-mep/",
-        "puntaje": 0.3
+        "puntaje": 0.0
       }
     ],
-    "tuit": "El día en 5 datos · cierre del sáb 05/12\n\n• El dólar oficial se mantiene en $ 1.645\n• La brecha cambiaria baja a 6,3%\n• El riesgo país baja a 923 puntos el 04/12\n• El dólar blue baja a $ 1.660\n• El dólar MEP baja a $ 1.659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
-    "tuit_en": "The day in 5 figures · Sat 05/12 close\n\n• The official dollar holds at ARS 1,645\n• The FX gap falls to 6.3%\n• Country risk falls to 923 points on 04/12\n• The blue dollar falls to ARS 1,660\n• The MEP dollar falls to ARS 1,659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
+    "tuit": "El día en 5 datos · cierre del dom 06/12\n\n• El dólar oficial se mantiene en $ 1.645\n• La brecha cambiaria se mantiene en 6,3%\n• El riesgo país baja a 923 puntos el 04/12\n• El dólar blue se mantiene en $ 1.660\n• El dólar MEP se mantiene en $ 1.659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
+    "tuit_en": "The day in 5 figures · Sun 06/12 close\n\n• The official dollar holds at ARS 1,645\n• The FX gap holds at 6.3%\n• Country risk falls to 923 points on 04/12\n• The blue dollar holds at ARS 1,660\n• The MEP dollar holds at ARS 1,659\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
   }
 }

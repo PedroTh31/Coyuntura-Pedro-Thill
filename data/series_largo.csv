@@ -7631,6 +7631,7 @@
 2026-12-03,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.41945288753798
 2026-12-04,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.41945288753798
 2026-12-05,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
+2026-12-06,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -8457,6 +8458,7 @@
 2026-12-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,882.13642360883
 2026-12-04,CER (Coeficiente de Estabilización de Referencia),mercados,índice,882.77654256423
 2026-12-05,CER (Coeficiente de Estabilización de Referencia),mercados,índice,883.41712601953
+2026-12-06,CER (Coeficiente de Estabilización de Referencia),mercados,índice,884.0581743118
 2018-10-29,Canje MEP/CCL,mercados,%,-0.43278333784148026
 2018-10-30,Canje MEP/CCL,mercados,%,1.228501228501222
 2018-10-31,Canje MEP/CCL,mercados,%,2.0873921514055205
@@ -11417,6 +11419,7 @@
 2026-12-03,Canje MEP/CCL,mercados,%,5.311917223124585
 2026-12-04,Canje MEP/CCL,mercados,%,5.311917223124585
 2026-12-05,Canje MEP/CCL,mercados,%,5.40556827769072
+2026-12-06,Canje MEP/CCL,mercados,%,5.40556827769072
 2025-07-02,Caución en dólares (1 día),mercados,% TNA,2.0
 2025-08-04,Caución en dólares (1 día),mercados,% TNA,0.9208
 2025-08-05,Caución en dólares (1 día),mercados,% TNA,1.5
@@ -20172,6 +20175,7 @@
 2026-12-03,Dólar CCL,monetario_financiero,$/USD (venta),1750.6
 2026-12-04,Dólar CCL,monetario_financiero,$/USD (venta),1750.6
 2026-12-05,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
+2026-12-06,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -23132,6 +23136,7 @@
 2026-12-03,Dólar MEP,monetario_financiero,$/USD (venta),1662.3
 2026-12-04,Dólar MEP,monetario_financiero,$/USD (venta),1662.3
 2026-12-05,Dólar MEP,monetario_financiero,$/USD (venta),1659.4
+2026-12-06,Dólar MEP,monetario_financiero,$/USD (venta),1659.4
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -28948,6 +28953,7 @@
 2026-12-03,Dólar blue,monetario_financiero,$/USD (venta),1665.0
 2026-12-04,Dólar blue,monetario_financiero,$/USD (venta),1665.0
 2026-12-05,Dólar blue,monetario_financiero,$/USD (venta),1660.0
+2026-12-06,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -40830,6 +40836,7 @@
 2026-12-03,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-04,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-05,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
+2026-12-06,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -83818,18 +83825,18 @@
 2025-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.534771337593352
 2025-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.325643379158066
 2025-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.223240349454986
-2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.803247423062402
+2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.80324742306238
 2025-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,14.407144916624226
 2025-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,15.318432255160875
 2025-07-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,22.325302769886022
 2025-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,53.827214933385314
 2025-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.940727634307432
-2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.31361446072888
+2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.313614460728857
 2025-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.658462105683487
 2025-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,8.773066814959973
 2026-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.79077445069947
 2026-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.770780566939496
-2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.83603950064928
+2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.8360395006492576
 2026-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.5411719288307637
 2026-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.415353165401422
 2026-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,1.6244372448223743
@@ -83843,18 +83850,18 @@
 2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
 2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
 2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341607
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
 2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
 2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
 2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
 2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
 2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.599709985431673
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
 2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
 2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
 2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
 2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888535
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
 2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
 2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
 2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423
