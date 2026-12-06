@@ -95,7 +95,7 @@ class TestEventos(unittest.TestCase):
 class TestPagina(unittest.TestCase):
     def test_sin_calendario_verificable(self):
         h = P._sin_calendario_externo(CFG)
-        self.assertIn('<a href="https://www.bls.gov/schedule/">BLS (EE.UU.)</a>: bloquea las descargas automáticas', h)
+        self.assertIn('<a href="https://www.bls.gov/schedule/">BLS (EE.UU.: CPI y empleo)</a>: bloquea las descargas automáticas', h)
         self.assertIn("Secretaría de Comercio", h)
         self.assertIn("buscador-de-comunicaciones", h)
         self.assertEqual(P._sin_calendario_externo({}), "")

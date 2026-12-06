@@ -225,7 +225,7 @@ class TestActualizar(unittest.TestCase):
         cache = {"anunciados": {"bce": {"bajado": "2026-11-01T06:00:00-03:00", "eventos": futuro}}, "publicados": {}}
         modulos = {"fed": FalsoOk(futuro, pubs=[]), "bce": FalsoMal(), "boj": FalsoOk(futuro),
                    "boe": FalsoOk(futuro), "bcra": FalsoOk([]), "tesoro": FalsoOk(futuro, pubs=[]),
-                   "hacienda": FalsoOk(futuro), "deuda": FalsoOk(futuro)}
+                   "hacienda": FalsoOk(futuro), "deuda": FalsoOk(futuro), "bea": FalsoOk(futuro), "census": FalsoOk(futuro)}
         diarios, semanales, estado = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)
         self.assertEqual(cache["anunciados"]["bce"]["eventos"], futuro)
         self.assertEqual(estado["bce"]["anunciados"]["fuente"], "cache")
@@ -234,7 +234,7 @@ class TestActualizar(unittest.TestCase):
 
     def test_publicados_fallidos_avisan(self):
         ev = [{"tipo": "decision", "fecha": "2026-12-09", "hora": None}]
-        modulos = {k: FalsoOk(ev) for k in ("fed", "bce", "boj", "boe", "bcra", "hacienda", "deuda")}
+        modulos = {k: FalsoOk(ev) for k in ("fed", "bce", "boj", "boe", "bcra", "hacienda", "deuda", "bea", "census")}
         modulos["tesoro"] = FalsoOk(ev, pubs=[])
         cache = {"anunciados": {}, "publicados": {}}
         diarios, _, _ = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)

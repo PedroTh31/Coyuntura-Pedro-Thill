@@ -209,7 +209,8 @@ def _bajada_en(bajado_txt: str) -> str:
             "estimated for them. BCRA releases with an announced date (REM, IPOM, Monthly Monetary Report, foreign exchange "
             "market report, Report on Banks, Financial Stability Report) appear in the calendar, as do the fiscal result and "
             "tax collection (Treasury Secretariat), the monthly public debt report and Treasury auctions (call, auction and "
-            "settlement), from the Finance Secretariat's schedules.")
+            "settlement), from the Finance Secretariat's schedules. United States: GDP and PCE (BEA) and retail sales "
+            "(Census).")
 
 def _tile(d: date) -> str:
     return sitio.tile(A.DIAS_SEMANA[d.weekday()], d.day, MESES_CORTOS[d.month - 1])
@@ -310,11 +311,13 @@ def _estado(cfg: dict, publicaciones: dict, prox: dict) -> str:
 GRUPOS = [("indec", "INDEC", "INDEC"), ("indec_otras", "INDEC: otras publicaciones", "INDEC: other releases"),
           ("bcra", "BCRA", "BCRA"), ("hacienda", "Hacienda", "Treasury Secretariat"),
           ("tesoro", "Finanzas", "Finance Secretariat"), ("deuda", "Finanzas: deuda", "Finance: debt"), ("pagos", "Deuda", "Debt"),
-          ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE")]
+          ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE"),
+          ("bea", "BEA (EE.UU.)", "BEA (US)"), ("census", "Census (EE.UU.)", "Census (US)")]
 TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary policy"), ("informes", "Informes", "Reports"),
          ("licitaciones", "Licitaciones", "Auctions"), ("pagos", "Pagos de deuda", "Debt payments")]
 TIPO_DE = {"indec": "datos", "indec_otras": "datos", "fed": "tasas", "bce": "tasas", "boj": "tasas", "boe": "tasas",
-           "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos", "hacienda": "datos", "deuda": "datos"}
+           "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos", "hacienda": "datos", "deuda": "datos",
+           "bea": "datos", "census": "datos"}
 
 
 def grupo(p: dict) -> str:
@@ -467,7 +470,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
 <h2 class="cal-h2">Calendario de publicaciones</h2>
 <p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
 y las decisiones de tasa de la FED, el BCE, el BoJ y el BoE, con las fechas que anuncia cada uno.
-Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado fiscal y la recaudación (Secretaría de Hacienda), el reporte mensual de la deuda pública y las licitaciones del Tesoro (llamado, licitación y liquidación), de los cronogramas de la Secretaría de Finanzas.</p>
+Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado fiscal y la recaudación (Secretaría de Hacienda), el reporte mensual de la deuda pública y las licitaciones del Tesoro (llamado, licitación y liquidación), de los cronogramas de la Secretaría de Finanzas. De EE.UU.: PBI y PCE (BEA) y ventas minoristas (Census).</p>
 {aviso}
 <div class="c-top">
   <section><h3 class="grupo">Hoy · {A.dia_corto(ctx.hoy)}</h3>{_hoy(cal, ctx)}</section>

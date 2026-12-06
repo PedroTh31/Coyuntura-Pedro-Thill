@@ -181,7 +181,13 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   linkea datos-mensuales-de-la-deuda (16 h). Los tres en mail, home y página; títulos con `{periodo}` ("Resultado
   fiscal de noviembre"). `sin_calendario_externo:` del yaml = organismos sin calendario verificable (BLS, FMI,
   comunicaciones del BCRA, Secretaría de Comercio), listados en /calendario/ con motivo y link, nunca con fecha.
-  Tests: `tests/test_agenda_argentina.py`. Etapas siguientes: 3c EE.UU. (BEA, Census), 3d Copom, Banxico, BCCh.
+  Tests: `tests/test_agenda_argentina.py`. Todo evento lleva link: si no tiene otro, el calendario oficial de su
+  organismo (`url` del yaml). **Etapa 3c** (EE.UU., `cal_eeuu.py`, sólo en /calendario/, `en_mail: false`): PBI (todas
+  las estimaciones nacionales, no estados/condados) y PCE ("Personal Income and Outlays") de la suscripción .ics
+  oficial de la BEA (UTC -> hora del Este), y ventas minoristas ("Advance Monthly Sales for Retail and Food Services")
+  del calendario de la Census (página del año en curso + los otros años que linkea). Título en inglés armado por el
+  monitor: `titulo_en` del yaml con `{periodo_en}` (va en data-en). CPI y empleo (BLS) e ISM (pide login) quedan en
+  `sin_calendario_externo:`. Tests: `tests/test_agenda_eeuu.py`. Etapa siguiente: 3d Copom, Banxico, BCCh.
 - `frescura.py` — línea de frescura bajo el valor de cada card (Bloque B2, sólo `index.html`;
   `run.py` le pasa `frescura_ctx` a `dashboard.generar`): período del último dato, estado y próximo
   dato. Con calendario (indicador en `calendario.yaml`): "✓ al día · próximo DD/MM, 16 h", "X
