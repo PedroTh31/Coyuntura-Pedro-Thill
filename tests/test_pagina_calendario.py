@@ -172,9 +172,12 @@ class TestHtml(unittest.TestCase):
 
     def test_las_publicaciones_que_no_usa_el_monitor_van_ocultas(self):
         h = self._html()
-        self.assertIn('<div class="m-otra">Índice de producción industrial pesquero (IPI pesquero)</div>', h)
+        # Bloque 3: con link (el calendario oficial si no salió) y en el grupo "INDEC: otras", oculto de entrada
+        self.assertIn('<div class="m-otra" data-g="indec_otras" data-k="datos"><a href="https://www.indec.gob.ar/indec/web/'
+                      'Calendario-Fecha-0">Índice de producción industrial pesquero (IPI pesquero)</a></div>', h)
         self.assertIn(".m-otra { display:none;", h)
-        self.assertIn('id="ver-otras"', h)
+        self.assertIn('data-f="indec_otras"', h)
+        self.assertIn("(q.get('ocultar') || 'indec_otras')", h)
 
     def test_nada_estimado(self):
         self.assertNotIn("estimad", self._html().lower().replace("no se les estima", ""))
@@ -199,3 +202,22 @@ class TestHtml(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAgendaBloque3(unittest.TestCase):
+    def test_ics(self):
+        ev = [{"f": "2026-12-15", "h": "16:00", "t": "IPC de noviembre", "o": "INDEC", "u": "https://x/y", "g": "indec", "k": "datos"},
+              {"f": "2026-12-16", "h": None, "t": "Pagos de deuda: en pesos: TX28, TX31", "o": "Deuda", "u": None,
+               "g": "pagos", "k": "pagos"}]
+        t = P.ics(ev, datetime(2026, 12, 4, 17, 0))
+        self.assertTrue(t.startswith("BEGIN:VCALENDAR\r\n") and t.endswith("END:VCALENDAR\r\n"))
+        self.assertIn("DTSTART:20261215T190000Z", t)                 # 16 h AR = 19 h UTC
+        self.assertIn("DTSTART;VALUE=DATE:20261216\r\nDTEND;VALUE=DATE:20261217", t)
+        self.assertIn("SUMMARY:Deuda: Pagos de deuda: en pesos: TX28\, TX31", t)
+        self.assertIn("URL:https://x/y", t)
+
+    def test_grupos(self):
+        self.assertEqual(P.grupo({"pid": "ipc"}), "indec")
+        self.assertEqual(P.grupo({"pid": None}), "indec_otras")
+        self.assertEqual(P.grupo({"externo": True, "org": "boj", "pid": None}), "boj")
+        self.assertEqual(P.TIPO_DE["boj"], "tasas")

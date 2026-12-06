@@ -114,6 +114,31 @@ def armar(eventos: list, feriados: dict, provisorios: set, desde: date, hasta: d
     return {"desde": desde.isoformat(), "hasta": hasta.isoformat(), "eventos": eventos, "sin_rueda": sin_rueda}
 
 
+def eventos_agenda(panel: dict | None, url: str) -> list[dict]:
+    """Bloque 3 (Agenda): un evento por día con pagos de deuda, en el formato de calendario_externo.eventos
+    (organismo "Deuda", estado 'fijo', link a la página de pagos). Lo que vence se nombra aparte de la renta y las
+    amortizaciones."""
+    por_dia: dict[str, dict] = {}
+    for e in (panel or {}).get("eventos", []):
+        d = por_dia.setdefault(e["fecha"], {"usd": [], "ars": [], "vence": []})
+        lista = d["vence"] if e["concepto"] == "vencimiento" else d[e["moneda"]]
+        if e["ticker"] not in lista:
+            lista.append(e["ticker"])
+    salida = []
+    for f, d in sorted(por_dia.items()):
+        es, en = [], []
+        if d["usd"]:
+            es.append("en dólares: " + ", ".join(d["usd"])); en.append("in dollars: " + ", ".join(d["usd"]))
+        if d["ars"]:
+            es.append("en pesos: " + ", ".join(d["ars"])); en.append("in pesos: " + ", ".join(d["ars"]))
+        if d["vence"]:
+            es.append("vencen " + ", ".join(d["vence"])); en.append("maturing: " + ", ".join(d["vence"]))
+        salida.append({"org": "pagos", "organismo": "Deuda", "tipo": "pago", "fecha": f, "fecha_ar": f, "hora": None,
+                       "hora_ar": None, "hora_txt": "", "estado": "fijo", "link": url, "url": url, "en_mail": True,
+                       "titulo": "Pagos de deuda: " + " · ".join(es), "titulo_en": "Debt payments: " + " · ".join(en)})
+    return salida
+
+
 # ------------------------------------------------------------------------------------------------
 # HTML
 # ------------------------------------------------------------------------------------------------

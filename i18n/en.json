@@ -635,11 +635,14 @@
   "c03": "already in the monitor",
   "c04": "released, enters the next update",
   "c05": "late: released but not yet in the monitor",
-  "c06": "no mark: not released yet. Other agencies: with a link, released; «announced», announced date with no release found",
+  "c06": "no mark: not released yet. Every event has a link: the report if it is out; otherwise, the official page of the release or the agency. Other agencies: «announced», announced date with no release found",
   "c07": "Institutional sector accounts. Financial corporations. Central bank, deposit-taking corporations except the central bank, and money market funds",
   "c08": "No delayed data.",
   "c_finanzas": "Finance",
-  "c_estado": "Status"
+  "c_estado": "Status",
+  "c_sin_rueda": "no trading",
+  "c_bce": "ECB",
+  "c_fed": "Fed"
  },
  "feriados": {
   "fer_ano_nuevo": "New Year's Day",

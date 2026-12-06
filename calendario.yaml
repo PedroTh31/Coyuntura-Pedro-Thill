@@ -254,6 +254,7 @@ externos:
       - {tipo: decision, titulo: "Decisión de tasa (BCE)",
          regex: "^Governing Council of the ECB: monetary policy meeting\\b.*\\(Day 2\\)"}
   - id: boj
+    en_mail: false   # Bloque 3 (decisión de Pedro del 04/12/2026): sólo en la página de la Agenda
     organismo: "BoJ"
     zona: "Asia/Tokyo"
     zona_abrev: "JST"
@@ -263,6 +264,7 @@ externos:
     eventos:
       - {tipo: decision, titulo: "Decisión de tasa (BoJ)"}
   - id: boe
+    en_mail: false   # Bloque 3 (decisión de Pedro del 04/12/2026): sólo en la página de la Agenda
     organismo: "BoE"
     zona: "Europe/London"
     meses_alerta: 3

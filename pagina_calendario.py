@@ -18,6 +18,8 @@ from datetime import date, datetime, timedelta
 from html import escape
 from pathlib import Path
 
+import json
+
 import pandas as pd
 
 import agenda as A
@@ -90,6 +92,24 @@ CSS = """
   .avisos li { border-top:1px solid var(--linea); padding:5px 0; }
   .graves { list-style:none; padding:0; margin:6px 0 0; } .graves li { margin:4px 0; }
   .graves .cf { font-size:12px; }
+  .m-pub a, .m-otra a { color:inherit; text-decoration:underline; text-decoration-color:var(--linea); }
+  .filtros { display:flex; flex-direction:column; gap:6px; margin:12px 0 4px; font-size:12px; color:var(--texto-2); }
+  .filtros .fl { display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }
+  .filtros .fl > span { min-width:74px; }
+  .chip { font:inherit; font-size:12px; background:#fff; color:var(--texto-3); border:1px solid var(--linea); border-radius:12px;
+    padding:2px 9px; cursor:pointer; text-decoration:line-through; }
+  .chip.on { color:var(--texto); border-color:var(--principal-1); text-decoration:none; }
+  .acciones { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin:6px 0; font-size:13px; }
+  .acciones button, .acciones a { font:inherit; font-size:13px; background:none; border:0; padding:0; color:var(--principal-2); cursor:pointer; text-decoration:underline; }
+  .acciones .ok-copia { color:var(--texto-3); font-size:12px; }
+  .vistas { display:flex; gap:2px; font-size:13px; }
+  .vista { display:none; } .vista.activo { display:block; }
+  .sem { display:none; } .sem.activo { display:block; }
+  .sem .m-c { min-height:140px; font-size:12px; }
+  .sem-nav { display:flex; gap:10px; align-items:center; font-size:13px; margin-top:8px; }
+  .sem-nav button { font:inherit; background:none; border:1px solid var(--linea); padding:2px 8px; cursor:pointer; color:var(--texto-2); }
+  .sem-nav button:disabled { opacity:.35; cursor:default; }
+  .f-off { display:none !important; }
   @media (max-width:760px) {
     .cal-h2 { font-size:23px; }
     .c-top { grid-template-columns:minmax(0,1fr); }
@@ -102,13 +122,80 @@ CSS = """
   }
 """
 
-JS = """
-document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('.tab, .mes').forEach(x => x.classList.remove('activo'));
-  b.classList.add('activo'); document.getElementById('mes-' + b.dataset.mes).classList.add('activo');
-}));
-const otras = document.getElementById('ver-otras');
-if (otras) otras.addEventListener('change', () => document.body.classList.toggle('otras', otras.checked));
+JS = r"""
+(function () {
+  const en = () => document.documentElement.lang === 'en', L = (es, eng) => en() ? eng : es;
+  const q = new URLSearchParams(location.search);
+  const ocultos = new Set((q.get('ocultar') || 'indec_otras').split(',').filter(Boolean));
+  let vista = q.get('vista') === 'semana' ? 'semana' : 'mes';
+  function guardar() {   // el estado va en la URL: "Copiar enlace" copia la vista y los filtros
+    const p = new URLSearchParams(location.search);
+    p.set('vista', vista); p.set('ocultar', [...ocultos].join(','));
+    const m = document.querySelector('.tab[data-mes].activo'); if (m) p.set('mes', m.dataset.mes);
+    history.replaceState(null, '', location.pathname + '?' + p.toString() + location.hash);
+  }
+  function filtrar() {
+    document.body.classList.toggle('otras', !ocultos.has('indec_otras'));
+    document.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('f-off', ocultos.has(x.dataset.g) || ocultos.has('t:' + x.dataset.k)));
+    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', !ocultos.has(c.dataset.f)));
+    document.querySelectorAll('.l-fila').forEach(r => {   // lista (celular): fuera las filas sin nada visible
+      const items = r.querySelectorAll('[data-g]'), fer = r.querySelector('.m-fer-l');
+      r.classList.toggle('f-off', !fer && items.length > 0 && [...items].every(x => x.classList.contains('f-off')));
+    });
+  }
+  function mostrarVista() {
+    document.querySelectorAll('.vista').forEach(v => v.classList.toggle('activo', v.id === 'vista-' + vista));
+    document.querySelectorAll('.btn-vista').forEach(b => b.classList.toggle('activo', b.dataset.v === vista));
+  }
+  document.querySelectorAll('.tab[data-mes]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.tab[data-mes], .mes').forEach(x => x.classList.remove('activo'));
+    b.classList.add('activo'); document.getElementById('mes-' + b.dataset.mes).classList.add('activo'); guardar();
+  }));
+  const mq = q.get('mes'), tm = mq && document.querySelector(`.tab[data-mes="${mq}"]`); if (tm) tm.click();
+  document.querySelectorAll('.btn-vista').forEach(b => b.addEventListener('click', () => { vista = b.dataset.v; mostrarVista(); guardar(); }));
+  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+    ocultos.has(c.dataset.f) ? ocultos.delete(c.dataset.f) : ocultos.add(c.dataset.f); filtrar(); guardar();
+  }));
+  // semanas
+  const sems = [...document.querySelectorAll('.sem')];
+  let si = Math.max(0, sems.findIndex(s => s.dataset.actual === '1'));
+  function semana() {
+    sems.forEach((s, i) => s.classList.toggle('activo', i === si));
+    const a = document.querySelector('.sem-ant'), b = document.querySelector('.sem-sig');
+    if (a) a.disabled = si === 0; if (b) b.disabled = si === sems.length - 1;
+  }
+  const ant = document.querySelector('.sem-ant'), sig = document.querySelector('.sem-sig');
+  if (ant) ant.addEventListener('click', () => { if (si > 0) { si--; semana(); } });
+  if (sig) sig.addEventListener('click', () => { if (si < sems.length - 1) { si++; semana(); } });
+  // copiar enlace
+  const cp = document.getElementById('copiar-enlace');
+  if (cp) cp.addEventListener('click', () => {
+    guardar(); const ok = document.getElementById('ok-copia');
+    const listo = () => { ok.textContent = L('enlace copiado', 'link copied'); setTimeout(() => ok.textContent = '', 2500); };
+    if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(listo, () => prompt('', location.href)); else prompt('', location.href);
+  });
+  // .ics con los filtros activos (horas: Argentina, UTC-3 sin horario de verano)
+  const ics = document.getElementById('bajar-ics');
+  if (ics) ics.addEventListener('click', () => {
+    const E = JSON.parse(document.getElementById('eventos-json').textContent);
+    const esc = s => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+    const ymd = s => s.replace(/-/g, '');
+    const utc = (f, h) => { const d = new Date(`${f}T${h}:00-03:00`); return d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
+    const sello = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+    const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Monitor de coyuntura//Agenda//ES', 'CALSCALE:GREGORIAN'];
+    E.filter(e => !ocultos.has(e.g) && !ocultos.has('t:' + e.k)).forEach((e, i) => {
+      const fin = new Date(e.f + 'T12:00:00Z'); fin.setUTCDate(fin.getUTCDate() + 1);
+      lin.push('BEGIN:VEVENT', `UID:${ymd(e.f)}-${e.g}-${i}@monitor-coyuntura`, `DTSTAMP:${sello}`,
+        ...(e.h ? [`DTSTART:${utc(e.f, e.h)}`, `DURATION:PT30M`] : [`DTSTART;VALUE=DATE:${ymd(e.f)}`, `DTEND;VALUE=DATE:${fin.toISOString().slice(0, 10).replace(/-/g, '')}`]),
+        `SUMMARY:${esc((e.o ? e.o + ': ' : '') + (en() && e.te ? e.te : e.t))}`, ...(e.u ? [`URL:${e.u}`, `DESCRIPTION:${esc(e.u)}`] : []), 'END:VEVENT');
+    });
+    lin.push('END:VCALENDAR');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([lin.join('\r\n')], {type: 'text/calendar'}));
+    a.download = 'agenda.ics'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  });
+  mostrarVista(); filtrar(); semana();
+})();
 """
 
 
@@ -216,41 +303,122 @@ def _estado(cfg: dict, publicaciones: dict, prox: dict) -> str:
             f'<th>Próxima</th></tr></thead><tbody>{filas}</tbody></table>')
 
 
+# Bloque 3 (Agenda): filtros por organismo y por tipo. Grupo = organismo (las publicaciones del INDEC que no usa el
+# monitor son un grupo aparte, oculto de entrada); tipo = qué clase de evento es.
+GRUPOS = [("indec", "INDEC", "INDEC"), ("indec_otras", "INDEC: otras publicaciones", "INDEC: other releases"),
+          ("bcra", "BCRA", "BCRA"), ("tesoro", "Finanzas", "Finance Secretariat"), ("pagos", "Deuda", "Debt"),
+          ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE")]
+TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary policy"), ("informes", "Informes", "Reports"),
+         ("licitaciones", "Licitaciones", "Auctions"), ("pagos", "Pagos de deuda", "Debt payments")]
+TIPO_DE = {"indec": "datos", "indec_otras": "datos", "fed": "tasas", "bce": "tasas", "boj": "tasas", "boe": "tasas",
+           "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos"}
+
+
+def grupo(p: dict) -> str:
+    if p.get("externo"):
+        return p.get("org") or "otros"
+    return "indec" if p["pid"] else "indec_otras"
+
+
+def _attrs(p: dict) -> str:
+    g = grupo(p)
+    return f' data-g="{escape(g)}" data-k="{TIPO_DE.get(g, "otros")}"'
+
+
 def _item_mes(p: dict) -> str:
     if p.get("externo"):   # Bloque F1
         tit = _link(p["titulo"], p.get("url"))
+        en = i18n.attr_en(p["titulo_en"]) if p.get("titulo_en") else ""
         hora = f' <span class="hx">· {escape(p["hora"])}</span>' if p["hora"] else ""
-        an = ' <span class="an">· anunciado</span>' if p["estado_ext"] == "anunciado" else ""
-        return f'<div class="m-ext e-{p["estado_ext"]}"><span class="org">{escape(p["organismo"])}</span>{tit}{hora}{an}</div>'
+        an = ' <span class="an" data-en="· announced">· anunciado</span>' if p["estado_ext"] == "anunciado" else ""
+        return (f'<div class="m-ext e-{p["estado_ext"]}"{_attrs(p)}><span class="org">{escape(p["organismo"])}</span>'
+                f'<span{en}>{tit}</span>{hora}{an}</div>')
     if not p["pid"]:
-        return f'<div class="m-otra">{escape(p["titulo"])}</div>'
+        return f'<div class="m-otra"{_attrs(p)}>{_link(p["titulo"], p.get("url"))}</div>'
     mk, tit = MARCA.get(p["estado"] or "proximo", ("", ""))
     marca = f'<span class="mk" title="{escape(tit)}">{mk}</span>' if mk else ""
-    return f'<div class="m-pub e-{p["estado"] or "proximo"}" title="{escape(tit)}">{marca}{escape(p["titulo"])}</div>'
+    return (f'<div class="m-pub e-{p["estado"] or "proximo"}" title="{escape(tit)}"{_attrs(p)}>{marca}'
+            f'{_link(p["titulo"], p.get("url"))}</div>')
+
+
+def _celda(d: dict) -> str:
+    cls = "m-c" + (" m-hoy" if d["hoy"] else "") + (" m-fer" if d["feriado"] else "") + \
+          (" m-fin" if date.fromisoformat(d["fecha"]).weekday() >= 5 and not d["feriado"] else "") + \
+          (" m-pasado" if d["pasado"] else "")
+    items = "".join(_item_mes(p) for p in d["publicaciones"])
+    fer = f'<div class="m-fer-l">Feriado · sin rueda</div>' if d["feriado"] else ""
+    hoy = '<span class="m-hoy-l">hoy</span>' if d["hoy"] else ""
+    return f'<div class="{cls}"><div class="m-n">{d["numero"]}{hoy}</div>{fer}{items}</div>'
+
+
+def _fila_lista(d: dict) -> str:
+    if not (d["publicaciones"] or d["feriado"]):
+        return ""
+    items = "".join(_item_mes(p) for p in d["publicaciones"])
+    solo_otras = not d["feriado"] and all(not p["pid"] and not p.get("externo") for p in d["publicaciones"])
+    fer_l = f'<div class="m-fer-l">Feriado · {escape(d["feriado"])} · sin rueda</div>' if d["feriado"] else ""
+    return (f'<div class="l-fila{" l-solo-otras" if solo_otras else ""}{" m-pasado" if d["pasado"] else ""}">'
+            f'<span class="l-d">{d["dia"]} {d["numero"]:02d}/{d["fecha"][5:7]}</span>'
+            f'<span class="l-t">{fer_l}{items}</span></div>')
 
 
 def _mes(m: dict) -> str:
     if not m["disponible"]:
         return f'<p class="c-vacio">El calendario de {escape(m["nombre"])} no está en la caché.</p>'
     primero = date.fromisoformat(m["dias"][0]["fecha"])
-    celdas = '<div class="m-c m-vacia"></div>' * primero.weekday()
-    lista = ""
-    for d in m["dias"]:
-        cls = "m-c" + (" m-hoy" if d["hoy"] else "") + (" m-fer" if d["feriado"] else "") + \
-              (" m-fin" if date.fromisoformat(d["fecha"]).weekday() >= 5 and not d["feriado"] else "") + \
-              (" m-pasado" if d["pasado"] else "")
-        items = "".join(_item_mes(p) for p in d["publicaciones"])
-        fer = f'<div class="m-fer-l">Feriado</div>' if d["feriado"] else ""
-        hoy = '<span class="m-hoy-l">hoy</span>' if d["hoy"] else ""
-        celdas += f'<div class="{cls}"><div class="m-n">{d["numero"]}{hoy}</div>{fer}{items}</div>'
-        if d["publicaciones"] or d["feriado"]:
-            solo_otras = not d["feriado"] and all(not p["pid"] and not p.get("externo") for p in d["publicaciones"])
-            fer_l = f'<div class="m-fer-l">Feriado · {escape(d["feriado"])}</div>' if d["feriado"] else ""
-            lista += (f'<div class="l-fila{" l-solo-otras" if solo_otras else ""}{" m-pasado" if d["pasado"] else ""}">'
-                      f'<span class="l-d">{d["dia"]} {d["numero"]:02d}/{d["fecha"][5:7]}</span>'
-                      f'<span class="l-t">{fer_l}{items}</span></div>')
+    celdas = '<div class="m-c m-vacia"></div>' * primero.weekday() + "".join(_celda(d) for d in m["dias"])
+    lista = "".join(_fila_lista(d) for d in m["dias"])
     cab = "".join(f'<div class="m-h">{x}</div>' for x in A.DIAS_SEMANA)
     return f'<div class="m-grid">{cab}{celdas}</div><div class="m-lista">{lista}</div>'
+
+
+def _semanas(meses: list[dict], hoy: date) -> str:
+    """Vista semana (Bloque 3): una semana de lunes a domingo por vez, con los días de los meses en la caché; arranca
+    en la semana de hoy. Una semana que empieza o termina en un mes que no está en la caché sale con esos días vacíos."""
+    dias = {d["fecha"]: d for m in meses if m["disponible"] for d in m["dias"]}
+    if not dias:
+        return '<p class="c-vacio">Sin calendario en la caché.</p>'
+    ini = date.fromisoformat(min(dias))
+    ini -= timedelta(days=ini.weekday())
+    fin = date.fromisoformat(max(dias))
+    cab = "".join(f'<div class="m-h">{x}</div>' for x in A.DIAS_SEMANA)
+    salida = ""
+    while ini <= fin:
+        sem = [ini + timedelta(days=k) for k in range(7)]
+        celdas = "".join(_celda(dias[d.isoformat()]) if d.isoformat() in dias else '<div class="m-c m-vacia"></div>'
+                         for d in sem)
+        lista = "".join(_fila_lista(dias[d.isoformat()]) for d in sem if d.isoformat() in dias)
+        titulo = f"Semana del {sem[0]:%d/%m} al {sem[-1]:%d/%m}"
+        salida += (f'<div class="sem" data-actual="{1 if sem[0] <= hoy <= sem[-1] else 0}">'
+                   f'<h4 class="grupo"{i18n.attr_en(f"Week of {sem[0]:%d/%m} to {sem[-1]:%d/%m}")}>{titulo}</h4>'
+                   f'<div class="m-grid">{cab}{celdas}</div><div class="m-lista">{lista or "<p class=c-vacio>Sin eventos.</p>"}</div></div>')
+        ini += timedelta(days=7)
+    nav = ('<div class="sem-nav"><button type="button" class="sem-ant"' + i18n.attr_en("← previous") + '>← anterior</button>'
+           '<button type="button" class="sem-sig"' + i18n.attr_en("next →") + '>siguiente →</button></div>')
+    return nav + salida
+
+
+def _filtros(meses: list[dict]) -> str:
+    hay = {grupo(p) for m in meses for d in m["dias"] for p in d["publicaciones"]}
+    chip = lambda f, es, en: f'<button type="button" class="chip on" data-f="{f}"{i18n.attr_en(en)}>{escape(es)}</button>'   # noqa: E731
+    orgs = "".join(chip(g, es, en) for g, es, en in GRUPOS if g in hay)
+    tipos = "".join(chip("t:" + k, es, en) for k, es, en in TIPOS if any(TIPO_DE.get(g) == k for g in hay))
+    return (f'<div class="filtros"><div class="fl"><span{i18n.attr_en("Agency:")}>Organismo:</span>{orgs}</div>'
+            f'<div class="fl"><span{i18n.attr_en("Type:")}>Tipo:</span>{tipos}</div></div>')
+
+
+def eventos_json(meses: list[dict]) -> list[dict]:
+    """Los eventos de los meses mostrados, para el .ics del navegador (f fecha, h hora AR o None, t/te título, o
+    organismo, u link, g grupo, k tipo)."""
+    out = []
+    for m in meses:
+        for d in m["dias"]:
+            for p in d["publicaciones"]:
+                g = grupo(p)
+                out.append({"f": d["fecha"], "h": p.get("hora_ar"), "t": p.get("titulo_indec") or p["titulo"],
+                            "te": p.get("titulo_en"), "o": p.get("organismo") or "INDEC", "u": p.get("url"),
+                            "g": g, "k": TIPO_DE.get(g, "otros")})
+    return out
 
 
 def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict) -> str:
@@ -277,7 +445,8 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     meses_html = "".join(f'<div class="mes{" activo" if m["clave"] == actual else ""}" id="mes-{m["clave"]}">{_mes(m)}</div>'
                          for m in disponibles)
     leyenda = " · ".join(f"{mk} {t}" for mk, t in (MARCA["incorporado"], MARCA["publicado"], MARCA["atrasado"])) + \
-        " · sin marca: todavía no se publicó. Otros organismos: con link, publicado; «anunciado», fecha anunciada " +         "sin publicación encontrada"
+        " · sin marca: todavía no se publicó. Todos los eventos llevan link: el informe si ya salió; si no, la página " \
+        "oficial de la publicación o del organismo. Otros organismos: «anunciado», fecha anunciada sin publicación encontrada"
     atr = "".join(f'<li>{escape(a["texto"])}</li>' for a in agenda.get("atrasados", []))
     graves = "".join(f'<li><div class="cf grave">{escape(g["texto"])}</div></li>' for g in agenda.get("graves", []))
     demorados = (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
@@ -287,6 +456,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
                   + escape(", ".join(i18n.traducir(n) or n for n in sin_cal)) + ".") if sin_cal else ""
     sin_cal_html = (f'<p class="bajada"{i18n.attr_en_html(sin_cal_en)}>Se actualizan cuando publica la fuente; el monitor no les inventa fecha: '
                     f'{escape(", ".join(sin_cal))}.</p>') if sin_cal else ""
+    ev_json = json.dumps(eventos_json(meses), ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     cuerpo = f"""
 <h2 class="cal-h2">Calendario de publicaciones</h2>
 <p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
@@ -298,12 +468,19 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
   <section><h3 class="grupo">Esta semana · hasta el {escape(cal.get("hasta", ""))}</h3>{_semana(cal, ctx, dias, publicaciones)}</section>
 </div>
 <section><h3 class="grupo">Cada publicación en el monitor</h3>{_estado(cfg, publicaciones, prox)}</section>
-<section>
-  <div class="mes-h"><h3 class="grupo">Mes</h3><div class="tabs">{tabs}</div>
-    <label class="ver-otras"><input type="checkbox" id="ver-otras"> mostrar también las publicaciones del INDEC que no usa el monitor</label></div>
-  {meses_html}
+<section id="calendario">
+  <div class="mes-h"><h3 class="grupo">Calendario</h3>
+    <div class="vistas"><button type="button" class="tab btn-vista" data-v="semana"{i18n.attr_en("Week")}>Semana</button><button type="button" class="tab btn-vista activo" data-v="mes"{i18n.attr_en("Month")}>Mes</button></div></div>
+  {_filtros(meses)}
+  <div class="acciones"><button type="button" id="copiar-enlace"{i18n.attr_en("Copy link (with this view and filters)")}>Copiar enlace (con esta vista y estos filtros)</button>
+    <button type="button" id="bajar-ics"{i18n.attr_en("Download .ics (visible events)")}>Descargar .ics (los eventos visibles)</button>
+    <a href="agenda.ics"{i18n.attr_en("Subscribe (.ics, everything)")}>Suscribirse (.ics, todo)</a><span class="ok-copia" id="ok-copia"></span></div>
+  <div class="vista" id="vista-semana">{_semanas(meses, ctx.hoy)}</div>
+  <div class="vista activo" id="vista-mes"><div class="tabs">{tabs}</div>
+  {meses_html}</div>
   <p class="leyenda">{escape(leyenda)}</p>
 </section>
+<script type="application/json" id="eventos-json">{ev_json}</script>
 <section id="demorados"><h3 class="grupo">Datos demorados</h3>{demorados}</section>
 {f'<section><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
 """
@@ -326,10 +503,38 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
                         ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
 
 
+def _ics_texto(s: str) -> str:
+    return s.replace("\\", "\\\\").replace(";", "\\;").replace(",", "\\,").replace("\n", "\\n")
+
+
+def ics(eventos: list[dict], ahora: datetime) -> str:
+    """Calendario .ics (RFC 5545) con todos los eventos de la página, para suscribirse (docs/calendario/agenda.ics).
+    Con hora: en UTC (la hora AR + 3, sin horario de verano), 30 minutos; sin hora: evento de día completo."""
+    sello = (ahora + timedelta(hours=3)).strftime("%Y%m%dT%H%M%SZ")
+    lin = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Monitor de coyuntura//Agenda//ES", "CALSCALE:GREGORIAN",
+           "X-WR-CALNAME:Agenda · Monitor de coyuntura", "X-WR-TIMEZONE:America/Argentina/Buenos_Aires"]
+    for i, e in enumerate(eventos):
+        f = date.fromisoformat(e["f"])
+        lin += ["BEGIN:VEVENT", f"UID:{f:%Y%m%d}-{e['g']}-{i}@monitor-coyuntura", f"DTSTAMP:{sello}"]
+        if e["h"]:
+            dt = datetime.combine(f, datetime.strptime(e["h"], "%H:%M").time()) + timedelta(hours=3)
+            lin += [f"DTSTART:{dt:%Y%m%dT%H%M%SZ}", "DURATION:PT30M"]
+        else:
+            lin += [f"DTSTART;VALUE=DATE:{f:%Y%m%d}", f"DTEND;VALUE=DATE:{f + timedelta(days=1):%Y%m%d}"]
+        lin.append("SUMMARY:" + _ics_texto(f"{e['o']}: {e['t']}"))
+        if e.get("u"):
+            lin += [f"URL:{e['u']}", "DESCRIPTION:" + _ics_texto(e["u"])]
+        lin.append("END:VEVENT")
+    lin.append("END:VCALENDAR")
+    return "\r\n".join(lin) + "\r\n"
+
+
 def generar(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict,
             ruta: Path = SALIDA) -> Path:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(html(agenda, meses, prox, sin_cal, ctx, cfg), encoding="utf-8")
+    if agenda is not None:
+        (ruta.parent / "agenda.ics").write_text(ics(eventos_json(meses), ctx.ahora), encoding="utf-8", newline="")
     return ruta
 
 

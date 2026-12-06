@@ -266,5 +266,6 @@ def eventos(cache: dict, cfg: dict, hoy: date) -> list[dict]:
         for e in unidos:
             fecha_ar, hora_ar = a_ar(e["fecha"], e["hora"], org["zona"])
             salida.append(dict(e, org=oid, organismo=org["organismo"], zona=org["zona"], fecha_ar=fecha_ar,
+                               en_mail=org.get("en_mail", True),
                                hora_ar=hora_ar, hora_txt=texto_hora(hora_ar, e["hora"], org), url_fuente=org["url"]))
     return sorted(salida, key=lambda e: (e["fecha_ar"], e["hora_ar"] or "99:99", e["organismo"]))

@@ -96,7 +96,8 @@ class TestCalendario(unittest.TestCase):
 
     def test_dia_del_ipc(self):
         c = cal(datetime(2026, 11, 12, 6, 30))
-        self.assertEqual(c["hoy"], [{"titulo": "IPC de octubre", "fuente": "INDEC", "hora": "16 h"}])
+        self.assertEqual(c["hoy"], [{"titulo": "IPC de octubre", "fuente": "INDEC", "hora": "16 h",
+                                     "url": A.URL_CALENDARIO_INDEC}])   # sin informe todavía: el calendario oficial
         self.assertEqual([s["titulos"] for s in c["semana"]], [["Índice de salarios de septiembre"]])
         self.assertFalse(c["primer_habil_semana"])
 
@@ -316,3 +317,41 @@ class TestFeriados(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestAgendaBloque3(unittest.TestCase):
+    """Bloque 3 de la ronda Twitter: todo evento con link y la ventana del mail sin BoJ/BoE."""
+
+    def test_link_del_informe_si_ya_salio(self):
+        fechas = dict(FECHAS, ipc=[dict(d, link="https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_26.pdf")
+                                   if d["fecha"] == "2026-11-12" else d for d in FECHAS["ipc"]])
+        c = cal(datetime(2026, 11, 12, 18, 0), fechas=fechas)
+        self.assertTrue(c["hoy"][0]["url"].endswith("ipc_11_26.pdf"))
+        self.assertEqual(c["semana"][0]["urls"], [A.URL_CALENDARIO_INDEC])
+
+    def test_mail_sin_organismos_fuera_del_mail(self):
+        c = ctx(datetime(2026, 11, 12, 6, 30))
+        base = {"hora_ar": None, "hora_txt": "", "estado": "anunciado", "fecha_ar": "2026-11-13"}
+        c.externos = [dict(base, organismo="FED", titulo="Decisión de tasa (FOMC)"),
+                      dict(base, organismo="BoJ", titulo="Decisión de tasa (BoJ)", en_mail=False)]
+        sem = A.armar_calendario(c, CFG)["semana"]
+        self.assertEqual([t for s in sem for t in s["titulos"] if "tasa" in t], ["Decisión de tasa (FOMC)"])
+
+
+class TestLinkIndec(unittest.TestCase):
+    def test_normaliza(self):
+        self.assertEqual(C.link_indec("/uploads/informesdeprensa/x.pdf"), "https://www.indec.gob.ar/uploads/informesdeprensa/x.pdf")
+        self.assertEqual(C.link_indec("/https://shiny.indec.gob.ar/sies/"), "https://shiny.indec.gob.ar/sies/")
+        self.assertIsNone(C.link_indec("#"))
+        self.assertIsNone(C.link_indec(None))
+
+    def test_parsea_solo_el_link_de_la_fila(self):
+        h = ('<div class="mes-ano">Diciembre 2026</div><div class="nro-dia">9</div><div class="dia">MIÉRCOLES</div>'
+             '<a href=/uploads/informesdeprensa/a.pdf target=_blank><div class="row info-cal-bg2">'
+             '<div class="col"><div class="cal-content text-calendario">Publicación A. Octubre de 2026</div></div>'
+             '<div class="cal-content text-calendario text-center">16:00hs</div></div></a>'
+             '<a href="https://calendar.google.com/calendar/render?x"><img></a>'
+             '<div class="row info-cal-bg2"><div class="col"><div class="cal-content text-calendario">Publicación B. Octubre de 2026</div></div>'
+             '<div class="cal-content text-calendario text-center">16:00hs</div></div>')
+        ps = C.parsear_mes(h, 2026, 12)
+        self.assertEqual([p.link for p in ps], ["https://www.indec.gob.ar/uploads/informesdeprensa/a.pdf", None])

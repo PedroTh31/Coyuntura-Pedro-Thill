@@ -133,6 +133,15 @@ def fin_ventana(ctx: F.Contexto) -> date:
     return C.sumar_dias_habiles(ctx.hoy, VENTANA_DIAS_HABILES - 1 if habil else VENTANA_DIAS_HABILES, ctx.no_habiles)
 
 
+URL_CALENDARIO_INDEC = "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+
+
+def link_indec(d: dict) -> str:
+    """Bloque 3 (todo clickeable): el informe que linkea el calendario del INDEC si ya salió; si no, el calendario
+    oficial del INDEC."""
+    return d.get("link") or URL_CALENDARIO_INDEC
+
+
 def _link(e: dict) -> str | None:
     """Link de un evento externo (calendario_externo.eventos): `link` (la propia página, la de su ciclo o la
     general del organismo); si el evento no lo trae, el `url` de un publicado, como antes."""
@@ -162,26 +171,29 @@ def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
     if (hoy - mas_viejo).days > CACHE_VIEJA_DIAS:
         out["estado"], out["bajado"] = "cache_vieja", mas_viejo.strftime("%d/%m")
 
-    items = []   # (fecha, hora, orden en el yaml, título, fuente)
+    items = []   # (fecha, hora, orden en el yaml, título, fuente, link)
     for orden, pub in enumerate(cfg["publicaciones"]):
         for d in ctx.fechas.get(pub["id"], []):
             items.append((date.fromisoformat(d["fecha"]), d["hora"], orden,
-                          titulo_publicacion(pub, d["periodo"], hoy.year), pub.get("fuente", "INDEC")))
+                          titulo_publicacion(pub, d["periodo"], hoy.year), pub.get("fuente", "INDEC"), link_indec(d)))
     items.sort()
     # Bloque F1: eventos de otros organismos (FED, BCE, BoJ, BoE, BCRA) en la misma ventana, por fecha y hora
     # AR; sin hora van al final del día. Llevan `externo` (el mail no les agrega "el dato llega en el próximo
     # mail": no actualizan el dashboard).
-    externos = [e for e in ctx.externos if hoy.isoformat() <= e["fecha_ar"] <= fin.isoformat()]
-    del_dia = [((h, 0), {"titulo": t, "fuente": fu, "hora": F._hora(h)}) for f, h, _, t, fu in items if f == hoy]
+    # Bloque 3 (decisión de Pedro del 04/12/2026): esta ventana es la del mail y la home: Argentina + FED y BCE;
+    # los organismos con `en_mail: false` (BoJ, BoE) quedan sólo en la página de la Agenda.
+    externos = [e for e in ctx.externos if hoy.isoformat() <= e["fecha_ar"] <= fin.isoformat() and e.get("en_mail", True)]
+    del_dia = [((h, 0), {"titulo": t, "fuente": fu, "hora": F._hora(h), "url": u}) for f, h, _, t, fu, u in items if f == hoy]
     del_dia += [((e["hora_ar"] or "99:99", 1), {"titulo": e["titulo"], "fuente": e["organismo"], "hora": e["hora_txt"],
                                                  "externo": True, **({"url": _link(e)} if _link(e) else {})})
                 for e in externos if e["fecha_ar"] == hoy.isoformat()]
     out["hoy"] = [x for _, x in sorted(del_dia, key=lambda z: z[0])]
     filas: dict[tuple, list] = {}
-    for f, h, _, t, _fu in items:
+    for f, h, _, t, _fu, u in items:
         if hoy < f <= fin:
-            filas.setdefault((f, h), []).append(t)
-    semana = [((f, h, 0), {"dia": dia_corto(f), "hora": F._hora(h), "titulos": ts}) for (f, h), ts in filas.items()]
+            filas.setdefault((f, h), []).append((t, u))
+    semana = [((f, h, 0), {"dia": dia_corto(f), "hora": F._hora(h), "titulos": [t for t, _ in ts], "urls": [u for _, u in ts]})
+              for (f, h), ts in filas.items()]
     for e in externos:   # mismo formato que las del INDEC: hora AR (hora local) + nombre del evento
         f = date.fromisoformat(e["fecha_ar"])
         if f > hoy:
@@ -234,7 +246,8 @@ def armar_meses(cache: dict, cfg: dict, ctx: F.Contexto, publicaciones: dict, me
             f = date.fromisoformat(d["fecha"])
             hits = [p for p in cfg["publicaciones"] if p["_re"].match(d["titulo"])]
             item = {"hora": F._hora(d["hora"]), "titulo_indec": d["titulo"], "pid": None,
-                    "titulo": _sin_periodo(d["titulo"]), "estado": None}
+                    "titulo": _sin_periodo(d["titulo"]), "estado": None, "url": link_indec(d), "org": "indec",
+                    "hora_ar": d["hora"]}
             if len(hits) == 1:   # dos patrones a la vez es un error de config (lo avisa verificar_calendario)
                 p = hits[0]
                 try:
@@ -254,10 +267,13 @@ def armar_meses(cache: dict, cfg: dict, ctx: F.Contexto, publicaciones: dict, me
             if (f.year, f.month) != (anio, mes):
                 continue
             momento = datetime.combine(f, time.fromisoformat(e["hora_ar"] or "23:59"))
-            est = "publicado" if e["estado"] == "publicado" else ("proximo" if momento > ctx.ahora else "anunciado")
+            # 'fijo': fecha cierta que no se "publica" (pagos de deuda, Bloque 3): sin marca de anunciado
+            est = e["estado"] if e["estado"] in ("publicado", "fijo") else ("proximo" if momento > ctx.ahora else "anunciado")
             por_dia.setdefault(f, []).append({"externo": True, "pid": None, "estado": None, "organismo": e["organismo"],
                                               "titulo": e["titulo"], "hora": e["hora_txt"], "orden": e["hora_ar"] or "99:99",
-                                              "estado_ext": est, "url": _link(e)})
+                                              "estado_ext": est, "url": _link(e), "org": e.get("org"), "tipo": e.get("tipo"),
+                                              "hora_ar": e["hora_ar"],
+                                              "titulo_en": e.get("titulo_en")})
         dias, d = [], date(anio, mes, 1)
         while d.month == mes:
             pubs = sorted(por_dia.get(d, []), key=lambda x: (0 if x["pid"] else 1 if x.get("externo") else 2,

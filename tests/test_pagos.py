@@ -63,3 +63,16 @@ class TestArmar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestEventosAgenda(unittest.TestCase):
+    def test_un_evento_por_dia(self):
+        panel = {"eventos": [{"fecha": "2027-01-09", "ticker": "GD30", "moneda": "usd", "concepto": "renta_amortizacion"},
+                             {"fecha": "2027-01-09", "ticker": "AL30", "moneda": "usd", "concepto": "renta_amortizacion"},
+                             {"fecha": "2027-01-15", "ticker": "T15E7", "moneda": "ars", "concepto": "vencimiento"}]}
+        ev = P.eventos_agenda(panel, "https://sitio/pagos/")
+        self.assertEqual([(e["fecha_ar"], e["titulo"]) for e in ev],
+                         [("2027-01-09", "Pagos de deuda: en dólares: GD30, AL30"), ("2027-01-15", "Pagos de deuda: vencen T15E7")])
+        self.assertEqual(ev[0]["titulo_en"], "Debt payments: in dollars: GD30, AL30")
+        self.assertEqual((ev[0]["estado"], ev[0]["link"], ev[0]["en_mail"]), ("fijo", "https://sitio/pagos/", True))
+        self.assertEqual(P.eventos_agenda(None, "x"), [])

@@ -34,6 +34,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"^(.+) \(eje izquierdo\)$", "", "⟪$1⟫ (left axis)"),
     (r"^(.+) \(puntos, eje derecho\)$", "", "⟪$1⟫ (points, right axis)"),
     (r"^(.+) de (" + _MESES_L + r")$", "", "⟪$1⟫, ⟪$2⟫"),
+    (r"^(.+) de (" + _MESES_L + r") de (\d{4})$", "", "⟪$1⟫, ⟪$2⟫ $3"),   # agenda: "IPC de enero de 2027"
     (r"^(.+) del (" + _TRIM + r") trimestre$", "", "⟪$1⟫, ⟪$2 trimestre⟫"),
     (r"^(" + _MESES_L + r") de (\d{4})$", "", "⟪$1⟫ $2"),
     (r"^(" + _MESES_L + r") de (\d{4}) ", "", "⟪$1⟫ $2 "),   # "Último dato, en contexto": "septiembre 1,9% · ▲ 0,3 pp"

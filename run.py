@@ -840,6 +840,10 @@ def main():
     # líneas de frescura que acaban de registrar las páginas de tema, SÓLO las de las cards macro (así el
     # mail no cambia con la frescura nueva de las cards financieras, D4).
     ctx_mail = _ctx_solo(frescura_ctx, indicadores)
+    if ctx_mail is not None:   # Bloque 3: los pagos de deuda de la corrida entran en la agenda (mail, home y página)
+        ctx_mail = dataclasses.replace(ctx_mail, externos=sorted(
+            list(ctx_mail.externos) + pagos.eventos_agenda(_PANELES.get("pagos"), sitio.URL_SITIO + "pagos/"),
+            key=lambda e: (e["fecha_ar"], e["hora_ar"] or "99:99", e["organismo"])))
     agenda_mail = None
     if ctx_mail is not None:
         try:
@@ -1106,6 +1110,7 @@ def _panel_pagos(cfg):
         for f in faltan:
             print(f"::warning title=Calendario de pagos::{f['ticker']}: {f['motivo']}")
         panel = pagos.armar(ev_usd + ev_ars, nombres, provisorios, hoy, hasta)
+        _PANELES["pagos"] = panel
         print(f"Calendario de pagos: {len(ev_usd)} pagos en dólares, {len(ev_ars)} en pesos, {len(panel['sin_rueda'])} días sin rueda")
         return pagos.html(panel, faltan)
     except Exception as e:

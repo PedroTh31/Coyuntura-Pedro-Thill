@@ -161,6 +161,19 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   cronograma: alerta semanal. El MAE (`mercado/licitaciones`) no tiene datos del Tesoro. Tests:
   `tests/test_cal_tesoro.py` (fixtures reales `tests/fixtures/cal_tesoro_*`). El REM va sólo como evento (la decisión del B3 de no darle
   "Dato nuevo" no cambia). Tests: `tests/test_calendario_externo.py` (fixtures reales `tests/fixtures/cal_*`).
+- **Agenda unificada** (ronda Twitter, Bloque 3, decisiones de Pedro del 04/12/2026; etapa 3a = infraestructura): todo
+  evento lleva link. INDEC: `calendario_indec` lee el `<a href>` que envuelve cada fila del calendario (el informe ya
+  publicado; `link_indec` normaliza; el "agregar a Google Calendar" de la fila anterior NO cuenta) y se guarda en la
+  caché (`link`); sin informe todavía, `agenda.URL_CALENDARIO_INDEC`. Pagos de deuda: `pagos.eventos_agenda` (un
+  evento por día, organismo "Deuda", estado `fijo`, link a /pagos/) desde `run._PANELES["pagos"]`, sumados a
+  `ctx_mail.externos` antes de `agenda.armar` (entran en mail, home y página). Mail y home: Argentina + FED y BCE; un
+  organismo con `en_mail: false` en `calendario.yaml` (BoJ, BoE) queda sólo en /calendario/ (filtro en
+  `agenda.armar_calendario`). /calendario/: vista Semana/Mes, filtros por organismo (`pagina_calendario.GRUPOS`; "INDEC:
+  otras publicaciones" oculto de entrada, reemplaza al checkbox D6) y por tipo (`TIPOS`/`TIPO_DE`), estado en la URL
+  (`?vista=&ocultar=&mes=`, "Copiar enlace"), "Descargar .ics" de lo visible (JS) y `docs/calendario/agenda.ics` con
+  todo (suscripción; horas AR pasadas a UTC). BLS y FMI siguen afuera por bloqueo anti-bot (decisión de Pedro: no se
+  esquiva; PENDIENTES #31/#32); ISM pide login. Etapas siguientes: 3b Argentina (BCRA, Hacienda), 3c EE.UU. (BEA,
+  Census), 3d Copom, Banxico, BCCh.
 - `frescura.py` — línea de frescura bajo el valor de cada card (Bloque B2, sólo `index.html`;
   `run.py` le pasa `frescura_ctx` a `dashboard.generar`): período del último dato, estado y próximo
   dato. Con calendario (indicador en `calendario.yaml`): "✓ al día · próximo DD/MM, 16 h", "X

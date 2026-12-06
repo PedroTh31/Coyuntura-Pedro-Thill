@@ -635,11 +635,14 @@
   "c03": "ya está en el monitor",
   "c04": "publicado, entra en la próxima actualización",
   "c05": "atrasado: salió y el monitor no lo muestra",
-  "c06": "sin marca: todavía no se publicó. Otros organismos: con link, publicado; «anunciado», fecha anunciada sin publicación encontrada",
+  "c06": "sin marca: todavía no se publicó. Todos los eventos llevan link: el informe si ya salió; si no, la página oficial de la publicación o del organismo. Otros organismos: «anunciado», fecha anunciada sin publicación encontrada",
   "c07": "Cuentas por sectores institucionales. Sector sociedades financieras. Subsectores banco central, sociedades de depósito excepto el banco central y fondos del mercado monetario",
   "c08": "No hay datos demorados.",
   "c_finanzas": "Finanzas",
-  "c_estado": "Estado"
+  "c_estado": "Estado",
+  "c_sin_rueda": "sin rueda",
+  "c_bce": "BCE",
+  "c_fed": "FED"
  },
  "feriados": {
   "fer_ano_nuevo": "Año Nuevo",

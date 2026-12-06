@@ -53,6 +53,24 @@ class Publicacion:
     fecha: date
     hora: str      # "16:00"
     titulo: str    # tal como lo publica el INDEC, ej. "Índice de precios al consumidor (IPC). ... Octubre de 2026"
+    link: str | None = None   # Bloque 3: el informe técnico (u otra página) que linkea el calendario, si ya salió
+
+
+URL_INDEC = "https://www.indec.gob.ar"
+
+
+def link_indec(href: str | None) -> str | None:
+    """Link de una publicación del calendario del INDEC, absoluto. El calendario linkea el informe ya publicado
+    ("/uploads/informesdeprensa/....pdf"), a veces una página externa con una barra de más ("/https://..."); las
+    que no salieron no tienen link."""
+    href = (href or "").strip().strip("'\"")
+    if href.startswith("/http"):
+        return href[1:]
+    if href.startswith("http"):
+        return href
+    if href.startswith("/") and len(href) > 1:
+        return URL_INDEC + href
+    return None
 
 
 def _texto(fragmento: str) -> str:
@@ -83,15 +101,22 @@ def parsear_mes(contenido: str, anio: int, mes: int, exigir_publicaciones: bool 
         if not m or not m.group(1).isdigit() or _texto(m.group(2)).upper() not in DIAS:
             raise CalendarioFormatoError(f"{esperado}: bloque de día ilegible: {_texto(bloque)[:80]!r}")
         dia = date(anio, mes, int(m.group(1)))   # ValueError si el día no existe en el mes
-        titulos = [_texto(t) for t in _RE_TITULO.findall(bloque)]
+        ms = list(_RE_TITULO.finditer(bloque))
+        titulos = [_texto(t.group(1)) for t in ms]
+        links, desde = [], 0
+        for t in ms:   # el <a href> que envuelve a cada título (entre el título anterior y éste)
+            # sólo el <a> que abre la fila de la publicación (no el "agregar a Google Calendar" de la anterior)
+            a = list(re.finditer(r'<a\s+href=([^\s>]+)[^>]*>\s*<div class="row info-cal', bloque[desde:t.start()]))
+            links.append(link_indec(a[-1].group(1)) if a else None)
+            desde = t.end()
         horas = [_texto(h) for h in _RE_HORA.findall(bloque)]
         if not titulos or len(titulos) != len(horas):
             raise CalendarioFormatoError(f"{esperado}, día {dia.day}: {len(titulos)} títulos y {len(horas)} horarios")
-        for titulo, hora in zip(titulos, horas):
+        for titulo, hora, link in zip(titulos, horas, links):
             mh = re.fullmatch(r"(\d{1,2}):(\d{2})\s*hs", hora)
             if not mh or not titulo:
                 raise CalendarioFormatoError(f"{esperado}, día {dia.day}: horario o título inválido ({hora!r}, {titulo!r})")
-            publicaciones.append(Publicacion(dia, f"{int(mh.group(1)):02d}:{mh.group(2)}", titulo))
+            publicaciones.append(Publicacion(dia, f"{int(mh.group(1)):02d}:{mh.group(2)}", titulo, link))
     if exigir_publicaciones and not publicaciones:
         raise CalendarioFormatoError(f"{esperado}: 0 publicaciones")
     return publicaciones
@@ -136,11 +161,11 @@ def _clave_mes(anio: int, mes: int) -> str:
 
 
 def _a_dict(p: Publicacion) -> dict:
-    return {"fecha": p.fecha.isoformat(), "hora": p.hora, "titulo": p.titulo}
+    return {"fecha": p.fecha.isoformat(), "hora": p.hora, "titulo": p.titulo, **({"link": p.link} if p.link else {})}
 
 
 def _de_dict(d: dict) -> Publicacion:
-    return Publicacion(date.fromisoformat(d["fecha"]), d["hora"], d["titulo"])
+    return Publicacion(date.fromisoformat(d["fecha"]), d["hora"], d["titulo"], d.get("link"))
 
 
 def cargar_cache(ruta: Path = CACHE) -> dict:
@@ -197,7 +222,8 @@ def asignar(pubs: list[Publicacion], cfg: dict) -> tuple[dict[str, list[dict]], 
         elif hits:
             pid, m = hits[0]
             por_id[pid].append({"fecha": pub.fecha.isoformat(), "hora": pub.hora,
-                                "periodo": m.group("periodo"), "titulo": pub.titulo})
+                                "periodo": m.group("periodo"), "titulo": pub.titulo,
+                                **({"link": pub.link} if pub.link else {})})
     for lista in por_id.values():
         lista.sort(key=lambda d: (d["fecha"], d["hora"]))
     return por_id, errores

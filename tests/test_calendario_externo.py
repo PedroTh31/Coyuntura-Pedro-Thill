@@ -294,7 +294,7 @@ class TestRender(unittest.TestCase):
                               cfg, c, {}, ["2026-11"])
         h = P.html(agenda, meses, {}, [], c, cfg)
         self.assertIn('<a href="https://fed/m">Minutas del FOMC</a>', h)
-        self.assertIn('<span class="org">BoE</span>Decisión de tasa (BoE) <span class="an">· anunciado</span>', h)
+        self.assertIn('<span class="org">BoE</span><span>Decisión de tasa (BoE)</span> <span class="an" data-en="· announced">· anunciado</span>', h)
         self.assertIn("Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les "
                       "estima fecha. Las publicaciones del BCRA con fecha anunciada (IPOM, REM) figuran en el calendario, "
                       "igual que las licitaciones del Tesoro", h)
