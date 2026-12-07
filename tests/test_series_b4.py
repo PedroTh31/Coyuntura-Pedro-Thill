@@ -59,5 +59,41 @@ class RealConFuentePropia(unittest.TestCase):
         self.assertIn("BCRA", dashboard._fuentes_de_indicador(ind, {}))
 
 
+class PrestamosLineas(unittest.TestCase):
+    """PENDIENTES #39: préstamos en pesos + dólares del BCRA, como los publicaba datos.gob.ar."""
+    def test_dolares_al_a3500_del_dia_y_ultimo_publicado_si_falta(self):
+        f = pd.to_datetime(["2026-09-04", "2026-09-05", "2026-09-07"])   # sábado 05/09 sin A3500
+        pesos = pd.DataFrame({"fecha": f, "valor": [100.0, 100.0, 110.0]})
+        usd = pd.DataFrame({"fecha": f, "valor": [2.0, 2.0, 3.0]})
+        tc = pd.DataFrame({"fecha": pd.to_datetime(["2026-09-04", "2026-09-07"]), "valor": [1500.0, 1510.0]})
+        s = fetchers.prestamos_en_pesos([pesos], [usd], tc)
+        self.assertEqual(list(s["valor"]), [3100.0, 3100.0, 110.0 + 3 * 1510.0])
+
+    def test_solo_dias_con_todas_las_lineas(self):
+        a = pd.DataFrame({"fecha": pd.to_datetime(["2026-09-01", "2026-09-02"]), "valor": [1.0, 2.0]})
+        b = pd.DataFrame({"fecha": pd.to_datetime(["2026-09-02"]), "valor": [5.0]})
+        s = fetchers.prestamos_en_pesos([a, b], [], pd.DataFrame(columns=["fecha", "valor"]))
+        self.assertEqual(list(s["fecha"]), [pd.Timestamp("2026-09-02")])
+        self.assertEqual(list(s["valor"]), [7.0])
+
+    def test_variacion_real_con_nominal_del_bcra(self):
+        nom = pd.DataFrame({"fecha": pd.date_range("2026-07-01", periods=3, freq="MS"), "valor": [100.0, 110.0, 121.0]})
+        ipc = nom.assign(valor=[100.0, 100.0, 110.0])
+        sub = {"fuente": "bcra", "id_variable": 127, "agregacion_mensual": "promedio_corridos"}
+        ind = {"nombre": "x", "calculo": "variacion_real_mensual", "nominal": sub, "deflactor_id": "ipc"}
+        with mock.patch.object(run, "traer", return_value=nom) as tr, mock.patch.object(run, "_dg", return_value=ipc):
+            s = run._calcular(ind, None)
+        tr.assert_called_once_with(sub, None)
+        self.assertEqual([round(v, 6) for v in s["valor"]], [10.0, 0.0])
+
+    def test_yaml_sin_dataset_91(self):
+        import yaml
+        txt = (RAIZ / "indicadores.yaml").read_text(encoding="utf-8")
+        cfg = yaml.safe_load(txt)
+        for ind in cfg["indicadores"] + cfg["indicadores_financiera"]:
+            datos = {k: v for k, v in ind.items() if k != "nota"}   # la nota cuenta de dónde salía
+            self.assertNotIn("91.1_", str(datos), ind["nombre"])
+
+
 if __name__ == "__main__":
     unittest.main()

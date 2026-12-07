@@ -1312,6 +1312,30 @@ def fetch_indec_api(tabla: str, filtros: dict | None = None, columna_valor: str 
     return out.sort_values("fecha").reset_index(drop=True)
 
 
+def prestamos_en_pesos(pesos: list[pd.DataFrame], dolares: list[pd.DataFrame], a3500: pd.DataFrame) -> pd.DataFrame:
+    """Saldo diario en millones de $: suma de las líneas en pesos + las líneas en dólares × A3500 del día (el último
+    publicado si ese día no hay). Sólo días con todas las líneas informadas."""
+    def serie(d):
+        return d.assign(fecha=pd.to_datetime(d["fecha"])).drop_duplicates("fecha", keep="last").set_index("fecha")["valor"]
+    tabla = pd.concat([serie(d).rename(f"p{i}") for i, d in enumerate(pesos)] +
+                      [serie(d).rename(f"u{i}") for i, d in enumerate(dolares)], axis=1).dropna()
+    total = tabla[[c for c in tabla if c.startswith("p")]].sum(axis=1)
+    if dolares:
+        tc = serie(a3500).sort_index().reindex(tabla.index.union(serie(a3500).index)).ffill().reindex(tabla.index)
+        total = total + tabla[[c for c in tabla if c.startswith("u")]].sum(axis=1) * tc
+    return total.dropna().rename_axis("fecha").reset_index(name="valor")
+
+
+def fetch_bcra_prestamos_lineas(pesos: list[int], dolares: list[int], start_date: str | None = None) -> pd.DataFrame:
+    """Préstamos al sector privado de varias líneas del BCRA (idVariable en pesos y en dólares), en millones de $,
+    promedio mensual de días corridos. Así arma el BCRA la apertura en pesos + dólares que publicaba datos.gob.ar
+    (dataset 91, PENDIENTES #39)."""
+    p = [fetch_bcra_historia(i, start_date) for i in pesos]
+    u = [fetch_bcra_historia(i, start_date) for i in dolares]
+    tc = fetch_bcra_historia(5, start_date) if dolares else pd.DataFrame(columns=["fecha", "valor"])
+    return agregar_mensual(prestamos_en_pesos(p, u, tc), "promedio_corridos")
+
+
 COMEX_TABLAS = {"expo": ("comercio_exterior_exportacion_bienes", "valor_FOB"),
                 "impo": ("comercio_exterior_importacion_bienes", "valor_CIF")}
 
@@ -1355,6 +1379,8 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
         if indicador.get("desde_historia"):   # serie diaria con historia completa (ej. A3500 desde 2002)
             return fetch_bcra_historia(indicador["id_variable"], indicador["desde_historia"])
         return fetch_bcra(indicador["id_variable"], start_date)
+    if fuente == "bcra_prestamos_lineas":
+        return fetch_bcra_prestamos_lineas(indicador.get("pesos", []), indicador.get("dolares", []), start_date)
     if fuente == "indec_comex":
         return fetch_indec_comex(indicador["flujo"], indicador["pais"], indicador.get("desde_anio", 2004))
     if fuente == "rem_12m":

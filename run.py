@@ -274,9 +274,10 @@ def _calcular(ind, start):
         # variación mes a mes, con media móvil opcional (en meses) para suavizar.
         nominal_id = ind.get("nominal_id")
         deflactor_id = ind.get("deflactor_id")
-        if not nominal_id or not deflactor_id:
-            raise ValueError(f"Cálculo 'variacion_real_mensual' requiere 'nominal_id' y 'deflactor_id' en {ind['nombre']}")
-        nom = _dg(nominal_id, start).rename(columns={"valor": "nom"})
+        nominal = ind.get("nominal")   # fuente propia, como en `real` (ej. préstamos del BCRA)
+        if not (nominal_id or isinstance(nominal, dict)) or not deflactor_id:
+            raise ValueError(f"Cálculo 'variacion_real_mensual' requiere 'nominal_id' (o 'nominal') y 'deflactor_id' en {ind['nombre']}")
+        nom = (traer(nominal, start) if isinstance(nominal, dict) else _dg(nominal_id, start)).rename(columns={"valor": "nom"})
         ipc = _dg(deflactor_id, start).rename(columns={"valor": "ipc"})
         s = nom.merge(ipc, on="fecha", how="inner").sort_values("fecha")
         s = s[s["ipc"] > 0]

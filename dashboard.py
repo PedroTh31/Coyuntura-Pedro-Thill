@@ -860,7 +860,8 @@ ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "Argentin
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
                    "byma": "BYMA", "mae_bono": "MAE", "mae_resumen": "MAE", "mae_caucion": "MAE",
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
-                   "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC"}
+                   "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
+                   "bcra_prestamos_lineas": "BCRA"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",

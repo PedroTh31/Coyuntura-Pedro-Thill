@@ -443,7 +443,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   cuadra con el total del ICA), términos del intercambio (dataset 82, publicación `precios_cantidades_comex`), tasas
   activas por línea (dataset 89), préstamos en pesos por línea del BCRA (idVariable 110-115, promedio mensual, pesos
   constantes de oct-2026) y en dólares (119 y 125), y recaudación (dataset 142, pesos constantes de oct-2026). El dataset 91
-  de datos.gob.ar publica desde sep-2026 el saldo del día 1 y no el promedio (PENDIENTES #39). Tests:
+  de datos.gob.ar mezcla desde ago-2025 promedios y saldos del día 1 (PENDIENTES #39): todas las cards de préstamos
+  salen del BCRA (`fuente: bcra_prestamos_lineas` + `pesos: [idVariable]` + `dolares: [idVariable]` = pesos + dólares ×
+  A3500 del día, promedio mensual; total = idVariable 127). Tests:
   `tests/test_series_b4.py`. Sigue tanda 3 (Empleo, Pobreza).
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin

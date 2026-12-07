@@ -561,13 +561,14 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     nota lo dice ("posible desdoblamiento, no verificado"). Para ajustarlo hace falta verificar el evento (hecho
     relevante en CNV/BYMA) y decidir de dónde se toman los factores. Decisión de Pedro.
 
-39. **Préstamos de datos.gob.ar (dataset 91): desde sep-2026, saldo del día 1 en vez del promedio mensual (anotado el
-    07/12/2026, Bloque 4 tanda 2)**: verificado contra el BCRA (idVariable 110 y 114): ago-2026 coincide con el promedio
-    mensual de días corridos (< 0,02%), y sep-2026 y oct-2026 son exactamente el saldo del día 1 de cada mes (110:
-    11.207.146 el 01/09 y 10.718.950 el 01/10). Afecta a las cards que ya usan el dataset 91: "Préstamos al sector
-    privado", su variación real mensual (mezcla promedio y día 1 en los últimos meses) y "Préstamos por tipo de deudor".
-    Las líneas nuevas del Bloque 4 ya salen del BCRA. A decidir por Pedro: pasar esas cards al BCRA (agregacion_mensual:
-    promedio_corridos, misma serie) y reescribir su historia (reconstruir_series.py), o dejarlas con la nota.
+39. **Préstamos de datos.gob.ar (dataset 91): mezcla promedio mensual y saldo del día 1 desde ago-2025 — RESUELTO
+    el 07/12/2026 (decisión de Pedro: pasar al BCRA).** Verificado contra el BCRA (idVariable 127): hasta jul-2025 el
+    dataset 91 es el promedio mensual de días corridos (< 0,01%); desde ago-2025 alterna meses con el promedio y meses
+    con el saldo exacto del día 1 (ago, sep, oct y dic-2025, abr, jul y oct-2026). Las cards "Préstamos al sector
+    privado", su variación real mensual y "Préstamos por tipo de deudor" pasaron al BCRA (idVariable 127 y
+    `fuente: bcra_prestamos_lineas`: líneas en pesos + líneas en dólares × A3500, promedio mensual); la corrida reescribe
+    su historia completa (desde 2004, igual que antes). Las líneas nuevas del
+    Bloque 4 ya salían del BCRA.
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 
