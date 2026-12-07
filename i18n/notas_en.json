@@ -430,5 +430,21 @@
  "7e3f1b960ba7": {
   "serie": "Líneas de pobreza e indigencia: hogar de 4 integrantes",
   "en": "Monthly value, in current pesos, of the total basic basket (poverty line) and the basic food basket (extreme poverty line) for INDEC's \"Household 2\": four members, a 35-year-old man, a 31-year-old woman, a 6-year-old son and an 8-year-old daughter (3.09 adult equivalents, according to the <a href=\"https://www.indec.gob.ar/uploads/informesdeprensa/canasta_12_257427252BFC.pdf\" target=\"_blank\" rel=\"noopener\">INDEC report</a>; verified: the Household 2 basket is 3.09 times the adult-equivalent one). Greater Buenos Aires, INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>), since Apr-2016. Such a household is poor if its monthly income does not reach the CBT, and extremely poor if it does not reach the CBA."
+ },
+ "fa60709a7a30": {
+  "serie": "PBI per cápita de largo plazo (ARKLEMS)",
+  "en": "GDP per capita at constant 2004 prices (Törnqvist index), in 2004 pesos per person, annual, since 1900, from the ARKLEMS+LAND base 1 \"Long-run GDP\" (Ariel Coremberg, Productivity Studies Center, <a href=\"https://arklems.org/\" target=\"_blank\" rel=\"noopener\">arklems.org</a>; methodology in Coremberg, 2025, \"Accounting Argentina Growth Failure\"). It is an academic long-run reconstruction, not INDEC's official series. Updated once a year, with a 2- to 3-year lag."
+ },
+ "0086b6c72b30": {
+  "serie": "Productividad total de los factores (PTF)",
+  "en": "Argentina's total factor productivity (TFP) from two sources, rebased by the monitor to 1954 = 100 (first year with data in both): ARKLEMS+LAND (base 2 \"Sources of growth and long-run productivity\", Ariel Coremberg, <a href=\"https://arklems.org/\" target=\"_blank\" rel=\"noopener\">arklems.org</a>, published with 2004 = 100) and Penn World Table 11.0 (Feenstra, Inklaar and Timmer, Groningen Growth and Development Centre, <a href=\"https://doi.org/10.34894/FABVLR\" target=\"_blank\" rel=\"noopener\">doi:10.34894/FABVLR</a>, variable rtfpna, TFP at constant national prices, published with 2021 = 1, CC-BY 4.0 license). TFP is the part of output growth not explained by capital or labor; the two sources differ in how they measure those factors (ARKLEMS adjusts for capacity utilization and natural capital). Annual, with a 2- to 3-year lag. The card summarizes with ARKLEMS."
+ },
+ "977af53b28e8": {
+  "serie": "Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS)",
+  "en": "Output (Y, at constant 2004 prices), capital (K) and labor (L) from the ARKLEMS+LAND base 2 \"Sources of growth and long-run productivity\" (Ariel Coremberg, Productivity Studies Center, <a href=\"https://arklems.org/\" target=\"_blank\" rel=\"noopener\">arklems.org</a>), annual, since 1950, rebased by the monitor to 1950 = 100 (the spreadsheet does not label the units of K and L, so they are shown only as indices). The difference between output growth and factor growth, weighted by their income shares, is total factor productivity (separate card). It is an academic reconstruction, not an official series; 2- to 3-year lag. The card summarizes with output."
+ },
+ "3005c0504eec": {
+  "serie": "PTF de Argentina relativa a EE.UU. (Penn World Table)",
+  "en": "Argentina's total factor productivity level as a percentage of the United States', at current purchasing power parities, from Penn World Table 11.0 (Feenstra, Inklaar and Timmer, Groningen Growth and Development Centre, <a href=\"https://doi.org/10.34894/FABVLR\" target=\"_blank\" rel=\"noopener\">doi:10.34894/FABVLR</a>, variable ctfp, published with US = 1 and multiplied by 100 by the monitor; CC-BY 4.0 license), annual, since 1954. It measures the productivity gap with the US in each year; for Argentina's evolution over time, the TFP card uses the constant-national-prices variable. 2- to 3-year lag."
  }
 }

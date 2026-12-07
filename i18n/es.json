@@ -148,7 +148,8 @@
   "log_btn": "Log",
   "resumen_diario": "Resumen diario",
   "b4_ultimo_indice": "Último (índice)",
-  "semestral": "semestral"
+  "semestral": "semestral",
+  "anual": "anual"
  },
  "meses": {
   "ene": "ene",
@@ -673,7 +674,28 @@
   "b4c_39": "Trabajo registrado: monotributo social",
   "b4c_40": "miles de personas",
   "b4c_CBA": "CBA",
-  "b4c_CBT": "CBT"
+  "b4c_CBT": "CBT",
+  "b4d_00": "PBI per cápita de largo plazo (ARKLEMS)",
+  "b4d_01": "PTF (ARKLEMS)",
+  "b4d_02": "PTF (Penn World Table)",
+  "b4d_03": "Productividad total de los factores (PTF)",
+  "b4d_04": "Trabajo (ARKLEMS)",
+  "b4d_05": "Capital (ARKLEMS)",
+  "b4d_06": "Producto (ARKLEMS)",
+  "b4d_07": "Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS)",
+  "b4d_08": "PTF de Argentina relativa a EE.UU. (Penn World Table)",
+  "b4d_09": "ARKLEMS",
+  "b4d_10": "Penn World Table",
+  "b4d_11": "Trabajo (L)",
+  "b4d_12": "Capital (K)",
+  "b4d_13": "Producto (Y)",
+  "b4d_14": "$ de 2004 por habitante",
+  "b4d_16": "índice 1954 = 100",
+  "b4d_17": "índice 1950 = 100",
+  "b4d_18": "% del nivel de EE.UU.",
+  "b4d_19": "Largo plazo",
+  "b4d_20": "Productividad",
+  "b4d_21": "Estructural"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
@@ -911,7 +933,11 @@
   "s64": "El trabajo registrado",
   "s65": "La canasta básica total",
   "s66": "La pobreza",
-  "s67": "La tasa de empleo"
+  "s67": "La tasa de empleo",
+  "s68": "El PBI per cápita",
+  "s69": "La productividad total de los factores",
+  "s70": "El producto",
+  "s71": "La PTF de Argentina relativa a EE.UU."
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

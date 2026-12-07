@@ -205,7 +205,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   desde el CIERRE del período > 90 (trimestrales 90 + 92; piso `rezago_normal_dias`), N = meses
   completos desde ese cierre. **Diarias: a los 10 días hábiles sin datos** (`UMBRAL_DIARIAS_HABILES`,
   mismo piso; bloque MAE, 08/11/2026). **Frecuencia** (`frecuencia_de`): campo opcional `frecuencia:
-  diaria|mensual|trimestral|semestral` del yaml > fuente (`FUENTES_DIARIAS`/`CALCULOS_DIARIOS`: mae_*, tesoro_ust,
+  diaria|mensual|trimestral|semestral|anual` del yaml > fuente (`FUENTES_DIARIAS`/`CALCULOS_DIARIOS`: mae_*, tesoro_ust,
   byma, byma_bono, dolar, spread_bono_ust, brecha) > separación de las fechas, SÓLO con 2 puntos o más (con uno se
   muestra la fecha, nunca se adivina el período; #24). Una fuente diaria nueva -> sumarla a esos sets. Cards con varias series: si alguna está frenada y otra no, la franja
   nombra la frenada. Colores: grises + `principal_2` "al día", NUNCA el `negativo` (bordó, es el de los negativos del
@@ -455,7 +455,17 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   semestral** en todo el monitor: `frescura.semestre(anio, n)` arma el Period de 6 meses SIEMPRE desde enero o julio
   (pandas no tiene semestre anclado); en los JSON va con `frescura.periodo_str`/`periodo_desde_str` ("2026-S1", porque
   str() se leería como un mes); rótulos "1S-26"/"H1-26", "el 1.er semestre de 2026"; titular y apertura contra el mismo
-  semestre del año anterior; rezago grave con 90 + 183 días. Sigue Estructural.
+  semestre del año anterior; rezago grave con 90 + 183 días. **Tanda 4** (Estructural, tema `/estructural/`, en el nav
+  después de Pobreza; `fuentes_estructural.py`, `tests/test_estructural.py`): `fuente: arklems` + `campo:` (pbi_pc,
+  pbi_constante, pbi_corriente, Y, K, L, PTF) = las dos planillas de largo plazo de ARKLEMS+LAND que linkea la portada
+  de arklems.org (el nombre cambia: se toma el link), y `fuente: pwt` + `campo:` (rtfpna, ctfp, hc, rgdpo, pop) = Penn
+  World Table 11.0 (Dataverse, doi:10.34894/FABVLR, CC-BY 4.0; una versión nueva trae otro DOI: cambiar `PWT_DOI`/
+  `PWT_ARCHIVO` y revisar `PWT_VARIABLES`, que se validan contra la hoja Legend). Toda la historia (no se recortan con
+  `start_date`), caché semanal en `data/_cache_estructural_<fuente>.csv` (+ `_meta.json`; si la descarga falla, la caché
+  con warning). K y L de ARKLEMS no traen unidad: sólo como índice (`rebase_vista`). Las dos PTF rebasadas a 1954 = 100
+  (primer año de la PWT). `rezago_normal_dias: 1460` (salen con 2 a 3 años de rezago). **Frecuencia anual** en todo el
+  monitor (`frecuencia: anual`, Period "Y", rótulo "2023", contra el año anterior, rezago grave con 90 + 365 días).
+  Bloque 4 cerrado; sigue el Bloque 5.
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
   `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;

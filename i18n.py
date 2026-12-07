@@ -89,6 +89,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"todavía sin fecha", "g", "no date yet"),
     (r"\(estimado\)", "g", "(estimated)"),
     (r"\bdesde ([a-z]{3}-\d\d)\b", "g", "since $1"),
+    (r"^desde (\d{4})$", "", "since $1"),
     (r"\bmáx\. ", "g", "max. "),
     (r"\bmín\. ", "g", "min. "),
     (r"\b(\d+) series\b", "g", "$1 series"),

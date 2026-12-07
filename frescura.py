@@ -40,11 +40,12 @@ import calendario_indec as C
 
 UMBRAL_DISCONTINUADA_DIAS = 90
 UMBRAL_DIARIAS_HABILES = 10
-FRECUENCIAS = ("diaria", "mensual", "trimestral", "semestral")
+FRECUENCIAS = ("diaria", "mensual", "trimestral", "semestral", "anual")
 FUENTES_DIARIAS = {"mae_bono", "mae_resumen", "mae_caucion", "tesoro_ust", "byma", "byma_bono", "bono_usd", "dolar"}
 CALCULOS_DIARIOS = {"spread_bono_ust", "brecha"}
 TOLERANCIA_TRIMESTRAL_DIAS = 92
 TOLERANCIA_SEMESTRAL_DIAS = 183   # el semestre siguiente cierra 6 meses después
+TOLERANCIA_ANUAL_DIAS = 365
 MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
                 "septiembre", "octubre", "noviembre", "diciembre"]
@@ -65,6 +66,8 @@ def frecuencia(fechas: pd.Series) -> str:
     g = gaps.median()
     if g <= 10:
         return "diaria"
+    if g >= 300:
+        return "anual"
     if g >= 150:
         return "semestral"
     if g >= 60:
@@ -122,10 +125,12 @@ def periodo_de(fecha: pd.Timestamp, frec: str) -> pd.Period:
     if frec == "semestral":
         f = pd.Timestamp(fecha)
         return semestre(f.year, 1 if f.month <= 6 else 2)
-    return pd.Period(fecha, freq={"diaria": "D", "mensual": "M", "trimestral": "Q"}[frec])
+    return pd.Period(fecha, freq={"diaria": "D", "mensual": "M", "trimestral": "Q", "anual": "Y"}[frec])
 
 
 def texto_periodo(p: pd.Period) -> str:
+    if p.freqstr.startswith("Y"):
+        return str(p.year)
     if es_semestre(p):
         return f"{1 if p.month <= 6 else 2}S-{p.year % 100:02d}"
     if p.freqstr.startswith("Q"):
@@ -156,7 +161,7 @@ def _misma_frecuencia(p: pd.Period, frec_dato: str) -> pd.Period:
         return periodo_de(p.end_time, "semestral")
     if es_semestre(p):
         p = p.asfreq("M", how="end")
-    return p.asfreq({"mensual": "M", "trimestral": "Q", "diaria": "D"}[frec_dato], how="end")
+    return p.asfreq({"mensual": "M", "trimestral": "Q", "diaria": "D", "anual": "Y"}[frec_dato], how="end")
 
 
 def _ddmm(d: date) -> str:
@@ -252,7 +257,8 @@ def calcular(ind: dict, nombre_serie: str, fechas: pd.Series, ctx: Contexto) -> 
     fin = per.end_time.normalize().date()
     dias = (ctx.hoy - fin).days
     umbral = max(UMBRAL_DISCONTINUADA_DIAS + {"trimestral": TOLERANCIA_TRIMESTRAL_DIAS,
-                                               "semestral": TOLERANCIA_SEMESTRAL_DIAS}.get(frec, 0),
+                                               "semestral": TOLERANCIA_SEMESTRAL_DIAS,
+                                               "anual": TOLERANCIA_ANUAL_DIAS}.get(frec, 0),
                  ind.get("rezago_normal_dias", 0))
     grave = None
     habiles = dias_habiles_entre(fin, ctx.hoy, ctx.no_habiles) if frec == "diaria" else None

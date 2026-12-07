@@ -854,14 +854,15 @@ def _usos_indec(ind, fuentes_indec):
 # INDEC cae al fallback, el encabezado lo refleja.
 FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos · BCRA"
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
-                 "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912"]
+                 "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912",
+                 "ARKLEMS", "Penn World Table"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
                    "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA", "rem_12m": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
                    "byma": "BYMA", "mae_bono": "MAE", "mae_resumen": "MAE", "mae_caucion": "MAE",
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
                    "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
-                   "bcra_prestamos_lineas": "BCRA"}
+                   "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
@@ -1027,8 +1028,10 @@ def _sello_de(ind, ctx):
 _MESES_ABREV_C = ["", "ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 
 
-def _desde_txt(desde):
+def _desde_txt(desde, anual=False):
     d = pd.to_datetime(desde)
+    if anual:
+        return f"desde {d.year}"
     return f"desde {_MESES_ABREV_C[d.month]}-{str(d.year)[2:]}"
 
 
@@ -1036,7 +1039,7 @@ def _completar_card(card, ind, historico, indicadores_por_nombre, grave, con_tit
     """Bloque C: titular por reglas (sólo con_titulares, pestaña macro), variación de la card contra lo
     mismo que el titular (D13; pp en tasas, D4) y valor con decimales según la unidad (D4). Todo sobre la
     serie que resume la card (la misma de la línea de frescura). Ver titulares.py."""
-    card["desde_txt"] = _desde_txt(ind.get("desde", DESDE_GENERAL))
+    card["desde_txt"] = _desde_txt(ind.get("desde", DESDE_GENERAL), ind.get("frecuencia") == "anual")
     card["aviso"] = ind.get("aviso")   # `aviso:` del yaml: dato en revisión, línea visible (no se corrige el dato)
     card["titular"], card["titular_en"], card["cambio"] = None, None, None
     if ind.get("vista") == "sectores_bar":
@@ -1079,6 +1082,19 @@ def _cfg_en(ind: dict) -> dict:
             "_titular_en": i18n.traducir(ind.get("titular"))}
 
 
+def _rotulos_anuales(sj):
+    """Serie anual (todas las fechas el 1/1, un año entre una y otra): rótulos del eje "1954" en vez de "01/54".
+    Sólo cambia lo que se muestra; los filtros de rango usan `full_dates`."""
+    fechas = pd.to_datetime(sj.get("full_dates") or [])
+    if len(fechas) < 2 or not ((fechas.month == 1) & (fechas.day == 1)).all() or             pd.Series(fechas).diff().dropna().dt.days.median() < 300:
+        return sj
+    anios = [str(f.year) for f in fechas]
+    sj = dict(sj, full_x=anios)
+    if "x" in sj:
+        sj["x"] = anios[len(anios) - len(sj["x"]):]
+    return sj
+
+
 def _extender_hasta_hoy(sj, hoy):
     """Serie frenada (franja ⏸): el eje sigue hasta hoy con nulls (gaps como null, nunca interpolados)
     y el tema sombrea el tramo sin datos (plugin tramoSinDatos, D9)."""
@@ -1093,8 +1109,10 @@ def _extender_hasta_hoy(sj, hoy):
         nuevas = pd.date_range(ult, hoy, freq="ME" if ult.is_month_end else "MS")[1:]
     elif paso <= 120:
         nuevas = pd.date_range(ult, hoy, freq="QS" if ult.day == 1 else "QE")[1:]
-    else:   # semestral
+    elif paso <= 250:   # semestral
         nuevas = pd.date_range(ult, hoy, freq="6MS" if ult.day == 1 else "6ME")[1:]
+    else:   # anual
+        nuevas = pd.date_range(ult, hoy, freq="YS" if ult.day == 1 else "YE")[1:]
     if not len(nuevas):
         return
     fmt = "%d/%m/%y" if paso <= 7 else "%m/%y"
@@ -1542,11 +1560,11 @@ def _serie_hist(historico, nombre):
 
 
 def _ventana_mini(s):
-    """Últimos 12 meses de una diaria, 24 datos de una mensual, 8 de una trimestral o semestral."""
+    """Últimos 12 meses de una diaria, 24 datos de una mensual, 8 de una trimestral o semestral, 30 de una anual."""
     freq = titulares.frecuencia(s.index)
     if freq == "diaria":
         return s[s.index >= s.index[-1] - pd.DateOffset(years=1)], freq
-    return s.tail(24 if freq == "mensual" else 8), freq
+    return s.tail({"mensual": 24, "anual": 30}.get(freq, 8)), freq
 
 
 def _etiqueta_mini(d, freq):
@@ -1556,6 +1574,8 @@ def _etiqueta_mini(d, freq):
         return f"{(d.month - 1) // 3 + 1}T-{str(d.year)[2:]}"
     if freq == "semestral":
         return f"{1 if d.month <= 6 else 2}S-{str(d.year)[2:]}"
+    if freq == "anual":
+        return str(d.year)
     return f"{_MESES_ABREV_C[d.month]}-{str(d.year)[2:]}"
 
 
@@ -3212,6 +3232,6 @@ __I18N_PIE__
             .replace("__TEMA__", json.dumps(tema_js, ensure_ascii=False))
             .replace("__COLOR_NEG__", json.dumps(NOMBRE_COLOR["negativo"], ensure_ascii=False))
             .replace("__ETIQUETAS__", json.dumps(etiquetas or {}, ensure_ascii=False))
-            .replace("__DATA__", json.dumps(series_js, ensure_ascii=False)))
+            .replace("__DATA__", json.dumps([_rotulos_anuales(sj) for sj in series_js], ensure_ascii=False)))
     (OUT / archivo_salida).parent.mkdir(parents=True, exist_ok=True)
     (OUT / archivo_salida).write_text(html, encoding="utf-8")

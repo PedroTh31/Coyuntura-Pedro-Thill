@@ -41,6 +41,8 @@ def dia_corto(d: date) -> str:
 
 def nombre_periodo(p: pd.Period, anio_ref: int) -> str:
     """"octubre" / "octubre de 2025" / "tercer trimestre" (el año sólo si no es `anio_ref`)."""
+    if p.freqstr.startswith("Y"):
+        return str(p.year)
     if F.es_semestre(p):
         t = f"{ORDINALES[1 if p.month <= 6 else 2]} semestre"
     else:
@@ -55,6 +57,8 @@ ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth"}
 
 def nombre_periodo_en(p: pd.Period, anio_ref: int) -> str:
     """"October" / "October 2025" / "third quarter" / "third quarter of 2025"."""
+    if p.freqstr.startswith("Y"):
+        return str(p.year)
     if F.es_semestre(p):
         t = f"{ORDINALS[1 if p.month <= 6 else 2]} half"
         return t if p.year == anio_ref else f"{t} of {p.year}"
@@ -66,6 +70,8 @@ def nombre_periodo_en(p: pd.Period, anio_ref: int) -> str:
 
 
 def texto_periodo_en(p: pd.Period) -> str:
+    if p.freqstr.startswith("Y"):
+        return str(p.year)
     if F.es_semestre(p):
         return f"H{1 if p.month <= 6 else 2}-{p.year % 100:02d}"
     if p.freqstr.startswith("Q"):
@@ -335,7 +341,7 @@ def _serie_por_periodo(historico: pd.DataFrame, nombre: str) -> tuple[dict, str 
 def _ref(p: pd.Period, compara: str) -> pd.Period:
     if compara == "anterior":
         return p - 1
-    return p - (4 if p.freqstr.startswith("Q") else 2 if F.es_semestre(p) else 12)
+    return p - (4 if p.freqstr.startswith("Q") else 2 if F.es_semestre(p) else 1 if p.freqstr.startswith("Y") else 12)
 
 
 def _etiqueta_ref(ref: pd.Period, compara: str, per: pd.Period) -> str:

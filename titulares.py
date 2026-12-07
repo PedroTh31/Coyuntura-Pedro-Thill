@@ -110,7 +110,8 @@ def frecuencia(fechas) -> str:
     if len(f) < 2:
         return "mensual"
     paso = f.diff().dropna().tail(12).median().days
-    return "diaria" if paso <= 7 else ("mensual" if paso <= 45 else ("trimestral" if paso <= 120 else "semestral"))
+    return "diaria" if paso <= 7 else ("mensual" if paso <= 45 else ("trimestral" if paso <= 120 else
+                                                                         ("semestral" if paso <= 250 else "anual")))
 
 
 def comparar_de(cfg: dict, freq: str) -> str:
@@ -134,6 +135,8 @@ def periodo(ts, freq: str, anio_actual: int) -> str:
         return f"el {_trim(ts)}.º trimestre de {ts.year}"
     if freq == "semestral":
         return f"el {_sem(ts)}.{'er' if _sem(ts) == 1 else 'º'} semestre de {ts.year}"
+    if freq == "anual":
+        return str(ts.year)
     return MESES[ts.month - 1] + ("" if ts.year == anio_actual else f" de {ts.year}")
 
 
@@ -150,6 +153,8 @@ def ref_corta(ts, freq: str) -> str:
         return f"{_trim(ts)}T-{str(ts.year)[2:]}"
     if freq == "semestral":
         return f"{_sem(ts)}S-{str(ts.year)[2:]}"
+    if freq == "anual":
+        return str(ts.year)
     return f"{MESES_ABREV[ts.month - 1]}-{str(ts.year)[2:]}"
 
 
@@ -264,7 +269,7 @@ def _extremo(s: pd.Series) -> tuple[str, pd.Timestamp] | None:
 
 
 def _unidad_periodo(freq: str) -> str:
-    return {"diaria": "día", "trimestral": "trimestre", "semestral": "semestre"}.get(freq, "mes")
+    return {"diaria": "día", "trimestral": "trimestre", "semestral": "semestre", "anual": "año"}.get(freq, "mes")
 
 
 def _nivel(cfg: dict, x: float, unidad: str, absoluto: bool = False) -> str:
@@ -398,11 +403,13 @@ def periodo_en(ts, freq: str, anio_actual: int) -> str:
         return f"in Q{_trim(ts)} {ts.year}"
     if freq == "semestral":
         return f"in H{_sem(ts)} {ts.year}"
+    if freq == "anual":
+        return f"in {ts.year}"
     return "in " + MONTHS[ts.month - 1] + ("" if ts.year == anio_actual else f" {ts.year}")
 
 
 def _unidad_periodo_en(freq: str) -> str:
-    return {"diaria": "day", "trimestral": "quarter", "semestral": "half-year"}.get(freq, "month")
+    return {"diaria": "day", "trimestral": "quarter", "semestral": "half-year", "anual": "year"}.get(freq, "month")
 
 
 def _nivel_en(cfg: dict, x: float, unidad: str, absoluto: bool = False) -> str:

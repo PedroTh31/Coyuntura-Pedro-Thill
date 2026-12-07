@@ -79,6 +79,8 @@ def csv_serie(serie: pd.DataFrame, frecuencia: str = "") -> str:
         fechas = fechas.dt.to_period("M" if frecuencia == "mensual" else "Q").dt.start_time
         if frecuencia == "semestral":   # primer día del semestre (ene o jul)
             fechas = pd.to_datetime([pd.Timestamp(f.year, 1 if f.month <= 6 else 7, 1) for f in fechas])
+    elif frecuencia == "anual":
+        fechas = fechas.dt.to_period("Y").dt.start_time
     datos = pd.Series(s["valor"].to_numpy(), index=fechas.to_numpy())
     datos = datos[~datos.index.duplicated(keep="last")]
     buf = io.StringIO()
@@ -93,6 +95,8 @@ def _inicio(f: pd.Timestamp, frec: str) -> str:
         f = f.to_period("M" if frec == "mensual" else "Q").start_time
         if frec == "semestral":
             f = pd.Timestamp(f.year, 1 if f.month <= 6 else 7, 1)
+    elif frec == "anual":
+        f = pd.Timestamp(f.year, 1, 1)
     return f.date().isoformat()
 
 
