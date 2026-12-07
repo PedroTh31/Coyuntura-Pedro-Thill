@@ -9,7 +9,7 @@
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-06",
+    "fecha": "2026-12-07",
     "resumen": {
       "bono_usd:AE38": {
         "byma_cruce": {
@@ -140,23 +140,23 @@
       },
       "ust:1 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-03"
+        "ultimo": "2026-12-07"
       },
       "ust:2 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-03"
+        "ultimo": "2026-12-07"
       },
       "ust:3 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-03"
+        "ultimo": "2026-12-07"
       },
       "ust:5 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-03"
+        "ultimo": "2026-12-07"
       },
       "ust:6 Mo": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-03"
+        "ultimo": "2026-12-07"
       }
     }
   }

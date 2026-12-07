@@ -7,13 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "schedule",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-11-22",
-      "hora": "14:39:39"
-    },
-    {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -229,6 +222,13 @@
       "fallbacks": [],
       "fecha": "2026-12-06",
       "hora": "06:35:52"
+    },
+    {
+      "disparo": "schedule",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-07",
+      "hora": "20:33:00"
     }
   ],
   "fallback_dg_vacios": [],
@@ -263,8 +263,14 @@
     "146.3_ITRANSPNAL_DICI_M_23": 0,
     "146.3_IVIVIENNAL_DICI_M_52": 0,
     "148.3_IESTACINAL_DICI_M_25:mensual": 0,
+    "148.3_INIVELANA_DICI_M_26:mensual": 0,
+    "148.3_INIVELGBA_DICI_M_21:mensual": 0,
     "148.3_INIVELNAL_DICI_M_26": 0,
     "148.3_INIVELNAL_DICI_M_26:interanual": 0,
+    "148.3_INIVELNEA_DICI_M_21:mensual": 0,
+    "148.3_INIVELNIA_DICI_M_27:mensual": 0,
+    "148.3_INIVELNOA_DICI_M_21:mensual": 0,
+    "148.3_INIVELUYO_DICI_M_22:mensual": 0,
     "148.3_INUCLEONAL_DICI_M_19:mensual": 0,
     "148.3_IREGULANAL_DICI_M_22:mensual": 0,
     "149.1_SOR_PRIADO_OCTU_0_25": 0,
@@ -273,7 +279,27 @@
     "149.1_TL_INDIIOS_OCTU_0_21": 0,
     "150.1_CSTA_BATAL_0_D_20": 0,
     "45.2_ECTDT_0_T_33": 0,
-    "Inflación mensual (IPC)": 0
+    "Canasta básica alimentaria (var. mensual)": 0,
+    "Canasta básica alimentaria: hogar de 4 integrantes": 0,
+    "Canasta básica total (var. mensual)": 0,
+    "Canasta básica total: hogar de 4 integrantes": 0,
+    "ICC: gastos generales (var. mensual)": 0,
+    "ICC: mano de obra (var. mensual)": 0,
+    "ICC: materiales (var. mensual)": 0,
+    "ICC: nivel general (var. mensual)": 0,
+    "IPI minero (desestacionalizado)": 0,
+    "IPI minero (serie original)": 0,
+    "IPIB (var. mensual)": 0,
+    "IPIM (var. mensual)": 0,
+    "IPP (var. mensual)": 0,
+    "Indigencia (personas)": 0,
+    "Inflación mensual (IPC)": 0,
+    "Pobreza (personas)": 0,
+    "Producción de gas natural": 0,
+    "Producción de petróleo crudo": 0,
+    "Tasa de actividad": 0,
+    "Tasa de empleo": 0,
+    "Tasa de subocupación": 0
   },
   "token_exp": "2027-05-04",
   "token_fecha_informativa": "2026-11-05",
@@ -284,6 +310,38 @@
         "fuente": "indec_api",
         "motivo": null,
         "tabla": "ipc_nacional"
+      }
+    ],
+    "Canasta básica alimentaria (var. mensual)": [
+      {
+        "clave": "Canasta básica alimentaria (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "valorizacion_canastas_cba_cbt"
+      }
+    ],
+    "Canasta básica alimentaria: hogar de 4 integrantes": [
+      {
+        "clave": "Canasta básica alimentaria: hogar de 4 integrantes",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "valorizacion_canastas_cba_cbt"
+      }
+    ],
+    "Canasta básica total (var. mensual)": [
+      {
+        "clave": "Canasta básica total (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "valorizacion_canastas_cba_cbt"
+      }
+    ],
+    "Canasta básica total: hogar de 4 integrantes": [
+      {
+        "clave": "Canasta básica total: hogar de 4 integrantes",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "valorizacion_canastas_cba_cbt"
       }
     ],
     "EMAE (actividad económica)": [
@@ -422,6 +480,38 @@
         "tabla": "estimador-mensual-de-actividad-economica-sectores"
       }
     ],
+    "ICC: gastos generales (var. mensual)": [
+      {
+        "clave": "ICC: gastos generales (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "icc_precios_construccion"
+      }
+    ],
+    "ICC: mano de obra (var. mensual)": [
+      {
+        "clave": "ICC: mano de obra (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "icc_precios_construccion"
+      }
+    ],
+    "ICC: materiales (var. mensual)": [
+      {
+        "clave": "ICC: materiales (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "icc_precios_construccion"
+      }
+    ],
+    "ICC: nivel general (var. mensual)": [
+      {
+        "clave": "ICC: nivel general (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "icc_precios_construccion"
+      }
+    ],
     "IPC Estacionales (var. mensual)": [
       {
         "clave": "148.3_IESTACINAL_DICI_M_25:mensual",
@@ -542,6 +632,54 @@
         "tabla": "ipc_nacional"
       }
     ],
+    "IPI minero (desestacionalizado)": [
+      {
+        "clave": "IPI minero (desestacionalizado)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipi_minero"
+      }
+    ],
+    "IPI minero (serie original)": [
+      {
+        "clave": "IPI minero (serie original)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipi_minero"
+      }
+    ],
+    "IPIB (var. mensual)": [
+      {
+        "clave": "IPIB (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "sipm_precios_mayoristas"
+      }
+    ],
+    "IPIM (var. mensual)": [
+      {
+        "clave": "IPIM (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "sipm_precios_mayoristas"
+      }
+    ],
+    "IPP (var. mensual)": [
+      {
+        "clave": "IPP (var. mensual)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "sipm_precios_mayoristas"
+      }
+    ],
+    "Indigencia (personas)": [
+      {
+        "clave": "Indigencia (personas)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "pobreza_eph"
+      }
+    ],
     "Inflación interanual (IPC)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
@@ -558,7 +696,127 @@
         "tabla": "ipc_nacional"
       }
     ],
+    "Inflación mensual GBA": [
+      {
+        "clave": "148.3_INIVELGBA_DICI_M_21:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Inflación mensual región Cuyo": [
+      {
+        "clave": "148.3_INIVELUYO_DICI_M_22:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Inflación mensual región Noreste": [
+      {
+        "clave": "148.3_INIVELNEA_DICI_M_21:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Inflación mensual región Noroeste": [
+      {
+        "clave": "148.3_INIVELNOA_DICI_M_21:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Inflación mensual región Pampeana": [
+      {
+        "clave": "148.3_INIVELANA_DICI_M_26:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Inflación mensual región Patagonia": [
+      {
+        "clave": "148.3_INIVELNIA_DICI_M_27:mensual",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Pobreza (personas)": [
+      {
+        "clave": "Pobreza (personas)",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "pobreza_eph"
+      }
+    ],
+    "Producción de gas natural": [
+      {
+        "clave": "Producción de gas natural",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipi_minero"
+      }
+    ],
+    "Producción de petróleo crudo": [
+      {
+        "clave": "Producción de petróleo crudo",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipi_minero"
+      }
+    ],
     "Préstamos al sector privado, variación % real mensual": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: adelantos (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: documentos (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: hipotecarios (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: personales (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: prendarios (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Préstamos en pesos: tarjetas (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
         "fuente": "indec_api",
@@ -572,6 +830,54 @@
         "fuente": "indec_api",
         "motivo": null,
         "tabla": "valorizacion_canastas_cba_cbt"
+      }
+    ],
+    "Recaudación tributaria (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Recaudación: Ganancias (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Recaudación: IVA (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Recaudación: créditos y débitos (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Recaudación: derechos de exportación (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Recaudación: seguridad social (pesos constantes)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
       }
     ],
     "Salario real (deflactado por IPC)": [
@@ -630,9 +936,25 @@
         "tabla": "ipc_nacional"
       }
     ],
+    "Tasa de actividad": [
+      {
+        "clave": "Tasa de actividad",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "mercado_trabajo_eph"
+      }
+    ],
     "Tasa de desempleo": [
       {
         "clave": "45.2_ECTDT_0_T_33",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "mercado_trabajo_eph"
+      }
+    ],
+    "Tasa de empleo": [
+      {
+        "clave": "Tasa de empleo",
         "fuente": "indec_api",
         "motivo": null,
         "tabla": "mercado_trabajo_eph"
@@ -644,6 +966,14 @@
         "fuente": "indec_api",
         "motivo": null,
         "tabla": "ipc_nacional"
+      }
+    ],
+    "Tasa de subocupación": [
+      {
+        "clave": "Tasa de subocupación",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "mercado_trabajo_eph"
       }
     ],
     "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": [

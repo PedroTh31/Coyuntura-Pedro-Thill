@@ -1,7 +1,92 @@
 {
  "anunciados": {
+  "banxico": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2026-01-08",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-02-05",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-02-19",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-03-26",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-04-09",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-05-07",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-05-21",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-06-25",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-07-09",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-08-06",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-08-20",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-09-24",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-10-08",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-11-05",
+     "hora": "13:00",
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-11-19",
+     "hora": null,
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-12-17",
+     "hora": "13:00",
+     "tipo": "decision"
+    }
+   ]
+  },
   "bce": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -91,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -99,9 +184,44 @@
      "tipo": "rem"
     },
     {
+     "fecha": "2026-01-08",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-01-09",
+     "hora": null,
+     "tipo": "ief"
+    },
+    {
+     "fecha": "2026-01-23",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-01-30",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-02-05",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-02-06",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-02-20",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-02-27",
+     "hora": null,
+     "tipo": "cambiario"
     },
     {
      "fecha": "2026-03-05",
@@ -109,9 +229,39 @@
      "tipo": "rem"
     },
     {
+     "fecha": "2026-03-06",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-03-20",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-03-27",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-04-08",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-04-09",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-04-24",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-04-24",
+     "hora": null,
+     "tipo": "cambiario"
     },
     {
      "fecha": "2026-05-07",
@@ -119,9 +269,24 @@
      "tipo": "rem"
     },
     {
+     "fecha": "2026-05-08",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
      "fecha": "2026-05-13",
      "hora": null,
      "tipo": "ipom"
+    },
+    {
+     "fecha": "2026-05-22",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-05-29",
+     "hora": null,
+     "tipo": "cambiario"
     },
     {
      "fecha": "2026-06-04",
@@ -129,9 +294,44 @@
      "tipo": "rem"
     },
     {
+     "fecha": "2026-06-05",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-06-19",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-06-26",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-07-06",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-07-07",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-07-08",
+     "hora": null,
+     "tipo": "ief"
+    },
+    {
+     "fecha": "2026-07-24",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-07-31",
+     "hora": null,
+     "tipo": "cambiario"
     },
     {
      "fecha": "2026-08-06",
@@ -142,6 +342,21 @@
      "fecha": "2026-08-06",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-08-07",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-08-21",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-08-28",
+     "hora": null,
+     "tipo": "cambiario"
     },
     {
      "fecha": "2026-09-04",
@@ -149,9 +364,34 @@
      "tipo": "rem"
     },
     {
+     "fecha": "2026-09-07",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-09-18",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-09-25",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-10-06",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-10-07",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-10-16",
+     "hora": null,
+     "tipo": "bancos"
     },
     {
      "fecha": "2026-10-29",
@@ -159,19 +399,549 @@
      "tipo": "ipom"
     },
     {
+     "fecha": "2026-10-30",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-11-05",
      "hora": null,
      "tipo": "rem"
     },
     {
+     "fecha": "2026-11-11",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-11-20",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-11-27",
+     "hora": null,
+     "tipo": "cambiario"
+    },
+    {
      "fecha": "2026-12-04",
      "hora": null,
      "tipo": "rem"
+    },
+    {
+     "fecha": "2026-12-09",
+     "hora": null,
+     "tipo": "monetario"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "tipo": "bancos"
+    },
+    {
+     "fecha": "2026-12-31",
+     "hora": null,
+     "tipo": "cambiario"
+    }
+   ]
+  },
+  "bea": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2025-01-30",
+     "hora": "08:30",
+     "periodo": "4T-2024, estimación adelantada",
+     "periodo_en": "Q4 2024, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-01-31",
+     "hora": "08:30",
+     "periodo": "diciembre de 2024",
+     "periodo_en": "December 2024",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-02-27",
+     "hora": "08:30",
+     "periodo": "4T-2024, segunda estimación",
+     "periodo_en": "Q4 2024, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-02-28",
+     "hora": "08:30",
+     "periodo": "enero de 2025",
+     "periodo_en": "January 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-03-27",
+     "hora": "08:30",
+     "periodo": "4T-2024, tercera estimación",
+     "periodo_en": "Q4 2024, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-03-28",
+     "hora": "08:30",
+     "periodo": "febrero de 2025",
+     "periodo_en": "February 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-04-30",
+     "hora": "08:30",
+     "periodo": "1T-2025, estimación adelantada",
+     "periodo_en": "Q1 2025, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-04-30",
+     "hora": "10:00",
+     "periodo": "marzo de 2025",
+     "periodo_en": "March 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-05-29",
+     "hora": "08:30",
+     "periodo": "1T-2025, segunda estimación",
+     "periodo_en": "Q1 2025, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-05-30",
+     "hora": "08:30",
+     "periodo": "abril de 2025",
+     "periodo_en": "April 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-06-26",
+     "hora": "08:30",
+     "periodo": "1T-2025, tercera estimación",
+     "periodo_en": "Q1 2025, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-06-27",
+     "hora": "08:30",
+     "periodo": "mayo de 2025",
+     "periodo_en": "May 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-07-30",
+     "hora": "08:30",
+     "periodo": "2T-2025, estimación adelantada",
+     "periodo_en": "Q2 2025, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-07-31",
+     "hora": "08:30",
+     "periodo": "junio de 2025",
+     "periodo_en": "June 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-08-28",
+     "hora": "08:30",
+     "periodo": "2T-2025, segunda estimación",
+     "periodo_en": "Q2 2025, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-08-29",
+     "hora": "08:30",
+     "periodo": "julio de 2025",
+     "periodo_en": "July 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-09-25",
+     "hora": "08:30",
+     "periodo": "2T-2025, tercera estimación",
+     "periodo_en": "Q2 2025, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2025-09-26",
+     "hora": "08:30",
+     "periodo": "agosto de 2025",
+     "periodo_en": "August 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-12-05",
+     "hora": "10:00",
+     "periodo": "septiembre de 2025",
+     "periodo_en": "September 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2025-12-23",
+     "hora": "08:30",
+     "periodo": "3T-2025",
+     "periodo_en": "Q3 2025",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-01-22",
+     "hora": "08:30",
+     "periodo": "3T-2025, estimación actualizada",
+     "periodo_en": "Q3 2025, updated estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-01-22",
+     "hora": "10:00",
+     "periodo": "octubre y noviembre de 2025",
+     "periodo_en": "October and November 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-02-20",
+     "hora": "08:30",
+     "periodo": "4T-2025, estimación adelantada",
+     "periodo_en": "Q4 2025, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-02-20",
+     "hora": "08:30",
+     "periodo": "diciembre de 2025",
+     "periodo_en": "December 2025",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-03-13",
+     "hora": "08:30",
+     "periodo": "4T-2025, segunda estimación",
+     "periodo_en": "Q4 2025, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-03-13",
+     "hora": "08:30",
+     "periodo": "enero de 2026",
+     "periodo_en": "January 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-04-09",
+     "hora": "08:30",
+     "periodo": "4T-2025, tercera estimación",
+     "periodo_en": "Q4 2025, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-04-09",
+     "hora": "08:30",
+     "periodo": "febrero de 2026",
+     "periodo_en": "February 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-04-30",
+     "hora": "08:30",
+     "periodo": "1T-2026, estimación adelantada",
+     "periodo_en": "Q1 2026, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-04-30",
+     "hora": "08:30",
+     "periodo": "marzo de 2026",
+     "periodo_en": "March 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-05-28",
+     "hora": "08:30",
+     "periodo": "1T-2026, segunda estimación",
+     "periodo_en": "Q1 2026, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-05-28",
+     "hora": "08:30",
+     "periodo": "abril de 2026",
+     "periodo_en": "April 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-06-25",
+     "hora": "08:30",
+     "periodo": "1T-2026, tercera estimación",
+     "periodo_en": "Q1 2026, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-06-25",
+     "hora": "08:30",
+     "periodo": "mayo de 2026",
+     "periodo_en": "May 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-07-30",
+     "hora": "08:30",
+     "periodo": "2T-2026, estimación adelantada",
+     "periodo_en": "Q2 2026, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-07-30",
+     "hora": "08:30",
+     "periodo": "junio de 2026",
+     "periodo_en": "June 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-08-26",
+     "hora": "08:30",
+     "periodo": "2T-2026, segunda estimación",
+     "periodo_en": "Q2 2026, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-08-26",
+     "hora": "08:30",
+     "periodo": "julio de 2026",
+     "periodo_en": "July 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-09-30",
+     "hora": "08:30",
+     "periodo": "2T-2026, tercera estimación",
+     "periodo_en": "Q2 2026, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-09-30",
+     "hora": "08:30",
+     "periodo": "agosto de 2026",
+     "periodo_en": "August 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-10-29",
+     "hora": "08:30",
+     "periodo": "3T-2026, estimación adelantada",
+     "periodo_en": "Q3 2026, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-10-29",
+     "hora": "08:30",
+     "periodo": "septiembre de 2026",
+     "periodo_en": "September 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-11-25",
+     "hora": "08:30",
+     "periodo": "3T-2026, segunda estimación",
+     "periodo_en": "Q3 2026, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-11-25",
+     "hora": "08:30",
+     "periodo": "octubre de 2026",
+     "periodo_en": "October 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2026-12-23",
+     "hora": "08:30",
+     "periodo": "3T-2026, tercera estimación",
+     "periodo_en": "Q3 2026, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2026-12-23",
+     "hora": "08:30",
+     "periodo": "noviembre de 2026",
+     "periodo_en": "November 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-01-28",
+     "hora": "08:30",
+     "periodo": "4T-2026, estimación adelantada",
+     "periodo_en": "Q4 2026, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-01-28",
+     "hora": "08:30",
+     "periodo": "diciembre de 2026",
+     "periodo_en": "December 2026",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-02-25",
+     "hora": "08:30",
+     "periodo": "4T-2026, segunda estimación",
+     "periodo_en": "Q4 2026, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-02-25",
+     "hora": "08:30",
+     "periodo": "enero de 2027",
+     "periodo_en": "January 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-03-31",
+     "hora": "08:30",
+     "periodo": "4T-2026, tercera estimación",
+     "periodo_en": "Q4 2026, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-03-31",
+     "hora": "08:30",
+     "periodo": "febrero de 2027",
+     "periodo_en": "February 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-04-29",
+     "hora": "08:30",
+     "periodo": "1T-2027, estimación adelantada",
+     "periodo_en": "Q1 2027, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-04-29",
+     "hora": "08:30",
+     "periodo": "marzo de 2027",
+     "periodo_en": "March 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-05-27",
+     "hora": "08:30",
+     "periodo": "1T-2027, segunda estimación",
+     "periodo_en": "Q1 2027, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-05-27",
+     "hora": "08:30",
+     "periodo": "abril de 2027",
+     "periodo_en": "April 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-06-25",
+     "hora": "08:30",
+     "periodo": "1T-2027, tercera estimación",
+     "periodo_en": "Q1 2027, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-06-25",
+     "hora": "08:30",
+     "periodo": "mayo de 2027",
+     "periodo_en": "May 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-07-29",
+     "hora": "08:30",
+     "periodo": "2T-2027, estimación adelantada",
+     "periodo_en": "Q2 2027, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-07-29",
+     "hora": "08:30",
+     "periodo": "junio de 2027",
+     "periodo_en": "June 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-08-25",
+     "hora": "08:30",
+     "periodo": "2T-2027, segunda estimación",
+     "periodo_en": "Q2 2027, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-08-25",
+     "hora": "08:30",
+     "periodo": "julio de 2027",
+     "periodo_en": "July 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-09-30",
+     "hora": "08:30",
+     "periodo": "2T-2027, tercera estimación",
+     "periodo_en": "Q2 2027, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-09-30",
+     "hora": "08:30",
+     "periodo": "agosto de 2027",
+     "periodo_en": "August 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-10-28",
+     "hora": "08:30",
+     "periodo": "3T-2027, estimación adelantada",
+     "periodo_en": "Q3 2027, advance estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-10-28",
+     "hora": "08:30",
+     "periodo": "septiembre de 2027",
+     "periodo_en": "September 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-11-24",
+     "hora": "08:30",
+     "periodo": "3T-2027, segunda estimación",
+     "periodo_en": "Q3 2027, second estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-11-24",
+     "hora": "08:30",
+     "periodo": "octubre de 2027",
+     "periodo_en": "October 2027",
+     "tipo": "pce"
+    },
+    {
+     "fecha": "2027-12-22",
+     "hora": "08:30",
+     "periodo": "3T-2027, tercera estimación",
+     "periodo_en": "Q3 2027, third estimate",
+     "tipo": "pbi"
+    },
+    {
+     "fecha": "2027-12-22",
+     "hora": "08:30",
+     "periodo": "noviembre de 2027",
+     "periodo_en": "November 2027",
+     "tipo": "pce"
     }
    ]
   },
   "boe": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -256,7 +1026,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -340,8 +1110,1000 @@
     }
    ]
   },
+  "census": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2026-01-14",
+     "hora": "08:30",
+     "periodo": "noviembre de 2025",
+     "periodo_en": "November 2025",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-02-10",
+     "hora": "08:30",
+     "periodo": "diciembre de 2025",
+     "periodo_en": "December 2025",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-03-06",
+     "hora": "08:30",
+     "periodo": "enero de 2026",
+     "periodo_en": "January 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-04-01",
+     "hora": "08:30",
+     "periodo": "febrero de 2026",
+     "periodo_en": "February 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-04-21",
+     "hora": "08:30",
+     "periodo": "marzo de 2026",
+     "periodo_en": "March 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-05-14",
+     "hora": "08:30",
+     "periodo": "abril de 2026",
+     "periodo_en": "April 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-06-17",
+     "hora": "08:30",
+     "periodo": "mayo de 2026",
+     "periodo_en": "May 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-07-16",
+     "hora": "08:30",
+     "periodo": "junio de 2026",
+     "periodo_en": "June 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-08-14",
+     "hora": "08:30",
+     "periodo": "julio de 2026",
+     "periodo_en": "July 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-09-16",
+     "hora": "08:30",
+     "periodo": "agosto de 2026",
+     "periodo_en": "August 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-10-15",
+     "hora": "08:30",
+     "periodo": "septiembre de 2026",
+     "periodo_en": "September 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-11-17",
+     "hora": "08:30",
+     "periodo": "octubre de 2026",
+     "periodo_en": "October 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2026-12-16",
+     "hora": "08:30",
+     "periodo": "noviembre de 2026",
+     "periodo_en": "November 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-01-15",
+     "hora": "08:30",
+     "periodo": "diciembre de 2026",
+     "periodo_en": "December 2026",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-02-17",
+     "hora": "08:30",
+     "periodo": "enero de 2027",
+     "periodo_en": "January 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-03-16",
+     "hora": "08:30",
+     "periodo": "febrero de 2027",
+     "periodo_en": "February 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-04-16",
+     "hora": "08:30",
+     "periodo": "marzo de 2027",
+     "periodo_en": "March 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-05-14",
+     "hora": "08:30",
+     "periodo": "abril de 2027",
+     "periodo_en": "April 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-06-16",
+     "hora": "08:30",
+     "periodo": "mayo de 2027",
+     "periodo_en": "May 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-07-16",
+     "hora": "08:30",
+     "periodo": "junio de 2027",
+     "periodo_en": "June 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-08-16",
+     "hora": "08:30",
+     "periodo": "julio de 2027",
+     "periodo_en": "July 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-09-16",
+     "hora": "08:30",
+     "periodo": "agosto de 2027",
+     "periodo_en": "August 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-10-15",
+     "hora": "08:30",
+     "periodo": "septiembre de 2027",
+     "periodo_en": "September 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-11-16",
+     "hora": "08:30",
+     "periodo": "octubre de 2027",
+     "periodo_en": "October 2027",
+     "tipo": "ventas_minoristas"
+    },
+    {
+     "fecha": "2027-12-15",
+     "hora": "08:30",
+     "periodo": "noviembre de 2027",
+     "periodo_en": "November 2027",
+     "tipo": "ventas_minoristas"
+    }
+   ]
+  },
+  "copom": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2018-12-12",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2018-12-18",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-02-06",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-02-12",
+     "hora": "09:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-03-20",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-03-26",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-05-08",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-05-14",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-06-19",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-06-25",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-07-31",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-08-06",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-09-18",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-09-24",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-10-30",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-11-05",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2019-12-11",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2019-12-17",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-02-05",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-02-11",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-03-18",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-03-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-05-06",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-05-12",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-06-17",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-06-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-08-05",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-08-11",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-09-16",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-09-22",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-10-28",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-11-03",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2020-12-09",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2020-12-15",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-01-20",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-01-26",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-03-17",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-03-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-05-05",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-05-11",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-06-16",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-06-22",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-08-04",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-08-10",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-09-22",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-09-28",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-10-27",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-11-03",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2021-12-08",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2021-12-14",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-02-02",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-02-08",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-03-16",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-03-22",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-05-04",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-05-10",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-06-15",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-06-21",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-08-03",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-08-09",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-09-21",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-09-27",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-10-26",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-11-01",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2022-12-07",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2022-12-13",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-02-01",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-02-07",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-03-22",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-03-28",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-05-03",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-05-09",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-06-21",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-06-27",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-08-02",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-08-08",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-09-20",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-09-26",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-11-01",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-11-07",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2023-12-13",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2023-12-19",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-01-31",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-02-06",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-03-20",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-03-26",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-05-08",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-05-14",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-06-19",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-06-25",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-07-31",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-08-06",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-09-18",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-09-24",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-11-06",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-11-12",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2024-12-11",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2024-12-17",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-01-29",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-02-04",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-03-19",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-03-25",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-05-07",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-05-13",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-06-18",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-06-24",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-07-30",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-08-05",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-09-17",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-09-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-11-05",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-11-11",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2025-12-10",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2025-12-16",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-01-28",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-02-03",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-03-18",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-03-24",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-04-29",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-05-05",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-06-17",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-06-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-08-05",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-08-11",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-09-16",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-09-22",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-11-04",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-11-10",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2026-12-09",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2026-12-15",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-01-27",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-02-02",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-03-17",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-03-23",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-04-28",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-05-04",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-06-16",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-06-22",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-08-04",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-08-10",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-09-22",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-09-28",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-10-27",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-11-03",
+     "hora": "08:00",
+     "tipo": "minutas"
+    },
+    {
+     "fecha": "2027-12-08",
+     "hora": null,
+     "tipo": "decision"
+    },
+    {
+     "fecha": "2027-12-14",
+     "hora": "08:00",
+     "tipo": "minutas"
+    }
+   ]
+  },
+  "deuda": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2026-01-15",
+     "hora": "16:00",
+     "periodo": "diciembre",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-02-18",
+     "hora": "16:00",
+     "periodo": "enero",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-03-16",
+     "hora": "16:00",
+     "periodo": "febrero",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-04-15",
+     "hora": "16:00",
+     "periodo": "marzo",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-05-15",
+     "hora": "16:00",
+     "periodo": "abril",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-06-16",
+     "hora": "16:00",
+     "periodo": "mayo",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-07-15",
+     "hora": "16:00",
+     "periodo": "junio",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-08-18",
+     "hora": "16:00",
+     "periodo": "julio",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-09-15",
+     "hora": "16:00",
+     "periodo": "agosto",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-10-15",
+     "hora": "16:00",
+     "periodo": "septiembre",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-11-16",
+     "hora": "16:00",
+     "periodo": "octubre",
+     "tipo": "deuda_mensual"
+    },
+    {
+     "fecha": "2026-12-15",
+     "hora": "16:00",
+     "periodo": "noviembre",
+     "tipo": "deuda_mensual"
+    }
+   ]
+  },
   "fed": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -465,8 +2227,157 @@
     }
    ]
   },
+  "hacienda": {
+   "bajado": "2026-12-07T20:27:01-03:00",
+   "eventos": [
+    {
+     "fecha": "2026-01-02",
+     "hora": null,
+     "periodo": "diciembre",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-01-16",
+     "hora": null,
+     "periodo": "diciembre",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-02-02",
+     "hora": null,
+     "periodo": "enero",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-02-18",
+     "hora": null,
+     "periodo": "enero",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-03-02",
+     "hora": null,
+     "periodo": "febrero",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-03-16",
+     "hora": null,
+     "periodo": "febrero",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-04-01",
+     "hora": null,
+     "periodo": "marzo",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-04-16",
+     "hora": null,
+     "periodo": "marzo",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-05-04",
+     "hora": null,
+     "periodo": "abril",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-05-18",
+     "hora": null,
+     "periodo": "abril",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-06-01",
+     "hora": null,
+     "periodo": "mayo",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-06-17",
+     "hora": null,
+     "periodo": "mayo",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-07-01",
+     "hora": null,
+     "periodo": "junio",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-07-16",
+     "hora": null,
+     "periodo": "junio",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-08-03",
+     "hora": null,
+     "periodo": "julio",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-08-18",
+     "hora": null,
+     "periodo": "julio",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-09-01",
+     "hora": null,
+     "periodo": "agosto",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-09-18",
+     "hora": null,
+     "periodo": "agosto",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-10-01",
+     "hora": null,
+     "periodo": "septiembre",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-10-16",
+     "hora": null,
+     "periodo": "septiembre",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-11-02",
+     "hora": null,
+     "periodo": "octubre",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-11-16",
+     "hora": null,
+     "periodo": "octubre",
+     "tipo": "resultado_fiscal"
+    },
+    {
+     "fecha": "2026-12-01",
+     "hora": null,
+     "periodo": "noviembre",
+     "tipo": "recaudacion"
+    },
+    {
+     "fecha": "2026-12-17",
+     "hora": null,
+     "periodo": "noviembre",
+     "tipo": "resultado_fiscal"
+    }
+   ]
+  },
   "tesoro": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -887,7 +2798,7 @@
  },
  "publicados": {
   "fed": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -955,7 +2866,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-06T06:30:52-03:00",
+   "bajado": "2026-12-07T20:27:01-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",

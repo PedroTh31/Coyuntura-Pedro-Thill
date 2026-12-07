@@ -1,8 +1,11 @@
 {
-  "atrasados_hoy": [],
+  "atrasados_hoy": [
+    "Términos del intercambio · 2T-26 · ⚠ atrasado · 3T-26 se publicó el 03/11"
+  ],
   "avisos": {
     "atrasado:ica:ago-26": "2026-11-07",
-    "atrasado:ica:sep-26": "2026-11-28"
+    "atrasado:ica:sep-26": "2026-11-28",
+    "atrasado:precios_cantidades_comex:2T-26": "2026-12-07"
   },
-  "ultima_verificacion": "2026-12-06"
+  "ultima_verificacion": "2026-12-07"
 }

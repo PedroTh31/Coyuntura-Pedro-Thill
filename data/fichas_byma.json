@@ -1779,6 +1779,16 @@
 "interes": "Al vencimiento el instrumento pagará el máximo de:\n(i) El saldo de capital del bono ajustado conforme al Coeficiente de Estabilización de Referencia (CER) informado por el BCRA, correspondiente al período transcurrido entre los 10 días hábiles anteriores a la fecha de emisión y los 10 días hábiles anteriores a la fecha de vencimiento del servicio de interés o amortización de capital correspondiente, o\n(ii)  El devengado de los intereses a la tasa efectiva mensual ¿TAMAR TEM¿ capitalizable mensualmente hasta el vencimiento del instrumento más un margen del 3,00%. Los intereses serán calculados sobre la base de meses de treinta (30) días y años de trescientos sesenta (360) días (30/360).",
 "moneda": "Pesos"
 },
+"TXJ0C": {
+"codigoIsin": "AR0268283071",
+"denominacion": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-06-12 00:00:00.0",
+"fechaVencimiento": "2030-06-28 00:00:00.0",
+"formaAmortizacion": "Integra al vencimiento ",
+"interes": "Al vencimiento el instrumento pagará el máximo de:(i) El saldo de capital del bono ajustado conforme al Coeficiente de Estabilización de Referencia (CER) informado por el BCRA, correspondiente al período transcurrido entre los 10 días hábiles anteriores a la fecha de emisión y los 10 días hábiles anteriores a la fecha de vencimiento del servicio de interés o amortización de capital correspondiente, o\n(ii)  El devengado de los intereses a la tasa efectiva mensual ¿TAMAR TEM¿ capitalizable mensualmente hasta el vencimiento del instrumento más un margen del 3,00%. Los intereses serán calculados sobre la base de meses de treinta (30) días y años de trescientos sesenta (360) días (30/360).",
+"moneda": "Pesos"
+},
 "TXJ0D": {
 "codigoIsin": "AR0268283071",
 "denominacion": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030",

@@ -131,651 +131,776 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-1",
      "titulo": "Bases de microdatos de la Encuesta Permanente de Hogares. Primer trimestre de 2026"
     },
     {
      "fecha": "2026-08-04",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/i_argent_08_26B991AB3C32.pdf",
      "titulo": "Argentine Foreign Trade Statistics. Merchandise. Preliminary data for the first half of 2026"
     },
     {
      "fecha": "2026-08-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_08_26186A1A1BB3.pdf",
      "titulo": "Índice de producción industrial pesquero (IPI pesquero). Junio de 2026"
     },
     {
      "fecha": "2026-08-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_08_26F5B474D29B.pdf",
      "titulo": "Índice de producción industrial minero (IPI minero). Junio de 2026"
     },
     {
      "fecha": "2026-08-07",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_08_2683F2E17728.pdf",
      "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Junio de 2026"
     },
     {
      "fecha": "2026-08-07",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_08_260D1D561E94.pdf",
      "titulo": "Indicadores de coyuntura de la actividad de la construcción. Junio de 2026"
     },
     {
      "fecha": "2026-08-11",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_08_2622C8A829E1.pdf",
      "titulo": "Indicador sintético de servicios públicos (ISSP). Mayo de 2026"
     },
     {
      "fecha": "2026-08-12",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/csc_08_26B89E18E8FA.pdf",
      "titulo": "Cuenta satélite de cultura. Valor agregado bruto, comercio exterior, puestos de trabajo, generación del ingreso y consumo privado cultural. Año 2025"
     },
     {
      "fecha": "2026-08-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_08_2642C82F62AE.pdf",
      "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Julio de 2026"
     },
     {
      "fecha": "2026-08-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_08_26ED3042AA70.pdf",
      "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Julio de 2026"
     },
     {
      "fecha": "2026-08-14",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_08_26EE16AEA30D.pdf",
      "titulo": "Utilización de la capacidad instalada en la industria (UCII). Junio de 2026"
     },
     {
      "fecha": "2026-08-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_08_26C9BB5CE282.pdf",
      "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Julio de 2026"
     },
     {
      "fecha": "2026-08-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_08_261C33BA0391.pdf",
      "titulo": "Sistema de índices de precios mayoristas (SIPM). Julio de 2026"
     },
     {
      "fecha": "2026-08-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_08_261DF284E37A.pdf",
      "titulo": "Índice del costo de la construcción (ICC). Julio de 2026"
     },
     {
      "fecha": "2026-08-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_08_2601A145A785.pdf",
      "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas agosto-octubre de 2026"
     },
     {
      "fecha": "2026-08-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_08_26A12365CCBB.pdf",
      "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas agosto-octubre de 2026"
     },
     {
      "fecha": "2026-08-20",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_08_26E158B1D119.pdf",
      "titulo": "Intercambio comercial argentino (ICA). Bienes. Julio de 2026"
     },
     {
      "fecha": "2026-08-20",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_08_26AADBE275B1.pdf",
      "titulo": "Estimador mensual de actividad económica (EMAE). Junio de 2026"
     },
     {
      "fecha": "2026-08-20",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_08_26D1A1A01CB7.pdf",
      "titulo": "Índice de salarios. Junio de 2026"
     },
     {
      "fecha": "2026-08-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/super_08_262444C24851.pdf",
      "titulo": "Encuesta de supermercados. Junio de 2026"
     },
     {
      "fecha": "2026-08-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_08_26FB42101CE1.pdf",
      "titulo": "Encuesta de autoservicios mayoristas. Junio de 2026"
     },
     {
      "fecha": "2026-08-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/com_08_26B882B0C928.pdf",
      "titulo": "Encuesta nacional de centros de compras. Junio de 2026"
     },
     {
      "fecha": "2026-08-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/electro_08_26FCE47337D1.pdf",
      "titulo": "Encuesta de comercios de electrodomésticos y artículos para el hogar. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-08-24",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cuenta_energia_08_2653C08BA7E7.pdf",
      "titulo": "Cuenta de energía. Flujos físicos de energía. Año 2023"
     },
     {
      "fecha": "2026-08-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cgi_sexo_edad_08_26346C564429.pdf",
      "titulo": "Remuneración al trabajo asalariado ingreso mixto e insumo de mano de obra por sexo y tramos de edad. Año 2025"
     },
     {
      "fecha": "2026-08-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_08_269697483C05.pdf",
      "titulo": "Estadísticas de turismo internacional. Julio de 2026"
     },
     {
      "fecha": "2026-08-26",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/complejos_08_26084E913425.pdf",
      "titulo": "Complejos exportadores. Primer semestre de 2026"
     },
     {
      "fecha": "2026-08-27",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ingreso_ahorro_nac_08_260FDC123A7A.pdf",
      "titulo": "Ingreso nacional y ahorro nacional. Año 2025"
     },
     {
      "fecha": "2026-08-27",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/indec_informa_08_26.pdf",
      "titulo": "INDEC Informa"
     },
     {
      "fecha": "2026-08-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/maq_agricola_08_264EB7734C34.pdf",
      "titulo": "Informe de la industria de maquinaria agrícola. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-08-31",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_08_267E8A72F512.pdf",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Julio de 2026"
     }
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/opex_09_262EF52B6A56.pdf",
      "titulo": "Origen provincial de las exportaciones. Bienes. Primer semestre de 2026"
     },
     {
      "fecha": "2026-09-02",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/internet_09_2629C1A6F505.pdf",
      "titulo": "Accesos a internet. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_09_26E9E23ECC61.pdf",
      "titulo": "Índice de producción industrial pesquero (IPI pesquero). Julio de 2026"
     },
     {
      "fecha": "2026-09-08",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_09_26B810401E77.pdf",
      "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Julio de 2026"
     },
     {
      "fecha": "2026-09-08",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_09_263EF0E9CDDD.pdf",
      "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Julio de 2026"
     },
     {
      "fecha": "2026-09-09",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_09_265B008FE8AF.pdf",
      "titulo": "Indicador sintético de servicios públicos (ISSP). Junio de 2026"
     },
     {
      "fecha": "2026-09-09",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_09_263B221E4126.pdf",
      "titulo": "Índice de producción industrial minero (IPI minero). Julio de 2026"
     },
     {
      "fecha": "2026-09-10",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_09_26A1BE2DC4CD.pdf",
      "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Agosto de 2026"
     },
     {
      "fecha": "2026-09-10",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_09_265C7188EBE6.pdf",
      "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Agosto de 2026"
     },
     {
      "fecha": "2026-09-14",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_09_2661D221F8CF.pdf",
      "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Agosto de 2026"
     },
     {
      "fecha": "2026-09-15",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_09_26CB3FA5C157.pdf",
      "titulo": "Utilización de la capacidad instalada en la industria (UCII). Julio de 2026"
     },
     {
      "fecha": "2026-09-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_09_26FEFC2E3F64.pdf",
      "titulo": "Índice del costo de la construcción (ICC). Agosto de 2026"
     },
     {
      "fecha": "2026-09-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_09_26E51290631D.pdf",
      "titulo": "Sistema de índices de precios mayoristas (SIPM). Agosto de 2026"
     },
     {
      "fecha": "2026-09-17",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_2trim26433FCBC5A8.pdf",
      "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-17",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/pib_09_26065D6A3612.pdf",
      "titulo": "Informe de avance del nivel de actividad. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-17",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/farm_09_26BEA5E4F826.pdf",
      "titulo": "Industria farmacéutica en la Argentina. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_09_266E5973E036.pdf",
      "titulo": "Intercambio comercial argentino (ICA). Bienes. Agosto de 2026"
     },
     {
      "fecha": "2026-09-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_09_26F587F8EE6D.pdf",
      "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas septiembre-noviembre de 2026"
     },
     {
      "fecha": "2026-09-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_09_261CFB527938.pdf",
      "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas septiembre-noviembre de 2026"
     },
     {
      "fecha": "2026-09-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_09_268274C91CE4.pdf",
      "titulo": "Índice de salarios. Julio de 2026"
     },
     {
      "fecha": "2026-09-23",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/super_09_260FBFF11FE1.pdf",
      "titulo": "Encuesta de supermercados. Julio de 2026"
     },
     {
      "fecha": "2026-09-23",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_09_26DA5CEEFE06.pdf",
      "titulo": "Encuesta de autoservicios mayoristas. Julio de 2026"
     },
     {
      "fecha": "2026-09-23",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/com_09_2694F525320C.pdf",
      "titulo": "Encuesta nacional de centros de compras. Julio de 2026"
     },
     {
      "fecha": "2026-09-24",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_pobreza_09_2670733F4C4D.pdf",
      "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Primer semestre de 2026"
     },
     {
      "fecha": "2026-09-24",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_09_26FE154D8FFE.pdf",
      "titulo": "Estimador mensual de actividad económica (EMAE). Julio de 2026"
     },
     {
      "fecha": "2026-09-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_09_2658FB61A61B.pdf",
      "titulo": "Estadísticas de turismo internacional. Agosto de 2026"
     },
     {
      "fecha": "2026-09-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/economia/epi_09_26.pdf",
      "titulo": "Estadísticas de productos industriales (EPI)"
     },
     {
      "fecha": "2026-09-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/indicadores_energeticos_09_261E0B5DCCF4.pdf",
      "titulo": "Indicadores del sector energético. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-29",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/bal_09_26BA83A84318.pdf",
      "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-09-29",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/indec_informa_09_26.pdf",
      "titulo": "INDEC Informa"
     },
     {
      "fecha": "2026-09-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_09_2679845EB044.pdf",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Agosto de 2026"
     },
     {
      "fecha": "2026-09-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/poblacion/dosier_personas_mayores_2026.pdf",
      "titulo": "Dosier estadístico de personas mayores 2026"
     }
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ingresos2trim26B36ABAB2C6.pdf",
      "titulo": "Evolución de la distribución del ingreso (EPH). Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-10-02",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar//ftp/cuadros/economia/productividad_stock_capital_10_26.pdf",
      "titulo": "Medición de la productividad 2016-2025 y el stock de capital 2004-2025 de la República Argentina"
     },
     {
      "fecha": "2026-10-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_10_2604D33AA54A.pdf",
      "titulo": "Índice de producción industrial pesquero (IPI pesquero). Agosto de 2026"
     },
     {
      "fecha": "2026-10-07",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_10_264B0CD91C87.pdf",
      "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Agosto de 2026"
     },
     {
      "fecha": "2026-10-07",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_10_2674E79F6A29.pdf",
      "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Agosto de 2026"
     },
     {
      "fecha": "2026-10-08",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_10_26AEDFED4AA8.pdf",
      "titulo": "Índice de producción industrial minero (IPI minero). Agosto de 2026"
     },
     {
      "fecha": "2026-10-08",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_10_263259353882.pdf",
      "titulo": "Indicador sintético de servicios públicos (ISSP). Julio de 2026"
     },
     {
      "fecha": "2026-10-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_10_268C45A9444C.pdf",
      "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Septiembre de 2026"
     },
     {
      "fecha": "2026-10-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/patentamientos_10_261247EC4A3B.pdf",
      "titulo": "Índices de patentamientos. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-10-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_10_26DA5CEEFE06.pdf",
      "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Septiembre de 2026"
     },
     {
      "fecha": "2026-10-15",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_10_263AAA0A2B86.pdf",
      "titulo": "Utilización de la capacidad instalada en la industria (UCII). Agosto de 2026"
     },
     {
      "fecha": "2026-10-15",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cgi_10_266562BFDF4C.pdf",
      "titulo": "Cuenta de generación del ingreso e insumo de mano de obra. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-10-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_10_26AFEB88B62D.pdf",
      "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Septiembre de 2026"
     },
     {
      "fecha": "2026-10-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_10_264148D51FC8.pdf",
      "titulo": "Sistema de índices de precios mayoristas (SIPM). Septiembre de 2026"
     },
     {
      "fecha": "2026-10-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_10_26C96DA2A124.pdf",
      "titulo": "Índice del costo de la construcción (ICC). Septiembre de 2026"
     },
     {
      "fecha": "2026-10-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_10_263F42E3F39F.pdf",
      "titulo": "Intercambio comercial argentino (ICA). Bienes. Septiembre de 2026"
     },
     {
      "fecha": "2026-10-20",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_10_262614744125.pdf",
      "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas octubre-diciembre de 2026"
     },
     {
      "fecha": "2026-10-20",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_10_263EB1C34688.pdf",
      "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas octubre-diciembre de 2026"
     },
     {
      "fecha": "2026-10-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_10_263A9DC1ED2B.pdf",
      "titulo": "Estimador mensual de actividad económica (EMAE). Agosto de 2026"
     },
     {
      "fecha": "2026-10-21",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_10_2623B4ABF4FA.pdf",
      "titulo": "Índice de salarios. Agosto de 2026"
     },
     {
      "fecha": "2026-10-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/super_10_268F0171F673.pdf",
      "titulo": "Encuesta de supermercados. Agosto de 2026"
     },
     {
      "fecha": "2026-10-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_10_26AFB69B25A5.pdf",
      "titulo": "Encuesta de autoservicios mayoristas. Agosto de 2026"
     },
     {
      "fecha": "2026-10-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/com_10_26038B2042C6.pdf",
      "titulo": "Encuesta nacional de centros de compras. Agosto de 2026"
     },
     {
      "fecha": "2026-10-26",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_10_26EACC4AA4BC.pdf",
      "titulo": "Estadísticas de turismo internacional. Septiembre y tercer trimestre de 2026"
     },
     {
      "fecha": "2026-10-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/indec_informa_10_26.pdf",
      "titulo": "INDEC Informa"
     },
     {
      "fecha": "2026-10-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_10_2684022E54ED.pdf",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Septiembre de 2026"
     }
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AFE7FE.pdf",
      "titulo": "Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-11-04",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eph_indicadores_hogares_11_269E1CF84248.pdf",
      "titulo": "Indicadores de condiciones de vida de los hogares (EPH). Primer semestre de 2026"
     },
     {
      "fecha": "2026-11-04",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-1",
      "titulo": "Bases de microdatos de la Encuesta Permanente de Hogares. Segundo trimestre de 2026"
     },
     {
      "fecha": "2026-11-05",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_11_26310DF18E1B.pdf",
      "titulo": "Índice de producción industrial pesquero (IPI pesquero). Septiembre de 2026"
     },
     {
      "fecha": "2026-11-05",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/i_argent_11_2661774B50A1.pdf",
      "titulo": "Argentine Foreign Trade Statistics. Preliminary data for the nine months of 2026"
     },
     {
      "fecha": "2026-11-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_11_2630BE216D2B.pdf",
      "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026"
     },
     {
      "fecha": "2026-11-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_261447EF4B70.pdf",
      "titulo": "Índice de producción industrial minero (IPI minero). Septiembre de 2026"
     },
     {
      "fecha": "2026-11-06",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_11_26F4E69BED3F.pdf",
      "titulo": "Indicadores de coyuntura de la actividad de la construcción. Septiembre de 2026"
     },
     {
      "fecha": "2026-11-11",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/issp_11_26413980E871.pdf",
      "titulo": "Indicador sintético de servicios públicos (ISSP). Agosto de 2026"
     },
     {
      "fecha": "2026-11-12",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6B.pdf",
      "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026"
     },
     {
      "fecha": "2026-11-12",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7C2106.pdf",
      "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Octubre de 2026"
     },
     {
      "fecha": "2026-11-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D43EDD23.pdf",
      "titulo": "Índice de salarios. Septiembre de 2026"
     },
     {
      "fecha": "2026-11-13",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_11_263FB01AE89B.pdf",
      "titulo": "Utilización de la capacidad instalada en la industria (UCII). Septiembre de 2026"
     },
     {
      "fecha": "2026-11-16",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11_26F9D722BE15.pdf",
      "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Octubre de 2026"
     },
     {
      "fecha": "2026-11-17",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/icc_11_266E108A19A1.pdf",
      "titulo": "Índice del costo de la construcción (ICC). Octubre de 2026"
     },
     {
      "fecha": "2026-11-17",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA3.pdf",
      "titulo": "Sistema de índices de precios mayoristas (SIPM). Octubre de 2026"
     },
     {
      "fecha": "2026-11-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/poblacion/dosier_nnya_11_26.pdf",
      "titulo": "Dosier estadístico en conmemoración del Día Mundial del Niño. Sexta edición"
     },
     {
      "fecha": "2026-11-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410A.pdf",
      "titulo": "Intercambio comercial argentino (ICA). Bienes. Octubre de 2026"
     },
     {
      "fecha": "2026-11-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_11_26471E9BC53F.pdf",
      "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas noviembre de 2026-enero de 2027"
     },
     {
      "fecha": "2026-11-19",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_11_2637A2322143.pdf",
      "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas noviembre de 2026- enero de 2027"
     },
     {
      "fecha": "2026-11-24",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB86.pdf",
      "titulo": "Estimador mensual de actividad económica (EMAE). Septiembre de 2026"
     },
     {
      "fecha": "2026-11-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/super_11_261C1C518934.pdf",
      "titulo": "Encuesta de supermercados. Septiembre de 2026"
     },
     {
      "fecha": "2026-11-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/com_11_26E8D320D603.pdf",
      "titulo": "Encuesta nacional de centros de compras. Septiembre de 2026"
     },
     {
      "fecha": "2026-11-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_11_260629402B2A.pdf",
      "titulo": "Encuesta de autoservicios mayoristas. Septiembre de 2026"
     },
     {
      "fecha": "2026-11-25",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/electro_11_265443C13A2C.pdf",
      "titulo": "Encuesta de comercios de electrodomésticos y artículos para el hogar. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-11-27",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/maq_agricola_11_26C136AAED15.pdf",
      "titulo": "Informe de la industria de maquinaria agrícola. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-11-27",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F7.pdf",
      "titulo": "Estadísticas de turismo internacional. Octubre de 2026"
     },
     {
      "fecha": "2026-11-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_11_26472425F7B7.pdf",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Octubre 2026"
     },
     {
      "fecha": "2026-11-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/indec_informa_11_26.pdf",
      "titulo": "INDEC Informa"
     }
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
      "hora": "16:00",
+     "link": "https://shiny.indec.gob.ar/sies/",
      "titulo": "Sistema integrado de estadísticas sociales (SIES). Actualización de fuentes a diciembre de 2026"
     },
     {
      "fecha": "2026-12-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/formacion_capital_fijo_12_261D9C3D30CE.pdf",
      "titulo": "Formación bruta de capital fijo del sector gobierno general. Año 2025"
     },
     {
      "fecha": "2026-12-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_sectores_institucionales_12_269B112F0547.pdf",
      "titulo": "Cuentas por sectores institucionales. Sector gobierno general. Año 2025"
     },
     {
      "fecha": "2026-12-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_sociedades_financieras_12_26381D49BD3B.pdf",
      "titulo": "Cuentas por sectores institucionales. Sector sociedades financieras. Subsectores banco central, sociedades de depósito excepto el banco central y fondos del mercado monetario. Año 2025"
     },
     {
      "fecha": "2026-12-03",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_resto_del_mundo_12_2602417EBD91.pdf",
      "titulo": "Cuentas por sectores institucionales. El resto del mundo. Año 2025"
     },
     {
      "fecha": "2026-12-04",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/internet_12_261AD24198E1.pdf",
      "titulo": "Accesos a internet. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-12-04",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_12_26235E7F29D2.pdf",
      "titulo": "Índice de producción industrial pesquero (IPI pesquero). Octubre de 2026"
     },
     {
@@ -921,7 +1046,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-06",
@@ -1051,7 +1176,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1201,7 +1326,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1376,7 +1501,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-06T06:30:30-03:00",
+   "bajado": "2026-12-07T20:26:43-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-07",
