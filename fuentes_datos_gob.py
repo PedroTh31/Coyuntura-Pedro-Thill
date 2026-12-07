@@ -14,6 +14,8 @@ metadata repitiendo el error). Por eso el CSV se usa en vez de la API cuando:
      TOLERANCIA (1%). Relativa a la escala de la serie (no período a período) para que las series que
      cruzan el cero (ej. resultado fiscal) no disparen por un dato chico;
   4. el CSV tiene períodos más nuevos que la API (la API suele indexar un mes después).
+  5. la API no responde (error HTTP, ej. 521 el 07/12/2026): la distribución y la columna salen del catálogo
+     oficial (infra.datos.gob.ar/catalog/sspm/data.json), porque la metadata también viene de la API caída.
 Guarda anti-RIPTE: si el período más nuevo del CSV repite EXACTAMENTE el valor del anterior (el CSV del RIPTE
 traía ago-2026 con el valor de jun-2026), ese período no se usa: se vuelve a decidir sin él (si el único
 motivo era el disparador 4, queda la API) y sale una alerta. No salta si la API publica ese mismo período
@@ -38,6 +40,7 @@ from datetime import datetime
 from pathlib import Path
 
 import pandas as pd
+import requests
 
 import fetchers
 from fuentes_indec import ZONA_AR, _hoy, _toca_aviso, enviar_alerta, DIAS_REPETICION
@@ -96,6 +99,7 @@ def ultimo_repetido(csv: pd.DataFrame | None, api: pd.DataFrame | None = None) -
 
 MOTIVO_MAS_NUEVO = "el CSV tiene períodos más nuevos que la API"
 MOTIVO_COHERENCIA = "coherencia:"
+MOTIVO_SIN_API = "la API de series no respondió"
 
 
 def motivo_alerta(motivo: str) -> bool:
@@ -148,10 +152,11 @@ def grupos_por_card(indicadores: list, equivalencias: dict | None = None) -> lis
 
 
 class ResolverDatosGob:
-    def __init__(self, excluidos=None, fetch_api=None, fetch_meta=None, fetch_csv=None):
+    def __init__(self, excluidos=None, fetch_api=None, fetch_meta=None, fetch_csv=None, fetch_meta_catalogo=None):
         self.excluidos = set(excluidos or [])
         self._api = fetch_api or fetchers.fetch_datos_gob
         self._meta = fetch_meta or fetchers.datos_gob_meta
+        self._meta_catalogo = fetch_meta_catalogo or fetchers.datos_gob_meta_catalogo
         self._csv = fetch_csv or fetchers.fetch_datos_gob_csv
         self._eval: dict = {}            # id -> evaluación de esta corrida (API, CSV, decisión)
         self.por_id: dict = {}           # id -> uso del CSV en esta corrida
@@ -159,6 +164,7 @@ class ResolverDatosGob:
         self.por_indicador: dict = {}    # indicador -> ids que salieron del CSV
         self._actual = None
         self._nombre = None
+        self._api_caida = None           # primer error de la API en esta corrida (después, directo al CSV)
 
     # --- contexto: qué indicador se está calculando (mismo esquema que ResolverIndec) --------------
     def empezar(self, nombre: str):
@@ -183,7 +189,13 @@ class ResolverDatosGob:
             ev = {"api": self._api(serie_id, None), "usa_csv": False}
             self._eval[serie_id] = ev
             return ev
-        api = self._api(serie_id, None)   # sin filtro de fecha: para comparar con time_index_size
+        if self._api_caida is not None:   # ya falló en esta corrida: no se espera otra vez a los reintentos
+            return self._sin_api(serie_id, self._api_caida)
+        try:
+            api = self._api(serie_id, None)   # sin filtro de fecha: para comparar con time_index_size
+        except (RuntimeError, requests.RequestException) as e:   # red/HTTP (fetchers._get), no un error de datos
+            self._api_caida = e
+            return self._sin_api(serie_id, e)
         try:
             meta = self._meta(serie_id)
             csv = self._csv(meta["url"], meta["columna"], None) if meta.get("url") and meta.get("columna") else None
@@ -205,6 +217,26 @@ class ResolverDatosGob:
             print(f"  [datos.gob] {serie_id}: {motivo}, pero el CSV de distribución no está disponible")
         ev = {"api": api, "csv": csv, "url": meta.get("url"), "columna": meta.get("columna"),
               "motivo": motivo, "usa_csv": usa, "descarte": descarte}
+        self._eval[serie_id] = ev
+        return ev
+
+    def _sin_api(self, serie_id: str, error: Exception) -> dict:
+        """La API de series no responde (ej. HTTP 521 el 07/12/2026): la distribución y el título del campo
+        salen del catálogo oficial (`fetchers.datos_gob_meta_catalogo`) y se usa el CSV. Si tampoco se puede,
+        se relanza el error de la API (el indicador falla como antes y el histórico queda intacto)."""
+        if serie_id in self.excluidos:
+            raise error
+        try:
+            meta = self._meta_catalogo(serie_id)
+            csv = self._csv(meta["url"], meta["columna"], None)
+        except Exception as e2:
+            print(f"  [datos.gob] {serie_id}: la API no respondió y tampoco el CSV del catálogo ({type(e2).__name__}: {e2})")
+            raise error
+        if csv is None or csv.empty:
+            raise error
+        ev = {"api": pd.DataFrame(columns=["fecha", "valor"]), "csv": csv, "url": meta["url"],
+              "columna": meta["columna"], "motivo": f"{MOTIVO_SIN_API} ({type(error).__name__}: {str(error)[:120]})",
+              "usa_csv": True, "descarte": None}
         self._eval[serie_id] = ev
         return ev
 

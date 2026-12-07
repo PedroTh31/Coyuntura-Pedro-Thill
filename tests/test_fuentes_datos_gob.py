@@ -125,6 +125,56 @@ class TestResolver(unittest.TestCase):
         self.assertIn("id", r.por_id)   # el uso del CSV igual se registra (y alerta)
 
 
+class TestApiCaida(unittest.TestCase):
+    """La API de series no responde (HTTP 521 el 07/12/2026): distribución y columna desde el catálogo."""
+
+    def _resolver(self, catalogo_falla=False):
+        llamadas = {"api": 0, "meta": 0}
+
+        def api(sid, start):
+            llamadas["api"] += 1
+            raise RuntimeError("Falló la consulta: 521 Server Error")
+
+        def meta(sid):
+            llamadas["meta"] += 1
+            raise RuntimeError("521")
+
+        def catalogo(sid):
+            if catalogo_falla:
+                raise KeyError(sid)
+            return {"size": None, "fin": None, "url": "https://infra.datos.gob.ar/x.csv", "columna": "col"}
+        r = fdg.ResolverDatosGob(fetch_api=api, fetch_meta=meta, fetch_csv=lambda u, c, s: CSV.copy(),
+                                 fetch_meta_catalogo=catalogo)
+        return r, llamadas
+
+    def test_usa_el_csv_del_catalogo_y_alerta(self):
+        r, llamadas = self._resolver()
+        r.empezar("IPI")
+        pd.testing.assert_frame_equal(r.serie("453.1_SERIE_ORIGNAL_0_0_14_46", None), CSV)
+        r.terminar(ok=True)
+        uso = r.por_id["453.1_SERIE_ORIGNAL_0_0_14_46"]
+        self.assertTrue(uso["motivo"].startswith(fdg.MOTIVO_SIN_API))
+        self.assertTrue(fdg.motivo_alerta(uso["motivo"]))
+        self.assertEqual(llamadas["meta"], 0)   # la metadata también viene de la API caída: no se pide
+
+    def test_un_solo_intento_a_la_api_por_corrida(self):
+        r, llamadas = self._resolver()
+        r.serie("a", None)
+        r.serie("b", None)
+        self.assertEqual(llamadas["api"], 1)
+
+    def test_sin_catalogo_relanza_el_error_de_la_api(self):
+        r, _ = self._resolver(catalogo_falla=True)
+        with self.assertRaisesRegex(RuntimeError, "521"):
+            r.serie("a", None)
+
+    def test_campos_catalogo(self):
+        cat = {"dataset": [{"distribution": [{"downloadURL": "https://u/ipi.csv", "field": [
+            {"title": "indice_tiempo"}, {"id": "453.1_SERIE_ORIGNAL_0_0_14_46", "title": "serie_original"}]}]}]}
+        self.assertEqual(fetchers.campos_catalogo(cat),
+                         {"453.1_SERIE_ORIGNAL_0_0_14_46": {"url": "https://u/ipi.csv", "columna": "serie_original"}})
+
+
 class TestCsvMasNuevo(unittest.TestCase):
     def test_csv_con_periodos_mas_nuevos_dispara(self):
         # caso real: comercio exterior, el CSV llega a sep-2026 y la API a ago-2026

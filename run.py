@@ -733,6 +733,10 @@ def main():
                 if descartadas:
                     print(f"  [info]   {nombre}: se descartan {len(descartadas)} punto(s) de días no hábiles "
                           f"({', '.join(f'{d:%d/%m}' for d in descartadas[:5])})")
+            if ind.get("hasta_hoy") and not serie.empty:
+                # Fuente que publica por adelantado (ICL del BCRA: valores ya fijados para los días que vienen):
+                # se guarda hasta hoy, para que la card y la frescura no muestren un "último dato" futuro.
+                serie = serie[serie["fecha"] <= hoy_ar()].reset_index(drop=True)
             if serie.empty:
                 _RESOLVER.terminar(ok=False)
                 _RESOLVER_DG.terminar(ok=False)

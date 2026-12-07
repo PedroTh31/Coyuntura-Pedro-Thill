@@ -123,6 +123,32 @@ def datos_gob_meta(serie_id: str) -> dict:
             "url": distrib.get("downloadURL"), "columna": campo.get("title")}
 
 
+URL_CATALOGO_SSPM = "https://infra.datos.gob.ar/catalog/sspm/data.json"
+_CATALOGO: dict = {}   # id de serie -> {url, columna}, armado una vez por corrida
+
+
+def campos_catalogo(catalogo: dict) -> dict:
+    """{id de serie: {url, columna}} de un catálogo data.json (función pura): `url` = downloadURL de la
+    distribución que lo publica y `columna` = título del campo en ese CSV."""
+    out = {}
+    for ds in catalogo.get("dataset", []):
+        for di in ds.get("distribution", []):
+            for f in di.get("field", []):
+                if f.get("id") and f.get("title") and di.get("downloadURL"):
+                    out.setdefault(f["id"], {"url": di["downloadURL"], "columna": f["title"]})
+    return out
+
+
+def datos_gob_meta_catalogo(serie_id: str) -> dict:
+    """Distribución y columna de una serie desde el catálogo oficial (para cuando la API de series, de la que
+    sale `datos_gob_meta`, no responde). KeyError si el id no está en el catálogo (nunca se adivina)."""
+    if not _CATALOGO:
+        _CATALOGO.update(campos_catalogo(_get(URL_CATALOGO_SSPM).json()))
+    if serie_id not in _CATALOGO:
+        raise KeyError(f"{serie_id} no está en el catálogo {URL_CATALOGO_SSPM}")
+    return {"size": None, "fin": None, **_CATALOGO[serie_id]}
+
+
 def fetch_datos_gob_csv(url: str, columna: str, start_date: str | None = None) -> pd.DataFrame:
     """Una columna del CSV de distribución de datos.gob.ar, como DataFrame fecha|valor. Falla con
     ValueError si el CSV no tiene `indice_tiempo` o esa columna (formato desconocido: nunca se adivina)."""

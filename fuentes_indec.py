@@ -42,6 +42,7 @@ RACHA_FALLBACK_AVISO = 3      # aviso cuando el fallback se usa MÁS de 3 corrid
 API = "indec_api"
 FALLBACK_DG = "datos_gob_ar"
 FALLBACK_AD = "argentinadatos"
+SIN_FALLBACK = "ninguno"   # serie que sólo publica la API del INDEC (ej. ICC, precios mayoristas, Bloque 4)
 DOCS_API = "https://api.indec.gob.ar/docs"
 # Ficha pública de cada tabla: el slug es el nombre de la tabla de la API (verificado el 07/11/2026
 # para las 6 tablas en uso; un slug inexistente muestra "Dataset no encontrado" con HTTP 200).
@@ -163,6 +164,14 @@ class ResolverIndec:
                 raise ValueError(f"{ind['nombre']}: fuente_fallback argentinadatos requiere el bloque 'indec'")
             clave, fallback, etiqueta = ind["nombre"], (lambda: fetch_argentinadatos(ind["endpoint"], start)), \
                 f"ArgentinaDatos {ind['endpoint']}"
+        elif fb == SIN_FALLBACK:
+            spec = ind.get("indec")
+            if not spec:
+                raise ValueError(f"{ind['nombre']}: fuente_fallback ninguno requiere el bloque 'indec'")
+
+            def fallback():   # la serie falla y el histórico queda intacto (no hay otra fuente que la publique)
+                raise RuntimeError(f"{ind['nombre']}: la API del INDEC no respondió y la serie no tiene fallback")
+            clave, etiqueta = ind["nombre"], "sin fallback (la serie sólo está en la API del INDEC)"
         else:
             raise ValueError(f"{ind['nombre']}: fuente_fallback desconocida: {fb!r}")
         df = self._con_fallback(clave, spec, fallback, fb, etiqueta)

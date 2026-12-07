@@ -1192,6 +1192,7 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
         if ind.get("tabla"):
             ia = _interanual(serie)
             tablas[ind["tabla"]].append(dict(nombre=nombre, bloque=bloque, grupo=grupo,
+                rotulo=ind.get("etiqueta") or nombre, columna=ind.get("columna_tabla", "Último (USD M)"),
                 valor=serie["valor"].iloc[-1],
                 yoy=(ia["valor"].iloc[-1] if not ia.empty else None),
                 fecha=serie["fecha"].iloc[-1].strftime("%m/%Y")))
@@ -1347,9 +1348,11 @@ def _tabla_valores(titulo, filas):
     def celda(v):
         bg, fg = _color_semaforo(v)
         return f'<td style="background:{bg};color:{fg}">{(f"{v:+.1f}%" if v is not None else "s/d")}</td>'
-    cuerpo = "".join(f'<tr><td class="sec">{f["nombre"]}</td><td class="num">{_fmt_num(f["valor"])}</td>{celda(f["yoy"])}</tr>' for f in filas)
+    # `etiqueta:` del yaml = rótulo de la fila; `columna_tabla:` = encabezado del valor (default: comercio exterior)
+    columna = filas[0].get("columna", "Último (USD M)")
+    cuerpo = "".join(f'<tr><td class="sec">{f.get("rotulo", f["nombre"])}</td><td class="num">{_fmt_num(f["valor"])}</td>{celda(f["yoy"])}</tr>' for f in filas)
     return (f'<h3 class="sub">{titulo} <span class="ref">({fecha})</span></h3>'
-            '<table class="tabla"><thead><tr><th>Rubro</th><th>Último (USD M)</th><th>Interanual</th></tr></thead>'
+            f'<table class="tabla"><thead><tr><th>Rubro</th><th>{columna}</th><th>Interanual</th></tr></thead>'
             f'<tbody>{cuerpo}</tbody></table>')
 
 

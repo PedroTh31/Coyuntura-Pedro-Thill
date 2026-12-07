@@ -427,6 +427,17 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `dinero` y `credito`: `slug_anterior:` en un tema de `temas:` -> run.py escribe `docs/<viejo>/index.html` que
   redirige al primer tema que lo declara y cada `#<ancla de card>` al tema donde quedó esa card
   (`pagina_home.redirecciones_de_temas`). Pobreza y Estructural no se crean vacías: entran con sus series (Bloque 4).
+- **Series macro nuevas** (ronda Twitter, Bloque 4, lista aprobada por Pedro el 07/12/2026; tanda 1 = Actividad y
+  Precios). Actividad: IPI manufacturero (original + desestacionalizada, y tabla "IPI manufacturero por rubro" con las 16
+  divisiones), ISAC y cemento portland, producción/exportaciones/ventas internas de ADEFA (automóviles y utilitarios por
+  separado: el dataset 330 no documenta qué categorías suman el total), acero crudo, supermercados/autoservicios
+  mayoristas/centros de compras a precios constantes, IPI minero, petróleo y gas (unidades físicas del IPI minero, API del
+  INDEC), demanda de electricidad (CAMMESA) y faena de vacunos. Precios: IPC por región (v_m publicada, equivalencias
+  regionales en `equivalencias_indec`), precios mayoristas (IPIM/IPIB/IPP, v_m) e ICC (nivel general y capítulos, v_m)
+  sólo de la API del INDEC, e ICL del BCRA. Las publicaciones del INDEC de esas series están en `calendario.yaml` (ids
+  `ipi_manufacturero`, `ipi_minero`, `isac`, `supermercados`, `autoservicios_mayoristas`, `centros_compras`, `sipm`,
+  `icc`) con su apertura. NO VERIFICADO (afuera): capacidad instalada (datos.gob.ar terminó en 2015), escrituras,
+  patentamientos, cosecha. Siguen: tanda 2 (Comercio, Tasas y crédito, Fiscal) y tanda 3 (Empleo, Pobreza).
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
   `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;
@@ -518,7 +529,10 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   así devolver vacío, historia cortada o valores erróneos (base monetaria jun-2026). Cada uso: clave
   `datos_gob_csv` de `data/ultima_corrida.json`, racha en `data/datos_gob_estado.json`, alerta a Pedro el
   primer día y semanal (máx. 1 mail por corrida) y la nota de la serie agrega "Datos vía CSV de
-  distribución de datos.gob.ar". `fallback_csv_excluir:` (top-level del yaml) = ids que nunca lo usan (hoy
+  distribución de datos.gob.ar". **API caída** (error de red/HTTP, ej. 521 el 07/12/2026): la metadata también
+  viene de la API, así que la distribución y la columna salen del catálogo oficial
+  (`fetchers.datos_gob_meta_catalogo`, infra.datos.gob.ar/catalog/sspm/data.json, una descarga por corrida) y se usa el
+  CSV con alerta; tras el primer error la corrida no vuelve a esperar los reintentos de la API. `fallback_csv_excluir:` (top-level del yaml) = ids que nunca lo usan (hoy
   ninguno: el RIPTE, cuyo CSV traía ago-2026 con el valor de jun-2026, pasó a `fuente: trabajo_ripte`). Tests: `tests/test_fuentes_datos_gob.py`.
 - `equivalencias_indec:` (top-level del yaml) → mapa `id de datos.gob → {tabla, filtros,
   columna?, variaciones?}` de la API del INDEC, cada uno verificado contra el catálogo real
@@ -531,7 +545,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   directa del INDEC. Con `datos_gob_ar` usa la equivalencia de su `id`; con `argentinadatos`
   declara `indec: {tabla, filtros}` propio + `endpoint` del fallback. `factor_fallback: N` →
   factor que se aplica SÓLO si se usó el fallback (ej. desempleo: la API publica %, datos.gob
-  fracción). `fecha_fin_mes: true` → normaliza las fechas a fin de mes (convención histórica
+  fracción). `fuente_fallback: ninguno` + `indec: {tabla, filtros}` → serie que sólo publica la API del INDEC (Bloque 4: ICC,
+  precios mayoristas, IPI minero): si la API falla, la serie falla y el histórico queda intacto. `fecha_fin_mes: true` → normaliza las fechas a fin de mes (convención histórica
   de esa serie en el CSV, ej. inflación mensual de ArgentinaDatos). Empalme: `storage` pisa
   fechas repetidas con el dato nuevo y conserva las que la API no tiene (ej. inflación
   mensual GBA 2017-ene/may y desempleo hasta 3T-2015 quedan de la fuente vieja, documentado
@@ -828,6 +843,10 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   redirección a la página nueva (`pagina_home.generar_redireccion`, igual que `financiera.html`), y la página de
   su tema manda `#<slug viejo>` a `#<slug nuevo>` (`sitio.js_anclas`, el mismo script de las anclas viejas de la
   home).
+- `hasta_hoy: true` → descarta los datos con fecha posterior a hoy (`hoy_ar()`): para fuentes que publican por
+  adelantado (ICL del BCRA, idVariable 40).
+- `tabla:` con `etiqueta:` (rótulo de la fila en vez del nombre) y `columna_tabla:` (encabezado del valor; default
+  "Último (USD M)" de comercio exterior). Ej.: "IPI manufacturero por rubro" (16 divisiones, Bloque 4).
 - `sin_valor` (en la card que arma run.py, no en el yaml) → la card no muestra valor ni unidad (muro de
   vencimientos: un gráfico por año no tiene valor único; opción A de Pedro, 08/11/2026).
 - `rezago_normal_dias: N` → para series con un rezago de publicación estructural conocido

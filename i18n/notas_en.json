@@ -294,5 +294,81 @@
  "c8d79c0f5331": {
   "serie": "Inflación esperada (REM, 12 meses) y observada",
   "en": "Expected inflation for the next 12 months: median of the BCRA Market Expectations Survey (REM), one per survey (month-end), from the historical Excel linked on the REM page (\"Próx. 12 meses\" row of \"Precios minoristas (IPC nivel general; INDEC)\"), since Jun-2016; if the historical file does not yet include the latest survey, the one from its results file is added. Against the observed year-on-year CPI inflation (INDEC) of the same month: the expectation looks 12 months ahead and the observed one 12 months back."
+ },
+ "89009e1660b6": {
+  "serie": "Inflación mensual por región (IPC)",
+  "en": "Monthly % change in the headline CPI of each of INDEC's six regions (GBA, Pampas, Northeast, Northwest, Cuyo and Patagonia), as PUBLISHED by INDEC (INDEC API, table ipc_nacional, type v_m), since Jan-2017. If the API does not respond, it is calculated from the regional Dec-2016-based index on datos.gob.ar (dataset 145), which matches the API's. The card summarizes with GBA, the region with the largest weight in the national CPI."
+ },
+ "6334a4b99562": {
+  "serie": "Precios mayoristas (IPIM, IPIB, IPP)",
+  "en": "INDEC's wholesale price index system (SIPM), headline, monthly % change as PUBLISHED by INDEC (INDEC API, table sipm_precios_mayoristas, type v_m), since Jan-2016: IPIM (domestic wholesale prices, includes imports), IPIB (domestic basic prices, excluding taxes) and IPP (producer basic prices, domestic production only, including exports). Like consumer inflation, it is read against the previous month. Only on the INDEC API: if it does not respond, the last stored value remains."
+ },
+ "28c3be907d92": {
+  "serie": "Costo de la construcción (ICC)",
+  "en": "INDEC's construction cost index (ICC), Greater Buenos Aires, monthly % change as PUBLISHED by INDEC (INDEC API, table icc_precios_construccion, type v_m), since Nov-2015: headline and its three chapters (materials, labor and overheads). It measures the cost of building residential buildings in GBA. Only on the INDEC API (the datos.gob.ar series was discontinued in 2015): if it does not respond, the last stored value remains."
+ },
+ "6c2b44bd0ace": {
+  "serie": "Índice para Contratos de Locación (ICL)",
+  "en": "Rental Contracts Index (ICL) published by the BCRA (monetary statistics API v4.0, idVariable 40), daily, base 06/30/2020 = 1, since 07/01/2020. It is the rent adjustment index created by Law 27,551; the BCRA publishes it in advance (it already sets the values for the coming days): the monitor stores it only up to today."
+ },
+ "8ef73ccbf9db": {
+  "serie": "Industria manufacturera (IPI)",
+  "en": "INDEC's manufacturing industrial production index (IPI), base 2004=100, via datos.gob.ar (dataset 453): original series (453.1_SERIE_ORIGNAL_0_0_14_46) and seasonally adjusted by INDEC (453.1_SERIE_DESEADA_0_0_24_58), since Jan-2016. The headline and the change compare the original series with the same month of the previous year; the seasonally adjusted series is for reading each month against the previous one."
+ },
+ "05d03aa052a1": {
+  "serie": "Minería (IPI minero)",
+  "en": "INDEC's mining industrial production index (IPI), headline, since Jan-2017: original series and seasonally adjusted by INDEC, from the INDEC API (table ipi_minero). It includes crude oil and natural gas. datos.gob.ar does not publish this series: if the API does not respond, the last stored value remains. The headline and the change compare the original series with the same month of the previous year."
+ },
+ "4b89af3ad805": {
+  "serie": "Producción de petróleo crudo",
+  "en": "Crude oil production in thousand cubic meters per month, in physical units, as published by INDEC in the mining IPI (INDEC API, table ipi_minero, Table 5), since Jan-2017. No fallback: if the API does not respond, the last stored value remains."
+ },
+ "ae13ff45b916": {
+  "serie": "Producción de gas natural",
+  "en": "Natural gas production in million cubic meters per month, in physical units, as published by INDEC in the mining IPI (INDEC API, table ipi_minero), since Jan-2017. Production is markedly seasonal (higher in winter): that is why it is compared with the same month of the previous year. No fallback: if the API does not respond, the last stored value remains."
+ },
+ "7bb7f89a826a": {
+  "serie": "Demanda de electricidad",
+  "en": "Monthly electricity demand in the wholesale market, in GWh, from CAMMESA via datos.gob.ar (dataset 367, Undersecretariat of Macroeconomic Programming): total (367.3_DEMANDA_TOTAL__13), residential (367.3_DEMANDA_REIAL__19) and commerce and industry (367.3_COMERCIO_ERIA__20), since Jan-2001. Highly seasonal (peaks in summer and winter): the headline compares with the same month of the previous year. No official release calendar."
+ },
+ "1a00217ac1fa": {
+  "serie": "Construcción (ISAC)",
+  "en": "INDEC's synthetic indicator of construction activity (ISAC), base 2004=100, via datos.gob.ar (dataset 33): headline, original series (33.2_ISAC_NIVELRAL_0_M_18_63) and seasonally adjusted (33.2_ISAC_SIN_EDAD_0_M_23_56), since Jan-2012. It measures activity through the demand for construction inputs. The headline and the change compare the original series with the same month of the previous year."
+ },
+ "7f29f86918f4": {
+  "serie": "Insumos de la construcción: cemento portland",
+  "en": "Portland cement among the ISAC inputs (INDEC), index base 2004=100, original series, via datos.gob.ar (33.3_ISAC_CEMENAND_0_0_21_29), since Jan-2012. It is the demand index for that input that INDEC uses for the ISAC, not shipments in tonnes."
+ },
+ "2308100039ce": {
+  "serie": "Producción automotriz (automóviles y utilitarios)",
+  "en": "Monthly vehicle production in units, from the Association of Automobile Manufacturers (ADEFA) via datos.gob.ar (dataset 330, Undersecretariat of Macroeconomic Programming): passenger cars (330.3_PRODUCCIONLES__22) and light commercial vehicles (330.3_PRODUCCIONIOS__22), since 1963. They are not added up: the dataset also has \"other\" and \"category B\" and does not document which ones make up the total. The headline compares passenger car production with the same month of the previous year. No official release calendar."
+ },
+ "852da29c2089": {
+  "serie": "Exportaciones de vehículos (automóviles y utilitarios)",
+  "en": "Monthly vehicle exports in units, from ADEFA via datos.gob.ar (dataset 330): passenger cars (330.3_EXPORTACIOLES__25) and light commercial vehicles (330.3_EXPORTACIOIOS__25), since 1995. They are not added up (same reason as for production). No official release calendar."
+ },
+ "48b105be5b4b": {
+  "serie": "Ventas de vehículos al mercado interno (nacionales e importados)",
+  "en": "Monthly domestic market sales reported by the manufacturers, in units, from ADEFA via datos.gob.ar (dataset 330): locally made vehicles (330.3_VENTAS_MERTAL__49) and imported (330.3_VENTAS_MERTAL_III__49), since 1995. These are not registrations (new-vehicle registrations), which have no verified open source. No official release calendar."
+ },
+ "1ebe33aa92df": {
+  "serie": "Producción de acero crudo",
+  "en": "Monthly crude steel production in thousand tonnes, from the Argentine Steel Chamber via datos.gob.ar (dataset 359, Undersecretariat of Macroeconomic Programming; 359.3_ACERO_CRUDUDO__11), since 1965. No official release calendar."
+ },
+ "682451d0dac0": {
+  "serie": "Ventas en supermercados (a precios constantes)",
+  "en": "INDEC's supermarket survey: sales at constant prices, index base 2017=100, original series (455.1_VENTAS_PRENAL_0_M_34_10) and seasonally adjusted by INDEC (455.1_VENTAS_PREADA_0_M_44_44), via datos.gob.ar (dataset 455), since Jan-2017. Constant prices: peso sales deflated by INDEC, that is, in volume. The headline and the change compare the original series with the same month of the previous year."
+ },
+ "e3640fbc0bc2": {
+  "serie": "Ventas en autoservicios mayoristas (a precios constantes)",
+  "en": "INDEC's wholesale store survey: sales at constant prices, index base 2017=100, original series (456.1_VENTAS_PRENAL_0_M_34_85) and seasonally adjusted by INDEC (456.1_VENTAS_PREADA_0_M_44_40), via datos.gob.ar (dataset 456), since Jan-2017. The headline and the change compare the original series with the same month of the previous year."
+ },
+ "2e79fe4ec128": {
+  "serie": "Ventas en centros de compras (a precios constantes)",
+  "en": "INDEC's national shopping center survey: total sales at constant prices, index base 2017=100, original series (458.1_VENTAS_TOTNAL_0_M_42_19) and seasonally adjusted by INDEC (458.1_VENTAS_TOTADA_0_M_52_56), via datos.gob.ar (dataset 458), since Jan-2017. The headline and the change compare the original series with the same month of the previous year."
+ },
+ "5f1d4161ff58": {
+  "serie": "Faena de vacunos",
+  "en": "Monthly cattle slaughter in head, from the Secretariat of Agriculture, Livestock and Fisheries via datos.gob.ar (dataset 40, 40.3_VC_0_M_15), since 1980. No official release calendar."
  }
 }

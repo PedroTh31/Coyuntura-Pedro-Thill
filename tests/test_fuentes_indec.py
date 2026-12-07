@@ -98,6 +98,22 @@ class TestResolver(unittest.TestCase):
                 mock.patch.object(FI, "fetch_datos_gob", return_value=df(0.076)):
             self.assertAlmostEqual(r.serie_directa(ind, None)["valor"].iloc[0], 7.6)
 
+    def test_sin_fallback_usa_la_api_y_si_falla_la_serie_falla(self):
+        # Bloque 4: ICC y precios mayoristas sólo están en la API del INDEC (datos.gob.ar los discontinuó)
+        ind = {"nombre": "ICC", "fuente_fallback": "ninguno",
+               "indec": {"tabla": "icc_precios_construccion", "filtros": {"codigo_apertura": "0"}}}
+        r = FI.ResolverIndec(EQ, None)
+        with mock.patch.object(FI, "fetch_indec_api", return_value=df(1.7)):
+            r.empezar("ICC"); out = r.serie_directa(ind, None); r.terminar(True)
+        self.assertEqual(list(out["valor"]), [1.7])
+        self.assertEqual(r.por_indicador["ICC"][0]["fuente"], FI.API)
+        r = FI.ResolverIndec(EQ, None)
+        with mock.patch.object(FI, "fetch_indec_api", side_effect=RuntimeError("HTTP 503")), \
+                mock.patch.object(FI, "fetch_datos_gob") as dg:
+            with self.assertRaisesRegex(RuntimeError, "no tiene fallback"):
+                r.serie_directa(ind, None)
+        dg.assert_not_called()
+
     def test_variacion_publicada_reemplaza_el_tipo_de_indicador(self):
         r = FI.ResolverIndec(EQ, None)
         with mock.patch.object(FI, "fetch_indec_api", return_value=df(2.1)) as api:

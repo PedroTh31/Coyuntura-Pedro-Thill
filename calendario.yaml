@@ -76,6 +76,13 @@ publicaciones:
       - "IPC división: Restaurantes y hoteles"
       - "IPC división: Bienes y servicios varios"
       - "Tasa de interés real (TAMAR - inflación interanual)"   # TAMAR es diaria: el IPC fija el período
+      # Bloque 4 (07/12/2026): IPC por región, del mismo informe
+      - "Inflación mensual GBA"
+      - "Inflación mensual región Pampeana"
+      - "Inflación mensual región Noreste"
+      - "Inflación mensual región Noroeste"
+      - "Inflación mensual región Cuyo"
+      - "Inflación mensual región Patagonia"
 
   - id: salarios
     nombre: "Índice de salarios"
@@ -196,6 +203,160 @@ publicaciones:
     indicadores:   # oferta y demanda globales a precios corrientes (4.4_OGP_2004_T_17)
       - "PBI nominal (precios corrientes)"
       - "Deuda pública bruta / PBI"   # la deuda es mensual: el PBI trimestral fija el período
+
+  # ---- Bloque 4 de la ronda Twitter (07/12/2026): publicaciones de las series nuevas de Actividad y Precios.
+  # Patrones verificados contra la caché del calendario (data/calendario_indec.json, jul-2026 a mar-2027): uno por mes.
+  # `apertura`: "Dato nuevo" con el titular descriptivo y la variación (interanual en niveles, mensual en precios).
+  - id: ipi_manufacturero
+    nombre: "Índice de producción industrial manufacturero (IPI manufacturero)"
+    nombre_corto: "IPI manufacturero"
+    titulo_regex: '^Índice de producción industrial manufacturero \(IPI manufacturero\)\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "IPI manufacturero de {periodo}: {var} interanual"
+      titular_en: "Manufacturing IPI in {periodo}: {var} year-on-year"
+      filas:
+        - {serie: "IPI manufacturero (serie original)", etiqueta: "Índice (2004=100)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "IPI manufacturero (desestacionalizado)", etiqueta: "Desestacionalizado, contra el mes anterior", unidad: "", compara: anterior, variacion: pct}
+    indicadores:
+      - "IPI manufacturero (desestacionalizado)"
+      - "IPI manufacturero (serie original)"
+      - "IPI · Alimentos y bebidas"
+      - "IPI · Productos de tabaco"
+      - "IPI · Productos textiles"
+      - "IPI · Prendas de vestir, cuero y calzado"
+      - "IPI · Madera, papel, edición e impresión"
+      - "IPI · Refinación del petróleo, coque y combustible nuclear"
+      - "IPI · Sustancias y productos químicos"
+      - "IPI · Productos de caucho y plástico"
+      - "IPI · Productos minerales no metálicos"
+      - "IPI · Industrias metálicas básicas"
+      - "IPI · Productos de metal"
+      - "IPI · Maquinaria y equipo"
+      - "IPI · Otros equipos, aparatos e instrumentos"
+      - "IPI · Vehículos automotores, carrocerías, remolques y autopartes"
+      - "IPI · Otro equipo de transporte"
+      - "IPI · Muebles y colchones, y otras industrias manufactureras"
+
+  - id: ipi_minero
+    nombre: "Índice de producción industrial minero (IPI minero)"
+    nombre_corto: "IPI minero"
+    titulo_regex: '^Índice de producción industrial minero \(IPI minero\)\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "IPI minero de {periodo}: {var} interanual"
+      titular_en: "Mining IPI in {periodo}: {var} year-on-year"
+      filas:
+        - {serie: "IPI minero (serie original)", etiqueta: "Índice (2004=100)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "Producción de petróleo crudo", etiqueta: "Petróleo crudo (miles de m³)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "Producción de gas natural", etiqueta: "Gas natural (millones de m³)", unidad: "", compara: interanual, variacion: pct}
+    indicadores:
+      - "IPI minero (desestacionalizado)"
+      - "IPI minero (serie original)"
+      - "Producción de petróleo crudo"
+      - "Producción de gas natural"
+
+  - id: isac
+    nombre: "Indicadores de coyuntura de la actividad de la construcción (ISAC)"
+    nombre_corto: "ISAC"
+    # el INDEC lo titula con y sin "(ISAC)" según el mes
+    titulo_regex: '^Indicadores de coyuntura de la actividad de la construcción(?: \(ISAC\))?\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "ISAC de {periodo}: {var} interanual"
+      titular_en: "ISAC in {periodo}: {var} year-on-year"
+      filas:
+        - {serie: "ISAC (serie original)", etiqueta: "Índice (2004=100)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "ISAC (desestacionalizado)", etiqueta: "Desestacionalizado, contra el mes anterior", unidad: "", compara: anterior, variacion: pct}
+    indicadores:
+      - "ISAC (desestacionalizado)"
+      - "ISAC (serie original)"
+      - "Insumos de la construcción: cemento portland"
+
+  - id: supermercados
+    nombre: "Encuesta de supermercados"
+    nombre_corto: "Encuesta de supermercados"
+    titulo_regex: '^Encuesta de supermercados\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Ventas en supermercados de {periodo}: {var} interanual a precios constantes"
+      titular_en: "Supermarket sales in {periodo}: {var} year-on-year at constant prices"
+      filas:
+        - {serie: "Ventas en supermercados (serie original)", etiqueta: "Índice (2017=100)", unidad: "", compara: interanual, variacion: pct}
+    indicadores:
+      - "Ventas en supermercados (desestacionalizadas)"
+      - "Ventas en supermercados (serie original)"
+
+  - id: autoservicios_mayoristas
+    nombre: "Encuesta de autoservicios mayoristas"
+    nombre_corto: "Encuesta de autoservicios mayoristas"
+    titulo_regex: '^Encuesta de autoservicios mayoristas\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Ventas en autoservicios mayoristas de {periodo}: {var} interanual a precios constantes"
+      titular_en: "Wholesale store sales in {periodo}: {var} year-on-year at constant prices"
+      filas:
+        - {serie: "Ventas en autoservicios mayoristas (serie original)", etiqueta: "Índice (2017=100)", unidad: "", compara: interanual, variacion: pct}
+    indicadores:
+      - "Ventas en autoservicios mayoristas (desestacionalizadas)"
+      - "Ventas en autoservicios mayoristas (serie original)"
+
+  - id: centros_compras
+    nombre: "Encuesta nacional de centros de compras"
+    nombre_corto: "Encuesta de centros de compras"
+    titulo_regex: '^Encuesta nacional de centros de compras\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Ventas en centros de compras de {periodo}: {var} interanual a precios constantes"
+      titular_en: "Shopping center sales in {periodo}: {var} year-on-year at constant prices"
+      filas:
+        - {serie: "Ventas en centros de compras (serie original)", etiqueta: "Índice (2017=100)", unidad: "", compara: interanual, variacion: pct}
+    indicadores:
+      - "Ventas en centros de compras (desestacionalizadas)"
+      - "Ventas en centros de compras (serie original)"
+
+  - id: sipm
+    nombre: "Sistema de índices de precios mayoristas (SIPM)"
+    nombre_corto: "Precios mayoristas (SIPM)"
+    titulo_regex: '^Sistema de índices de precios mayoristas \(SIPM\)\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Precios mayoristas de {periodo}: {valor} mensual (IPIM)"
+      titular_en: "Wholesale prices in {periodo}: {valor} month-on-month (IPIM)"
+      filas:
+        - {serie: "IPIM (var. mensual)", etiqueta: "IPIM", unidad: "%", compara: anterior, variacion: pp}
+        - {serie: "IPIB (var. mensual)", etiqueta: "IPIB", unidad: "%", compara: anterior, variacion: pp}
+        - {serie: "IPP (var. mensual)", etiqueta: "IPP", unidad: "%", compara: anterior, variacion: pp}
+    indicadores:
+      - "IPP (var. mensual)"
+      - "IPIB (var. mensual)"
+      - "IPIM (var. mensual)"
+
+  - id: icc
+    nombre: "Índice del costo de la construcción (ICC)"
+    nombre_corto: "Costo de la construcción (ICC)"
+    titulo_regex: '^Índice del costo de la construcción \(ICC\)\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Costo de la construcción de {periodo}: {valor} mensual"
+      titular_en: "Construction cost in {periodo}: {valor} month-on-month"
+      filas:
+        - {serie: "ICC: nivel general (var. mensual)", etiqueta: "Nivel general", unidad: "%", compara: anterior, variacion: pp}
+        - {serie: "ICC: materiales (var. mensual)", etiqueta: "Materiales", unidad: "%", compara: anterior, variacion: pp}
+        - {serie: "ICC: mano de obra (var. mensual)", etiqueta: "Mano de obra", unidad: "%", compara: anterior, variacion: pp}
+    indicadores:
+      - "ICC: materiales (var. mensual)"
+      - "ICC: mano de obra (var. mensual)"
+      - "ICC: gastos generales (var. mensual)"
+      - "ICC: nivel general (var. mensual)"
 
 # Indicadores con componentes del INDEC que NO van en una publicación (quedan "sin calendario
 # oficial"), porque su período lo fija un componente sin calendario:
