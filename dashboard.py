@@ -860,7 +860,7 @@ ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "Argentin
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
                    "byma": "BYMA", "mae_bono": "MAE", "mae_resumen": "MAE", "mae_caucion": "MAE",
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
-                   "trabajo_ripte": "Secretaría de Trabajo"}
+                   "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
@@ -891,7 +891,7 @@ def _fuentes_de_indicador(ind, fuentes_indec):
     calculo = ind.get("calculo")
     if calculo:
         etiquetas.update(FUENTES_CALCULO.get(calculo, []))
-        for c in ("numerador", "denominador"):   # lado de un `ratio` con fuente propia (ej. el RIPTE)
+        for c in ("numerador", "denominador", "nominal"):   # lado de un `ratio` con fuente propia (ej. el RIPTE)
             if isinstance(ind.get(c), dict) and ind[c].get("fuente") in ETIQUETA_FUENTE:
                 etiquetas.add(ETIQUETA_FUENTE[ind[c]["fuente"]])
         ids = [ind[c] for c in CAMPOS_ID_DG if isinstance(ind.get(c), str)]

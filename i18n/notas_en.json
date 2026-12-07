@@ -370,5 +370,37 @@
  "5f1d4161ff58": {
   "serie": "Faena de vacunos",
   "en": "Monthly cattle slaughter in head, from the Secretariat of Agriculture, Livestock and Fisheries via datos.gob.ar (dataset 40, 40.3_VC_0_M_15), since 1980. No official release calendar."
+ },
+ "654d4f239f20": {
+  "serie": "Exportaciones por destino (principales países)",
+  "en": "Goods exports (FOB, million USD) to the five main destinations in Sep-2026 (Brazil, United States, China, Chile and India), from the INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/comercio_exterior_exportacion_bienes\" target=\"_blank\" rel=\"noopener\">comercio_exterior_exportacion_bienes</a>, one row per sub-category and country, added up by month), since Jan-2004. Confidential sub-categories carry no value and are not added. INDEC does not assign a country to part of exports (\"Undetermined\": USD 1,377 M in Sep-2026), which is left out. Exports to China are highly seasonal (soybeans and beef): read them against the same month a year earlier. The card summarizes with Brazil, the main destination."
+ },
+ "189b5c0b67dc": {
+  "serie": "Importaciones por origen (principales países)",
+  "en": "Goods imports (CIF, million USD) from the three main origins in Sep-2026 (China, Brazil and United States), from the INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/comercio_exterior_importacion_bienes\" target=\"_blank\" rel=\"noopener\">comercio_exterior_importacion_bienes</a>, one row per economic use, broad category and country, added up by month), since Jan-2004. Imports are valued CIF (including freight and insurance) and the ICA total FOB: that is why the sum of countries does not match the total in the foreign trade card. The card summarizes with China, the main origin."
+ },
+ "c7b0a2e196ac": {
+  "serie": "Términos del intercambio",
+  "en": "INDEC export price, import price and terms of trade indices (\"Foreign trade price and quantity indices\"), quarterly, base 2004 = 100, via datos.gob.ar (dataset 82: 82.2_IPE_2004_T_26, 82.2_IPI_2004_T_26 and 82.2_ITI_2004_T_27), since 1990. Terms of trade = export prices / import prices × 100: how many imports the same amount of exports can buy. The card summarizes with the terms of trade."
+ },
+ "23eaedd7201e": {
+  "serie": "Préstamos en pesos por línea (pesos constantes)",
+  "en": "Peso loans to the private sector by type (overdrafts, promissory notes, mortgages, secured loans, personal loans and credit cards), from the BCRA (monetary statistics API v4.0, idVariable 110 to 115), monthly average of daily balances (calendar days: weekends and holidays repeat the last business day, the same average datos.gob.ar used to publish), deflated by the national CPI (INDEC, 148.3_INIVELNAL_DICI_M_26) and expressed in pesos of Oct-2026, since Jan-2017. The current month is not included, nor is a month without a published CPI. The BCRA is used instead of datos.gob.ar because since Sep-2026 dataset 91 publishes the balance of the 1st of each month instead of the average. The card summarizes with personal loans."
+ },
+ "a0b6aee48834": {
+  "serie": "Préstamos en dólares al sector privado",
+  "en": "Dollar loans to the private sector from the BCRA (monetary statistics API v4.0): total (idVariable 125) and promissory notes (idVariable 119, the largest type), in million USD, monthly average of daily balances (calendar days), excluding the current month."
+ },
+ "96d070e5f7c7": {
+  "serie": "Tasas activas por línea de crédito",
+  "en": "Peso lending rates by loan type (overdrafts, promissory notes, mortgages, secured loans, personal loans and credit cards), monthly average in % nominal annual rate, from the BCRA via datos.gob.ar (dataset 89: 89.1_TS_INTETOS_0_M_31, 89.1_TS_INTETOS_0_M_32, 89.1_TS_INTEIOS_0_M_34, 89.1_TS_INTEIOS_0_M_32, 89.1_TS_INTELES_0_M_32 and 89.1_TS_INTETAS_0_M_30), since 2002. The card summarizes with personal loans."
+ },
+ "216f002e86a9": {
+  "serie": "Recaudación tributaria (pesos constantes)",
+  "en": "Total tax revenue (taxes and social security) from ARCA, via datos.gob.ar (dataset 142, 142.3_TOTAL_2001_M_26, million current $), deflated by the national CPI (INDEC, 148.3_INIVELNAL_DICI_M_26) and expressed in pesos of Oct-2026, since Jan-2017. Revenue is published before the CPI for the same month: the latest month comes in once its CPI is out. It is highly seasonal (income tax and wealth tax are due in May and June): read it against the same month a year earlier."
+ },
+ "824a91e91511": {
+  "serie": "Recaudación por impuesto (pesos constantes)",
+  "en": "Revenue from ARCA's main taxes, via datos.gob.ar (dataset 142: VAT 142.3_IVA_2001_M_3, income tax 142.3_GANAN_2001_M_9, social security 142.3_SISTE_2001_M_24, bank debits and credits tax 142.3_CREDI_2001_M_24 and export duties 142.3_DEREC_2001_M_20; million current $), deflated by the national CPI (INDEC, 148.3_INIVELNAL_DICI_M_26) and expressed in pesos of Oct-2026. The card summarizes with VAT."
  }
 }

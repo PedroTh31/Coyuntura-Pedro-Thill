@@ -195,7 +195,10 @@ def _calcular(ind, start):
         s["valor"] = s["deuda_usd"] / s["pbi_usd"] * 100
         return s[["fecha", "valor"]].dropna().sort_values("fecha").reset_index(drop=True)
     if tipo == "real":
-        nom = _dg(ind["nominal_id"], start).rename(columns={"valor": "nom"})
+        # La nominal es un id de datos_gob (`nominal_id`) o una fuente propia (`nominal: {fuente: ...}`,
+        # ej. préstamos por línea del BCRA promediados por mes), igual que el numerador de `ratio`.
+        nom = (traer(ind["nominal"], start) if isinstance(ind.get("nominal"), dict)
+               else _dg(ind["nominal_id"], start)).rename(columns={"valor": "nom"})
         ipc = _dg(ind["deflactor_id"], start).rename(columns={"valor": "ipc"})
         s = nom.merge(ipc, on="fecha", how="inner")
         s = s[s["ipc"] > 0].sort_values("fecha")

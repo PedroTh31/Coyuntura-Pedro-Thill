@@ -437,7 +437,14 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   sólo de la API del INDEC, e ICL del BCRA. Las publicaciones del INDEC de esas series están en `calendario.yaml` (ids
   `ipi_manufacturero`, `ipi_minero`, `isac`, `supermercados`, `autoservicios_mayoristas`, `centros_compras`, `sipm`,
   `icc`) con su apertura. NO VERIFICADO (afuera): capacidad instalada (datos.gob.ar terminó en 2015), escrituras,
-  patentamientos, cosecha. Siguen: tanda 2 (Comercio, Tasas y crédito, Fiscal) y tanda 3 (Empleo, Pobreza).
+  patentamientos, cosecha. **Tanda 2** (Comercio, Tasas y crédito, Fiscal): comercio por país (`fuente: indec_comex` +
+  `flujo: expo|impo` + `pais:` código de `comercio_exterior_nomenclaturas`; `fetchers.fetch_indec_comex` suma las filas de
+  cada mes de las tablas `comercio_exterior_*_bienes` de la API del INDEC, millones de USD; la suma de todos los países
+  cuadra con el total del ICA), términos del intercambio (dataset 82, publicación `precios_cantidades_comex`), tasas
+  activas por línea (dataset 89), préstamos en pesos por línea del BCRA (idVariable 110-115, promedio mensual, pesos
+  constantes de oct-2026) y en dólares (119 y 125), y recaudación (dataset 142, pesos constantes de oct-2026). El dataset 91
+  de datos.gob.ar publica desde sep-2026 el saldo del día 1 y no el promedio (PENDIENTES #39). Tests:
+  `tests/test_series_b4.py`. Sigue tanda 3 (Empleo, Pobreza).
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
   `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;
@@ -655,7 +662,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   canastas = salario en pesos ÷ costo de una canasta en pesos = "canastas que compra un salario").
   Cualquiera de los dos lados puede ser una fuente propia en vez de un id: `numerador: {fuente: ...}`
   (se trae con `fetchers.traer`; hoy `{fuente: trabajo_ripte}`).
-- `calculo: real` + `nominal_id` + `deflactor_id` → deflacta por IPC (ej. salario real). Por
+- `calculo: real` + `nominal_id` (o `nominal: {fuente: ...}`, ej. un idVariable del BCRA con `agregacion_mensual`) +
+  `deflactor_id` → deflacta por IPC (ej. salario real). Por
   defecto rebasa a índice 100 al inicio de la serie. Con `base_fecha: "AAAA-MM-01"` devuelve
   en cambio PESOS CONSTANTES de ese mes (nominal × IPC(base) / IPC(t)), ej. Adelantos
   Transitorios / Transferencia de Utilidades. Mes base FIJO a propósito: la `nota` y la

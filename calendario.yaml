@@ -162,6 +162,15 @@ publicaciones:
       - "Bienes de consumo"
       - "Vehículos automotores de pasajeros"
       - "Resto (importaciones por uso)"
+      # comercio por país (API del INDEC, mismas tablas que el ICA; Bloque 4, tanda 2)
+      - "Exportaciones a Brasil"
+      - "Exportaciones a China"
+      - "Exportaciones a Estados Unidos"
+      - "Exportaciones a Chile"
+      - "Exportaciones a India"
+      - "Importaciones desde China"
+      - "Importaciones desde Brasil"
+      - "Importaciones desde Estados Unidos"
 
   - id: mercado_trabajo
     nombre: "Mercado de trabajo (EPH)"
@@ -338,6 +347,25 @@ publicaciones:
       - "IPP (var. mensual)"
       - "IPIB (var. mensual)"
       - "IPIM (var. mensual)"
+
+  # Bloque 4, tanda 2: patrón verificado contra la caché (jul-2026, nov-2026, feb-2027 y abr-2027: uno por trimestre).
+  - id: precios_cantidades_comex
+    nombre: "Índices de precios y cantidades del comercio exterior"
+    nombre_corto: "Términos del intercambio"
+    titulo_regex: '^Índices de precios y cantidades del comercio exterior\. (?P<periodo>.+)$'
+    frecuencia: trimestral
+    meses_siguientes_alerta: 3
+    apertura:
+      titular: "Términos del intercambio del {periodo}: {valor}"
+      titular_en: "Terms of trade in the {periodo}: {valor}"
+      filas:
+        - {serie: "Índice de términos del intercambio", etiqueta: "Términos del intercambio (2004=100)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "Índice de precios de exportación", etiqueta: "Precios de exportación (2004=100)", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "Índice de precios de importación", etiqueta: "Precios de importación (2004=100)", unidad: "", compara: interanual, variacion: pct}
+    indicadores:
+      - "Índice de términos del intercambio"
+      - "Índice de precios de exportación"
+      - "Índice de precios de importación"
 
   - id: icc
     nombre: "Índice del costo de la construcción (ICC)"

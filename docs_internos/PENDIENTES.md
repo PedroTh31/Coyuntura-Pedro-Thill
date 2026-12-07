@@ -561,6 +561,14 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     nota lo dice ("posible desdoblamiento, no verificado"). Para ajustarlo hace falta verificar el evento (hecho
     relevante en CNV/BYMA) y decidir de dónde se toman los factores. Decisión de Pedro.
 
+39. **Préstamos de datos.gob.ar (dataset 91): desde sep-2026, saldo del día 1 en vez del promedio mensual (anotado el
+    07/12/2026, Bloque 4 tanda 2)**: verificado contra el BCRA (idVariable 110 y 114): ago-2026 coincide con el promedio
+    mensual de días corridos (< 0,02%), y sep-2026 y oct-2026 son exactamente el saldo del día 1 de cada mes (110:
+    11.207.146 el 01/09 y 10.718.950 el 01/10). Afecta a las cards que ya usan el dataset 91: "Préstamos al sector
+    privado", su variación real mensual (mezcla promedio y día 1 en los últimos meses) y "Préstamos por tipo de deudor".
+    Las líneas nuevas del Bloque 4 ya salen del BCRA. A decidir por Pedro: pasar esas cards al BCRA (agregacion_mensual:
+    promedio_corridos, misma serie) y reescribir su historia (reconstruir_series.py), o dejarlas con la nota.
+
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 
 F1. **Agenda ampliada en el calendario (internacional + BCRA)** — anotado el 08/11/2026. **IMPLEMENTADO el

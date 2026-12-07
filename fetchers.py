@@ -1312,6 +1312,31 @@ def fetch_indec_api(tabla: str, filtros: dict | None = None, columna_valor: str 
     return out.sort_values("fecha").reset_index(drop=True)
 
 
+COMEX_TABLAS = {"expo": ("comercio_exterior_exportacion_bienes", "valor_FOB"),
+                "impo": ("comercio_exterior_importacion_bienes", "valor_CIF")}
+
+
+def comex_por_periodo(filas: list[dict], columna: str) -> pd.DataFrame:
+    """Suma las filas (rubros o usos económicos) de cada período -> fecha | valor en millones de USD.
+    Las filas sin valor (razón de nulo del INDEC, ej. datos confidenciales) no suman."""
+    if not filas:
+        return pd.DataFrame(columns=["fecha", "valor"])
+    df = pd.DataFrame(filas)
+    df[columna] = pd.to_numeric(df[columna], errors="coerce")
+    g = df.groupby("Periodo")[columna].sum(min_count=1).dropna() / 1e6
+    out = pd.DataFrame({"fecha": [_indec_periodo_a_fecha(p) for p in g.index], "valor": g.values})
+    return out.sort_values("fecha").reset_index(drop=True)
+
+
+def fetch_indec_comex(flujo: str, pais: str, desde_anio: int = 2004) -> pd.DataFrame:
+    """Exportaciones (FOB) o importaciones (CIF) de bienes con un país, mensual, millones de USD,
+    de la API del INDEC (tablas comercio_exterior_*_bienes: una fila por rubro/uso económico y
+    país; se suman las de cada mes). `pais` = código de comercio_exterior_nomenclaturas (ej. CN)."""
+    tabla, col = COMEX_TABLAS[flujo]
+    filas = fetch_indec_tabla(tabla, {"pais_cod": pais, "Anio": f"gte.{desde_anio}"}, select=["Periodo", col])
+    return comex_por_periodo(filas, col)
+
+
 # ---------------------------------------------------------------------------
 # Dispatcher: elige el fetcher según el config del indicador
 # ---------------------------------------------------------------------------
@@ -1330,6 +1355,8 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
         if indicador.get("desde_historia"):   # serie diaria con historia completa (ej. A3500 desde 2002)
             return fetch_bcra_historia(indicador["id_variable"], indicador["desde_historia"])
         return fetch_bcra(indicador["id_variable"], start_date)
+    if fuente == "indec_comex":
+        return fetch_indec_comex(indicador["flujo"], indicador["pais"], indicador.get("desde_anio", 2004))
     if fuente == "rem_12m":
         return fetch_rem_12m(indicador.get("variable", "Precios minoristas (IPC nivel general; INDEC)"), start_date)
     if fuente == "rem_bcra":
