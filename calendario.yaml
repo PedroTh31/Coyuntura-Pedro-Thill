@@ -368,6 +368,33 @@ externos:
     eventos:
       - {tipo: ventas_minoristas, titulo: "Ventas minoristas de EE.UU.: {periodo}", titulo_en: "US retail sales: {periodo_en}",
          url: "https://www.census.gov/retail/index.html"}
+  - id: copom
+    en_mail: false
+    organismo: "Copom"
+    zona: "America/Sao_Paulo"
+    zona_abrev: "BRT"
+    meses_alerta: 3
+    # Bloque 3d. Calendarios .ics oficiales del BCB (https://www.bcb.gov.br/acessoinformacao/calendariobc_ics):
+    # "Reuniões do Copom" (decisión = último día de cada reunión, sin hora) y "Atas e Comunicados do Copom" (actas,
+    # 08:00 de Brasilia). Ver cal_latam.py; `url` = la página del calendario (el link de último recurso).
+    url: "https://www.bcb.gov.br/acessoinformacao/calendariobc_ics"
+    eventos:
+      - {tipo: decision, titulo: "Decisión de tasa (Copom)", url: "https://www.bcb.gov.br/controleinflacao/comunicadoscopom"}
+      - {tipo: minutas, titulo: "Minutas del Copom", url: "https://www.bcb.gov.br/publicacoes/atascopom"}
+  - id: banxico
+    en_mail: false
+    organismo: "Banxico"
+    zona: "America/Mexico_City"
+    zona_abrev: "CDMX"
+    meses_alerta: 3
+    # Bloque 3d. PDF "calendario de decisiones de política monetaria" que linkea esta página (anuncios en jueves a la
+    # hora de la nota al pie, 13:00 de la Ciudad de México; minutas sin hora). Ver cal_latam.py.
+    url: "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html"
+    eventos:
+      - {tipo: decision, titulo: "Decisión de tasa (Banxico)",
+         url: "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html"}
+      - {tipo: minutas, titulo: "Minutas de Banxico",
+         url: "https://www.banxico.org.mx/publicaciones-y-prensa/minutas-de-las-decisiones-de-politica-monetaria/minutas-politica-monetaria-ta.html"}
 
 # Organismos SIN calendario verificable (Bloque 3, decisiones de Pedro del 04/12 y 06/12/2026): no se bajan ni se
 # les estima fecha; /calendario/ los lista con el motivo y el link a su página oficial.
@@ -377,6 +404,9 @@ sin_calendario_externo:
   - {organismo: "ISM (EE.UU.)", organismo_en: "ISM (US)",
      url: "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
      motivo: "su calendario pide iniciar sesión", motivo_en: "its calendar requires signing in"}
+  - {organismo: "Banco Central de Chile", organismo_en: "Central Bank of Chile",
+     url: "https://www.bcentral.cl/web/banco-central/noticias-y-publicaciones/prensa/calendario-de-politica-monetaria-y-financiera",
+     motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
   - {organismo: "FMI", organismo_en: "IMF", url: "https://www.imf.org/en/News",
      motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
   - {organismo: "BCRA: comunicaciones", organismo_en: "BCRA: communications",

@@ -187,7 +187,14 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   oficial de la BEA (UTC -> hora del Este), y ventas minoristas ("Advance Monthly Sales for Retail and Food Services")
   del calendario de la Census (página del año en curso + los otros años que linkea). Título en inglés armado por el
   monitor: `titulo_en` del yaml con `{periodo_en}` (va en data-en). CPI y empleo (BLS) e ISM (pide login) quedan en
-  `sin_calendario_externo:`. Tests: `tests/test_agenda_eeuu.py`. Etapa siguiente: 3d Copom, Banxico, BCCh.
+  `sin_calendario_externo:`. Tests: `tests/test_agenda_eeuu.py`. **Etapa 3d** (región, `cal_latam.py`, sólo en
+  /calendario/, `en_mail: false`): Copom de los .ics oficiales del BCB (`api/exportarics/sitebcb/agendaics?lista=Reuniões
+  do Copom`: un evento por día de reunión, la decisión es el ÚLTIMO día, sin hora; `lista=Atas e Comunicados do Copom`:
+  actas 08:00 de Brasilia) y Banxico del PDF "calendario de decisiones de política monetaria" que linkea su página de
+  anuncios (tabla mes x columnas: columna por la x del encabezado, superíndices de notas descartados por tamaño de letra;
+  hora de los anuncios de la nota al pie, 13:00 CDMX; minutas sin hora; sólo el año del PDF: el del año siguiente se
+  publica en diciembre y la alerta semanal de `meses_alerta` avisa si falta). El Banco Central de Chile responde con un
+  desafío anti-bot (Incapsula): va en `sin_calendario_externo:`, no se esquiva. Tests: `tests/test_agenda_latam.py`.
 - `frescura.py` — línea de frescura bajo el valor de cada card (Bloque B2, sólo `index.html`;
   `run.py` le pasa `frescura_ctx` a `dashboard.generar`): período del último dato, estado y próximo
   dato. Con calendario (indicador en `calendario.yaml`): "✓ al día · próximo DD/MM, 16 h", "X

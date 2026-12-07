@@ -1,0 +1,541 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:bcb.gov.br
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Atas e Comunicados do Copom | Banco Central do Brasil
+X-WR-CALDESC:Banco Central do Brasil
+BEGIN:VTIMEZONE
+TZID:America/Sao_Paulo
+BEGIN:STANDARD
+TZOFFSETTO:-0300
+TZOFFSETFROM:-0300
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:agendaics73AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20271214T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics72AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20271103T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics71AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270928T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics70AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270810T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics69AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270622T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics68AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270504T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics67AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270323T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics66AtadaReuniãodoCopom
+DTSTAMP:20261001T182100
+DTSTART;TZID=America/Sao_Paulo:20270202T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics65AtadaReuniãodoCopom
+DTSTAMP:20250902T150200
+DTSTART;TZID=America/Sao_Paulo:20261215T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics64AtadaReuniãodoCopom
+DTSTAMP:20250902T150200
+DTSTART;TZID=America/Sao_Paulo:20261110T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics63AtadaReuniãodoCopom
+DTSTAMP:20250902T150200
+DTSTART;TZID=America/Sao_Paulo:20260922T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics62AtadaReuniãodoCopom
+DTSTAMP:20250902T150200
+DTSTART;TZID=America/Sao_Paulo:20260811T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics61AtadaReuniãodoCopom
+DTSTAMP:20250902T150100
+DTSTART;TZID=America/Sao_Paulo:20260623T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics60AtadaReuniãodoCopom
+DTSTAMP:20250902T150100
+DTSTART;TZID=America/Sao_Paulo:20260505T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics59AtadaReuniãodoCopom
+DTSTAMP:20250902T150100
+DTSTART;TZID=America/Sao_Paulo:20260324T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics58AtadaReuniãodoCopom
+DTSTAMP:20250902T150100
+DTSTART;TZID=America/Sao_Paulo:20260203T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics1AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20251216T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics2AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20251111T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics3AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250923T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics4AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250805T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics5AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250624T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics6AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250513T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics7AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250325T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics8AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20250204T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics9AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20241217T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics10AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20241112T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics11AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240924T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics12AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240806T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics13AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240625T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics14AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240514T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics15AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240326T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics16AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20240206T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics17AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20231219T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics18AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20231107T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics19AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230926T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics20AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230808T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics21AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230627T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics22AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230509T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics23AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230328T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics24AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20230207T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics25AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20221213T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics26AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20221101T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics27AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220927T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics28AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220809T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics29AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220621T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics30AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220510T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics31AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220322T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics32AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20220208T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics33AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20211214T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics34AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20211103T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics35AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210928T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics36AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210810T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics37AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210622T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics38AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210511T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics39AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210323T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics40AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20210126T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics41AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20201215T080000
+DTEND;TZID=America/Sao_Paulo:20201215T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics42AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20201103T080000
+DTEND;TZID=America/Sao_Paulo:20201103T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics43AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200922T080000
+DTEND;TZID=America/Sao_Paulo:20200922T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics44AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200811T080000
+DTEND;TZID=America/Sao_Paulo:20200811T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics45AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200623T080000
+DTEND;TZID=America/Sao_Paulo:20200623T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics46AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200512T080000
+DTEND;TZID=America/Sao_Paulo:20200512T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics47AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200323T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics48AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20200211T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics49AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20191217T080000
+DTEND;TZID=America/Sao_Paulo:20191217T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics50AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20191105T080000
+DTEND;TZID=America/Sao_Paulo:20191105T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics51AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190924T080000
+DTEND;TZID=America/Sao_Paulo:20190924T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics52AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190806T080000
+DTEND;TZID=America/Sao_Paulo:20190806T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics53AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190625T080000
+DTEND;TZID=America/Sao_Paulo:20190625T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics54AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190514T080000
+DTEND;TZID=America/Sao_Paulo:20190514T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics55AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190326T080000
+DTEND;TZID=America/Sao_Paulo:20190326T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics56AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20190212T090000
+DTEND;TZID=America/Sao_Paulo:20190212T090000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+BEGIN:VEVENT
+UID:agendaics57AtadaReuniãodoCopom
+DTSTAMP:20250317T121800
+DTSTART;TZID=America/Sao_Paulo:20181218T080000
+DTEND;TZID=America/Sao_Paulo:20181218T080000
+SUMMARY:Ata da Reunião do Copom
+DESCRIPTION:Ata da Reunião do Copom
+END:VEVENT
+END:VCALENDAR

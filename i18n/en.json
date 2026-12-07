@@ -490,6 +490,10 @@
   "ejemplo_titular": "“Monthly inflation rises to 1.9% in September”"
  },
  "publicaciones": {
+  "decision_de_tasa_copom": "Rate decision (Copom)",
+  "minutas_del_copom": "Copom minutes",
+  "decision_de_tasa_banxico": "Rate decision (Banxico)",
+  "minutas_de_banxico": "Banxico minutes",
   "informe_monetario_mensual": "Monthly Monetary Report",
   "informe_mercado_de_cambios": "Foreign Exchange Market and Exchange Balance Report",
   "informe_sobre_bancos": "Report on Banks",
