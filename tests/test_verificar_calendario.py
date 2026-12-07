@@ -184,7 +184,7 @@ class TestConfigReal(unittest.TestCase):
         self.assertEqual([n for n in asignados if n not in nombres], [])
         self.assertEqual(len(asignados), len(set(asignados)))
         for p in c["publicaciones"]:
-            self.assertIn(p["frecuencia"], ("mensual", "trimestral"))
+            self.assertIn(p["frecuencia"], ("mensual", "trimestral", "semestral"))
 
 
 if __name__ == "__main__":

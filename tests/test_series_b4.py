@@ -95,5 +95,45 @@ class PrestamosLineas(unittest.TestCase):
             self.assertNotIn("91.1_", str(datos), ind["nombre"])
 
 
+
+class Semestral(unittest.TestCase):
+    """Tanda 3: la pobreza de la EPH es semestral (frescura, titulares, agenda y descargas)."""
+    def test_periodo_texto_y_calendario(self):
+        import frescura as F
+        p = F.periodo_de(pd.Timestamp("2026-01-01"), "semestral")
+        self.assertEqual(p, F.semestre(2026, 1))
+        self.assertEqual(F.texto_periodo(p), "1S-26")
+        self.assertEqual(p.end_time.date().isoformat(), "2026-06-30")
+        self.assertEqual(F.parsear_periodo_indec("Segundo semestre de 2026"), F.semestre(2026, 2))
+        self.assertEqual(F._misma_frecuencia(F.semestre(2026, 2), "semestral"), F.semestre(2026, 2))
+        self.assertEqual(F.frecuencia(pd.Series(pd.to_datetime(["2025-01-01", "2025-07-01", "2026-01-01"]))), "semestral")
+
+    def test_periodo_str_ida_y_vuelta(self):
+        import frescura as F
+        for p in (F.semestre(2026, 1), F.semestre(2025, 2), pd.Period("2026-10", "M"), pd.Period("2026Q3", "Q")):
+            self.assertEqual(F.periodo_desde_str(F.periodo_str(p)), p)
+        self.assertEqual(F.periodo_str(F.semestre(2026, 2)), "2026-S2")
+
+    def test_titular_contra_el_mismo_semestre_del_anio_anterior(self):
+        import titulares as T
+        s = pd.Series([31.6, 28.2, 32.3], index=pd.to_datetime(["2025-01-01", "2025-07-01", "2026-01-01"]))
+        self.assertEqual(T.frecuencia(s.index), "semestral")
+        self.assertEqual(T.periodo(s.index[-1], "semestral", 2026), "el 1.er semestre de 2026")
+        self.assertEqual(T.ref_corta(s.index[0], "semestral"), "1S-25")
+        c = T.cambio(s, "%", "interanual", "semestral")
+        self.assertEqual(c["signo"], 1)
+        self.assertIn("0,7 pp", c["texto"])
+
+    def test_agenda_y_descargas(self):
+        import agenda as A
+        import descargas as D
+        import frescura as F
+        self.assertEqual(A.nombre_periodo(F.semestre(2026, 1), 2026), "primer semestre")
+        self.assertEqual(A.nombre_periodo_en(F.semestre(2025, 2), 2026), "second half of 2025")
+        self.assertEqual(A._ref(F.semestre(2026, 1), "interanual"), F.semestre(2025, 1))
+        df = pd.DataFrame({"fecha": pd.to_datetime(["2025-07-01", "2026-01-01"]), "valor": [28.2, 32.3]})
+        self.assertEqual(D.csv_serie(df, "semestral"), "fecha,valor\n2025-07-01,28.2\n2026-01-01,32.3\n")
+
+
 if __name__ == "__main__":
     unittest.main()

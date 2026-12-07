@@ -299,7 +299,7 @@ def _estado(cfg: dict, publicaciones: dict, prox: dict) -> str:
         proxima = f'{escape(pr["titulo"])}<span class="det">{escape(pr["dia"])}, {escape(pr["hora"])}</span>' if pr else \
             '<span class="det">todavía no figura en el calendario del INDEC</span>'
         filas += (f'<tr><td>{escape(pub["nombre_corto"])}</td>'
-                  f'<td class="per">{F.texto_periodo(pd.Period(p["periodo"]))}</td>'
+                  f'<td class="per">{F.texto_periodo(F.periodo_desde_str(p["periodo"]))}</td>'
                   f'<td>{estado}{f"<span class=det>{escape(detalle)}</span>" if detalle else ""}</td>'
                   f'<td>{proxima}</td></tr>')
     return ('<table class="tabla t-est"><thead><tr><th>Publicación</th><th>En el monitor</th><th>Estado</th>'

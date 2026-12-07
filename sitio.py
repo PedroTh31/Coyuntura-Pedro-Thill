@@ -193,7 +193,8 @@ _MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
 # Ronda Twitter, Bloque 1 (30/11/2026): orden nuevo y "Dinero y crédito" partido en Tasas, Dinero y Crédito.
 TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y reservas", "dolar-y-reservas"),
              ("Comercio exterior", "sector-externo"), ("Tasas", "tasas"), ("Dinero", "dinero"), ("Crédito", "credito"),
-             ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"), ("Mercado", "mercados"),
+             ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"),
+             ("Pobreza", "pobreza"), ("Mercado", "mercados"),
              ("Bonos en dólares", "bonos-en-dolares"), ("Bonos en pesos", "bonos-en-pesos"),
              ("Futuros", "futuros"), ("Pagos", "pagos"),
              ("Cruces", "cruces")]

@@ -1091,8 +1091,10 @@ def _extender_hasta_hoy(sj, hoy):
         nuevas = pd.bdate_range(ult + pd.Timedelta(days=1), hoy)
     elif paso <= 45:
         nuevas = pd.date_range(ult, hoy, freq="ME" if ult.is_month_end else "MS")[1:]
-    else:
+    elif paso <= 120:
         nuevas = pd.date_range(ult, hoy, freq="QS" if ult.day == 1 else "QE")[1:]
+    else:   # semestral
+        nuevas = pd.date_range(ult, hoy, freq="6MS" if ult.day == 1 else "6ME")[1:]
     if not len(nuevas):
         return
     fmt = "%d/%m/%y" if paso <= 7 else "%m/%y"
@@ -1540,7 +1542,7 @@ def _serie_hist(historico, nombre):
 
 
 def _ventana_mini(s):
-    """Últimos 12 meses de una diaria, 24 datos de una mensual, 8 de una trimestral."""
+    """Últimos 12 meses de una diaria, 24 datos de una mensual, 8 de una trimestral o semestral."""
     freq = titulares.frecuencia(s.index)
     if freq == "diaria":
         return s[s.index >= s.index[-1] - pd.DateOffset(years=1)], freq
@@ -1552,6 +1554,8 @@ def _etiqueta_mini(d, freq):
         return d.strftime("%d/%m/%y")
     if freq == "trimestral":
         return f"{(d.month - 1) // 3 + 1}T-{str(d.year)[2:]}"
+    if freq == "semestral":
+        return f"{1 if d.month <= 6 else 2}S-{str(d.year)[2:]}"
     return f"{_MESES_ABREV_C[d.month]}-{str(d.year)[2:]}"
 
 

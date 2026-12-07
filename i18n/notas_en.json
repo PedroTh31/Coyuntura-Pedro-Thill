@@ -406,5 +406,29 @@
  "5f182a73feb9": {
   "serie": "Préstamos por tipo de deudor (aprox. Familias/Empresas)",
   "en": "The BCRA does not publish an official breakdown of loans by type of borrower (households/firms); it is approximated by adding loan types by their usual use: households ≈ personal loans + credit cards + mortgages + secured loans; firms ≈ overdrafts + promissory notes + other. Each side adds the peso loan types (BCRA, idVariable 112-115 and 110, 111, 116) and the dollar loan types converted to pesos at that day's A3500 (idVariable 120-123 and 118, 119, 124), monthly average of daily balances (calendar days), excluding the current month. Checked: households + firms = total loans to the private sector (idVariable 127). Until 07/12/2026 it came from datos.gob.ar (dataset 91: consumer + secured and commercial loans), which since Aug-2025 alternates monthly averages and balances of the 1st; in 2024 both sources match within 0.01%."
+ },
+ "065daef6ca1f": {
+  "serie": "Trabajo registrado (SIPA)",
+  "en": "Total registered workers (private and public employees, domestic workers, self-employed autónomos, monotributo and social monotributo) from the Integrated Argentine Pension System (SIPA), Secretariat of Labor, via datos.gob.ar (dataset 151, 151.1_TL_SIN_TAC_2012_M_15), seasonally adjusted series, in thousands of people, since 2012. A person with more than one job is counted once, in their main category."
+ },
+ "efc66265531c": {
+  "serie": "Trabajo registrado por modalidad (SIPA)",
+  "en": "Registered workers by main employment category (private and public employees, monotributo, domestic workers, self-employed autónomos and social monotributo), SIPA, Secretariat of Labor, via datos.gob.ar (dataset 151: 151.1_AARIADOTAC_2012_M_26, 151.1_AARIADOTAC_2012_M_25, 151.1_IPENDIETAC_2012_M_36, 151.1_AARIADOTAC_2012_M_40, 151.1_IPENDIETAC_2012_M_34 and 151.1_IPENDIETAC_2012_M_43), seasonally adjusted series, in thousands of people. The card summarizes with private employees."
+ },
+ "69fb87ef3fd7": {
+  "serie": "Actividad, empleo y subocupación (EPH)",
+  "en": "Activity rate (economically active population / total population), employment rate (employed / total population) and underemployment rate (underemployed / economically active population) from the Permanent Household Survey (EPH), total of 31 urban areas, quarterly, since Q2 2016, from the INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/mercado_trabajo_eph\" target=\"_blank\" rel=\"noopener\">mercado_trabajo_eph</a>). The unemployment rate has its own card. Only in the INDEC API: if it does not respond, the last stored data point remains. The card summarizes with the employment rate."
+ },
+ "13662b1328c1": {
+  "serie": "Pobreza e indigencia (EPH)",
+  "en": "Percentage of people in households with income below the poverty line (total basic basket) and the extreme poverty line (basic food basket), Permanent Household Survey (EPH), total of 31 urban areas, half-yearly, since H2 2016, from the INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/pobreza_eph\" target=\"_blank\" rel=\"noopener\">pobreza_eph</a>). INDEC notes that H2 2019 does not include the Gran Resistencia urban area. INDEC marks the latest published half-year as provisional (H1 2026, as of 07/12/2026). Compared with the same half-year of the previous year (poverty is seasonal between halves). Only in the INDEC API: if it does not respond, the last stored data point remains."
+ },
+ "d79d8de23e02": {
+  "serie": "Canastas básicas: variación mensual (CBA y CBT)",
+  "en": "Monthly % change in the basic food basket (CBA, extreme poverty line) and the total basic basket (CBT, poverty line) per adult equivalent, Greater Buenos Aires, as PUBLISHED by INDEC (INDEC API, table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>, type v_m), since May-2016. Like inflation, it is read against the previous month. Only in the INDEC API: if it does not respond, the last stored data point remains."
+ },
+ "7e3f1b960ba7": {
+  "serie": "Líneas de pobreza e indigencia: hogar de 4 integrantes",
+  "en": "Monthly value, in current pesos, of the total basic basket (poverty line) and the basic food basket (extreme poverty line) for INDEC's \"Household 2\": four members, a 35-year-old man, a 31-year-old woman, a 6-year-old son and an 8-year-old daughter (3.09 adult equivalents, according to the <a href=\"https://www.indec.gob.ar/uploads/informesdeprensa/canasta_12_257427252BFC.pdf\" target=\"_blank\" rel=\"noopener\">INDEC report</a>; verified: the Household 2 basket is 3.09 times the adult-equivalent one). Greater Buenos Aires, INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>), since Apr-2016. Such a household is poor if its monthly income does not reach the CBT, and extremely poor if it does not reach the CBA."
  }
 }

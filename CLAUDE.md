@@ -205,7 +205,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   desde el CIERRE del período > 90 (trimestrales 90 + 92; piso `rezago_normal_dias`), N = meses
   completos desde ese cierre. **Diarias: a los 10 días hábiles sin datos** (`UMBRAL_DIARIAS_HABILES`,
   mismo piso; bloque MAE, 08/11/2026). **Frecuencia** (`frecuencia_de`): campo opcional `frecuencia:
-  diaria|mensual|trimestral` del yaml > fuente (`FUENTES_DIARIAS`/`CALCULOS_DIARIOS`: mae_*, tesoro_ust,
+  diaria|mensual|trimestral|semestral` del yaml > fuente (`FUENTES_DIARIAS`/`CALCULOS_DIARIOS`: mae_*, tesoro_ust,
   byma, byma_bono, dolar, spread_bono_ust, brecha) > separación de las fechas, SÓLO con 2 puntos o más (con uno se
   muestra la fecha, nunca se adivina el período; #24). Una fuente diaria nueva -> sumarla a esos sets. Cards con varias series: si alguna está frenada y otra no, la franja
   nombra la frenada. Colores: grises + `principal_2` "al día", NUNCA el `negativo` (bordó, es el de los negativos del
@@ -446,7 +446,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   de datos.gob.ar mezcla desde ago-2025 promedios y saldos del día 1 (PENDIENTES #39): todas las cards de préstamos
   salen del BCRA (`fuente: bcra_prestamos_lineas` + `pesos: [idVariable]` + `dolares: [idVariable]` = pesos + dólares ×
   A3500 del día, promedio mensual; total = idVariable 127). Tests:
-  `tests/test_series_b4.py`. Sigue tanda 3 (Empleo, Pobreza).
+  `tests/test_series_b4.py`. **Tanda 3** (Empleo y Pobreza): trabajo registrado del SIPA (datos.gob.ar, dataset 151,
+  series sin estacionalidad: total y por modalidad, sin calendario oficial), tasas de actividad, empleo y subocupación de
+  la EPH (API del INDEC, `mercado_trabajo_eph`, publicación `mercado_trabajo`) y el tema nuevo `/pobreza/` (en el nav
+  después de Empleo y salarios): pobreza e indigencia en personas (`pobreza_eph`, semestral, publicación `pobreza`) y
+  canastas CBA/CBT (`valorizacion_canastas_cba_cbt`: variación mensual por adulto equivalente y valor del "Hogar 2", 4
+  integrantes = 3,09 adultos equivalentes, verificado en los 127 meses; publicación `canastas`). **Frecuencia
+  semestral** en todo el monitor: `frescura.semestre(anio, n)` arma el Period de 6 meses SIEMPRE desde enero o julio
+  (pandas no tiene semestre anclado); en los JSON va con `frescura.periodo_str`/`periodo_desde_str` ("2026-S1", porque
+  str() se leería como un mes); rótulos "1S-26"/"H1-26", "el 1.er semestre de 2026"; titular y apertura contra el mismo
+  semestre del año anterior; rezago grave con 90 + 183 días. Sigue Estructural.
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
   `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;

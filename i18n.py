@@ -36,6 +36,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"^(.+) de (" + _MESES_L + r")$", "", "⟪$1⟫, ⟪$2⟫"),
     (r"^(.+) de (" + _MESES_L + r") de (\d{4})$", "", "⟪$1⟫, ⟪$2⟫ $3"),   # agenda: "IPC de enero de 2027"
     (r"^(.+) del (" + _TRIM + r") trimestre$", "", "⟪$1⟫, ⟪$2 trimestre⟫"),
+    (r"^(.+) del (primer|segundo) semestre$", "", "⟪$1⟫, ⟪$2 semestre⟫"),
     (r"^(" + _MESES_L + r") de (\d{4})$", "", "⟪$1⟫ $2"),
     (r"^(" + _MESES_L + r") de (\d{4}) ", "", "⟪$1⟫ $2 "),   # "Último dato, en contexto": "septiembre 1,9% · ▲ 0,3 pp"
     (r"^(" + _MESES_L + r") ", "", "⟪$1⟫ "),
@@ -56,6 +57,8 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"próxima publicación del INDEC: (.+?) de (" + _MESES_L + r"),", "g", "next INDEC release: ⟪$1⟫, ⟪$2⟫,"),
     (r"próxima publicación del INDEC: (.+?) del (" + _TRIM + r") trimestre,", "g",
      "next INDEC release: ⟪$1⟫, ⟪$2 trimestre⟫,"),
+    (r"próxima publicación del INDEC: (.+?) del (primer|segundo) semestre,", "g",
+     "next INDEC release: ⟪$1⟫, ⟪$2 semestre⟫,"),
     (r"(\d+) al día con el calendario del INDEC", "g", "$1 up to date with INDEC's calendar"),
     (r"(\d+) series sin datos nuevos de la fuente hace más de 3 meses", "g",
      "$1 series with no new data from the source for more than 3 months"),
@@ -90,6 +93,8 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"\bmín\. ", "g", "min. "),
     (r"\b(\d+) series\b", "g", "$1 series"),
     (r"\b([1-4])T-(\d\d)\b", "g", "Q$1-$2"),
+    (r"\b([12])S-(\d\d)\b", "g", "H$1-$2"),
+    (r"\b([12])\.(?:er|º) semestre de (\d{4})\b", "g", "H$1 $2"),
     (r"\b([1-4])\.º trimestre de (\d{4})\b", "g", "Q$1 $2"),
 ] + [
     (rf"(^|[^\wáéíóú]){d} (\d\d/\d\d)", "g", f"$1{en} $2") for d, en in _DIAS.items()

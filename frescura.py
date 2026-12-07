@@ -40,21 +40,23 @@ import calendario_indec as C
 
 UMBRAL_DISCONTINUADA_DIAS = 90
 UMBRAL_DIARIAS_HABILES = 10
-FRECUENCIAS = ("diaria", "mensual", "trimestral")
+FRECUENCIAS = ("diaria", "mensual", "trimestral", "semestral")
 FUENTES_DIARIAS = {"mae_bono", "mae_resumen", "mae_caucion", "tesoro_ust", "byma", "byma_bono", "bono_usd", "dolar"}
 CALCULOS_DIARIOS = {"spread_bono_ust", "brecha"}
 TOLERANCIA_TRIMESTRAL_DIAS = 92
+TOLERANCIA_SEMESTRAL_DIAS = 183   # el semestre siguiente cierra 6 meses después
 MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
 MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
                 "septiembre", "octubre", "noviembre", "diciembre"]
 ORDINALES_TRIMESTRE = {"primer": 1, "segundo": 2, "tercer": 3, "cuarto": 4}
+ORDINALES_SEMESTRE = {"primer": 1, "segundo": 2}
 
 
 # ---------------------------------------------------------------------------------------------
 # Períodos
 # ---------------------------------------------------------------------------------------------
 def frecuencia(fechas: pd.Series) -> str:
-    """'diaria' / 'mensual' / 'trimestral' según la separación típica de los últimos 2 años."""
+    """'diaria' / 'mensual' / 'trimestral' / 'semestral' según la separación típica de los últimos 2 años."""
     f = pd.Series(sorted(pd.to_datetime(fechas).unique()))
     f = f[f >= f.max() - pd.DateOffset(years=2)]
     gaps = f.diff().dt.days.dropna()
@@ -63,6 +65,8 @@ def frecuencia(fechas: pd.Series) -> str:
     g = gaps.median()
     if g <= 10:
         return "diaria"
+    if g >= 150:
+        return "semestral"
     if g >= 60:
         return "trimestral"
     return "mensual"
@@ -92,11 +96,38 @@ def dias_habiles_entre(desde: date, hasta: date, no_habiles: set) -> int:
     return n
 
 
+def semestre(anio: int, n: int) -> pd.Period:
+    """Semestre n (1 o 2) de un año: un Period de 6 meses que empieza SIEMPRE en enero o julio (pandas no tiene
+    frecuencia semestral anclada; construirlo siempre así hace que dos semestres iguales sean iguales y que
+    p - 2 sea el mismo semestre del año anterior)."""
+    return pd.Period(year=anio, month=1 if n == 1 else 7, freq="6M")
+
+
+def es_semestre(p: pd.Period) -> bool:
+    return p.freqstr == "6M"
+
+
+def periodo_str(p: pd.Period) -> str:
+    """Período -> texto para los JSON ("2026-10", "2026Q3", "2026-S1"); str() de un semestre se leería como un mes."""
+    return f"{p.year}-S{1 if p.month <= 6 else 2}" if es_semestre(p) else str(p)
+
+
+def periodo_desde_str(t: str) -> pd.Period:
+    if m := re.fullmatch(r"(\d{4})-S([12])", str(t)):
+        return semestre(int(m.group(1)), int(m.group(2)))
+    return pd.Period(t)
+
+
 def periodo_de(fecha: pd.Timestamp, frec: str) -> pd.Period:
+    if frec == "semestral":
+        f = pd.Timestamp(fecha)
+        return semestre(f.year, 1 if f.month <= 6 else 2)
     return pd.Period(fecha, freq={"diaria": "D", "mensual": "M", "trimestral": "Q"}[frec])
 
 
 def texto_periodo(p: pd.Period) -> str:
+    if es_semestre(p):
+        return f"{1 if p.month <= 6 else 2}S-{p.year % 100:02d}"
     if p.freqstr.startswith("Q"):
         return f"{p.quarter}T-{p.year % 100:02d}"
     if p.freqstr.startswith("M"):
@@ -113,11 +144,18 @@ def parsear_periodo_indec(texto: str) -> pd.Period:
     if m := re.fullmatch(r"(\w+) trimestre de (\d{4})", t):
         if m.group(1) in ORDINALES_TRIMESTRE:
             return pd.Period(year=int(m.group(2)), quarter=ORDINALES_TRIMESTRE[m.group(1)], freq="Q")
+    if m := re.fullmatch(r"(\w+) semestre de (\d{4})", t):
+        if m.group(1) in ORDINALES_SEMESTRE:
+            return semestre(int(m.group(2)), ORDINALES_SEMESTRE[m.group(1)])
     raise ValueError(f"período del calendario del INDEC no reconocido: {texto!r}")
 
 
 def _misma_frecuencia(p: pd.Period, frec_dato: str) -> pd.Period:
     """Lleva un período del calendario a la frecuencia del dato (para comparar)."""
+    if frec_dato == "semestral":
+        return periodo_de(p.end_time, "semestral")
+    if es_semestre(p):
+        p = p.asfreq("M", how="end")
     return p.asfreq({"mensual": "M", "trimestral": "Q", "diaria": "D"}[frec_dato], how="end")
 
 
@@ -213,7 +251,8 @@ def calcular(ind: dict, nombre_serie: str, fechas: pd.Series, ctx: Contexto) -> 
     # Rezago grave: días desde el FIN del período del último dato.
     fin = per.end_time.normalize().date()
     dias = (ctx.hoy - fin).days
-    umbral = max(UMBRAL_DISCONTINUADA_DIAS + (TOLERANCIA_TRIMESTRAL_DIAS if frec == "trimestral" else 0),
+    umbral = max(UMBRAL_DISCONTINUADA_DIAS + {"trimestral": TOLERANCIA_TRIMESTRAL_DIAS,
+                                               "semestral": TOLERANCIA_SEMESTRAL_DIAS}.get(frec, 0),
                  ind.get("rezago_normal_dias", 0))
     grave = None
     habiles = dias_habiles_entre(fin, ctx.hoy, ctx.no_habiles) if frec == "diaria" else None

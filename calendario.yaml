@@ -193,6 +193,45 @@ publicaciones:
       # "Asalariados - Sin descuento jubilatorio (informal)") publica 37,7 / 36,7 / 36,3 / 37,9 / 37,9
       # para 2T-25 a 2T-26, idénticos a 52.2_ASDJ_0_0_37 (×100).
       - "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
+      # Bloque 4, tanda 3: las tasas de la tabla mercado_trabajo_eph de la API del INDEC son las de este informe.
+      - "Tasa de actividad"
+      - "Tasa de empleo"
+      - "Tasa de subocupación"
+
+  - id: canastas
+    nombre: "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT)"
+    nombre_corto: "Canastas básicas (CBA y CBT)"
+    # No confundir con "Valorización mensual de la canasta de crianza ...": el patrón no la matchea.
+    titulo_regex: '^Valorización mensual de la canasta básica alimentaria \(CBA\) y de la canasta básica total \(CBT\)\. (?P<periodo>.+)$'
+    frecuencia: mensual
+    meses_siguientes_alerta: 1
+    apertura:
+      titular: "Canasta básica total de {periodo}: {valor} mensual"
+      titular_en: "Total basic basket in {periodo}: {valor} month-on-month"
+      filas:   # contra el mes anterior, como la inflación
+        - {serie: "Canasta básica total (var. mensual)", etiqueta: "CBT", unidad: "%", compara: anterior, variacion: pp}
+        - {serie: "Canasta básica alimentaria (var. mensual)", etiqueta: "CBA", unidad: "%", compara: anterior, variacion: pp}
+    indicadores:
+      - "Canasta básica alimentaria (var. mensual)"
+      - "Canasta básica total (var. mensual)"
+      - "Canasta básica alimentaria: hogar de 4 integrantes"
+      - "Canasta básica total: hogar de 4 integrantes"
+
+  - id: pobreza
+    nombre: "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos"
+    nombre_corto: "Pobreza e indigencia (EPH)"
+    titulo_regex: '^Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos\. (?P<periodo>.+)$'
+    frecuencia: semestral
+    meses_siguientes_alerta: 6   # sep/mar: desde octubre, la próxima es en marzo
+    apertura:
+      titular: "Pobreza del {periodo}: {valor}"
+      titular_en: "Poverty in the {periodo}: {valor}"
+      filas:   # contra el mismo semestre del año anterior (la pobreza tiene estacionalidad entre semestres)
+        - {serie: "Pobreza (personas)", etiqueta: "Pobreza", unidad: "%", compara: interanual, variacion: pp}
+        - {serie: "Indigencia (personas)", etiqueta: "Indigencia", unidad: "%", compara: interanual, variacion: pp}
+    indicadores:
+      - "Pobreza (personas)"
+      - "Indigencia (personas)"
 
   - id: informe_avance
     nombre: "Informe de avance del nivel de actividad"

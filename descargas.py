@@ -75,8 +75,10 @@ def csv_serie(serie: pd.DataFrame, frecuencia: str = "") -> str:
     inflación mensual: en el CSV van todas igual); las diarias, con su fecha."""
     s = serie.dropna(subset=["valor"]).sort_values("fecha")
     fechas = pd.to_datetime(s["fecha"])
-    if frecuencia in ("mensual", "trimestral"):
+    if frecuencia in ("mensual", "trimestral", "semestral"):
         fechas = fechas.dt.to_period("M" if frecuencia == "mensual" else "Q").dt.start_time
+        if frecuencia == "semestral":   # primer día del semestre (ene o jul)
+            fechas = pd.to_datetime([pd.Timestamp(f.year, 1 if f.month <= 6 else 7, 1) for f in fechas])
     datos = pd.Series(s["valor"].to_numpy(), index=fechas.to_numpy())
     datos = datos[~datos.index.duplicated(keep="last")]
     buf = io.StringIO()
@@ -87,8 +89,10 @@ def csv_serie(serie: pd.DataFrame, frecuencia: str = "") -> str:
 
 
 def _inicio(f: pd.Timestamp, frec: str) -> str:
-    if frec in ("mensual", "trimestral"):
+    if frec in ("mensual", "trimestral", "semestral"):
         f = f.to_period("M" if frec == "mensual" else "Q").start_time
+        if frec == "semestral":
+            f = pd.Timestamp(f.year, 1 if f.month <= 6 else 7, 1)
     return f.date().isoformat()
 
 
