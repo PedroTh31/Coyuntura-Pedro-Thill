@@ -90,6 +90,8 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"\(estimado\)", "g", "(estimated)"),
     (r"\bdesde ([a-z]{3}-\d\d)\b", "g", "since $1"),
     (r"^desde (\d{4})$", "", "since $1"),
+    (r"^(.+) \(desest\. propia\)$", "", "⟪$1⟫ (own SA)"),
+    (r"^(.+) de ([a-z]{3}-\d\d)$", "", "⟪$1⟫, constant pesos of ⟪$2⟫"),
     (r"\bmáx\. ", "g", "max. "),
     (r"\bmín\. ", "g", "min. "),
     (r"\b(\d+) series\b", "g", "$1 series"),

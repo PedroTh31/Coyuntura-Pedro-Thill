@@ -45,7 +45,7 @@ class TestMapeoTemas(unittest.TestCase):
                   "Spread GD30 vs. Treasury de igual duración"):
             self.assertEqual(de[n], "bonos-en-dolares", n)
         self.assertEqual(de["Canje MEP/CCL"], "dolar-y-reservas")
-        self.assertEqual(de[T.DDF], "dolar-y-reservas")
+        self.assertNotIn(T.DDF, de)   # #37: el dólar futuro del MAE se sacó (queda /futuros/, A3)
 
     def test_card_sin_tema_no_desaparece(self):
         nueva = {"nombre": "Serie nueva", "bloque": "fiscal", "grupo": "Fiscal"}

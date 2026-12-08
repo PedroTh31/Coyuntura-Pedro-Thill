@@ -46,7 +46,7 @@ fallback_csv_excluir: []
 #  Cada card va en UN solo tema. Ítems de `items`: el `nombre` de una card de `indicadores` o de
 #  `indicadores_financiera` (las `solo_referencia` no: son la misma card que ya está en su tema), el
 #  `tabla:` de las tablas de comercio exterior, "Semáforo del EMAE", y las cards/tablas que arma run.py
-#  aparte ("Muro de vencimientos (AL30/GD30/GD35)", "Dólar futuro (DDF)", "Acciones y CEDEARs más
+#  aparte ("Muro de vencimientos (AL30/GD30/GD35)", "Acciones y CEDEARs más
 #  operados"). Una card nueva sin tema no desaparece: sale en el tema de su `bloque`, en "Sin tema
 #  asignado", con un ::warning en el log (y falla tests/test_temas.py).
 # ============================================================================
@@ -96,8 +96,6 @@ temas:
         items: ["Reservas internacionales (BCRA)", "Compras netas de divisas por contraparte",
                 "Balance cambiario (compras netas + reservas brutas)",
                 "Reservas ajustadas (swap China + organismos internacionales)"]
-      - titulo: Dólar futuro
-        items: ["Dólar futuro (DDF)"]
   - slug: sector-externo
     titulo: Comercio exterior
     secciones:
@@ -281,6 +279,30 @@ bonos_usd:
   - {ticker: BPOB7, familia: Bopreales, simbolo: BPB7}
   - {ticker: BPOC7, familia: Bopreales, simbolo: BPC7}
   - {ticker: BPOD7, familia: Bopreales, simbolo: BPD7}
+
+# Bloque 5 (07/12/2026): página /coyuntura/, mapa de calor de indicadores tempranos (coyuntura.py). Cada fila = una serie
+# mensual ya definida en este yaml (nombre exacto). `oficial: true` = la serie YA es la desestacionalizada que publica la
+# fuente (INDEC; SIPA "sin estacionalidad"); sin él, el monitor la desestacionaliza (STL, desest.py, marca †).
+coyuntura:
+  - {grupo: "Actividad", serie: "EMAE (actividad económica)", etiqueta: "EMAE"}
+  - {grupo: "Industria y construcción", serie: "IPI manufacturero (desestacionalizado)", etiqueta: "IPI manufacturero", oficial: true}
+  - {grupo: "Industria y construcción", serie: "Producción de acero crudo", etiqueta: "Acero crudo"}
+  - {grupo: "Industria y construcción", serie: "Producción de automóviles", etiqueta: "Producción de automóviles"}
+  - {grupo: "Industria y construcción", serie: "Producción de utilitarios", etiqueta: "Producción de utilitarios"}
+  - {grupo: "Industria y construcción", serie: "ISAC (desestacionalizado)", etiqueta: "ISAC (construcción)", oficial: true}
+  - {grupo: "Industria y construcción", serie: "Insumos de la construcción: cemento portland", etiqueta: "Cemento portland"}
+  - {grupo: "Energía, minería y agro", serie: "IPI minero (desestacionalizado)", etiqueta: "IPI minero", oficial: true}
+  - {grupo: "Energía, minería y agro", serie: "Producción de petróleo crudo", etiqueta: "Petróleo"}
+  - {grupo: "Energía, minería y agro", serie: "Producción de gas natural", etiqueta: "Gas natural"}
+  - {grupo: "Energía, minería y agro", serie: "Demanda de electricidad: total", etiqueta: "Demanda de electricidad"}
+  - {grupo: "Energía, minería y agro", serie: "Faena de vacunos", etiqueta: "Faena de vacunos"}
+  - {grupo: "Consumo", serie: "Ventas en supermercados (desestacionalizadas)", etiqueta: "Supermercados", oficial: true}
+  - {grupo: "Consumo", serie: "Ventas en autoservicios mayoristas (desestacionalizadas)", etiqueta: "Autoservicios mayoristas", oficial: true}
+  - {grupo: "Consumo", serie: "Ventas en centros de compras (desestacionalizadas)", etiqueta: "Centros de compras", oficial: true}
+  - {grupo: "Consumo", serie: "Recaudación: IVA (pesos constantes)", etiqueta: "Recaudación de IVA (real)"}
+  - {grupo: "Empleo y comercio exterior", serie: "Trabajo registrado (SIPA)", etiqueta: "Trabajo registrado (SIPA)", oficial: true}
+  - {grupo: "Empleo y comercio exterior", serie: "Exportaciones totales", etiqueta: "Exportaciones (USD)"}
+  - {grupo: "Empleo y comercio exterior", serie: "Importaciones totales", etiqueta: "Importaciones (USD)"}
 
 home:
   # El día en 5 datos (dia5.py, criterio híbrido de Pedro, 02/12/2026): los `fijos` todos los días (su titular)
@@ -479,6 +501,9 @@ indicadores:
   - {nombre: "Canasta básica alimentaria: hogar de 4 integrantes", bloque: social, grupo: "Pobreza", etiqueta: "CBA (indigencia)", fuente_primaria: indec_api, fuente_fallback: ninguno, indec: {tabla: "valorizacion_canastas_cba_cbt", filtros: {codigo: "CBA H2", tipo_de_indicador: "Hogar 2"}}, unidad: "$ por mes", solo_componente: true}
   - {nombre: "Canasta básica total: hogar de 4 integrantes", bloque: social, grupo: "Pobreza", etiqueta: "CBT (pobreza)", fuente_primaria: indec_api, fuente_fallback: ninguno, indec: {tabla: "valorizacion_canastas_cba_cbt", filtros: {codigo: "CBT H2", tipo_de_indicador: "Hogar 2"}}, unidad: "$ por mes", solo_componente: true}
   - {nombre: "Líneas de pobreza e indigencia: hogar de 4 integrantes", bloque: social, grupo: "Pobreza", titular_regla: direccion, titular_sujeto: "La canasta básica total", nominal_pesos: true, escala_log_largo: true, vista: overlay, series: ["Canasta básica alimentaria: hogar de 4 integrantes", "Canasta básica total: hogar de 4 integrantes"], unidad: "$ por mes", desde: "2024-01-01", nota: "Valor mensual, en pesos corrientes, de la canasta básica total (línea de pobreza) y de la canasta básica alimentaria (línea de indigencia) para el \"Hogar 2\" del INDEC: cuatro integrantes, un varón de 35 años, una mujer de 31, un hijo de 6 y una hija de 8 (3,09 adultos equivalentes, según el <a href=\"https://www.indec.gob.ar/uploads/informesdeprensa/canasta_12_257427252BFC.pdf\" target=\"_blank\" rel=\"noopener\">informe del INDEC</a>; verificado: la canasta del Hogar 2 es 3,09 veces la del adulto equivalente). Gran Buenos Aires, API del INDEC (tabla <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>), desde abr-2016. Un hogar así es pobre si sus ingresos del mes no alcanzan la CBT, e indigente si no alcanzan la CBA."}
+  # -- Bloque 5 (07/12/2026): IPC nivel general como serie propia, sólo para el botón "Real" de las páginas de serie
+  #    (transformaciones.py); mismo id verificado que usan todos los deflactores (equivalencia de la API del INDEC).
+  - {nombre: "IPC nivel general (índice)", bloque: precios, grupo: "Precios", id: "148.3_INIVELNAL_DICI_M_26", fuente_primaria: indec_api, fuente_fallback: datos_gob_ar, unidad: "índice dic-2016 = 100", solo_componente: true}
   # -- Bloque 4, tanda 4 (Estructural, 07/12/2026): largo plazo y productividad, anuales (fuentes_estructural.py).
   #    ARKLEMS+LAND (Coremberg, arklems.org) y Penn World Table 11.0 (GGDC, CC-BY 4.0). Salen con 2 a 3 años de rezago
   #    (las dos llegan a 2023 en dic-2026): rezago_normal_dias 1460.

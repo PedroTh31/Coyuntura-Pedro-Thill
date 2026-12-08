@@ -21,7 +21,7 @@ import pandas as pd
 
 from fetchers import (traer, fetch_datos_gob, fetch_dolar, fetch_bcra,
                        fetch_bcra_organismos_internacionales, fetch_bcra_swap_china,
-                       fetch_deuda_bruta, fetch_mae_ddf, fetch_mae_bono_campo, fetch_mae_flujofondos_ticker,
+                       fetch_deuda_bruta, fetch_mae_bono_campo, fetch_mae_flujofondos_ticker,
                        fetch_data912, hoy_ar)
 import storage
 import bonos_usd
@@ -474,11 +474,11 @@ def _muro_vencimientos(anios_adelante=10):
 
 
 def _extras_con_respaldo(ctx):
-    """Muro y dólar futuro (#20): si la fuente viene vacía, la card se arma con el último dato válido
+    """Muro de vencimientos (#20; el dólar futuro del MAE se sacó el 07/12/2026, #37: queda el de A3 en /futuros/): si la fuente viene vacía, la card se arma con el último dato válido
     (data/extras_ultimo.json) + aviso, el sello marca la antigüedad del dato y sale la alerta a Pedro."""
     hoy = hoy_ar()
     salida = []
-    for nombre, armar in (("Dólar futuro (DDF)", _ddf_chart), ("Muro de vencimientos (AL30/GD30/GD35)", _muro_vencimientos)):
+    for nombre, armar in (("Muro de vencimientos (AL30/GD30/GD35)", _muro_vencimientos),):
         try:
             ec = armar()
         except Exception as e:
@@ -494,27 +494,6 @@ def _extras_con_respaldo(ctx):
             ec["card"] = dict(ec["card"], frescura=frescura.html_linea(f), sello=frescura.html_sello(f))
         salida.append(ec)
     return salida
-
-
-def _ddf_chart():
-    """Punto 9, Ronda 2 financiera: reemplaza la tabla de dólar futuro por un gráfico de barras."""
-    ddf = fetch_mae_ddf()
-    if not ddf:
-        return None
-    labels, valores = dashboard.ordenar_ddf(ddf)
-    card = dict(nombre="Dólar futuro (DDF)", bloque="mercados", grupo="Dólar futuro",
-        unidad="$", valor=_fmt_ultimo(valores[0] if valores else None),
-        pct=None, marca_fecha=None, maxv=_fmt_ultimo(max(valores)) if valores else "—",
-        minv=_fmt_ultimo(min(valores)) if valores else "—", sube_es_bueno=False, neutral=True,
-        sin_filtros=True, subtitulo="Curva de contratos por vencimiento mensual")
-    # destacar=0: la barra resaltada (azul oscuro + etiqueta) es el contrato más cercano, el mismo que
-    # muestra el valor de la card (no el último de la curva, que es el más lejano).
-    serie_js = dict(kind="bar", x=labels, y=valores, unidad="$", destacar=0)
-    nota = ('Curva de contratos de dólar futuro (DDF) por vencimiento mensual, Mercado Abierto '
-            'Electrónico (MAE, endpoint emisiones/resumen/DDF, no documentado oficialmente por el '
-            'MAE, datos delayed 5-15 min intradía). Snapshot del día -- no es una serie histórica '
-            '(los contratos cambian de nombre mes a mes).')
-    return {"card": card, "serie_js": serie_js, "nota": nota}
 
 
 def _fmt_ultimo(v):
@@ -891,16 +870,30 @@ def main():
         publicables = indicadores + financiera_propios
         paginas = descargas.pagina_de_serie(publicables, dashboard._series_de_card,
                                             lambda i: sitio.slug(i["nombre"], i))
+        # Diccionario (Bloque 5): tema de cada serie = el de la card que la dibuja.
+        tema_de = descargas.tema_de_series(publicables, dashboard._series_de_card, temas_cfg)
         filas = descargas.catalogo(
             historico, publicables,
             lambda i: dashboard.fuentes_de_pagina([i], fuentes_por_indicador, todos),
-            frescura.frecuencia_de, paginas)
+            frescura.frecuencia_de, paginas, tema_de, cfg.get("equivalencias_indec"))
         descargas.generar(historico, filas,
                           datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%d/%m/%Y %H:%M"),
                           temas_nav)
         print(f"Descargas: {len(filas)} series en docs/datos/")
     except Exception as e:
         print(f"::warning title=Descargas::no se pudieron generar: {type(e).__name__}: {e}")
+    # Bloque 5: /coyuntura/, mapa de calor de indicadores tempranos (bloque `coyuntura:` del yaml). Nunca corta el pipeline.
+    try:
+        import coyuntura
+        paginas_cy = descargas.pagina_de_serie(indicadores + financiera_propios, dashboard._series_de_card,
+                                               lambda i: sitio.slug(i["nombre"], i))
+        cfg_cy = [dict(f, card=paginas_cy.get(f["serie"])) for f in cfg.get("coyuntura") or []]
+        filas_cy = coyuntura.generar(historico, cfg_cy,
+                                     datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%d/%m/%Y %H:%M"),
+                                     temas_nav, RAIZ / "docs")
+        print(f"Coyuntura: {len(filas_cy)} filas en docs/coyuntura/")
+    except Exception as e:
+        print(f"::warning title=Coyuntura::no se pudo generar: {type(e).__name__}: {e}")
 
     # Bloque E3: financiera.html pasa a ser una redirección a /mercados/ (su contenido está repartido por
     # tema); se mantiene el archivo para los links viejos.
@@ -916,6 +909,8 @@ def main():
         if ind.get("slug_anterior"):
             pagina_home.generar_redireccion(f"serie/{ind['slug_anterior']}/index.html",
                                             f"../{sitio.slug(ind['nombre'], ind)}/")
+    # #37 (decisión de Pedro del 07/12/2026): la card "Dólar futuro (DDF)" del MAE se sacó; queda /futuros/ (A3).
+    pagina_home.generar_redireccion("serie/dolar-futuro/index.html", "../../futuros/")
     print("Listo -> data/series_largo.csv, data/series_ancho.csv, docs/ (home, temas, series, calendario)")
 
     # Mercados: UST (Tesoro / H.15) y extras vacíos -> como mucho un mail a Pedro.
@@ -1153,7 +1148,24 @@ def _panel_lider(historico):
         for k, nombre in (("mep", "Dólar MEP"), ("ccl", "Dólar CCL")):
             g = historico[historico["indicador"] == nombre].dropna(subset=["valor"])
             fx[k] = g.set_index(pd.to_datetime(g["fecha"]))["valor"].sort_index()
-        panel = acciones.armar(univ, historias, fx)
+        # #38: saltos sin ajustar en data912 -> factor verificado contra el histórico de BYMA (que ajusta hacia atrás).
+        desde = pd.Timestamp(hoy_ar().year - 1, 11, 1)
+        byma_hist = {}
+        for sim in acciones.con_saltos(historias, desde):
+            try:
+                h = requests.get(acciones.URL_BYMA_HIST, params={"symbol": f"{sim} 24HS", "resolution": "D",
+                                 "from": int(desde.timestamp()), "to": int(time.time())},
+                                 headers=fetchers.HEADERS, timeout=30, verify=False)
+                h.raise_for_status()
+                byma_hist[sim] = acciones.serie_byma(h.json())
+            except Exception as e:
+                print(f"::warning title=Panel líder::histórico de BYMA {sim}: {type(e).__name__}: {e}")
+        panel = acciones.armar(univ, historias, fx, byma_hist)
+        for r in panel["filas"] if panel else []:
+            for d, f in r.get("ajustes", []):
+                print(f"Panel líder: {r['simbolo']} ajustado por un evento del {d} (factor {f}, verificado contra BYMA)")
+            for d, v in r.get("saltos", []):
+                print(f"::warning title=Panel líder::{r['simbolo']}: salto de {v:+.1f}% el {d} sin factor verificable en BYMA")
         if panel is None:
             print("::warning title=Panel líder::data912 no devolvió cierres")
             return None

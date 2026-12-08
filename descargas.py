@@ -24,7 +24,20 @@ import sitio
 
 DOCS = Path(__file__).parent / "docs"
 CARPETA = "datos"
-COLUMNAS_CATALOGO = ["slug", "nombre", "unidad", "frecuencia", "desde", "hasta", "fuente", "pagina", "csv", "nota"]
+COLUMNAS_CATALOGO = ["slug", "nombre", "unidad", "frecuencia", "desde", "hasta", "fuente", "pagina", "csv", "nota",
+                     "tema", "codigo", "calculo", "descripcion"]
+# Diccionario de series (Bloque 5): qué hace cada `calculo:` del yaml, en una línea (ver CLAUDE.md).
+CALCULOS = {
+    "suma": "suma de series", "resta": "resta de dos series", "ratio": "cociente de dos series",
+    "real": "deflactada por el IPC", "brecha": "brecha entre dos cotizaciones (%)",
+    "interanual": "variación % interanual", "mensual": "variación % mensual", "acumulado_12m": "suma móvil de 12 meses",
+    "deuda_pbi": "deuda bruta sobre PBI, ambos en dólares", "variacion_real_mensual": "variación % mensual real",
+    "tasa_real_expost": "tasa nominal menos inflación interanual", "tasa_real_fisher": "tasa real (ecuación de Fisher)",
+    "reservas_ajustadas": "reservas brutas menos swap con China y organismos internacionales",
+    "combinado": "promedio ponderado de índices", "spread_bono_ust": "TIR del bono menos el Treasury de igual duración",
+}
+_IDS_COMPONENTES = ("base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id", "minuendo_id",
+                    "sustraendo_id", "pbi_id", "ipc_base_id")
 
 
 def slug_serie(nombre: str) -> str:
@@ -51,6 +64,11 @@ def series_publicables(indicadores: list[dict]) -> list[dict]:
 def pagina_de_serie(indicadores: list[dict], series_de_card, slug_card) -> dict[str, str]:
     """{nombre de serie: slug de la página de serie (card) que la dibuja}. Si una serie está en varias cards,
     gana la card cuyo nombre es la propia serie; si no, la primera del yaml."""
+    return {s: slug_card(ind) for s, ind in card_de_serie(indicadores, series_de_card).items()}
+
+
+def card_de_serie(indicadores: list[dict], series_de_card) -> dict[str, dict]:
+    """{nombre de serie: indicador (card) que la dibuja}, con el mismo criterio que pagina_de_serie."""
     out = {}
     for ind in indicadores:
         if ind.get("solo_referencia") or ind.get("semaforo") or ind.get("tabla"):
@@ -61,8 +79,62 @@ def pagina_de_serie(indicadores: list[dict], series_de_card, slug_card) -> dict[
                    else [x for sec in ind.get("sectores", []) for x in (sec.get("emae"), sec.get("empleo")) if x])
         for s in nombres:
             if s == ind["nombre"] or s not in out:
-                out[s] = slug_card(ind)
+                out[s] = ind
     return out
+
+
+def tema_de_series(indicadores: list[dict], series_de_card, temas_cfg: list[dict]) -> dict[str, str]:
+    """{nombre de serie: título del tema}: el tema de la card que la dibuja; si no tiene card, el de su `tabla:`, su
+    `pagina_serie:` o, por último, el tema de su bloque (temas.TEMA_DE_BLOQUE, el mismo que "Sin tema asignado")."""
+    import temas
+    slug_item = temas.tema_de_item(temas_cfg)
+    titulo = {t["slug"]: t["titulo"] for t in temas_cfg}
+    cards = card_de_serie(indicadores, series_de_card)
+    out = {}
+    for ind in series_publicables(indicadores):
+        card = cards.get(ind["nombre"])
+        slug = (slug_item.get(temas.item_de(card)) if card else None) or slug_item.get(ind.get("tabla"))             or ind.get("pagina_serie") or temas.TEMA_DE_BLOQUE.get(ind.get("bloque"))
+        out[ind["nombre"]] = titulo.get(slug, "")
+    return out
+
+
+def codigo(ind: dict, equivalencias: dict | None = None) -> str:
+    """Identificador de la serie en su fuente (id de datos.gob.ar, idVariable del BCRA, tabla de la API del
+    INDEC, ticker...), tal como está en el yaml. En un `calculo:`, los ids de sus componentes."""
+    eq = equivalencias or {}
+    partes = []
+    if ind.get("id"):
+        partes.append(f"datos.gob.ar {ind['id']}")
+        if ind.get("fuente_primaria") == "indec_api" and ind["id"] in eq:
+            partes.insert(0, f"API INDEC {eq[ind['id']]['tabla']}")
+    if isinstance(ind.get("indec"), dict) and ind["indec"].get("tabla"):
+        partes.append(f"API INDEC {ind['indec']['tabla']}")
+    if ind.get("fuente") == "bcra" or ind.get("id_variable"):
+        if ind.get("id_variable"):
+            partes.append(f"BCRA idVariable {ind['id_variable']}")
+    for k in ("pesos", "dolares"):
+        if isinstance(ind.get(k), list):
+            partes.append(f"BCRA idVariable {', '.join(str(x) for x in ind[k])}")
+    for k in ("ticker", "symbol", "casa", "endpoint", "serie", "campo", "plazo", "variable", "pais"):
+        if ind.get(k) and not ind.get("calculo"):
+            partes.append(f"{k}: {ind[k]}")
+    ids = [ind[k] for k in _IDS_COMPONENTES if ind.get(k)]
+    ids += [c["id"] if isinstance(c, dict) else c for c in ind.get("componentes") or []]
+    if ind.get("tasa_id_variable"):
+        partes.append(f"BCRA idVariable {ind['tasa_id_variable']}")
+    if ids:
+        partes.append("datos.gob.ar " + ", ".join(str(x) for x in ids))
+    for k in ("casa_alta", "casa_base", "ticker_bono"):
+        if ind.get(k):
+            partes.append(f"{k}: {ind[k]}")
+    if not partes:   # fuentes sin identificador propio (ej. deuda_bruta, rem_12m) o cálculos sin ids
+        partes.append(f"cálculo: {ind['calculo']}" if ind.get("calculo") else f"fuente: {ind.get('fuente', '')}")
+    return " · ".join(dict.fromkeys(partes))
+
+
+def calculo_txt(ind: dict) -> str:
+    c = ind.get("calculo")
+    return CALCULOS.get(c, c) if c else ""
 
 
 def _sin_html(texto: str) -> str:
@@ -101,7 +173,8 @@ def _inicio(f: pd.Timestamp, frec: str) -> str:
 
 
 def catalogo(historico: pd.DataFrame, indicadores: list[dict], fuente_de, frecuencia_de,
-             paginas: dict[str, str]) -> list[dict]:
+             paginas: dict[str, str], tema_de: dict[str, str] | None = None,
+             equivalencias: dict | None = None) -> list[dict]:
     """Una fila por serie publicable con datos. `fuente_de(ind)` y `frecuencia_de(ind, fechas)`: los mismos
     criterios que el resto del sitio (dashboard.fuentes_de_pagina, frescura.frecuencia_de)."""
     filas = []
@@ -120,13 +193,17 @@ def catalogo(historico: pd.DataFrame, indicadores: list[dict], fuente_de, frecue
         filas.append({"slug": slug, "nombre": ind["nombre"], "unidad": unidad, "frecuencia": frec,
                       "desde": _inicio(fechas.min(), frec), "hasta": _inicio(fechas.max(), frec),
                       "fuente": fuente_de(ind), "pagina": f"serie/{pag}/" if pag else "",
-                      "csv": f"{CARPETA}/{slug}.csv", "nota": _sin_html(ind.get("nota", ""))})
+                      "csv": f"{CARPETA}/{slug}.csv", "nota": _sin_html(ind.get("nota", "")),
+                      "tema": (tema_de or {}).get(ind["nombre"], ""), "codigo": codigo(ind, equivalencias),
+                      "calculo": calculo_txt(ind),
+                      "descripcion": _sin_html(ind.get("descripcion") or ind.get("subtitulo") or ""),
+                      "_nota_html": ind.get("nota", "")})
     return filas
 
 
 def csv_catalogo(filas: list[dict]) -> str:
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=COLUMNAS_CATALOGO, lineterminator="\n")
+    w = csv.DictWriter(buf, fieldnames=COLUMNAS_CATALOGO, lineterminator="\n", extrasaction="ignore")
     w.writeheader()
     w.writerows(filas)
     return buf.getvalue()
@@ -143,34 +220,87 @@ def links_serie(nombres: list[str], raiz: str, publicadas: set[str]) -> str:
             f'<a href="{raiz}descargas/">Todas las series</a></p>')
 
 
+def _diccionario(f: dict) -> str:
+    """Ficha desplegable de la serie (diccionario): descripción, código en la fuente, cálculo y nota."""
+    items = []
+    if f.get("descripcion"):
+        items.append(f'<dt>Descripción</dt><dd>{escape(f["descripcion"])}</dd>')
+    if f.get("codigo"):
+        items.append(f'<dt>Código en la fuente</dt><dd data-no-i18n><code>{escape(f["codigo"])}</code></dd>')
+    if f.get("calculo"):
+        items.append(f'<dt>Cálculo</dt><dd>{escape(f["calculo"])}</dd>')
+    nota = f.get("_nota_html") or ""
+    if nota:
+        items.append(f'<dt>Nota</dt><dd{i18n.attr_en_html(i18n.nota_en(nota))}>{nota}</dd>')
+    if not items:
+        return ""
+    return f'<details class="dic"><summary>Diccionario</summary><dl>{"".join(items)}</dl></details>'
+
+
+JS_FILTRO = """(function () {
+  var q = document.getElementById('dic-buscar'), t = document.getElementById('dic-tema');
+  var filas = [].slice.call(document.querySelectorAll('table.tabla tbody tr'));
+  var cuenta = document.getElementById('dic-cuenta');
+  function norm(x) { return (x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }
+  function filtrar() {
+    var txt = norm(q.value), tema = t.value, n = 0;
+    filas.forEach(function (tr) {
+      var ok = (!tema || tr.dataset.tema === tema) && (!txt || norm(tr.textContent).indexOf(txt) >= 0);
+      tr.hidden = !ok; if (ok) n++;
+    });
+    cuenta.textContent = n;
+  }
+  q.addEventListener('input', filtrar); t.addEventListener('change', filtrar);
+})();"""
+
+
 def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
     cuerpo = []
     for f in filas:
         nombre = (f'<a href="../{f["pagina"]}">{escape(f["nombre"])}</a>' if f["pagina"] else escape(f["nombre"]))
         rango_en = i18n.attr_en(f'{f["desde"]} to {f["hasta"]}')
-        cuerpo.append(f'<tr><td>{nombre}</td><td>{escape(f["unidad"])}</td><td>{escape(f["frecuencia"])}</td>'
+        cuerpo.append(f'<tr data-tema="{escape(f.get("tema", ""))}"><td>{nombre}{_diccionario(f)}</td>'
+                      f'<td>{escape(f.get("tema", ""))}</td><td>{escape(f["unidad"])}</td><td>{escape(f["frecuencia"])}</td>'
                       f'<td{rango_en}>{f["desde"]} a {f["hasta"]}</td><td>{escape(f["fuente"])}</td>'
                       f'<td><a href="../{f["csv"]}" download>CSV</a></td></tr>')
-    tabla = ('<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Serie</th><th>Unidad</th><th>Frecuencia</th>'
-             '<th>Período</th><th>Fuente</th><th></th></tr></thead><tbody>' + "".join(cuerpo) + '</tbody></table></div>')
+    tabla = ('<div class="tabla-scroll"><table class="tabla"><thead><tr><th>Serie</th><th>Tema</th><th>Unidad</th>'
+             '<th>Frecuencia</th><th>Período</th><th>Fuente</th><th></th></tr></thead><tbody>' + "".join(cuerpo)
+             + '</tbody></table></div>')
+    temas = list(dict.fromkeys(f.get("tema", "") for f in filas if f.get("tema")))
+    orden = [t for t, _ in (temas_nav or [])]
+    temas.sort(key=lambda t: orden.index(t) if t in orden else len(orden))
+    filtros = ('<div class="dic-filtros"><label>Buscar <input id="dic-buscar" type="search" aria-label="Buscar"></label>'
+               '<label>Tema <select id="dic-tema"><option value="">Todos</option>'
+               + "".join(f'<option value="{escape(t)}">{escape(t)}</option>' for t in temas)
+               + f'</select></label> <span class="dic-n"><span id="dic-cuenta">{len(filas)}</span> series</span></div>')
     intro_en = (f'{len(filas)} series in CSV: ISO date, decimal point, UTF-8 (for monthly and quarterly series, the date '
-                'is the first day of the period). The <a href="../datos/catalogo.csv" download>catalog</a> (CSV) lists, for '
-                'each series, the unit, frequency, period, source, page and methodology note. The original data belong to '
+                'is the first day of the period). Each series has its dictionary entry (description, code at the '
+                'source, calculation and methodology note); the <a href="../datos/catalogo.csv" download>catalog</a> '
+                '(CSV) has all of it in one file. The original data belong to '
                 'each agency; the series calculated by the monitor carry their methodology in the note. To cite: Argentina '
                 f'Economic Monitor, by {escape(sitio.AUTOR)}, with data from the series\' source agency and the period of '
                 'the figure.')
-    intro = (f'<h2>Descargas</h2><p class="bajada"{i18n.attr_en_html(intro_en)}>{len(filas)} series en CSV: fecha ISO, '
-             'punto decimal, UTF-8 (en las mensuales y trimestrales, la fecha es el primer día del período). El <a href="../datos/catalogo.csv" download>catálogo</a> (CSV) trae, por serie, la '
-             'unidad, la frecuencia, el período, la fuente, la página y la nota metodológica. Los datos originales '
-             'son de cada organismo; las series calculadas por el monitor llevan su metodología en la nota. '
-             f'Para citar: Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos del organismo '
-             'de la serie y el período del dato.</p>')
-    css = (".tabla-scroll { overflow-x:auto; margin-top:16px; } .tabla td:nth-child(4) { white-space:nowrap; }"
-           " main h2 { font-family:var(--fuente-titulares, inherit); font-size:24px; margin:22px 0 4px; }")
-    return sitio.pagina("Descargas · Monitor de coyuntura", "Monitor de coyuntura · Argentina",
-                        f"Actualizado el {escape(ahora)}", sitio.nav_sitio("../", "Descargas", temas_nav),
-                        intro + tabla, css=css, pie=sitio.pie_sitio("../"), inicio="../",
-                        ruta="descargas/", descripcion=f"{len(filas)} series de la economía argentina en CSV, con catálogo y metodología.")
+    intro = (f'<h2>Datos</h2><p class="bajada"{i18n.attr_en_html(intro_en)}>{len(filas)} series en CSV: fecha ISO, '
+             'punto decimal, UTF-8 (en las mensuales y trimestrales, la fecha es el primer día del período). Cada serie '
+             'tiene su ficha en el diccionario (descripción, código en la fuente, cálculo y nota metodológica); el '
+             '<a href="../datos/catalogo.csv" download>catálogo</a> (CSV) la trae completa en un solo archivo. '
+             'Los datos originales son de cada organismo; las series calculadas por el monitor llevan su metodología '
+             f'en la nota. Para citar: Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos del '
+             'organismo de la serie y el período del dato.</p>')
+    css = (".tabla-scroll { overflow-x:auto; margin-top:16px; } .tabla td:nth-child(5) { white-space:nowrap; }"
+           " main h2 { font-family:var(--fuente-titulares, inherit); font-size:24px; margin:22px 0 4px; }"
+           " .dic-filtros { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-top:14px; font-size:14px; }"
+           " .dic-filtros input, .dic-filtros select { font:inherit; margin-left:6px; padding:3px 6px; }"
+           " .dic-n { color:var(--texto-3, #677987); }"
+           " details.dic summary { cursor:pointer; font-size:12px; color:var(--texto-3, #677987); margin-top:2px; }"
+           " details.dic dl { margin:6px 0 4px; font-size:12px; max-width:560px; }"
+           " details.dic dt { font-weight:600; margin-top:4px; } details.dic dd { margin:0; }"
+           " details.dic code { font-size:11px; word-break:break-all; }")
+    return sitio.pagina("Datos · Monitor de coyuntura", "Monitor de coyuntura · Argentina",
+                        f"Actualizado el {escape(ahora)}", sitio.nav_sitio("../", sitio.NAV_DATOS, temas_nav),
+                        intro + filtros + tabla, css=css, js=JS_FILTRO, pie=sitio.pie_sitio("../"), inicio="../",
+                        ruta="descargas/",
+                        descripcion=f"{len(filas)} series de la economía argentina en CSV, con diccionario de series y metodología.")
 
 
 def generar(historico: pd.DataFrame, filas: list[dict], ahora: str, temas_nav, docs: Path = DOCS) -> None:

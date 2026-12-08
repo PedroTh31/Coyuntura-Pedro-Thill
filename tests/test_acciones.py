@@ -67,6 +67,45 @@ class TestCalculo(unittest.TestCase):
                            {"YPFD": _hist([(d.strftime("%Y-%m-%d"), c) for d, c in zip(dias, precios)])}, self.fx))
         self.assertIn("posible desdoblamiento", h)
 
+    def _ypfd(self):
+        # Cierres reales del 20/07 al 07/08/2026: data912 sin ajustar, BYMA ajustado hacia atrás (consultados el 07/12/2026)
+        byma = {"2026-07-20": 7920, "2026-07-21": 8062.5, "2026-07-22": 8250, "2026-07-23": 8247.5, "2026-07-24": 8200,
+                "2026-07-27": 8122.5, "2026-07-28": 7952.5, "2026-07-29": 7977.5, "2026-07-30": 8132.5,
+                "2026-07-31": 8290, "2026-08-03": 8105, "2026-08-04": 7840, "2026-08-05": 7685, "2026-08-06": 7835}
+        d912 = {k: (v * 10.01 if k < "2026-08-03" else v) for k, v in byma.items()}
+        d912.update({"2026-07-28": 79500, "2026-07-29": 79775, "2026-07-30": 81400, "2026-07-31": 83000,
+                     "2026-08-04": 7855, "2026-08-06": 7840})
+        s = A.serie_de(_hist(sorted(d912.items())))
+        b = A.serie_byma({"s": "ok", "t": [int(pd.Timestamp(k).timestamp()) for k in byma], "c": list(byma.values())})
+        return s, b
+
+    def test_ajuste_verificado_con_byma(self):
+        s, b = self._ypfd()
+        aj, aplicados = A.ajustar(s, b)
+        self.assertEqual(len(aplicados), 1)
+        self.assertEqual(aplicados[0][0], "2026-08-03")
+        self.assertAlmostEqual(aplicados[0][1], 10.01, places=2)
+        self.assertEqual(A.saltos(aj), [])
+        self.assertAlmostEqual(float(aj.iloc[-1]), 7840.0)            # lo posterior no se toca
+        f = A.fila("YPFD", aj, self.fx)
+        self.assertIsNotNone(f["var"]["ars"]["s"])
+        self.assertEqual(f["saltos"], [])
+
+    def test_ajuste_no_verificable(self):
+        s, b = self._ypfd()
+        self.assertEqual(A.ajustar(s, None)[1], [])                    # sin BYMA: queda sin ajustar
+        b2 = b.copy()
+        b2[b2.index >= pd.Timestamp("2026-08-03")] *= 1.2               # después del evento no coinciden
+        self.assertEqual(A.ajustar(s, b2)[1], [])
+        b3 = b.copy()
+        b3[pd.Timestamp("2026-07-28")] *= 1.05                          # cociente disparejo antes del salto
+        self.assertEqual(A.ajustar(s, b3)[1], [])
+        p = A.armar({"simbolos": ["YPFD"], "fecha": "2026-08-06", "fuente": "byma", "byma": {}},
+                    {"YPFD": _hist([(d.strftime("%Y-%m-%d"), v) for d, v in s.items()])}, self.fx, {"YPFD": b})
+        self.assertIn("divididos por 10,01", A.html(p))
+        self.assertEqual(A.con_saltos({"YPFD": _hist([(d.strftime("%Y-%m-%d"), v) for d, v in s.items()])},
+                                      pd.Timestamp("2026-01-01")), ["YPFD"])
+
     def test_data912_sin_simbolo(self):
         self.assertTrue(A.serie_de({"Error": "no tengo ese ticker"}).empty)
         p = A.armar({"simbolos": ["X", "ECOG"], "fecha": "2026-12-04", "fuente": "byma", "byma": {"X": [999.0]}},

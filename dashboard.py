@@ -19,6 +19,7 @@ import pandas as pd
 import frescura
 import dataclasses
 import titulares
+import transformaciones
 import sitio
 import descargas
 import i18n
@@ -1489,7 +1490,7 @@ def _card_cell(c, solo_grafico=False):
     if c.get("fuente_indec"):
         pie.append("Fuente: INDEC")
     if c.get("maxv") not in (None, "s/d") and not c.get("acumulando"):
-        pie.append(f'máx. {c["maxv"]} · mín. {c["minv"]}')
+        pie.append(f'<span class="mxmn" data-idx="{i}">máx. {c["maxv"]} · mín. {c["minv"]}</span>')
     if c.get("nota_num"):
         pie.append(f'<a href="#nota-{c["nota_num"]}">*{c["nota_num"]}</a>')
     pie_html = f'<div class="fuente-pie">{" · ".join(pie)}</div>' if pie else ""
@@ -1541,6 +1542,10 @@ def _card_cell(c, solo_grafico=False):
                   if c.get("escala_larga") == "log" else "")
     # Bloque 2.5 de la ronda Twitter: en la página de la serie se puede forzar la escala (lineal o log); "Automática"
     # es la de siempre (log sólo en 5A y Máx).
+    if solo_grafico and c.get("trans") and filtros:   # Bloque 5: transformaciones (sólo en la página de serie)
+        filtros += (f'<div class="filtros trans-sel" data-idx="{i}"><span class="vista">Ver:</span>'
+                    + "".join(f'<button class="filtro{" active" if k == "nivel" else ""}" data-trans="{k}">{t}</button>'
+                              for k, t in c["trans"]) + f'</div><p class="trans-nota" data-idx="{i}" hidden></p>')
     if solo_grafico and c.get("escala_larga") == "log" and filtros:
         filtros += (f'<div class="filtros escala-sel" data-idx="{i}"><span class="vista">Escala:</span>'
                     '<button class="filtro active" data-escala="">Automática</button>'
@@ -1876,6 +1881,48 @@ def _contexto_serie(ind, historico, ctx, cal_cfg):
     return ""
 
 
+IPC_NIVEL = "IPC nivel general (índice)"   # deflactor del botón "Real" (solo_componente del yaml)
+
+
+def _transformaciones_card(ind, sj, historico):
+    """{clave: {"unidad", "y": [una lista por serie, alineada con full_dates]}} de las transformaciones que tienen
+    sentido para la card (transformaciones.opciones), o None. Sólo cards de una serie (línea o barras) y overlays
+    con todas sus series de la misma frecuencia."""
+    if sj.get("kind") not in ("line", "bar", "overlay") or not sj.get("full_dates"):
+        return None
+    nombres = [d["label"] for d in sj["datasets"]] if sj["kind"] == "overlay" else [ind["nombre"]]
+    series = []
+    for n in nombres:
+        g = historico[historico["indicador"] == n].dropna(subset=["valor"]).sort_values("fecha")
+        series.append(pd.Series(g["valor"].to_numpy(dtype=float), index=pd.DatetimeIndex(g["fecha"])))
+    if any(len(s) < 2 for s in series):
+        return None
+    frecs = {ind.get("frecuencia")} if ind.get("frecuencia") else {titulares.frecuencia(s.index) for s in series}
+    if len(frecs) != 1:
+        return None
+    freq = frecs.pop()
+    g = historico[historico["indicador"] == IPC_NIVEL].dropna(subset=["valor"]).sort_values("fecha")
+    ipc = pd.Series(g["valor"].to_numpy(dtype=float), index=pd.DatetimeIndex(g["fecha"]))
+    claves = transformaciones.opciones(ind, sj.get("unidad", ""), freq, series, not ipc.empty)
+    fechas = [pd.Timestamp(d) for d in sj["full_dates"]]
+    datos = {}
+    for k in claves:
+        try:
+            arrs, unidad = [], ""
+            for s in series:
+                r, unidad = transformaciones.calcular(k, s, freq, sj.get("unidad", ""), ipc)
+                m = {f: v for f, v in zip(r.index, r.to_numpy()) if pd.notna(v)}
+                arrs.append([round(float(m[f]), 3) if f in m else None for f in fechas])
+        except Exception as e:   # noqa: BLE001 -- una transformación que falla no tira la página
+            print(f"::warning title=Transformaciones::{ind['nombre']}: {k} ({type(e).__name__}: {e})")
+            continue
+        if any(v is not None for a in arrs for v in a):
+            datos[k] = {"unidad": unidad, "y": arrs}
+            if k in transformaciones.NOTAS:
+                datos[k]["nota"] = transformaciones.NOTAS[k]
+    return datos or None
+
+
 def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, historico, por_nombre, ctx,
                      fuentes_indec, config):
     """Una página por card (E3/E4): docs/serie/<slug>/index.html. Cabecera (titular, descripción, valor,
@@ -1898,6 +1945,12 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
             notas = {texto: {"numero": 1, "indicadores": [c["nombre"]]}}
             card["nota_num"] = 1
         sj = [dict(sj_por_i[c["i"]], i=0)] if c["i"] in sj_por_i else []
+        if sj and ind is not None:   # Bloque 5: botones de transformación (transformaciones.py)
+            datos = _transformaciones_card(ind, sj[0], historico)
+            if datos:
+                sj[0]["trans"] = datos
+                card["trans"] = [("nivel", transformaciones.ROTULOS["nivel"])] + [
+                    (k, transformaciones.ROTULOS[k]) for k in datos]
         f = resumen = None
         if ind is not None:
             resumen = _serie_resumen(ind)
@@ -2212,6 +2265,7 @@ __VARS__
   .vista { margin-right:6px; }
   .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
   .filtro:hover, .rezago-btn:hover { color:var(--texto); }
+  .trans-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
   .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
   .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
   .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
@@ -2997,7 +3051,7 @@ document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
     cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
     this.classList.add('active');
     if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
-    const act = document.querySelector(`.filtros[data-idx='${idx}']:not(.escala-sel) .filtro.active`);
+    const act = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
     const rango = act ? act.dataset.rango : 'default';
     const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
     charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
@@ -3050,7 +3104,13 @@ document.querySelectorAll('.rezago-btn').forEach(btn => {
     // campos x/izq/der/full_* que combo_2lineas), y se reaplica el rango de fecha activo
     // para que cambiar de rezago no resetee el período que el usuario estaba mirando.
     Object.assign(serie, variante);
-    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro.active`);
+    reaplicarRango(idx, serie);
+  });
+});
+
+// Reaplica el rango de fecha activo (botón de Vista o rango personalizado) después de cambiar los datos de la serie.
+function reaplicarRango(idx, serie) {
+    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
     const rango = rangoBtn ? rangoBtn.dataset.rango : 'default';
     if (rango === 'personalizado') {
       const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
@@ -3063,6 +3123,39 @@ document.querySelectorAll('.rezago-btn').forEach(btn => {
     }
     aplicarFiltro(idx, serie, rango === 'personalizado' ? 'default' : rango,
                   filtrarDatos(serie, rango === 'personalizado' ? 'default' : rango));
+}
+
+// Bloque 5: "Ver: Nivel · m/m · i.a. · …" (página de serie). Los datos de cada transformación vienen de Python
+// (serie.trans, alineados con full_dates); acá se cambian los datos, la unidad (tooltip y etiqueta directa) y se
+// reaplica el rango activo. Con una transformación, sin escala log ni máx/mín de la vista inicial (son del nivel).
+document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.trans-sel'), idx = parseInt(cont.dataset.idx);
+    const s = SERIE_POR_I[idx];
+    if (!s || !charts[idx] || !s.trans) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (!s._orig) s._orig = { unidad:s.unidad, full_y:s.full_y, escala:s.escala_larga,
+                              ds:(s.datasets || []).map(d => d.full_y) };
+    const T = this.dataset.trans === 'nivel' ? null : s.trans[this.dataset.trans];
+    const cola = (arr) => arr.slice(Math.max(0, arr.length - s.x.length));
+    if (s.kind === 'overlay') {
+      s.datasets.forEach((d, j) => { d.full_y = T ? T.y[j] : s._orig.ds[j]; d.y = cola(d.full_y); });
+    } else {
+      s.full_y = T ? T.y[0] : s._orig.full_y; s.y = cola(s.full_y);
+    }
+    s.unidad = T ? T.unidad : s._orig.unidad;
+    s.escala_larga = T ? null : s._orig.escala;
+    const ch = charts[idx];
+    ch.options.plugins.tooltip.callbacks.label = tooltipU(s.unidad);
+    ch.data.datasets.forEach(ds => { if (ds.etiqueta) ds.etiqueta.u = s.unidad; });
+    if (T) ch.options.scales.y.type = 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot && T) rot.hidden = true;
+    const esc = document.querySelector(`.escala-sel[data-idx='${idx}']`); if (esc) esc.hidden = !!T;
+    const mx = document.querySelector(`.mxmn[data-idx='${idx}']`); if (mx) mx.hidden = !!T;
+    const nt = document.querySelector(`.trans-nota[data-idx='${idx}']`);
+    if (nt) { nt.textContent = T && T.nota ? T.nota : ''; nt.hidden = !(T && T.nota); }
+    reaplicarRango(idx, s);
   });
 });
 

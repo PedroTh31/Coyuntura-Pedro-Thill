@@ -365,7 +365,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   A3 ("UST$T/CI", mayorista contado) la fórmula reproduce la `impliedRate` (dif. < 0,0001 pp el 03/12/2026; warning
   si pasa de 0,05). Devaluación mensual implícita por tramo (30 días equivalentes) vs. la variación del tipo de cambio
   PROMEDIO mensual del REM (verificado en el informe del REM: promedio simple de días hábiles del A3500; no es la
-  misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE sigue en Mercado. Tests:
+  misma medida que fin de mes, va en la nota). La card "Dólar futuro (DDF)" del MAE se sacó el 07/12/2026 (#37, decisión de Pedro: uno solo); `/serie/dolar-futuro/` redirige a `/futuros/`. El 31/12 sigue hábil en el calendario general (#36, decisión de Pedro). Tests:
   `tests/test_futuros.py` (fixture real `tests/fixtures/a3_dlr_2026-12-03.json`).
 - **Cruces macro-finanzas** (ronda Twitter, Bloque 2.7, decisiones de Pedro del 04/12/2026): tema `/cruces/` (en el nav
   después de Pagos). "Cruces del día" (`temas.CRUCES`, `cruces.py` desde `run._panel_cruces`): SÓLO la foto del día
@@ -399,7 +399,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `acciones.py` desde `run._panel_lider`: universo = `leading-equity` de la API libre de BYMA (19 símbolos el
   04/12/2026; caché `data/panel_lider.json` si BYMA no responde), cierres de data912 (`/historical/stocks/<s>`,
   cruzados con el cierre de 24 hs de BYMA: warning > 1%), precio en pesos/MEP/CCL, variación 1 rueda/5 ruedas/1
-  mes/en el año y mapa de calor (azul sube, bordó baja). ECOG está en el panel de BYMA pero data912 no tiene su
+  mes/en el año y mapa de calor (azul sube, bordó baja). Saltos de data912 sin ajustar (desdoblamientos, #38): `acciones.ajustar` divide los cierres previos por el factor verificado contra el histórico de BYMA (`chart/historical-series/history`, ajustado hacia atrás: cociente parejo en las 10 ruedas previas y fuentes iguales después); sin factor verificable, la variación que cruza el salto va sin dato. ECOG está en el panel de BYMA pero data912 no tiene su
   historia: va afuera y la nota lo dice. Tests: `tests/test_acciones.py`, `TestResumenDiario` en
   `tests/test_identidad_visual.py`.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
@@ -466,6 +466,27 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   (primer año de la PWT). `rezago_normal_dias: 1460` (salen con 2 a 3 años de rezago). **Frecuencia anual** en todo el
   monitor (`frecuencia: anual`, Period "Y", rótulo "2023", contra el año anterior, rezago grave con 90 + 365 días).
   Bloque 4 cerrado; sigue el Bloque 5.
+- **Transformaciones, Coyuntura y Datos** (ronda Twitter, Bloque 5, 07/12/2026). **Desestacionalización propia**
+  (`desest.py`, método elegido por Pedro: STL robusto sobre el log, ventana estacional 13, statsmodels): sólo mensuales
+  positivas, completas y de 5 años o más; rótulo "(desest. propia)" siempre; no corrige días hábiles ni Semana Santa.
+  Validada contra las desestacionalizadas oficiales del INDEC (`docs_internos/DESEST_VALIDACION.md`: m/m correlación
+  0,73, 3m/3m 0,89-0,98): **donde la fuente publica la desestacionalizada se usa la oficial**; la propia, sólo donde no
+  hay. **Botones "Ver:"** en la página de cada serie (`transformaciones.py`, funciones puras; `dashboard._transformaciones_card`
+  los calcula en Python alineados con `full_dates` y los deja en `sj["trans"]`; el JS cambia datos, unidad del tooltip
+  y de la etiqueta y reaplica el rango activo, `reaplicarRango`): Nivel, m/m, i.a., acumulado en el año, media móvil
+  3m, desest. propia, m/m y 3m/3m desest. (cards de UNA serie que no son ya desestacionalizadas), t/t (trimestrales),
+  variación anual (anuales) y Real (`nominal_pesos: true`, deflactada por "IPC nivel general (índice)", un
+  `solo_componente` del yaml, a pesos del último mes con IPC). Series que ya son %/pp/pb: sólo media móvil. Diarias y
+  semestrales: sin botones. Con una transformación se ocultan máx/mín y la escala log (son del nivel) y aparece su nota
+  (`transformaciones.NOTAS`). **Coyuntura** (`/coyuntura/`, en el nav después de Agenda, `coyuntura.py`): mapa de calor
+  de las filas del bloque `coyuntura:` del yaml (`oficial: true` = ya desestacionalizada por la fuente; si no, STL
+  sobre el último tramo continuo positivo, marca †), últimos 13 meses, selector m/m · 3m/3m desest.; color = variación
+  / desvío ROBUSTO (1,4826 × MAD) de la fila en los 5 años anteriores, recortado a ±2 (la pandemia no aplana la
+  escala); azul sube, bordó baja. **Datos** (el nav "Datos" sigue en `/descargas/`, la URL de siempre): diccionario de
+  series desplegable por fila (descripción, código en la fuente `descargas.codigo`, cálculo `descargas.CALCULOS`
+  —un `calculo:` nuevo se suma ahí, lo exige `tests/test_descargas.py`—, nota en ES/EN), tema
+  (`descargas.tema_de_series`), buscador y filtro por tema; las mismas columnas en `catalogo.csv`. Tests:
+  `tests/test_transformaciones.py`, `tests/test_coyuntura.py`, `TestDiccionario` en `tests/test_descargas.py`.
 - **Inglés** (ronda Twitter, Bloque 1, 30/11/2026; etapa 1 de 3: interfaz, nombres, unidades, gráficos): un solo
   HTML por página, en español; el botón ES/EN de la firma (`i18n.BOTON`, `data-lang-toggle`) recarga con o sin
   `?lang=en` y lo recuerda en localStorage. `i18n/es.json` + `i18n/en.json` = mismas claves (los edita una persona;

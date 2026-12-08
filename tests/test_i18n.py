@@ -42,7 +42,7 @@ class TestDiccionario(unittest.TestCase):
 
     def test_rotulos_del_sitio(self):
         m = i18n.mapa(*i18n.cargar())
-        for t in (sitio.NAV_HOME, sitio.NAV_AGENDA, "Descargas"):
+        for t in (sitio.NAV_HOME, sitio.NAV_AGENDA, sitio.NAV_COYUNTURA, sitio.NAV_DATOS, "Descargas"):
             self.assertIn(t, m)
 
 

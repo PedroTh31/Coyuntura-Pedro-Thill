@@ -92,5 +92,44 @@ class TestMetaCompartir(unittest.TestCase):
         self.assertIn("og:title", sitio.pagina("T", "S", "sub", "", "", ruta=""))
 
 
+class TestDiccionario(unittest.TestCase):
+    """Bloque 5: página Datos, diccionario de series."""
+    def test_codigo(self):
+        eq = {"148.3_X": {"tabla": "ipc_nacional"}}
+        self.assertEqual(descargas.codigo({"fuente": "bcra", "id_variable": 15}), "BCRA idVariable 15")
+        self.assertEqual(descargas.codigo({"id": "148.3_X", "fuente_primaria": "indec_api"}, eq),
+                         "API INDEC ipc_nacional · datos.gob.ar 148.3_X")
+        self.assertEqual(descargas.codigo({"calculo": "real", "nominal_id": "a", "deflactor_id": "b"}),
+                         "datos.gob.ar a, b")
+        self.assertEqual(descargas.codigo({"fuente": "dolar", "casa": "blue"}), "casa: blue")
+
+    def test_calculo(self):
+        self.assertEqual(descargas.calculo_txt({"calculo": "interanual"}), "variación % interanual")
+        self.assertEqual(descargas.calculo_txt({"calculo": "nuevo"}), "nuevo")
+        self.assertEqual(descargas.calculo_txt({"fuente": "bcra"}), "")
+
+    def test_todo_calculo_del_yaml_tiene_descripcion(self):
+        import yaml
+        cfg = yaml.safe_load((Path(__file__).resolve().parents[1] / "indicadores.yaml").read_text(encoding="utf-8"))
+        calc = {i["calculo"] for k in ("indicadores", "indicadores_financiera") for i in cfg.get(k) or [] if i.get("calculo")}
+        self.assertEqual(sorted(calc - set(descargas.CALCULOS)), [])
+
+    def test_pagina(self):
+        h = pd.DataFrame({"indicador": "A", "fecha": pd.to_datetime(["2026-01-01", "2026-02-01"]), "valor": [1.0, 2.0]})
+        ind = [{"nombre": "A", "fuente": "bcra", "id_variable": 7, "unidad": "%", "nota": "Nota <b>x</b>.",
+                "descripcion": "Una tasa."}]
+        filas = descargas.catalogo(h, ind, lambda i: "BCRA", lambda i, f: "mensual", {"A": "a"}, {"A": "Tasas"})
+        self.assertEqual(filas[0]["tema"], "Tasas")
+        self.assertEqual(filas[0]["codigo"], "BCRA idVariable 7")
+        html = descargas.html_pagina(filas, "hoy", None)
+        self.assertIn('<tr data-tema="Tasas">', html)
+        self.assertIn("<summary>Diccionario</summary>", html)
+        self.assertIn("Nota <b>x</b>.", html)
+        self.assertIn('<option value="Tasas">', html)
+        cat = descargas.csv_catalogo(filas)
+        self.assertTrue(cat.startswith(",".join(descargas.COLUMNAS_CATALOGO)))
+        self.assertNotIn("_nota_html", cat)
+
+
 if __name__ == "__main__":
     unittest.main()

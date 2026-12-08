@@ -201,7 +201,7 @@ TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y rese
              ("Cruces", "cruces")]
 # Nombres propios de las secciones fijas (ronda Twitter, opción A): la home es "Pulso" y el calendario "Agenda".
 # Sólo cambia el rótulo: las URLs (/, /calendario/) quedan, las usan los mails ya enviados.
-NAV_HOME, NAV_AGENDA = "Pulso", "Agenda"
+NAV_HOME, NAV_AGENDA, NAV_COYUNTURA, NAV_DATOS = "Pulso", "Agenda", "Coyuntura", "Datos"
 
 # Anclas del dashboard viejo (index.html#<bloque>, las usan los mails ya enviados) -> página de tema.
 REDIRECCION_ANCLAS = {"precios": "precios/", "monetario_financiero": "dolar-y-reservas/", "externo": "sector-externo/",
@@ -231,10 +231,10 @@ def slug(nombre: str, ind: dict | None = None) -> str:
 
 
 def nav_sitio(raiz: str, activo: str, temas_nav=None) -> str:
-    """Pulso · Agenda · los temas · Descargas. `raiz`: ruta relativa a docs/ desde la página ("" o "../")."""
-    items = [(NAV_HOME, raiz or "./"), (NAV_AGENDA, f"{raiz}calendario/")]
+    """Pulso · Agenda · Coyuntura · los temas · Datos. `raiz`: ruta relativa a docs/ desde la página ("" o "../")."""
+    items = [(NAV_HOME, raiz or "./"), (NAV_AGENDA, f"{raiz}calendario/"), (NAV_COYUNTURA, f"{raiz}coyuntura/")]
     items += [(t, f"{raiz}{c}/") for t, c in (temas_nav or TEMAS_NAV)]
-    items.append(("Descargas", f"{raiz}descargas/"))
+    items.append((NAV_DATOS, f"{raiz}descargas/"))
     return nav(items, activo)
 
 

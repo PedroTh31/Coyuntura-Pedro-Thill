@@ -80,15 +80,65 @@ def _base(s: pd.Series, periodo: str):
 
 
 # Saltos que los cierres de data912 no ajustan (verificado: YPFD de 83.000 a 8.105 el 03/08/2026, también en su campo `dr`).
-# No se ajustan acá (sería afirmar un desdoblamiento no verificado): una variación cuyo período cruza un salto queda sin
-# dato y la nota lo nombra.
+# Se ajustan con el factor que aplica BYMA, que sí ajusta hacia atrás su serie histórica (verificado el 07/12/2026: YPFD
+# 8.290 en BYMA y 83.000 en data912 el 31/07/2026, cociente 10,01 parejo en las ruedas previas; 8.105 en las dos el
+# 03/08). Factor = mediana del cociente data912 / BYMA en las `RUEDAS_FACTOR` ruedas previas al salto, aceptado sólo si:
+# el cociente es parejo (dispersión < `DISPERSION_MAX` %), después del salto las dos fuentes coinciden (< `COINCIDE_MAX` %)
+# y con el ajuste el salto deja de serlo. Si no se puede verificar, la variación que cruza el salto queda sin dato.
 SALTO_BAJA, SALTO_SUBA = -50.0, 100.0
+URL_BYMA_HIST = "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/chart/historical-series/history"
+RUEDAS_FACTOR = 10
+DISPERSION_MAX = 1.0   # %
+COINCIDE_MAX = 2.0     # %
 
 
 def saltos(s: pd.Series) -> list:
     """[(fecha, var % del día)] de las variaciones diarias de más de −50% o +100%."""
     r = s.pct_change().dropna() * 100
     return [(f, float(v)) for f, v in r.items() if v < SALTO_BAJA or v > SALTO_SUBA]
+
+
+def serie_byma(datos: dict | None) -> pd.Series:
+    """Cierres del histórico de BYMA ({"s": "ok", "t": [unix], "c": [cierres]}) indexados por fecha."""
+    if not isinstance(datos, dict) or datos.get("s") != "ok":
+        return pd.Series(dtype=float)
+    s = pd.Series({pd.Timestamp(pd.to_datetime(t, unit="s").date()): float(c)
+                   for t, c in zip(datos.get("t") or [], datos.get("c") or []) if c}, dtype=float)
+    return s[s > 0].sort_index()
+
+
+def factor_salto(s: pd.Series, byma: pd.Series, fecha) -> float | None:
+    """Factor verificado contra BYMA para el salto de `fecha` (precio previo / factor = precio ajustado), o None."""
+    if byma is None or byma.empty:
+        return None
+    comun = s.index.intersection(byma.index)
+    antes = [d for d in comun if d < fecha][-RUEDAS_FACTOR:]
+    despues = [d for d in comun if d >= fecha][:3]
+    if len(antes) < 3 or not despues:
+        return None
+    r = s[antes] / byma[antes]
+    f = float(r.median())
+    if (r.max() - r.min()) / f * 100 > DISPERSION_MAX:
+        return None
+    if any(abs(s[d] / byma[d] - 1) * 100 > COINCIDE_MAX for d in despues):
+        return None
+    previo = s[s.index < fecha]
+    if previo.empty:
+        return None
+    v = (float(s[fecha]) / (float(previo.iloc[-1]) / f) - 1) * 100
+    return f if SALTO_BAJA <= v <= SALTO_SUBA else None
+
+
+def ajustar(s: pd.Series, byma: pd.Series | None) -> tuple[pd.Series, list]:
+    """Serie ajustada por los saltos que BYMA permite verificar y [(fecha, factor)] aplicados."""
+    aplicados = []
+    for fecha, _ in saltos(s):
+        f = factor_salto(s, byma, fecha)
+        if f is not None:
+            s = s.copy()
+            s[s.index < fecha] = s[s.index < fecha] / f
+            aplicados.append((fecha.strftime("%Y-%m-%d"), round(f, 4)))
+    return s, aplicados
 
 
 def _fx(fx: pd.Series | None, fecha):
@@ -121,14 +171,26 @@ def fila(simbolo: str, s: pd.Series, fx: dict) -> dict | None:
     return out
 
 
-def armar(univ: dict, historias: dict, fx: dict) -> dict | None:
+def con_saltos(historias: dict, desde) -> list:
+    """Símbolos con un salto sin ajustar desde `desde` (los que hace falta cruzar con el histórico de BYMA)."""
+    out = []
+    for sim, h in historias.items():
+        s = serie_de(h)
+        if any(d >= desde for d, _ in saltos(s)):
+            out.append(sim)
+    return out
+
+
+def armar(univ: dict, historias: dict, fx: dict, byma_hist: dict | None = None) -> dict | None:
     filas, cruces, faltan = [], {}, []
     for sim in univ["simbolos"]:
         s = serie_de(historias.get(sim))
+        s, aplicados = ajustar(s, (byma_hist or {}).get(sim))
         r = fila(sim, s, fx)
         if r is None:
             faltan.append(sim)
             continue
+        r["ajustes"] = aplicados
         filas.append(r)
         d = cruzar_byma(float(s.iloc[-1]), univ.get("byma", {}).get(sim))
         if d is not None:
@@ -232,10 +294,22 @@ def html(panel: dict | None) -> str:
         txt_en = "; ".join(f"{s} {v:+.1f}% on {pd.Timestamp(d):%d/%m/%Y}" for s, d, v in sal)
         nota += (f" Saltos de un día en los cierres de data912, sin ajustar por la fuente ({txt}; posible desdoblamiento, "
                  "no verificado): las variaciones cuyo período los incluye van sin dato.")
+    aj = [(r["simbolo"], d, f) for r in panel["filas"] for d, f in r.get("ajustes", [])]
+    if aj:
+        txt_a = "; ".join(f"{s}: cierres anteriores al {pd.Timestamp(d):%d/%m/%Y} divididos por {f:.2f}".replace(".", ",", 1)
+                          for s, d, f in aj)
+        txt_a_en = "; ".join(f"{s}: closes before {pd.Timestamp(d):%d/%m/%Y} divided by {f:.2f}" for s, d, f in aj)
+        nota += (f" Ajuste por desdoblamiento u otro evento corporativo ({txt_a}): data912 no ajusta sus cierres; el factor "
+                 "es el cociente entre data912 y el histórico de BYMA, que sí ajusta hacia atrás, en las 10 ruedas previas "
+                 "(verificado: parejo en esas ruedas y con las dos fuentes iguales después del evento).")
     if panel.get("faltan"):
         nota += f" Afuera por no tener cierres en data912: {', '.join(panel['faltan'])}."
-    nota_en_extra = (f" One-day jumps in data912 closes, not adjusted by the source ({txt_en}; possible stock split, not "
-                     "verified): changes whose period includes them are shown without data." if sal else "")
+    nota_en_extra = (f" Adjusted for a stock split or other corporate event ({txt_a_en}): data912 does not adjust its "
+                     "closes; the factor is the ratio between data912 and BYMA's historical series, which is adjusted "
+                     "backwards, over the previous 10 sessions (verified: steady over those sessions and both sources "
+                     "equal after the event)." if aj else "")
+    nota_en_extra += (f" One-day jumps in data912 closes, not adjusted by the source ({txt_en}; possible stock split, not "
+                      "verified): changes whose period includes them are shown without data." if sal else "")
     nota_en_extra += f" Left out for lack of closes in data912: {', '.join(panel['faltan'])}." if panel.get("faltan") else ""
     nota_en = NOTA_EN.format(n=len(panel["filas"]), univ=univ_en, cruce=cr_en, azul="navy", bordo="burgundy") + nota_en_extra
     def btn(attr, v, es, en, on=False):

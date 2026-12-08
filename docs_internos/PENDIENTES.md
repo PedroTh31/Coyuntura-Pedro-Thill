@@ -547,15 +547,15 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     - Etapa 2 hecha el 04/12/2026 (decisiones de Pedro: TIR ACT/365 única; TAMAR constante en su último valor;
       breakeven de los duales con el REM; supuestos en la nota y en los tooltips).
 
-36. **31/12 en el calendario del monitor (anotado el 04/12/2026)**: el 31/12 no hay A3500 ni rueda de futuros en A3
+36. **31/12 en el calendario del monitor (anotado el 04/12/2026) — CERRADO el 07/12/2026: decisión de Pedro, el 31/12 sigue siendo hábil en todo el monitor "por las dudas" (`futuros.py` lo sigue excluyendo por su cuenta porque ese día no hay A3500).** el 31/12 no hay A3500 ni rueda de futuros en A3
     (verificado el 31/12/2025: el contrato DLR122025 venció y liquidó el 30/12). El calendario general
     (`calendario_indec.feriados`) lo trata como hábil. `futuros.py` lo excluye por su cuenta (`DIAS_SIN_CAMBIOS`);
     falta decidir si el 31/12 pasa a ser no hábil en todo el monitor (afecta frescura, agenda y liquidaciones T+1;
     criterio de Pedro: no hábil si no operan el INDEC, el BCRA y BYMA). Decisión de Pedro.
-37. **Card "Dólar futuro (DDF)" del MAE (anotado el 04/12/2026)**: con /futuros/ (A3, el mercado principal) la card del
+37. **Card "Dólar futuro (DDF)" del MAE (anotado el 04/12/2026) — CERRADO el 07/12/2026: Pedro pidió dejar uno solo; queda /futuros/ (A3, el mercado principal, con volumen, interés abierto y tasa implícita). La card del MAE se sacó y `/serie/dolar-futuro/` redirige a `/futuros/`.** con /futuros/ (A3, el mercado principal) la card del
     MAE en Mercado queda duplicada en parte. ¿Se saca, se muda a /futuros/ o queda? Decisión de Pedro.
 
-38. **Cierres de acciones sin ajustar por desdoblamientos (anotado el 04/12/2026)**: data912 (`/historical/stocks`)
+38. **Cierres de acciones sin ajustar por desdoblamientos (anotado el 04/12/2026) — CERRADO el 07/12/2026 (pedido de Pedro: mostrar las variaciones): `acciones.ajustar` divide los cierres previos al salto por el factor verificado contra el histórico de BYMA (`chart/historical-series/history`, que ajusta hacia atrás; YPFD 10,01). Sin factor verificable, sigue sin dato.** data912 (`/historical/stocks`)
     no ajusta los cierres ni su campo `dr` (YPFD: 83.000 el 31/07/2026 y 8.105 el 03/08/2026, −90,2%). El panel líder
     (`acciones.py`) NO lo ajusta: las variaciones cuyo período cruza un salto de más de −50% / +100% van sin dato y la
     nota lo dice ("posible desdoblamiento, no verificado"). Para ajustarlo hace falta verificar el evento (hecho
