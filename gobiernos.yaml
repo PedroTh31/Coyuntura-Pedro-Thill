@@ -1,0 +1,41 @@
+# Líneas de gobierno de los gráficos (ronda post-Twitter, Bloque 6.1, decisiones de Pedro del 08/12/2026). Un cambio de
+# presidente = una línea gris punteada, igual para todos. `fecha` = asunción según la página oficial de cada presidente en
+# Casa Rosada (`fuente`); en los gobiernos de facto, la fecha del derrocamiento del presidente anterior según su página
+# oficial ("(derrocamiento)"), con todos los presidentes de facto del período entre paréntesis (los de la galería
+# oficial; los interinos de 1981-82 no figuran). Sin línea propia (van en la nota): reelecciones del mismo presidente
+# (Perón 1952, Menem 1995, Fernández de Kirchner 2011), interinos de períodos constitucionales (Lastiri en 1973; Puerta,
+# Rodríguez Saá y Camaño en dic-2001). Alberto Fernández y Milei no están en la galería (es de 2020): nota de asunción de
+# Casa Rosada. Verificado el 08/12/2026.
+gobiernos:
+  - {fecha: "1898-10-12", es: "Roca", en: "Roca", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47113-julio-argentino-roca-1898-1904"}
+  - {fecha: "1904-10-12", es: "Quintana", en: "Quintana", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47112-manuel-quintana-1904-1906"}
+  - {fecha: "1906-03-12", es: "Figueroa Alcorta", en: "Figueroa Alcorta", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47111-jose-figueroa-alcorta-1906-1910"}
+  - {fecha: "1910-10-12", es: "Sáenz Peña", en: "Sáenz Peña", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47110-roque-saenz-pena-1910-1914"}
+  - {fecha: "1914-08-09", es: "De la Plaza", en: "De la Plaza", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47109-victorino-de-la-plaza-1914-1916"}
+  - {fecha: "1916-10-12", es: "Yrigoyen", en: "Yrigoyen", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47108-hipolito-yrigoyen-i-1916-1922"}
+  - {fecha: "1922-10-12", es: "Alvear", en: "Alvear", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47107-marcelo-torcuato-de-alvear-1922-1928"}
+  - {fecha: "1928-10-12", es: "Yrigoyen", en: "Yrigoyen", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47106-hipolito-yrigoyen-ii-1928-1930"}
+  - {fecha: "1930-09-06", es: "Gobierno de facto (Uriburu)", en: "De facto government (Uriburu)", de_facto: true, fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47106-hipolito-yrigoyen-ii-1928-1930"}
+  - {fecha: "1932-02-20", es: "Justo", en: "Justo", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47105-agustin-pedro-justo-1932-1938"}
+  - {fecha: "1938-02-20", es: "Ortiz", en: "Ortiz", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47104-roberto-marcelino-ortiz-1939-1942"}
+  - {fecha: "1942-06-27", es: "Castillo", en: "Castillo", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47103-ramon-s-castillo-1942-1943"}
+  - {fecha: "1943-06-04", es: "Gobierno de facto (Ramírez, Farrell)", en: "De facto government (Ramírez, Farrell)", de_facto: true, fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47103-ramon-s-castillo-1942-1943"}
+  - {fecha: "1946-06-04", es: "Perón", en: "Perón", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47102-juan-domingo-peron-i-1946-1952"}
+  - {fecha: "1955-09-21", es: "Gobierno de facto (Lonardi, Aramburu)", en: "De facto government (Lonardi, Aramburu)", de_facto: true, fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47101-juan-domingo-peron-ii-1952-1955"}
+  - {fecha: "1958-05-01", es: "Frondizi", en: "Frondizi", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47100-arturo-frondizi-1958-1962"}
+  - {fecha: "1962-03-29", es: "Guido", en: "Guido", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47099-jose-maria-guido-1962-1963"}
+  - {fecha: "1963-10-12", es: "Illia", en: "Illia", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47098-arturo-umberto-illia-1963-1966"}
+  - {fecha: "1966-06-28", es: "Gobierno de facto (Onganía, Levingston, Lanusse)", en: "De facto government (Onganía, Levingston, Lanusse)", de_facto: true, fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47098-arturo-umberto-illia-1963-1966"}
+  - {fecha: "1973-05-25", es: "Cámpora", en: "Cámpora", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47097-hector-jose-campora-1973-1973"}
+  - {fecha: "1973-10-12", es: "Perón", en: "Perón", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47095-juan-domingo-peron-1973-1974"}
+  - {fecha: "1974-07-01", es: "Martínez de Perón", en: "Martínez de Perón", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47094-maria-estela-martinez-de-peron-1974-1976"}
+  - {fecha: "1976-03-24", es: "Gobierno de facto (Videla, Viola, Galtieri, Bignone)", en: "De facto government (Videla, Viola, Galtieri, Bignone)", de_facto: true, fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47094-maria-estela-martinez-de-peron-1974-1976"}
+  - {fecha: "1983-12-10", es: "Alfonsín", en: "Alfonsín", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47093-raul-ricardo-alfonsin-1983-1989"}
+  - {fecha: "1989-07-08", es: "Menem", en: "Menem", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47092-carlos-saul-menem-i-1989-1995"}
+  - {fecha: "1999-12-10", es: "De la Rúa", en: "De la Rúa", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47090-fernando-de-la-rua-1999-2001"}
+  - {fecha: "2002-01-02", es: "Duhalde", en: "Duhalde", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47086-eduardo-alberto-duhalde-2002-2003"}
+  - {fecha: "2003-05-25", es: "Kirchner", en: "Kirchner", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47085-nestor-carlos-kirchner-2003-2007"}
+  - {fecha: "2007-12-10", es: "Fernández de Kirchner", en: "Fernández de Kirchner", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47083-cristina-fernandez-de-kirchner-2007-2011"}
+  - {fecha: "2015-12-10", es: "Macri", en: "Macri", fuente: "https://www.casarosada.gob.ar/nuestro-pais/presidentes/47081-mauricio-macri-2015-2019"}
+  - {fecha: "2019-12-10", es: "A. Fernández", en: "A. Fernández", fuente: "https://www.casarosada.gob.ar/gobierno-informa/46595-alberto-fernandez-asumio-la-presidencia"}
+  - {fecha: "2023-12-10", es: "Milei", en: "Milei", fuente: "https://www.casarosada.gob.ar/slider-principal/50256-asuncion-de-javier-milei"}

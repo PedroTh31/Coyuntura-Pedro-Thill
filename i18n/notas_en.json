@@ -7,9 +7,9 @@
   "serie": "Inflación interanual (IPC)",
   "en": "Year-on-year change in the national headline CPI as PUBLISHED by INDEC (API, type v_ia, rounded to 1 decimal as in the technical report), not recalculated from the index. If the API does not respond, the run calculates it as (CPI_t / CPI_t-12m - 1) × 100 on the datos.gob.ar index (148.3_INIVELNAL_DICI_M_26), which may differ by ±0.1 pp due to rounding."
  },
- "c68f54cae2a7": {
+ "f705b5a868bf": {
   "serie": "Inflación mensual por categoría (Núcleo/Regulados/Estacionales)",
-  "en": "Monthly % change of each category as PUBLISHED by INDEC (national CPI, INDEC API, type v_m; if the API does not respond, calculated from the datos.gob.ar index, dataset 148), UNWEIGHTED: unlike the consumption divisions (which do have a published weight, see Table 7), INDEC does not publish a specific weight for the core/regulated/seasonal classification. It does not represent contribution, only each category's own price change."
+  "en": "Monthly % change of each category as PUBLISHED by INDEC (national CPI, INDEC API, type v_m; if the API does not respond, calculated from the datos.gob.ar index, dataset 148), UNWEIGHTED: unlike the consumption divisions (which do have a published weight, see Table 7), INDEC does not publish a specific weight for the core/regulated/seasonal classification. It does not represent contribution, only each category's own price change. The headline line is monthly inflation (since 2004); the categories start in 2017 (m/m) and Dec-2017 (y/y, year-on-year change AS PUBLISHED by INDEC, type v_ia)."
  },
  "1a44b7af43fd": {
   "serie": "Incidencia en inflación por división de consumo",

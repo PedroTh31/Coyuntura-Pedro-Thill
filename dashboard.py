@@ -20,6 +20,7 @@ import frescura
 import dataclasses
 import titulares
 import transformaciones
+import gobiernos
 import sitio
 import descargas
 import i18n
@@ -460,6 +461,19 @@ def _serie_combo_barras_evento(idx, ind, historico):
 
 
 
+ETIQUETA_DE = {}   # {nombre: etiqueta del yaml}, lo llena generar(); `leyenda_corta: true` la usa en la leyenda
+
+
+def _fechas_card(ind, g):
+    """`fechas_mes: true` (overlays con series de convenciones distintas, ej. inflación mensual a fin de mes y las
+    categorías del IPC al primero): todas las fechas al primer día del mes, para que no se dupliquen en el eje."""
+    if not ind.get("fechas_mes"):
+        return g
+    g = g.copy()
+    g["fecha"] = pd.to_datetime(g["fecha"]).dt.to_period("M").dt.to_timestamp()
+    return g.drop_duplicates("fecha", keep="last")
+
+
 def _serie_overlay(idx, ind, historico):
     """
     Gráfico de líneas superpuestas a partir de varios indicadores YA
@@ -475,6 +489,7 @@ def _serie_overlay(idx, ind, historico):
         g = historico[historico["indicador"] == nombre_serie].sort_values("fecha")
         if g.empty:
             continue
+        g = _fechas_card(ind, g)
         partes.append((nombre_serie, g))
         fechas_todas.update(g["fecha"])
     if not partes:
@@ -493,6 +508,8 @@ def _serie_overlay(idx, ind, historico):
             return [round(float(vpf[d]), 2) if d in vpf else None for d in fechas_]
         datasets.append(dict(label=nombre_serie,
             y=_en(fechas_default), full_y=_en(fechas_full)))
+        if ind.get("leyenda_corta") and ETIQUETA_DE.get(nombre_serie):
+            datasets[-1]["leyenda"] = ETIQUETA_DE[nombre_serie]
 
     # Marca de "cambio de liderazgo": la fecha en la que la serie que termina arriba (la de
     # mayor valor en el último dato disponible) pasó a ser la más alta de forma DEFINITIVA
@@ -1156,6 +1173,7 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
     tablas = defaultdict(list)
     notas_dict = {}  # {numero_nota: {"texto": ..., "indicadores": [...]}}
     indicadores_por_nombre = {i["nombre"]: i for i in config_indicadores}
+    ETIQUETA_DE.update({i["nombre"]: i["etiqueta"] for i in config_indicadores if i.get("etiqueta")})
     usos_semaforo = []  # fuente de los datos de la tabla semáforo del EMAE (pie "Fuente: INDEC")
     idx = 0
     for ind in config_indicadores:
@@ -1316,6 +1334,8 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
     por_i = {sj["i"]: sj for sj in series_js if "i" in sj}
     for c in charts:   # escala de 5A/Máx (ver escala_larga)
         ind_c, sj = indicadores_por_nombre.get(c["nombre"]), por_i.get(c.get("i"))
+        if ind_c is not None and ind_c.get("gobiernos") and sj is not None and sj.get("full_dates"):
+            c["gobiernos"] = True   # Bloque 6.1: botón "Gobiernos" en la página de la serie
         if ind_c is not None and sj is not None:
             esc = escala_larga(ind_c, sj)
             if esc:
@@ -1551,6 +1571,10 @@ def _card_cell(c, solo_grafico=False):
                     '<button class="filtro active" data-escala="">Automática</button>'
                     '<button class="filtro" data-escala="linear">Lineal</button>'
                     '<button class="filtro" data-escala="logarithmic">Log</button></div>')
+    if solo_grafico and c.get("gobiernos") and filtros:   # Bloque 6.1 (ronda post-Twitter): líneas de gobierno
+        filtros += (f'<div class="filtros gob-sel" data-idx="{i}"><button class="filtro" data-gob aria-pressed="false">'
+                    f'Gobiernos</button></div><p class="gob-nota" data-idx="{i}"{i18n.attr_en(gobiernos.NOTA_EN)} hidden>'
+                    f'{gobiernos.NOTA_ES}</p>')
     return (f'<div class="{cell_cls}"{ancla}>{fs_btn}{cabeza}{subtitulo_html}{fila}{frescura_html}{marca_html}'
             f'<div class="cdesc" data-idx="{i}"></div>'
             f'<div class="{cbox_cls}">{rotulo_log}<canvas id="ch{i}"></canvas></div>{filtros}{rezago_btns}{pie_html}</div>')
@@ -1891,10 +1915,24 @@ def _transformaciones_card(ind, sj, historico):
     if sj.get("kind") not in ("line", "bar", "overlay") or not sj.get("full_dates"):
         return None
     nombres = [d["label"] for d in sj["datasets"]] if sj["kind"] == "overlay" else [ind["nombre"]]
-    series = []
-    for n in nombres:
-        g = historico[historico["indicador"] == n].dropna(subset=["valor"]).sort_values("fecha")
-        series.append(pd.Series(g["valor"].to_numpy(dtype=float), index=pd.DatetimeIndex(g["fecha"])))
+    fechas = [pd.Timestamp(d) for d in sj["full_dates"]]
+
+    def _serie(n):
+        g = _fechas_card(ind, historico[historico["indicador"] == n].dropna(subset=["valor"]).sort_values("fecha"))
+        return pd.Series(g["valor"].to_numpy(dtype=float), index=pd.DatetimeIndex(g["fecha"]))
+    if ind.get("variantes"):   # Bloque 6.2: la card trae sus propias variantes (ej. m/m · i.a.), sin las genéricas
+        datos = {}
+        for v in ind["variantes"]:
+            if len(v["series"]) != len(nombres):
+                raise ValueError(f"{ind['nombre']}: la variante {v['clave']} no tiene una serie por cada serie de la card")
+            arrs = []
+            for n in v["series"]:
+                m = {f: x for f, x in _serie(n).items() if pd.notna(x)}
+                arrs.append([round(float(m[f]), 3) if f in m else None for f in fechas])
+            if any(x is not None for a in arrs for x in a):
+                datos[v["clave"]] = {"unidad": v.get("unidad", sj.get("unidad", "")), "y": arrs}
+        return datos or None
+    series = [_serie(n) for n in nombres]
     if any(len(s) < 2 for s in series):
         return None
     frecs = {ind.get("frecuencia")} if ind.get("frecuencia") else {titulares.frecuencia(s.index) for s in series}
@@ -1904,7 +1942,6 @@ def _transformaciones_card(ind, sj, historico):
     g = historico[historico["indicador"] == IPC_NIVEL].dropna(subset=["valor"]).sort_values("fecha")
     ipc = pd.Series(g["valor"].to_numpy(dtype=float), index=pd.DatetimeIndex(g["fecha"]))
     claves = transformaciones.opciones(ind, sj.get("unidad", ""), freq, series, not ipc.empty)
-    fechas = [pd.Timestamp(d) for d in sj["full_dates"]]
     datos = {}
     for k in claves:
         try:
@@ -1949,7 +1986,7 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
             datos = _transformaciones_card(ind, sj[0], historico)
             if datos:
                 sj[0]["trans"] = datos
-                card["trans"] = [("nivel", transformaciones.ROTULOS["nivel"])] + [
+                card["trans"] = [("nivel", ind.get("rotulo_base") or transformaciones.ROTULOS["nivel"])] + [
                     (k, transformaciones.ROTULOS[k]) for k in datos]
         f = resumen = None
         if ind is not None:
@@ -2266,6 +2303,7 @@ __VARS__
   .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
   .filtro:hover, .rezago-btn:hover { color:var(--texto); }
   .trans-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .gob-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
   .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
   .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
   .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
@@ -2318,6 +2356,7 @@ const SERIES = (window.i18nDatos || (x => x))(__DATA__);   // inglés: unidades 
 const TEMA = __TEMA__;
 const COLOR_NEG = __COLOR_NEG__;   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
 const ETIQUETAS = __ETIQUETAS__;
+const GOBIERNOS = __GOBIERNOS__;   // Bloque 6.1: [{fecha, es, en}] de gobiernos.yaml
 const charts = {};
 // Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
 // historia" consumen un idx sin agregar serie.
@@ -2447,7 +2486,40 @@ const lineaCero = {
     ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
   },
 };
-Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero);
+// Bloque 6.1 (ronda post-Twitter): líneas de gobierno, grises punteadas e iguales para todos, con el rótulo vertical
+// arriba. Sólo si el botón "Gobiernos" está prendido (chart.$gob) y la asunción cae dentro del rango visible: la línea
+// va entre el último dato anterior a la asunción y el primero desde ella. Un rótulo que se pisaría con el anterior no
+// se escribe (la línea sí).
+const lineasGobierno = {
+  id:'lineasGobierno',
+  afterDatasetsDraw(chart) {
+    const s = chart.$serie;
+    if (!chart.$gob || !s || !s.full_dates || !s.full_x) return;
+    const pos = new Map(chart.data.labels.map((l, k) => [l, k]));
+    const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
+    let previo = -Infinity;
+    ctx.save();
+    ctx.font = `10px ${FUENTE}`; ctx.textBaseline = 'bottom';
+    GOBIERNOS.forEach(g => {
+      const k = s.full_dates.findIndex(d => d.slice(0, 10) >= g.fecha);
+      if (k <= 0) return;
+      const j = pos.get(s.full_x[k]);
+      if (j === undefined || j <= 0) return;
+      const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
+      ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      if (px - previo >= 12) {
+        ctx.save(); ctx.translate(px + 2, a.top + 2); ctx.rotate(Math.PI / 2);
+        const txt = en ? g.en : g.es, w = ctx.measureText(txt).width;
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -11, w + 2, 12);   // legible sobre la serie
+        ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, 0, 0); ctx.restore();
+        previo = px;
+      }
+    });
+    ctx.restore();
+  },
+};
+Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero, lineasGobierno);
 
 // Leyenda en prosa (C1): muestras con el color real de cada serie, sobre el gráfico.
 function escribirLeyenda(i, items, extra) {
@@ -2903,14 +2975,14 @@ SERIES.forEach(s => {
         const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
         return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
       }
-      return { label:d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
+      return { label:d.leyenda || d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
                etiqueta:{ texto: ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
                           color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
     });
     charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
       options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
     ley = s.datasets.map((d, i) => { const r = nivel(i, n);
-      return { label:d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
+      return { label:d.leyenda || d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
     if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
     if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';
   } else if (s.kind === 'incidencia') {
@@ -3159,6 +3231,26 @@ document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
   });
 });
 
+// Botón "Gobiernos" (Bloque 6.1): apagado de entrada; el navegador recuerda la elección para todas las series.
+document.querySelectorAll('.gob-sel .filtro[data-gob]').forEach(btn => {
+  const idx = parseInt(btn.closest('.gob-sel').dataset.idx);
+  const poner = (on) => {
+    const ch = charts[idx]; if (!ch) return;
+    ch.$gob = on; ch.$serie = SERIE_POR_I[idx];
+    btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const nt = document.querySelector(`.gob-nota[data-idx='${idx}']`); if (nt) nt.hidden = !on;
+    ch.update('none');
+  };
+  let on = false;
+  try { on = localStorage.getItem('coy_gobiernos') === '1'; } catch (e) { /* sin almacenamiento */ }
+  poner(on);
+  btn.addEventListener('click', () => {
+    const nuevo = !btn.classList.contains('active');
+    try { localStorage.setItem('coy_gobiernos', nuevo ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+    poner(nuevo);
+  });
+});
+
 // "Aplicar" del rango personalizado (Punto 6)
 document.querySelectorAll('.rango-aplicar').forEach(btn => {
   btn.addEventListener('click', function() {
@@ -3325,6 +3417,7 @@ __I18N_PIE__
             .replace("__TEMA__", json.dumps(tema_js, ensure_ascii=False))
             .replace("__COLOR_NEG__", json.dumps(NOMBRE_COLOR["negativo"], ensure_ascii=False))
             .replace("__ETIQUETAS__", json.dumps(etiquetas or {}, ensure_ascii=False))
+            .replace("__GOBIERNOS__", json.dumps(gobiernos.para_js(), ensure_ascii=False))
             .replace("__DATA__", json.dumps([_rotulos_anuales(sj) for sj in series_js], ensure_ascii=False)))
     (OUT / archivo_salida).parent.mkdir(parents=True, exist_ok=True)
     (OUT / archivo_salida).write_text(html, encoding="utf-8")
