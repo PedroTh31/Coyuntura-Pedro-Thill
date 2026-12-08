@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Estructural · Monitor de coyuntura · Argentina">
 <meta name="twitter:description" content="Estructural: PBI per cápita de largo plazo (ARKLEMS), Productividad total de los factores (PTF), Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS), PTF de Argentina relativa a EE.UU. (Penn World Table).">
-<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/estructural/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=1ff6d30d0f"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/estructural/"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=06e76c3b02"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -147,6 +147,7 @@
   .vista { margin-right:6px; }
   .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
   .filtro:hover, .rezago-btn:hover { color:var(--texto); }
+  .trans-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
   .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
   .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
   .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
@@ -264,9 +265,9 @@
 <header class="masthead"><div class="wrap">
   <h1><a href="../" class="h1-link">Monitor de coyuntura · Argentina</a></h1>
   <div class="firma">por <a href="../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
-  <div class="sub">Actualizado 08/12/2026 06:49 · fuentes: ARKLEMS · Penn World Table</div>
+  <div class="sub">Actualizado 08/12/2026 10:46 · fuentes: ARKLEMS · Penn World Table</div>
 </div></header>
-<nav class="secciones"><div class="wrap"><a href="../">Pulso</a><a href="../calendario/">Agenda</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../sector-externo/">Comercio exterior</a><a href="../tasas/">Tasas</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../pobreza/">Pobreza</a><a href="../estructural/" class="activo">Estructural</a><a href="../mercados/">Mercado</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../pagos/">Pagos</a><a href="../cruces/">Cruces</a><a href="../descargas/">Descargas</a></div></nav>
+<nav class="secciones"><div class="wrap"><a href="../">Pulso</a><a href="../calendario/">Agenda</a><a href="../coyuntura/">Coyuntura</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../sector-externo/">Comercio exterior</a><a href="../tasas/">Tasas</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../pobreza/">Pobreza</a><a href="../estructural/" class="activo">Estructural</a><a href="../mercados/">Mercado</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../pagos/">Pagos</a><a href="../cruces/">Cruces</a><a href="../descargas/">Datos</a></div></nav>
 <main class="wrap">
   <section class="bloque" id="estructural"><div class="miga"><a href="../">Pulso</a> › Estructural</div><h2>Estructural</h2><p class="tema-bajada">4 series</p><h3 class="grupo">Largo plazo</h3><div class="grid ccgrid"><a class="cc con-sello" id="pbi-per-capita-de-largo-plazo" href="../serie/pbi-per-capita-de-largo-plazo/"><div class="cc-cab"><div class="cc-tx"><div class="cn">PBI per cápita de largo plazo (ARKLEMS)</div><div class="ct" data-en="GDP per capita in 2023 is 2.2% below a year earlier">El PBI per cápita de 2023 está 2,2% por debajo del de un año antes</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">2023</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">15.410</span><span class="uni">$ de 2004 por habitante</span><span class="chg"><span class="tri">▼</span>−2,2% vs. 2022</span></div><div class="mbox"><canvas data-mini="0" aria-label="PBI per cápita de largo plazo (ARKLEMS)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">2023</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*1</span><span class="cc-ver">Ver serie →</span></div></a><a class="cc con-sello" id="fuentes-del-crecimiento-producto-capital-y-trabajo" href="../serie/fuentes-del-crecimiento-producto-capital-y-trabajo/"><div class="cc-cab"><div class="cc-tx"><div class="cn">Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS)</div><div class="ct" data-en="Output in 2023 is 1.2% below a year earlier">El producto de 2023 está 1,2% por debajo del de un año antes</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">2023</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">508,4</span><span class="uni">índice 1950 = 100</span><span class="chg"><span class="tri">▼</span>−1,2% vs. 2022</span></div><div class="mbox"><canvas data-mini="2" aria-label="Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">2023</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*3</span><span class="cc-ver">Ver serie →</span></div></a></div><h3 class="grupo">Productividad</h3><div class="grid ccgrid"><a class="cc con-sello" id="productividad-total-de-los-factores" href="../serie/productividad-total-de-los-factores/"><div class="cc-cab"><div class="cc-tx"><div class="cn">Productividad total de los factores (PTF)</div><div class="ct" data-en="Total factor productivity in 2023 is 3.2% below a year earlier">La productividad total de los factores de 2023 está 3,2% por debajo de la de un año antes</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">2023</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">94,4</span><span class="uni">índice 1954 = 100</span><span class="chg"><span class="tri">▼</span>−3,2% vs. 2022</span></div><div class="mbox"><canvas data-mini="1" aria-label="Productividad total de los factores (PTF)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">2023</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*2</span><span class="cc-ver">Ver serie →</span></div></a><a class="cc con-sello" id="ptf-de-argentina-relativa-a-ee-uu" href="../serie/ptf-de-argentina-relativa-a-ee-uu/"><div class="cc-cab"><div class="cc-tx"><div class="cn">PTF de Argentina relativa a EE.UU. (Penn World Table)</div><div class="ct" data-en="Argentina&#x27;s TFP relative to the US in 2023 was 78.3%, 6.5 pp lower than a year earlier">La PTF de Argentina relativa a EE.UU. de 2023 fue 78,3%, 6,5 pp menos que un año antes</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">2023</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">78,3</span><span class="uni">% del nivel de EE.UU.</span><span class="chg"><span class="tri">▼</span>−6,5 pp vs. 2022</span></div><div class="mbox"><canvas data-mini="3" aria-label="PTF de Argentina relativa a EE.UU. (Penn World Table)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">2023</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*4</span><span class="cc-ver">Ver serie →</span></div></a></div></section><script>(function(){
 const T = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"}, MINIS = (window.i18nDatos || (x => x))({"0": {"x": ["1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"], "u": "$ de 2004 por habitante", "ds": [{"label": "PBI per cápita de largo plazo (ARKLEMS)", "y": [12971.505, 12493.786, 13027.46, 13905.665, 14367.493, 13809.19, 13584.43, 12864.068, 11434.692, 12180.598, 12935.468, 13953.694, 14853.031, 15841.179, 16257.001, 15232.289, 16486.919, 17177.081, 16814.209, 16988.058, 16552.963, 16819.958, 16307.433, 16544.447, 16040.953, 15532.924, 13799.177, 15147.715, 15756.989, 15409.717], "rol": 0, "bar": false, "signo": true}]}, "1": {"x": ["1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"], "u": "índice 1954 = 100", "ds": [{"label": "PTF (Penn World Table)", "y": [89.36, 87.053, 89.17, 92.163, 91.599, 87.03, 85.394, 82.062, 75.069, 79.99, 83.466, 86.851, 90.28, 93.533, 93.259, 86.852, 91.984, 93.467, 90.314, 89.977, 86.203, 85.979, 84.935, 84.975, 81.61, 78.89, 76.67, 76.765, 79.784, 74.201], "rol": 1, "bar": false, "signo": true}, {"label": "PTF (ARKLEMS)", "y": [114.52, 109.672, 112.303, 115.788, 116.093, 109.821, 108.241, 103.45, 96.538, 102.338, 106.02, 111.181, 113.998, 116.919, 116.055, 107.089, 112.977, 114.41, 109.78, 109.917, 106.401, 105.813, 100.718, 101.278, 97.752, 95.373, 88.604, 96.079, 97.519, 94.355], "rol": 0, "bar": false, "signo": true}]}, "2": {"x": ["1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"], "u": "índice 1950 = 100", "ds": [{"label": "Trabajo (ARKLEMS)", "y": [180.708, 177.726, 182.091, 194.365, 203.105, 206.187, 206.446, 201.369, 186.952, 197.321, 215.069, 227.72, 242.749, 253.599, 258.442, 256.861, 262.893, 271.598, 278.41, 278.912, 279.755, 289.999, 300.618, 303.708, 307.063, 307.51, 286.547, 300.516, 320.609, 330.985], "rol": 2, "bar": false, "signo": true}, {"label": "Capital (ARKLEMS)", "y": [405.109, 417.968, 431.437, 448.462, 466.434, 480.476, 486.362, 493.199, 487.409, 489.157, 498.582, 516.347, 539.423, 570.048, 603.565, 629.462, 660.861, 690.431, 713.201, 737.189, 757.187, 779.266, 795.894, 817.532, 831.782, 835.121, 829.788, 838.582, 854.707, 866.669], "rol": 1, "bar": false, "signo": true}, {"label": "Producto (ARKLEMS)", "y": [311.568, 303.294, 319.619, 344.797, 360.029, 349.72, 347.732, 332.798, 300.574, 323.789, 347.751, 379.364, 408.378, 440.43, 457.091, 433.05, 474.086, 499.189, 493.831, 504.249, 496.591, 509.922, 499.663, 512.31, 502.032, 491.323, 441.109, 489.336, 514.434, 508.448], "rol": 0, "bar": false, "signo": true}]}, "3": {"x": ["1994", "1995", "1996", "1997", "1998", "1999", "2000", "2001", "2002", "2003", "2004", "2005", "2006", "2007", "2008", "2009", "2010", "2011", "2012", "2013", "2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023"], "u": "% del nivel de EE.UU.", "ds": [{"label": "PTF de Argentina relativa a EE.UU. (Penn World Table)", "y": [67.624, 70.993, 84.412, 82.141, 77.711, 72.641, 72.026, 69.782, 62.247, 66.017, 68.591, 71.489, 75.705, 78.942, 80.312, 74.325, 78.742, 83.833, 83.201, 82.135, 79.406, 80.211, 82.316, 88.469, 88.698, 82.013, 80.494, 79.137, 84.775, 78.321], "rol": 0, "bar": false, "signo": true}]}});
@@ -1042,7 +1043,7 @@ document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
     cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
     this.classList.add('active');
     if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
-    const act = document.querySelector(`.filtros[data-idx='${idx}']:not(.escala-sel) .filtro.active`);
+    const act = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
     const rango = act ? act.dataset.rango : 'default';
     const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
     charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
@@ -1095,7 +1096,13 @@ document.querySelectorAll('.rezago-btn').forEach(btn => {
     // campos x/izq/der/full_* que combo_2lineas), y se reaplica el rango de fecha activo
     // para que cambiar de rezago no resetee el período que el usuario estaba mirando.
     Object.assign(serie, variante);
-    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro.active`);
+    reaplicarRango(idx, serie);
+  });
+});
+
+// Reaplica el rango de fecha activo (botón de Vista o rango personalizado) después de cambiar los datos de la serie.
+function reaplicarRango(idx, serie) {
+    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
     const rango = rangoBtn ? rangoBtn.dataset.rango : 'default';
     if (rango === 'personalizado') {
       const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
@@ -1108,6 +1115,39 @@ document.querySelectorAll('.rezago-btn').forEach(btn => {
     }
     aplicarFiltro(idx, serie, rango === 'personalizado' ? 'default' : rango,
                   filtrarDatos(serie, rango === 'personalizado' ? 'default' : rango));
+}
+
+// Bloque 5: "Ver: Nivel · m/m · i.a. · …" (página de serie). Los datos de cada transformación vienen de Python
+// (serie.trans, alineados con full_dates); acá se cambian los datos, la unidad (tooltip y etiqueta directa) y se
+// reaplica el rango activo. Con una transformación, sin escala log ni máx/mín de la vista inicial (son del nivel).
+document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.trans-sel'), idx = parseInt(cont.dataset.idx);
+    const s = SERIE_POR_I[idx];
+    if (!s || !charts[idx] || !s.trans) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (!s._orig) s._orig = { unidad:s.unidad, full_y:s.full_y, escala:s.escala_larga,
+                              ds:(s.datasets || []).map(d => d.full_y) };
+    const T = this.dataset.trans === 'nivel' ? null : s.trans[this.dataset.trans];
+    const cola = (arr) => arr.slice(Math.max(0, arr.length - s.x.length));
+    if (s.kind === 'overlay') {
+      s.datasets.forEach((d, j) => { d.full_y = T ? T.y[j] : s._orig.ds[j]; d.y = cola(d.full_y); });
+    } else {
+      s.full_y = T ? T.y[0] : s._orig.full_y; s.y = cola(s.full_y);
+    }
+    s.unidad = T ? T.unidad : s._orig.unidad;
+    s.escala_larga = T ? null : s._orig.escala;
+    const ch = charts[idx];
+    ch.options.plugins.tooltip.callbacks.label = tooltipU(s.unidad);
+    ch.data.datasets.forEach(ds => { if (ds.etiqueta) ds.etiqueta.u = s.unidad; });
+    if (T) ch.options.scales.y.type = 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot && T) rot.hidden = true;
+    const esc = document.querySelector(`.escala-sel[data-idx='${idx}']`); if (esc) esc.hidden = !!T;
+    const mx = document.querySelector(`.mxmn[data-idx='${idx}']`); if (mx) mx.hidden = !!T;
+    const nt = document.querySelector(`.trans-nota[data-idx='${idx}']`);
+    if (nt) { nt.textContent = T && T.nota ? T.nota : ''; nt.hidden = !(T && T.nota); }
+    reaplicarRango(idx, s);
   });
 });
 

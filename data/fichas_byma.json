@@ -369,6 +369,16 @@
 "interes": "Devengarán intereses sobre la base de un año de 360 días integrado por 12 meses de 30 días cada uno, de la siguiente manera: Desde el 30.06.21 (inclusive) hasta el 01.09.21 (exclusive) 2,500%; Desde el 01.09.21 (inclusive) hasta el 01.09.22 (exclusive) 3,500%; Desde el 01.09.22 (inclusive) hasta el 01.09.23 (exclusive) 4,500%; Desde el 01.09.23 (inclusive) hasta el 01.09.24 (exclusive) 5,500%; Desde el 01.09.24 (inclusive) hasta el 01.09.37 (exclusive) 5,875%.\nSerán pagaderos semestralmente el 1° de marzo y el 1° de septiembre de cada año. El primer pago correspondiente al 01.09.21 será pagado el 13.09.21 ",
 "moneda": "Dólares"
 },
+"BBA27": {
+"codigoIsin": "AR0794124195",
+"denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DE BUENOS AIRES EN PESOS A CUPÓN DE INTERÉS VARIABLE CON VENCIMIENTO EL 22.04.27",
+"emisor": "Provincia de Buenos Aires",
+"fechaEmision": "2026-10-22 00:00:00.0",
+"fechaVencimiento": "2027-04-22 00:00:00.0",
+"formaAmortizacion": "Integra al vencimiento",
+"interes": "Se pagarán intereses a la Tasa Tamar Bancos Privados más un margen fijo del 4,75%\nnominal anual, pagaderos el 21.01.27 y el 22.04.27",
+"moneda": "Pesos"
+},
 "BBD26": {
 "codigoIsin": "AR0231473957",
 "denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DE BUENOS AIRES EN PESOS A CUPÓN DE INTERÉS VARIABLE CON VENCIMIENTO EL 17.12.26",
@@ -378,6 +388,16 @@
 "formaAmortizacion": "Integra al vencimiento ",
 "interes": "Se pagarán intereses a la Tasa Tamar Bancos Privados más un margen fijo del 4% nominal anual, pagaderos el 24.09.26 y el 17.12.26",
 "moneda": "Pesos"
+},
+"BC33C": {
+"codigoIsin": "XS3237223311",
+"denominacion": "TÍTULOS DE DEUDA PÚBLICA DE LA SERIE 13 DE LA CIUDAD DE BUENOS AIRES",
+"emisor": "Ciudad Autónoma de Buenos Aires",
+"fechaEmision": "2025-11-26 00:00:00.0",
+"fechaVencimiento": "2033-11-26 00:00:00.0",
+"formaAmortizacion": "El capital de los Títulos de Deuda se amortizará en tres cuotas anuales y consecutivas siendo la primera el 26 de noviembre de 2031 (33,33%), la segunda el 26 de noviembre de 2032 (33,33%) y la última el 26 de noviembre de 2033 (33,34%).",
+"interes": "Tasa fija nominal anual del 7,80%, pagaderos semestralmente los días 26 de mayo de 2026, 26 de noviembre de 2026, 26 de mayo de 2027, 26 de noviembre de 2027, 26 de mayo de 2028, 26 de noviembre de 2028, 26 de mayo de 2029, 26 de noviembre de 2029, 26 de mayo de 2030, 26 de noviembre de 2030, 26 de mayo de 2031, 26 de noviembre de 2031, 26 de mayo de 2032, 26 de noviembre de 2032, 26 de mayo de 2033 y 26 de noviembre de 2033.",
+"moneda": "Dólares"
 },
 "BC33D": {
 "codigoIsin": "XS3237223311",
@@ -1089,6 +1109,16 @@
 "interes": "Devengarán intereses semestrales, sobre la base de un año de 360 días integrado por 12 meses de 30 días cada uno, de acuerdo con las siguientes tasas anuales: \nI. Del 4 de septiembre de 2020 (inclusive) al 9 de julio de 2021 (exclusive): 0,125%. \nii. Del 9 de julio de 2021 (inclusive) al 9 de julio de 2022 (exclusive): 1,125%. \niii. Del 9 de julio de 2022 (inclusive) al 9 de julio de 2023 (exclusive): 1,50%. \niv. Del 9 de julio de 2023 (inclusive) al 9 de julio de 2024 (exclusive): 3,625%. \nv. Del 9 de julio de 2024 (inclusive) al 9 de julio de 2027 (exclusive): 4,125%. \nvi. Del 9 de julio de 2027 (inclusive) al 9 de julio de 2028 (exclusive): 4,375%. \nvii. Del 9 de julio de 2028 (inclusive) al 9 de julio de 2046 (exclusive): 5,00%.\nLas fechas de pago de intereses son el 9 de enero y el 9 de julio de cada año, comenzando el 9 de julio del 2021.",
 "moneda": "Dólares"
 },
+"GUY28": {
+"codigoIsin": "AR0534058588",
+"denominacion": "TÍTULOS DE DEUDA SERIE I",
+"emisor": "Municipalidad de Guaymallén",
+"fechaEmision": "2026-11-20 00:00:00.0",
+"fechaVencimiento": "2028-05-20 00:00:00.0",
+"formaAmortizacion": "El capital será amortizado en 2 pagos iguales. El primer pago de amortización\nequivalente al 50% se realizará a los 12 meses desde la Fecha de emisión y el segundo pago\nequivalente al 50% se efectuará en la Fecha de Vencimiento.",
+"interes": "Tasa Tamar Bancos Privados más un Margen de corte que será determinado en el proceso\nlicitatorio. Los intereses serán pagaderos trimestralmente en las fechas que se indiquen en el Aviso de resultados ",
+"moneda": "Pesos"
+},
 "M30A7": {
 "codigoIsin": "AR0517918766",
 "denominacion": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE ABRIL DE 2027",
@@ -1267,6 +1297,16 @@
 "fechaVencimiento": "2028-04-10 00:00:00.0",
 "formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
 "interes": "Devengarán intereses a una tasa de interés fija de 7,99% nominal anual, pagadera trimestralmente",
+"moneda": "Pesos"
+},
+"PMD26": {
+"codigoIsin": "AR0769321784",
+"denominacion": "TÍTULOS DE DEUDA TAMAR CLASE 2",
+"emisor": "Provincia de Mendoza",
+"fechaEmision": "2025-03-20 00:00:00.0",
+"fechaVencimiento": "2026-12-20 00:00:00.0",
+"formaAmortizacion": "Íntegra al vencimiento",
+"interes": "Tasa TAMAR Bancos Privados más Margen Aplicable del 5,50% nominal anual, pagaderos en forma trimestral. Las fechas de pago serán el 20 de junio de 2025, el 20 de septiembre de 2025, el 20 de diciembre de 2025, el 20 de marzo de 2026, el 20 de junio de 2026, el 20 de septiembre de 2026 y el 20 de diciembre de 2026, o el Día Hábil inmediato posterior en el caso de que dichas fechas no fueran un Día Hábil.",
 "moneda": "Pesos"
 },
 "PMM29": {

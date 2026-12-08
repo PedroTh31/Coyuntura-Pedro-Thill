@@ -132,9 +132,6 @@
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-04"
       },
-      "extra:Dólar futuro (DDF)": {
-        "estado": "ok"
-      },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
         "estado": "ok"
       },

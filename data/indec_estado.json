@@ -7,13 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "schedule",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-11-23",
-      "hora": "19:00:02"
-    },
-    {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -229,6 +222,13 @@
       "fallbacks": [],
       "fecha": "2026-12-08",
       "hora": "06:38:08"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-08",
+      "hora": "10:36:04"
     }
   ],
   "fallback_dg_vacios": [],
@@ -627,6 +627,14 @@
     "IPC división: Vivienda, agua, electricidad y otros combustibles": [
       {
         "clave": "146.3_IVIVIENNAL_DICI_M_52",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "IPC nivel general (índice)": [
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
         "fuente": "indec_api",
         "motivo": null,
         "tabla": "ipc_nacional"
