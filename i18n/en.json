@@ -798,7 +798,7 @@
   "ministerio_de_economia": "Ministry of Economy"
  },
  "acerca": {
-  "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "A monitor of Argentina's economy built with public data. It updates itself every business day. Project started on",
+  "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "A monitor of Argentina's economy built with public data. It updates itself: macro data every business day at 5:30 pm (after INDEC's 4 pm releases); market data every 30 seconds during trading hours (11 am to 5 pm), with the close at 5:30 pm. Project started on",
   "que_es": "What it is",
   "reune_en_un_solo_lugar_los_indicadores_que_se_publican_por_separado_pr": "It brings together in one place indicators that are published separately: prices, activity, jobs and wages, the dollar and reserves, money and credit, the external sector, fiscal accounts and debt, and markets. Each chart carries its methodology note and a link to the source.",
   "de_donde_salen_los_datos": "Where the data come from",

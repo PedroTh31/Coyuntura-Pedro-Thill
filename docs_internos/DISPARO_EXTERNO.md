@@ -10,7 +10,8 @@ eso ahora los dos workflows se disparan desde afuera, a la hora exacta, con la A
 
 | Workflow | Hora (AR) | Días | Respaldo de GitHub |
 |---|---|---|---|
-| `coyuntura.yml` (datos) | **06:30** | todos | 09:53 UTC (06:53 AR) |
+| `coyuntura.yml` (datos, principal) | **17:30** | lun a vie | 20:53 UTC (17:53 AR) |
+| `coyuntura.yml` (datos, respaldo) | **06:30** | todos | 09:53 UTC (06:53 AR) |
 | `email_diario.yml` (mail) | **07:00** | lun a vie | 11:47 UTC (08:47 AR) |
 
 > ⚠️ **El token (PAT) NO va al repo.** Ni en un archivo, ni en un commit, ni en un secret de
@@ -52,7 +53,7 @@ curl -i -X POST \
 - `403` o `404`: le falta el permiso *Actions: Read and write*, o no tiene acceso a este repo.
 - `422`: el body o el `ref` están mal.
 
-## 3. Crear los dos jobs en cron-job.org
+## 3. Crear los jobs en cron-job.org
 
 1. Creá una cuenta gratis en https://cron-job.org.
 2. En la configuración de la cuenta, poné la zona horaria **`America/Argentina/Buenos_Aires`**.
@@ -70,6 +71,10 @@ curl -i -X POST \
   - `X-GitHub-Api-Version: 2022-11-28`
 - **Body:** `{"ref":"main"}`
 
+**Job 3: Datos 17:30** (Bloque 7 de la ronda post-Twitter, desde dic-2026)
+- **URL, método, headers y body:** iguales al Job 1.
+- **Horario:** lunes a viernes, 17:30.
+
 **Job 2: Mail 07:00**
 - **URL:**
   `https://api.github.com/repos/PedroTh31/Coyuntura-Pedro-Thill/actions/workflows/email_diario.yml/dispatches`
@@ -83,14 +88,21 @@ curl -i -X POST \
 
 ## 4. Qué pasa cada día
 
-1. **06:30** cron-job.org dispara `coyuntura.yml`. Corre `run.py` (unos 6 minutos), commitea
-   `data/` y `docs/`, y escribe `data/ultima_corrida.json` con la fecha, la hora y el estado
-   por fuente. Termina alrededor de las 06:40: quedan unos 20 minutos de margen hasta el mail.
-2. **07:00** cron-job.org dispara `email_diario.yml`. Si ya se mandó el mail de hoy, sale sin
+Qué hace cada disparo de `coyuntura.yml` lo decide `corridas.py` (paso "Decidir el modo de la corrida"; a mano,
+el input `modo` de *Run workflow*: auto, completa o liviana):
+
+1. **17:30, día hábil:** corrida **completa** (publicaciones del INDEC de las 16 h + cierre de mercado). Commitea
+   `data/` y `docs/` y escribe `data/ultima_corrida.json` (fecha, hora, modo, estado por fuente).
+2. **06:30, día hábil:** corrida **liviana** si la de las 17:30 anterior salió bien: sólo reintenta las series que
+   fallaron y las diarias que quedaron sin el cierre, y regenera las páginas ("Hoy", "Esta semana"). Si la de la
+   tarde falló, corrida completa.
+3. **06:30, fin de semana o feriado:** la única corrida completa del día; el disparo de las 17:30 de un feriado
+   termina sin hacer nada. Lo mismo cualquier disparo repetido (el respaldo de GitHub, demorado).
+4. **07:00** cron-job.org dispara `email_diario.yml`. Si ya se mandó el mail de hoy, sale sin
    mandar. Si no:
-   - si `ultima_corrida.json` es de hoy, manda con los datos commiteados (el job tarda menos
-     de 1 minuto);
-   - si no es de hoy, corre `run.py` como **fallback** (unos 6 minutos más), deja un warning
+   - si la última corrida exitosa es posterior a las 17:00 del día hábil anterior, manda con los datos commiteados
+     (el job tarda menos de 1 minuto);
+   - si no (fallaron la de la tarde y la de la mañana), corre `run.py` como **fallback**, deja un warning
      en el log y manda el mail con la línea "Datos actualizados al momento del envío".
 3. Después de mandar, commitea `data/mail_enviado.json`. Cualquier disparo posterior del
    mismo día (el respaldo de las 08:47, uno manual) **no reenvía**.

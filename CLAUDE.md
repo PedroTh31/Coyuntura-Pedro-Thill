@@ -47,7 +47,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - `indicadores.yaml` — **el único archivo que se edita normalmente**. Define cada serie, en
   dos listas top-level: `indicadores` (macro, `docs/index.html`) e `indicadores_financiera`
   (`docs/financiera.html`).
-- `.github/workflows/` — `coyuntura.yml` corre el pipeline a diario (06:30 AR) y
+- `.github/workflows/` — `coyuntura.yml` corre el pipeline (Bloque 7 post-Twitter, plan aprobado por Pedro el 08/12/2026: 17:30 AR de lunes a viernes = corrida principal COMPLETA; 06:30 AR todos los días = LIVIANA en días hábiles (`run.py --modo liviana`: reintenta sólo las series que fallaron y las diarias sin el cierre de la última rueda, rearma paneles y páginas, conserva el día en 5 datos) y COMPLETA en fines de semana y feriados; un disparo repetido = nada. Lo decide `corridas.py` (`decidir`, tests con fechas fijas en `tests/test_corridas.py`); `ultima_corrida.json` guarda `modo` y `ultima_completa`; `python run.py` a secas = completa; respaldos de GitHub 20:53 y 09:53 UTC) y
   `email_diario.yml` manda el mail de lunes a viernes (07:00 AR). **El disparo principal de
   los dos es externo** (cron-job.org → API `workflow_dispatch`, configurado por Pedro el
   05/11/2026; paso a paso en `docs_internos/DISPARO_EXTERNO.md`; el PAT nunca va al repo): el
@@ -57,7 +57,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `fuentes_indec.py` para avisar 30 días antes). Secrets de Actions que necesita la API del
   INDEC: `INDEC_API_TOKEN` (secret) e `INDEC_TOKEN_FECHA` (variable, informativa).
   Datos y envío están separados: `run.py` escribe al final `data/ultima_corrida.json` (fecha/hora AR + estado por fuente); el mail NO corre `run.py`
-  salvo como fallback si ese archivo no es de hoy (con warning en el log y una línea "Datos
+  salvo como fallback si la última corrida exitosa es anterior a las 17:00 del día hábil anterior (`corridas.datos_frescos`; con warning en el log y una línea "Datos
   actualizados al momento del envío" en el mail). Guardia anti-duplicado:
   `data/mail_enviado.json` (si es de hoy, no se reenvía) + `concurrency: mail-diario`.
   `python enviar_mail.py --estado` muestra el estado sin mandar; `--dry-run` arma el HTML en
@@ -607,7 +607,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 
 - **Datos de mercado en rueda** (ronda post-Twitter, Bloque 5, plan aprobado por Pedro el 08/12/2026): `vivo.py` (`JS` =
   librería `window.Vivo`, una vez por página; `html_sello`, `html_nota`, `feriados`). En el navegador, días hábiles de 11:00
-  a 17:10 AR, pestaña visible, una consulta por fuente cada 60 s (`Vivo.json` comparte la respuesta 30 s entre paneles):
+  a 17:10 AR, pestaña visible, una consulta por fuente cada 30 s (Bloque 7, pedido de Pedro: lo más seguido posible; es lo que cachean las fuentes. `Vivo.json` comparte la respuesta 25 s entre paneles):
   data912 `/live/arg_bonds`, `/live/arg_notes`, `/live/arg_stocks` (CORS para el sitio; API "educativa", sin tiempo real) y
   DolarApi `/v1/dolares` (CORS abierto). Sin CORS, quedan con el cierre: A3 (futuros), MAE (caución), BYMA; también riesgo
   país, S&P Merval y el A3500 (el "mayorista" de DolarApi no es el A3500). Paneles: bonos en dólares (`flujos` por fila;

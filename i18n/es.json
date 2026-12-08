@@ -798,7 +798,7 @@
   "ministerio_de_economia": "Ministerio de Economía"
  },
  "acerca": {
-  "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo cada día hábil. Proyecto iniciado el",
+  "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30. Proyecto iniciado el",
   "que_es": "Qué es",
   "reune_en_un_solo_lugar_los_indicadores_que_se_publican_por_separado_pr": "Reúne en un solo lugar los indicadores que se publican por separado: precios, actividad, empleo y salarios, dólar y reservas, dinero y crédito, sector externo, fiscal y deuda, y mercados. Cada gráfico lleva su nota metodológica y el link a la fuente.",
   "de_donde_salen_los_datos": "De dónde salen los datos",

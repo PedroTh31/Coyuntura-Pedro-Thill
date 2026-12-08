@@ -6,7 +6,7 @@ mercado") se dibujan con el dato de la corrida diaria y, en el navegador, se act
   al sitio, cachea 30 s, se define como API educativa sin tiempo real: "precios con la demora de la fuente") y DolarApi
   (`/v1/dolares`, abierta a todos, 100.000 consultas por día). A3 (futuros), el MAE (caución) y BYMA NO habilitan CORS:
   esos datos quedan con el cierre, igual que el riesgo país y el S&P Merval.
-- Una consulta por fuente cada 60 s, sólo con la pestaña visible, en días hábiles (feriados del calendario) de 11:00 a
+- Una consulta por fuente cada 30 s (lo que cachean data912 y DolarApi; Bloque 7), sólo con la pestaña visible, en días hábiles (feriados del calendario) de 11:00 a
   17:10 hora AR. Fuera de ese horario no se consulta nada.
 - Sello "En rueda · consultado hace X s" / "Cierre del vie 04/12" (decisión de Pedro: no prometer tiempo real). Si la
   fuente falla, queda el dato de la corrida. Lo de la rueda no se guarda: históricos y CSV no cambian.
@@ -27,11 +27,11 @@ DIAS_FERIADOS = 60          # feriados publicados en cada panel: desde la fecha 
 DIAS_ES = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 DIAS_EN = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
 
-NOTA_ES = ("En rueda (días hábiles de 11 a 17:10), los precios se actualizan cada 60 segundos desde data912, con la "
+NOTA_ES = ("En rueda (días hábiles de 11 a 17:10), los precios se actualizan cada 30 segundos desde data912, con la "
            "demora de la fuente, y los dólares desde DolarApi; las tasas y las curvas se recalculan en el navegador con "
            "los mismos flujos y convenciones del cierre. Lo de la rueda no se guarda: los históricos y las descargas son "
            "de la corrida diaria.")
-NOTA_EN = ("During trading hours (business days, 11:00 to 17:10), prices refresh every 60 seconds from data912, with the "
+NOTA_EN = ("During trading hours (business days, 11:00 to 17:10), prices refresh every 30 seconds from data912, with the "
            "source's delay, and dollar rates from DolarApi; yields and curves are recalculated in the browser with the "
            "same cash flows and conventions as the close. Intraday data are not stored: histories and downloads come "
            "from the daily run.")
@@ -72,7 +72,7 @@ JS = r"""
 <script>
 (function () {
   if (window.Vivo) return;
-  const TZ = 'America/Argentina/Buenos_Aires', INTERVALO = 60000, DESDE = 11 * 60, HASTA = 17 * 60 + 10;
+  const TZ = 'America/Argentina/Buenos_Aires', INTERVALO = 30000, DESDE = 11 * 60, HASTA = 17 * 60 + 10;
   const DIAS = {es:['dom', 'lun', 'mar', 'mié', 'jue', 'vie', 'sáb'], en:['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']};
   function ahora(t) {
     const p = new Intl.DateTimeFormat('en-CA', {timeZone:TZ, year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit',
@@ -160,7 +160,7 @@ JS = r"""
   // Consultas: una promesa por URL cada 30 s como mucho (dos paneles de la misma página comparten la respuesta).
   const memo = {};
   function json(url) {
-    const c = memo[url]; if (c && Date.now() - c.t < 30000) return c.p;
+    const c = memo[url]; if (c && Date.now() - c.t < 25000) return c.p;
     const p = fetch(url, {credentials:'omit'}).then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)));
     memo[url] = {t:Date.now(), p}; p.catch(() => { delete memo[url]; }); return p;
   }

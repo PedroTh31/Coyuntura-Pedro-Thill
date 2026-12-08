@@ -505,7 +505,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
         sub, sub_en = _sub_dia5(dia)
         js += JS_DIA5.replace("__DIA5__", json.dumps({**dia, "sub": sub, "sub_en": sub_en}, ensure_ascii=False))
     pagina = sitio.pagina(TITULO_SITIO, TITULO_SITIO,
-                          f"Actualizado {escape(ahora_txt)} · datos públicos, actualizados cada día hábil",
+                          f"Actualizado {escape(ahora_txt)} · datos públicos · macro: cada día hábil a las 17:30 · mercado: en rueda, cada 30 s",
                           sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
                           inicio="./", ruta="",
@@ -542,7 +542,7 @@ def html_acerca(ahora_txt: str, temas_nav=None) -> str:
 <div class="autor"><div class="autor-k">Monitor de coyuntura · hecho por</div><div class="autor-n">{escape(sitio.AUTOR)}</div>
 <div class="autor-d">Proyecto personal, gratuito y automatizado</div></div>
 <h2 style="border:0;font-size:26px">Acerca del monitor</h2>
-<p>Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo cada día hábil.
+<p>Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30.
 Proyecto iniciado el <a href="{sitio.URL_REPO}/commit/{sitio.PRIMER_COMMIT}">9 de julio de 2026</a>.</p>
 <h2>Qué es</h2>
 <p>Reúne en un solo lugar los indicadores que se publican por separado: precios, actividad, empleo y salarios, dólar y

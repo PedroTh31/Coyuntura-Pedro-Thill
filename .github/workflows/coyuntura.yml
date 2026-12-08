@@ -1,12 +1,21 @@
 name: Actualizar coyuntura
 
 on:
-  # Disparo PRINCIPAL: externo, desde cron-job.org a las 06:30 AR (media hora antes del mail),
-  # vía la API de workflow_dispatch. Ver docs_internos/DISPARO_EXTERNO.md.
+  # Disparo PRINCIPAL: externo, desde cron-job.org vía la API de workflow_dispatch (ver
+  # docs_internos/DISPARO_EXTERNO.md): 17:30 AR de lunes a viernes (corrida principal: INDEC de las 16 h +
+  # cierre de mercado) y 06:30 AR todos los días (respaldo liviano en días hábiles; única corrida completa
+  # los fines de semana y feriados). Qué hace cada disparo lo decide corridas.py (Bloque 7 post-Twitter).
   workflow_dispatch:
+    inputs:
+      modo:
+        description: "auto (lo decide corridas.py), completa o liviana"
+        required: false
+        default: "auto"
   schedule:
-    # Respaldo: 09:53 UTC = 06:53 AR, fuera del :00 a propósito. El cron de GitHub viene
-    # arrancando con horas de demora, por eso no es el disparo principal.
+    # Respaldos, fuera del :00 a propósito (el cron de GitHub arranca con horas de demora): 20:53 UTC = 17:53 AR
+    # de lunes a viernes y 09:53 UTC = 06:53 AR todos los días. Si el disparo externo ya corrió, corridas.py
+    # decide "nada" y el job termina sin bajar nada.
+    - cron: "53 20 * * 1-5"
     - cron: "53 9 * * *"
 
 permissions:
@@ -37,7 +46,14 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependencias
         run: pip install -r requirements.txt
+      - name: Decidir el modo de la corrida
+        # completa | liviana | nada (corridas.py): con "nada" (disparo repetido o respaldo demorado) no corre nada más.
+        id: modo
+        env:
+          MODO_FORZADO: ${{ github.event.inputs.modo }}
+        run: python corridas.py
       - name: Verificar calendario de publicaciones
+        if: steps.modo.outputs.modo != 'nada'
         # Baja el calendario del INDEC (caché en data/calendario_indec.json) y chequea feriados;
         # avisa a Pedro si algo cambió. Nunca corta el pipeline de datos. Corre ANTES de run.py
         # (Bloque B3): la línea de frescura del dashboard y la agenda del mail usan la caché de hoy.
@@ -47,6 +63,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
         run: python verificar_calendario.py
       - name: Correr el pipeline
+        if: steps.modo.outputs.modo != 'nada'
         # run.py escribe data/ultima_corrida.json al terminar: el mail lo usa para decidir
         # si manda con estos datos o corre run.py de nuevo como fallback.
         # INDEC_API_TOKEN: API del INDEC (fuente primaria de las series del INDEC; nunca se
@@ -57,8 +74,9 @@ jobs:
           INDEC_TOKEN_FECHA: ${{ vars.INDEC_TOKEN_FECHA }}
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-        run: python run.py
+        run: python run.py --modo ${{ steps.modo.outputs.modo }}
       - name: Commitear datos actualizados
+        if: steps.modo.outputs.modo != 'nada'
         run: |
           git config user.name  "coyuntura-bot"
           git config user.email "actions@github.com"

@@ -592,15 +592,17 @@ def ya_enviado_hoy():
 
 
 def datos_frescos():
-    """(bool, motivo): True si la última corrida completa de run.py es de hoy y trajo datos."""
-    uc = _leer_json(ULTIMA_CORRIDA)
-    if not uc:
-        return False, "no hay data/ultima_corrida.json"
-    if uc.get("fecha") != _hoy_ar():
-        return False, f"última corrida del {uc.get('fecha')} {uc.get('hora')}, no de hoy"
-    if uc.get("estado") == "sin_datos":
-        return False, "la corrida de hoy no trajo ningún dato"
-    return True, f"corrida de hoy {uc.get('hora')} (estado: {uc.get('estado')})"
+    """(bool, motivo): True si la última corrida exitosa de run.py (la principal de las 17:30 del día hábil anterior o
+    la de respaldo de las 06:30) es posterior a las 17:00 del día hábil anterior (Bloque 7 post-Twitter, corridas.py).
+    Si no, el workflow corre run.py antes de mandar."""
+    import calendario_indec
+    import corridas
+    try:
+        no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
+    except Exception as e:   # noqa: BLE001 -- sin feriados, sólo fines de semana
+        print(f"::warning title=Mail::no se pudo leer calendario.yaml: {e}")
+        no_habiles = set()
+    return corridas.datos_frescos(datetime.now(ZONA_AR), no_habiles, _leer_json(ULTIMA_CORRIDA))
 
 
 def registrar_envio(datos_al_envio, estado_agenda=None):

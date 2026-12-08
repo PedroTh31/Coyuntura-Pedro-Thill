@@ -49,6 +49,7 @@ import fuentes_datos_gob
 import fuentes_trabajo
 import fuentes_mercados
 import red
+import corridas
 
 RAIZ = Path(__file__).resolve().parent
 CONFIG = RAIZ / "indicadores.yaml"
@@ -86,13 +87,22 @@ def _fuente_de(ind: dict) -> str:
 
 def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuentes_indec_usadas=None,
                             agenda_mail=None, datos_gob_csv=None, datos_gob_descartados=None, trabajo_ripte=None,
-                            mercados=None, dia_en_5=None):
+                            mercados=None, dia_en_5=None, modo="completa", previa=None, reintentados=None):
     ahora = datetime.now(ZONA_AR)
+    # Bloque 7 (post-Twitter): una corrida liviana conserva los datos de la última completa (la que decide si la
+    # próxima puede ser liviana y si el mail tiene datos frescos).
+    if modo == "completa":
+        ultima_completa = {"fecha": ahora.date().isoformat(), "hora": ahora.strftime("%H:%M:%S"), "estado": estado}
+    else:
+        ultima_completa = corridas.ultima_completa(previa)
     datos = {
         "fecha": ahora.date().isoformat(),
         "hora": ahora.strftime("%H:%M:%S"),
         "zona": "America/Argentina/Buenos_Aires",
         "estado": estado,  # "ok" | "parcial" | "sin_datos"
+        "modo": modo,      # "completa" | "liviana" (corridas.py)
+        "ultima_completa": ultima_completa,
+        "reintentados": sorted(reintentados) if reintentados is not None else None,
         "disparo": os.environ.get("GITHUB_EVENT_NAME", "local"),
         "por_fuente": dict(sorted(por_fuente.items())),
         "problemas": [{"indicador": n, "motivo": m} for n, m in problemas],
@@ -664,7 +674,11 @@ def chequear_cambio_escala(previo: pd.DataFrame, nuevos: pd.DataFrame):
     return saltos
 
 
-def main():
+def main(modo: str = "completa"):
+    """`modo` (Bloque 7 post-Twitter, corridas.py): "completa" (baja todo), "liviana" (sólo reintenta lo que falló
+    y las diarias sin el cierre de la última rueda; regenera las páginas) o "auto" = lo decide corridas.decidir
+    (coyuntura.yml). Sin `--modo`, completa: así corren las pruebas locales y el fallback del mail.
+    Desde la línea de comandos: `python run.py [--modo completa|liviana|auto]`."""
     global _RESOLVER, _RESOLVER_DG
     # En Actions la salida va a un pipe: sin esto, el log queda en el buffer y una corrida cortada por
     # timeout no muestra en qué fuente se colgó (11/11/2026).
@@ -689,10 +703,32 @@ def main():
     problemas = []  # (nombre, motivo) de indicadores que no trajeron datos
     por_fuente = {}  # fuente -> {"ok": n, "falla": n}, para data/ultima_corrida.json
 
+    previa = corridas.leer_ultima()
+    if modo == "auto":
+        modo, motivo = corridas.decidir(datetime.now(ZONA_AR), no_habiles, previa)
+        print(f"Modo de la corrida: {modo} ({motivo})")
+    if modo == "nada":
+        print("Nada que hacer en esta corrida.")
+        return
+    reintentar = None
+    if modo == "liviana":
+        previo_hist = storage.cargar_largo()
+
+        def _es_diaria(ind):
+            try:
+                return frescura.frecuencia_de(ind, previo_hist.loc[previo_hist["indicador"] == ind["nombre"], "fecha"]) == "diaria"
+            except Exception:   # noqa: BLE001
+                return False
+        reintentar = corridas.reintentar(indicadores + indicadores_financiera, previa, previo_hist, no_habiles,
+                                         hoy_ar().date(), _es_diaria)
+        print(f"Corrida liviana: se reintentan {len(reintentar)} serie(s): {', '.join(sorted(reintentar)) or '(ninguna)'}")
+
     for ind in indicadores + indicadores_financiera:
         nombre = ind["nombre"]
         if ind.get("solo_referencia"):
             continue  # sólo re-muestra en financiera.html un indicador ya fetcheado por la lista macro
+        if reintentar is not None and nombre not in reintentar:
+            continue  # corrida liviana: el resto queda como lo dejó la última completa
         if ind.get("vista") in ("overlay", "incidencia_stack", "sectores_bar", "balance_cambiario", "comercio_espejo", "combo_barras_linea", "combo_2lineas", "combo_barras_evento", "combo_rezago"):
             continue  # no trae datos propios: dashboard.py lo arma referenciando otros indicadores
         conteo = por_fuente.setdefault(_fuente_de(ind), {"ok": 0, "falla": 0})
@@ -772,17 +808,20 @@ def main():
         trabajo_ripte = None
     # Mercados (UST del Tesoro / H.15, extras vacíos): el cierre va al final, después de armar los extras.
 
-    if not filas:
+    if not filas and modo != "liviana":
         print("No se trajo ningun dato.")
         escribir_ultima_corrida(por_fuente, problemas, "sin_datos", _RESOLVER.por_indicador,
                                 datos_gob_csv=datos_gob_csv, datos_gob_descartados=datos_gob_descartados,
-                                trabajo_ripte=trabajo_ripte)
+                                trabajo_ripte=trabajo_ripte, modo=modo, previa=previa, reintentados=reintentar)
         return
 
-    nuevos = pd.concat(filas, ignore_index=True)
-    previo = storage.cargar_largo()
-    chequear_cambio_escala(previo, nuevos)
-    historico = storage.actualizar(nuevos)
+    if filas:
+        nuevos = pd.concat(filas, ignore_index=True)
+        previo = storage.cargar_largo()
+        chequear_cambio_escala(previo, nuevos)
+        historico = storage.actualizar(nuevos)
+    else:   # corrida liviana sin nada que reintentar: sólo se regeneran las páginas
+        historico = storage.cargar_largo()
     print(f"\nHistorico total: {len(historico)} filas, "
           f"{historico['indicador'].nunique()} indicadores.")
     financiera_propios = [i for i in indicadores_financiera if not i.get("solo_referencia")]
@@ -851,8 +890,11 @@ def main():
         print(f"::warning title=Calendario::no se pudo generar la página: {type(e).__name__}: {e}")
     # Ronda Twitter, Bloque 1: El día en 5 datos (home, mail y para compartir). Sin él, la home sale sin la sección.
     dia_en_5 = None
+    if modo == "liviana" and previa and previa.get("dia5"):
+        # Bloque 7: a la mañana no se regenera (ya tiene el cierre de la rueda de la corrida principal).
+        dia_en_5 = previa["dia5"]
     try:
-        dia_en_5 = dia5.armar((cfg.get("home") or {}).get("dia_en_5"), indicadores + financiera_propios, historico,
+        dia_en_5 = dia_en_5 or dia5.armar((cfg.get("home") or {}).get("dia_en_5"), indicadores + financiera_propios, historico,
                               (agenda_mail or {}).get("publicaciones"), hoy_ar().date(),
                               ctx_mail.no_habiles if ctx_mail is not None else set(), sitio.URL_SITIO,
                               hora=datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).time())
@@ -926,7 +968,8 @@ def main():
     escribir_ultima_corrida(por_fuente, problemas, "parcial" if problemas else "ok", _RESOLVER.por_indicador,
                             agenda_mail=agenda_mail, datos_gob_csv=datos_gob_csv,
                             datos_gob_descartados=datos_gob_descartados, trabajo_ripte=trabajo_ripte,
-                            mercados=mercados, dia_en_5=dia_en_5)
+                            mercados=mercados, dia_en_5=dia_en_5, modo=modo, previa=previa,
+                            reintentados=reintentar)
 
 
 def _ctx_solo(ctx, indicadores):
@@ -1302,4 +1345,9 @@ def _generar_calendario(agenda_mail, frescura_ctx):
 
 
 if __name__ == "__main__":
-    main()
+    _modo = "completa"
+    if "--modo" in sys.argv[1:]:
+        _modo = sys.argv[sys.argv.index("--modo") + 1]
+        if _modo not in ("auto", "completa", "liviana"):
+            sys.exit(f"--modo {_modo}: válidos auto, completa, liviana")
+    main(_modo)
