@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-08",
-  "hora": "12:04:37",
+  "hora": "12:51:09",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "parcial",
   "disparo": "workflow_dispatch",
@@ -1420,51 +1420,6 @@
             "https://www.argentina.gob.ar/economia/licitaciones"
           ],
           "fuente": "Finanzas"
-        },
-        {
-          "dia": "mar 15/12",
-          "hora": "16 h",
-          "titulos": [
-            "IPC de noviembre",
-            "Canastas básicas (CBA y CBT) de noviembre"
-          ],
-          "urls": [
-            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
-            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
-          ]
-        },
-        {
-          "dia": "mar 15/12",
-          "hora": "16:00 AR",
-          "titulos": [
-            "Reporte mensual de la deuda pública de noviembre"
-          ],
-          "urls": [
-            "https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda"
-          ],
-          "fuente": "Finanzas"
-        },
-        {
-          "dia": "mar 15/12",
-          "hora": "",
-          "titulos": [
-            "Pagos de deuda: vencen TTD26, TZXD6"
-          ],
-          "urls": [
-            "https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/"
-          ],
-          "fuente": "Deuda"
-        },
-        {
-          "dia": "mar 15/12",
-          "hora": "",
-          "titulos": [
-            "Liquidación de la licitación del Tesoro — 11/12"
-          ],
-          "urls": [
-            "https://www.argentina.gob.ar/economia/licitaciones"
-          ],
-          "fuente": "Finanzas"
         }
       ],
       "esta_semana": [
@@ -1643,8 +1598,9 @@
           "fuente": "BCRA"
         }
       ],
-      "hasta": "mar 15/12",
-      "proxima": null
+      "hasta": "vie 11/12",
+      "proxima": null,
+      "hasta_proxima": "vie 18/12"
     },
     "publicaciones": {
       "ipc": {
