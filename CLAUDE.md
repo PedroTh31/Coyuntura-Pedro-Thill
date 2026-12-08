@@ -37,7 +37,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   cual); `generar()` les asigna el índice `i` y registra la `nota` con el mismo sistema de
   asterisco numerado que cualquier indicador normal. `nav_extra` es el link cruzado entre
   páginas ("Financiera →" / "← Macro").
-- `enviar_mail.py` — resumen diario (lun-vie, indicadores + noticias arg/intl) por Gmail SMTP.
+- `enviar_mail.py` — resumen diario (lun-vie, indicadores + noticias arg/intl) por Gmail SMTP. "Para" = GMAIL_USER; la
+  lista de MAIL_TO va en copia oculta, sólo en el sobre SMTP (`armar_mensaje`, Bloque 2 post-Twitter; sin header Cc/Bcc
+  y sin direcciones en el log; `tests/test_mail_bcc.py`).
   El filtro de noticias decide en `evaluar_ar`/`evaluar_intl` (devuelven entra + regla que
   decidió); cada envío real deja `data/noticias_log.jsonl` (una línea por nota evaluada, últimos
   14 días). **Antes de tocar keywords:** convertir el ejemplo real que lo justifica en un test de

@@ -6,7 +6,7 @@ enviar_mail.py  ·  Arma y envía por Gmail un resumen diario (lun-vie):
 Necesita 3 variables de entorno (se cargan desde GitHub Secrets):
   GMAIL_USER           -> tu dirección de Gmail
   GMAIL_APP_PASSWORD   -> "contraseña de aplicación" de Google (no la común)
-  MAIL_TO              -> a quién enviar (opcional; por defecto, a vos mismo)
+  MAIL_TO              -> a quién más enviar, en copia oculta (opcional; "Para" es siempre GMAIL_USER)
 """
 import os
 import re
@@ -539,27 +539,31 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
     </div>"""
 
 
-def enviar(html):
-    user = os.environ["GMAIL_USER"]
-    pw = os.environ["GMAIL_APP_PASSWORD"]
-    to_raw = os.environ.get("MAIL_TO", user)
-    # Sanitizado: un secret MAIL_TO cargado con una dirección por renglón (en vez de
-    # separadas por coma) mete un '\n' en el header "To", y la librería estándar de
-    # email rechaza cualquier header con salto de línea adentro (HeaderWriteError) --
-    # el envío entero corta con exit code 1. Acepta coma Y salto de línea como
-    # separador, y usa la misma lista ya limpia para el header y el envío real.
-    destinatarios = [x.strip() for x in re.split(r"[,\n\r]+", to_raw) if x.strip()]
-    to = ", ".join(destinatarios)
+def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipart, list[str]]:
+    """(mensaje, destinatarios del sobre). Ronda post-Twitter, Bloque 2: "Para" = la propia cuenta (GMAIL_USER) y la
+    lista de MAIL_TO va en copia oculta: sólo en el sobre SMTP, sin header Cc ni Bcc, así nadie ve a quién más le
+    llega. MAIL_TO acepta coma o salto de línea como separador (un secret con una dirección por renglón metía un
+    salto de línea en el header y el envío cortaba con HeaderWriteError)."""
+    ocultos = [x.strip() for x in re.split(r"[,\n\r]+", to_raw or "") if x.strip()]
+    sobre = [user] + [x for x in dict.fromkeys(ocultos) if x.lower() != user.lower()]
     msg = MIMEMultipart("alternative")
     msg["Subject"] = f"Coyuntura Argentina · {datetime.now(ZONA_AR):%d/%m}"
     msg["From"] = user
-    msg["To"] = to
+    msg["To"] = user
     msg.attach(MIMEText(html, "html", "utf-8"))
+    return msg, sobre
+
+
+def enviar(html):
+    user = os.environ["GMAIL_USER"]
+    pw = os.environ["GMAIL_APP_PASSWORD"]
+    msg, sobre = armar_mensaje(html, user, os.environ.get("MAIL_TO"))
     ctx = ssl.create_default_context()
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ctx, timeout=60) as srv:
         srv.login(user, pw)
-        srv.sendmail(user, destinatarios, msg.as_string())
-    print(f"Mail enviado a {to}")
+        srv.sendmail(user, sobre, msg.as_string())
+    # sin direcciones en el log (el de Actions puede ser público): sólo cuántas
+    print(f"Mail enviado: Para = la cuenta remitente, {len(sobre) - 1} destinatario(s) en copia oculta")
 
 
 # --- Bloque 1 de PROMPT_mail_v3.md: frescura de datos + guardia anti-duplicado ---------------
