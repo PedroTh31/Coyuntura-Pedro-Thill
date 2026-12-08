@@ -99,6 +99,31 @@ CSS_IDENTIDAD = """
     nav.secciones a { font-size:13px; }
     nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
   }
+  /* Menú (ronda post-Twitter, Bloque 0.3): Pulso + 4 desplegables en un renglón, también en el celular. */
+  nav.secciones .wrap { overflow:visible; justify-content:center; gap:0 26px; flex-wrap:nowrap; }
+  nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  nav.secciones details.menu { position:relative; flex:none; }
+  nav.secciones details.menu > summary { list-style:none; cursor:pointer; font-size:14px; color:var(--texto-2);
+    padding:12px 0 10px; border-bottom:3px solid transparent; user-select:none; }
+  nav.secciones details.menu > summary::-webkit-details-marker { display:none; }
+  nav.secciones details.menu > summary::after { content:"▾"; font-size:10px; margin-left:4px; vertical-align:1px; }
+  nav.secciones details.menu[open] > summary::after { content:"▴"; }
+  nav.secciones details.menu > summary:hover, nav.secciones details.menu[open] > summary { color:var(--texto); }
+  nav.secciones details.menu.activo > summary { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones .menu-l { position:absolute; top:100%; left:-14px; z-index:30; min-width:230px; background:var(--fondo);
+    border:1px solid var(--linea); border-top:3px solid var(--principal-1); box-shadow:0 8px 22px rgba(0,0,0,.12);
+    padding:6px 0; display:flex; flex-direction:column; }
+  nav.secciones .menu-l a { padding:8px 16px; border:0; font-size:14px; white-space:nowrap; color:var(--texto-2); }
+  nav.secciones .menu-l a:hover { background:var(--principal-contexto); color:var(--texto); }
+  nav.secciones .menu-l a.activo { color:var(--texto); font-weight:700; border:0; box-shadow:inset 3px 0 0 var(--principal-1); }
+  @media (max-width:760px) {
+    nav.secciones .wrap { position:relative; justify-content:space-between; gap:0 8px; }
+    nav.secciones details.menu { position:static; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:13px; }
+    nav.secciones .menu-l { left:0; right:0; min-width:0; max-height:70vh; overflow-y:auto; }
+    nav.secciones .menu-l a { white-space:normal; padding:11px 16px; }
+  }
+  @media (min-width:1100px) { nav.secciones .wrap { flex-wrap:nowrap; } }
   /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
      notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
   [id] { scroll-margin-top:60px; }
@@ -230,12 +255,66 @@ def slug(nombre: str, ind: dict | None = None) -> str:
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")[:60]
 
 
+# Menú (ronda post-Twitter, Bloque 0.3, aprobado por Pedro el 08/12/2026): Pulso + 4 desplegables en un renglón.
+# Cada tema del yaml va al menú de MENU_DE (carpeta -> menú); uno sin asignar cae en Macro (tests/test_sitio_menu.py
+# lo exige explícito). ROTULO_MENU: el rótulo en el menú si no es el título del tema.
+MENU_DE = {"mercados": "mercados", "dolar-y-reservas": "mercados", "tasas": "mercados", "bonos-en-dolares": "mercados",
+           "bonos-en-pesos": "mercados", "futuros": "mercados", "cruces": "mercados", "pagos": "agenda",
+           "actividad": "macro", "precios": "macro", "empleo-y-salarios": "macro", "pobreza": "macro",
+           "sector-externo": "macro", "fiscal-y-deuda": "macro", "dinero": "macro", "credito": "macro",
+           "estructural": "macro"}
+ORDEN_MACRO = ["actividad", "precios", "empleo-y-salarios", "pobreza", "sector-externo", "fiscal-y-deuda", "dinero",
+               "credito", "estructural"]
+ORDEN_MERCADOS = ["mercados", "dolar-y-reservas", "tasas", "bonos-en-dolares", "bonos-en-pesos", "futuros", "cruces"]
+ROTULO_MENU = {"mercados": "Hoy en el mercado", "cruces": "Cruces macro-finanzas", "pagos": "Calendario de pagos de deuda"}
+NAV_MACRO, NAV_MERCADOS = "Macro", "Mercados"
+
+JS_MENU = ("<script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');"
+           "ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});"
+           "document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});"
+           "document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});"
+           "})();</script>")
+
+
+def menu_temas(temas_nav=None) -> dict[str, list[tuple[str, str]]]:
+    """{"macro": [(rótulo, carpeta)], "mercados": [...], "agenda": [...]} en el orden del menú."""
+    out = {"macro": [], "mercados": [], "agenda": []}
+    for titulo, carpeta in (temas_nav or TEMAS_NAV):
+        out[MENU_DE.get(carpeta, "macro")].append((ROTULO_MENU.get(carpeta, titulo), carpeta))
+    for k, orden in (("macro", ORDEN_MACRO), ("mercados", ORDEN_MERCADOS)):
+        out[k].sort(key=lambda x: orden.index(x[1]) if x[1] in orden else len(orden))
+    return out
+
+
+def _desplegable(rotulo: str, links: list[tuple[str, str, bool]], abierto_activo: bool) -> str:
+    """<details> con los links [(texto, href, activo)]; el menú que contiene la página actual va marcado."""
+    act = ' class="activo"'
+    lis = "".join(f'<a href="{escape(h)}"{act if a else ""}>{escape(t)}</a>' for t, h, a in links)
+    return (f'<details class="menu{" activo" if abierto_activo else ""}"><summary>{escape(rotulo)}</summary>'
+            f'<div class="menu-l">{lis}</div></details>')
+
+
 def nav_sitio(raiz: str, activo: str, temas_nav=None) -> str:
-    """Pulso · Agenda · Coyuntura · los temas · Datos. `raiz`: ruta relativa a docs/ desde la página ("" o "../")."""
-    items = [(NAV_HOME, raiz or "./"), (NAV_AGENDA, f"{raiz}calendario/"), (NAV_COYUNTURA, f"{raiz}coyuntura/")]
-    items += [(t, f"{raiz}{c}/") for t, c in (temas_nav or TEMAS_NAV)]
-    items.append((NAV_DATOS, f"{raiz}descargas/"))
-    return nav(items, activo)
+    """Pulso · Macro ▾ · Mercados ▾ · Agenda ▾ · Datos ▾ (Bloque 0.3 post-Twitter). `raiz`: ruta relativa a docs/
+    desde la página ("" o "../"); `activo`: el título de la página actual (tema, NAV_AGENDA, NAV_DATOS, ...)."""
+    m = menu_temas(temas_nav)
+    titulo_de = {c: t for t, c in (temas_nav or TEMAS_NAV)}
+    tema = lambda r, c: (r, f"{raiz}{c}/", titulo_de.get(c) == activo)   # noqa: E731
+    macro = [(NAV_COYUNTURA, f"{raiz}coyuntura/", activo == NAV_COYUNTURA)] + [tema(r, c) for r, c in m["macro"]]
+    mercados = [tema(r, c) for r, c in m["mercados"]]
+    agenda = [("Esta semana", f"{raiz}calendario/?vista=semana", False), ("Mes", f"{raiz}calendario/?vista=mes", False)]
+    agenda += [tema(r, c) for r, c in m["agenda"]]
+    agenda.append(("Suscribirse al calendario (.ics)", f"{raiz}calendario/agenda.ics", False))
+    datos = [("Descargas (CSV)", f"{raiz}descargas/", False), ("Diccionario de series", f"{raiz}descargas/#diccionario", False),
+             ("Estado de las series", f"{raiz}estado/", False), ("Acerca y metodología", f"{raiz}acerca/", False)]
+    act = ' class="activo"'
+    pulso = f'<a href="{escape(raiz or "./")}"{act if activo == NAV_HOME else ""}>{escape(NAV_HOME)}</a>'
+    return (pulso
+            + _desplegable(NAV_MACRO, macro, any(a for _, _, a in macro))
+            + _desplegable(NAV_MERCADOS, mercados, any(a for _, _, a in mercados))
+            + _desplegable(NAV_AGENDA, agenda, activo == NAV_AGENDA or any(a for _, _, a in agenda))
+            + _desplegable(NAV_DATOS, datos, activo == NAV_DATOS)
+            + JS_MENU)
 
 
 JS_MAIL = (f"document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();"

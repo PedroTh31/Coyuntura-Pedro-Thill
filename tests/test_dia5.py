@@ -13,117 +13,220 @@ import dia5  # noqa: E402
 import mail_agenda  # noqa: E402
 import pagina_home  # noqa: E402
 
-HOY = date(2026, 12, 2)          # miércoles
-CIERRE = pd.Timestamp("2026-12-01")
 URL = "https://ejemplo.github.io/monitor/"
 
 
-def _diaria(nombre, valores, fin=CIERRE):
-    fechas = pd.bdate_range(end=fin, periods=len(valores))
-    return pd.DataFrame({"indicador": nombre, "fecha": fechas, "valor": valores})
+FERIADOS = {date(2026, 12, 7), date(2026, 12, 8), date(2026, 11, 23)}
 
 
-def _frec(ind, fechas):
-    return "diaria"
+def _ruedas(nombre, valores, fin, extra_no_habiles=()):
+    """Serie con un dato por rueda hasta `fin` (sin fines de semana ni FERIADOS) + datos repetidos en días sin
+    rueda (como ArgentinaDatos con el dólar), que nunca se tienen que mirar."""
+    dias, d = [], pd.Timestamp(fin)
+    while len(dias) < len(valores):
+        if d.weekday() < 5 and d.date() not in FERIADOS:
+            dias.append(d)
+        d -= pd.Timedelta(days=1)
+    df = pd.DataFrame({"indicador": nombre, "fecha": dias[::-1], "valor": valores})
+    basura = pd.DataFrame({"indicador": nombre, "fecha": [pd.Timestamp(x) for x in extra_no_habiles],
+                           "valor": [valores[-1] * 1.5] * len(extra_no_habiles)})
+    return pd.concat([df, basura]) if len(basura) else df
 
 
-def _resumen(ind):
-    return ind["nombre"]
+class Calendario(unittest.TestCase):
+    def test_rueda_de_referencia(self):
+        con_datos = {date(2026, 12, 4), date(2026, 12, 3), date(2026, 12, 9), date(2026, 12, 7), date(2026, 12, 6)}
+        tarde, maniana = dia5.time(17, 30), dia5.time(6, 30)
+        # doble feriado: mar 08/12 -> vie 04/12 (los datos del dom 06 y del lun 07 no cuentan)
+        self.assertEqual(dia5.rueda_de_referencia(con_datos, date(2026, 12, 8), maniana, FERIADOS), date(2026, 12, 4))
+        # día hábil normal a la tarde: la rueda de hoy; a la mañana: la de ayer
+        self.assertEqual(dia5.rueda_de_referencia(con_datos, date(2026, 12, 9), tarde, FERIADOS), date(2026, 12, 9))
+        self.assertEqual(dia5.rueda_de_referencia(con_datos, date(2026, 12, 9), maniana, FERIADOS), date(2026, 12, 4))
+        # domingo
+        self.assertEqual(dia5.rueda_de_referencia(con_datos, date(2026, 12, 6), tarde, FERIADOS), date(2026, 12, 4))
 
+    def test_modo_semana(self):
+        vie, lun = date(2026, 12, 4), date(2026, 12, 14)
+        self.assertFalse(dia5.modo_semana(vie, vie, FERIADOS))                       # viernes a la tarde
+        self.assertTrue(dia5.modo_semana(vie, date(2026, 12, 5), FERIADOS))          # sábado
+        self.assertTrue(dia5.modo_semana(vie, date(2026, 12, 6), FERIADOS))          # domingo
+        self.assertTrue(dia5.modo_semana(date(2026, 12, 11), lun, FERIADOS))         # lunes a la mañana
+        self.assertFalse(dia5.modo_semana(lun, lun, FERIADOS))                       # lunes a la tarde
+        self.assertTrue(dia5.modo_semana(vie, date(2026, 12, 8), FERIADOS))          # doble feriado
+        self.assertTrue(dia5.modo_semana(date(2026, 11, 20), date(2026, 11, 23), FERIADOS))   # fin de semana largo
 
-def _card(nombre, titular, slug, titular_en=None, valor="1", unidad="$"):
-    return {"nombre": nombre, "titular": titular, "titular_en": titular_en or titular + " (en)", "slug": slug,
-            "valor": valor, "unidad": unidad}
+    def test_feriado_simple_entre_semana(self):
+        no_hab = {date(2026, 11, 26)}                       # jueves
+        mie, vie = date(2026, 11, 25), date(2026, 11, 27)
+        self.assertFalse(dia5.modo_semana(mie, date(2026, 11, 26), no_hab))       # un solo día sin rueda
+        self.assertEqual(dia5.rueda_comparacion(vie, False, no_hab), mie)        # el vie se compara con el mié
+        self.assertEqual(dia5.feriados_entre(mie, vie, no_hab), [date(2026, 11, 26)])
+
+    def test_comparacion(self):
+        self.assertEqual(dia5.rueda_comparacion(date(2026, 12, 9), False, FERIADOS), date(2026, 12, 4))
+        self.assertEqual(dia5.rueda_comparacion(date(2026, 12, 4), True, FERIADOS), date(2026, 11, 27))
+        # fin de semana largo: semana antes cae en feriado -> la rueda anterior a ese feriado
+        self.assertEqual(dia5.rueda_comparacion(date(2026, 11, 30), True, FERIADOS), date(2026, 11, 20))
 
 
 class Puntaje(unittest.TestCase):
     def test_salto_grande_puntua_mas_que_ruido(self):
         rng = np.random.default_rng(0)
         base = 1000 * np.cumprod(1 + rng.normal(0, 0.002, 100))
-        tranquilo = dia5.puntaje_movimiento(base, "$")
-        salto = dia5.puntaje_movimiento(np.append(base[:-1], base[-2] * 1.05), "$")
-        self.assertGreater(salto, 10)
-        self.assertLess(tranquilo, 4)
+        self.assertLess(dia5.puntaje_movimiento(base, "pct"), 4)
+        self.assertGreater(dia5.puntaje_movimiento(np.append(base[:-1], base[-2] * 1.05), "pct"), 10)
 
-    def test_tasas_se_miden_en_diferencia(self):
-        # Con % la variación es en puntos: un salto de 0,5 pp sobre un ruido de 0,05 pp.
+    def test_tasas_en_diferencia(self):
         rng = np.random.default_rng(1)
         v = 30 + rng.normal(0, 0.05, 80)
         v[-1] = v[-2] + 0.5
-        self.assertGreater(dia5.puntaje_movimiento(v, "% TNA"), 5)
+        self.assertGreater(dia5.puntaje_movimiento(v, "pp"), 5)
 
-    def test_pocos_datos_no_puntua(self):
-        self.assertIsNone(dia5.puntaje_movimiento([1, 2, 3, 4], "$"))
+    def test_pocos_datos(self):
+        self.assertIsNone(dia5.puntaje_movimiento([1, 2, 3, 4], "pct"))
+
+
+class Textos(unittest.TestCase):
+    def test_lineas(self):
+        es, en = dia5.texto_linea("El dólar MEP", {"titular_formato": "$ {}"}, "$/USD (venta)", 1480, 1.23, "pct", False)
+        self.assertEqual(es, "El dólar MEP sube 1,2% a $ 1.480")
+        self.assertEqual(en, "The MEP dollar rises 1.2% to ARS 1,480")
+        es, en = dia5.texto_linea("El riesgo país", {}, "puntos básicos", 612, -12, "pb", True)
+        self.assertEqual(es, "El riesgo país baja 12 puntos en la semana a 612")
+        self.assertEqual(en, "Country risk falls 12 points this week to 612")
+        es, _ = dia5.texto_linea("Las reservas", {}, "% TNA", 28.5, -0.8, "pp", False)
+        self.assertEqual(es, "Las reservas bajan 0,8 pp a 28,5%")
+
+    def test_tipo(self):
+        self.assertEqual(dia5.tipo_cambio("% TNA"), "pp")
+        self.assertEqual(dia5.tipo_cambio("puntos básicos"), "pb")
+        self.assertEqual(dia5.tipo_cambio("$/USD (venta)"), "pct")
+        self.assertEqual(dia5.tipo_cambio("puntos"), "pct")      # un índice (S&P Merval): variación %
 
 
 class Nuevos(unittest.TestCase):
     def _pub(self, iso, titular="Inflación de octubre: 2,2% mensual"):
         return {"publicado_iso": iso, "url": "serie/x/", "apertura": {"titular": titular, "titular_en": titular + " EN"}}
 
-    def test_ventana_de_dias_habiles(self):
-        pubs = {"a": self._pub("2026-11-27", "viernes"),   # 3 hábiles antes del miércoles 02/12: entra
-                "b": self._pub("2026-11-26", "jueves"),    # 4 hábiles antes: afuera
-                "c": self._pub("2026-12-01", "martes"),
-                "d": self._pub(None, "sin fecha")}
-        out = dia5.nuevos(pubs, HOY, 3, set())
-        self.assertEqual([x["texto"] for x in out], ["martes", "viernes"])
-        self.assertEqual(out[0]["tipo"], "nuevo")
-        self.assertEqual(out[0]["texto_en"], "martes EN")
-
-    def test_feriado_estira_la_ventana(self):
-        out = dia5.nuevos({"a": self._pub("2026-11-26")}, HOY, 3, {date(2026, 11, 30)})
-        self.assertEqual(len(out), 1)
-
-    def test_futuro_no_entra(self):
-        self.assertEqual(dia5.nuevos({"a": self._pub("2026-12-03")}, HOY, 3, set()), [])
+    def test_periodo(self):
+        pubs = {"a": self._pub("2026-12-04", "viernes"), "b": self._pub("2026-12-03", "jueves"),
+                "c": self._pub("2026-12-09", "futuro"), "d": self._pub(None, "sin fecha")}
+        out = dia5.nuevos(pubs, date(2026, 12, 3), date(2026, 12, 4))
+        self.assertEqual([x["texto"] for x in out], ["viernes"])
+        self.assertEqual(out[0]["texto_en"], "viernes EN")
+        self.assertEqual(len(dia5.nuevos(pubs, date(2026, 11, 27), date(2026, 12, 8))), 2)
 
 
 class Armar(unittest.TestCase):
+    """Hoy = mar 08/12/2026 (doble feriado lun 07 y mar 08): La semana en 5 datos, al cierre del vie 04/12."""
+    HOY = date(2026, 12, 8)
+    FIN = "2026-12-04"
+
     def setUp(self):
         rng = np.random.default_rng(2)
-        ruido = lambda n, s: 100 * np.cumprod(1 + rng.normal(0, s, n))
-        blue = ruido(60, 0.002); blue[-1] = blue[-2] * 1.06      # el que más se movió
-        mep = ruido(60, 0.002)
+        caminata = lambda n, s: 100 * np.cumprod(1 + rng.normal(0, s, n))
+        oficial = caminata(80, 0.001); oficial[-1] = oficial[-6] * 1.004
+        mep = caminata(80, 0.002); mep[-1] = mep[-6] * 1.08           # el dólar que más se movió en la semana
+        blue = caminata(80, 0.002); blue[-1] = blue[-6] * 1.01
+        riesgo = 600 + np.cumsum(rng.normal(0, 3, 80)); riesgo[-1] = riesgo[-6]   # no se movió: afuera
+        caucion = 30 + rng.normal(0, 0.3, 80); caucion[-1] = caucion[-6] + 3
+        tir = 9 + rng.normal(0, 0.05, 80); tir[-1] = tir[-6] - 0.4
+        merval = caminata(80, 0.01); merval[-1] = merval[-6] * 1.3      # en revisión: nunca entra
+        feriados_con_dato = ["2026-12-05", "2026-12-06", "2026-12-07", "2026-12-08"]
         self.hist = pd.concat([
-            _diaria("Dólar oficial", ruido(60, 0.001)),
-            _diaria("Riesgo país", ruido(60, 0.01)),
-            _diaria("Dólar blue", blue),
-            _diaria("Dólar MEP", mep),
-            _diaria("Viejo", ruido(60, 0.002), fin=pd.Timestamp("2026-11-20")),
-            _diaria("En revisión", ruido(60, 0.002) * np.r_[np.ones(59), 2]),
+            _ruedas("Dólar oficial", oficial, self.FIN, feriados_con_dato),
+            _ruedas("Dólar MEP", mep, self.FIN, feriados_con_dato),
+            _ruedas("Dólar blue", blue, self.FIN, feriados_con_dato),
+            _ruedas("Riesgo país (EMBI)", riesgo, self.FIN, ["2026-12-07"]),
+            _ruedas("Caución en pesos (1 día)", caucion, self.FIN),
+            _ruedas("TIR GD30 (USD)", tir, self.FIN),
+            _ruedas("S&P MERVAL", merval, self.FIN),
+            _ruedas("Tasa TAMAR (total bancos)", 30 + rng.normal(0, .1, 80), "2026-12-03"),   # sin dato el 04/12
         ])
-        self.inds = [{"nombre": n, "titular_regla": "direccion"} for n in
-                     ("Dólar oficial", "Riesgo país", "Dólar blue", "Dólar MEP", "Viejo")]
-        self.inds.append({"nombre": "En revisión", "titular_regla": "direccion", "aviso": "Dato en revisión"})
-        self.cards = {i["nombre"]: _card(i["nombre"], f"{i['nombre']} sube el 01/12", i["nombre"].lower().replace(" ", "-"))
-                      for i in self.inds}
-        self.cfg = {"fijos": ["Dólar oficial", "Riesgo país"], "variables": 2, "ventana_habiles": 3}
+        self.inds = [
+            {"nombre": "Dólar oficial", "unidad": "$/USD (venta)", "titular_formato": "$ {}", "titular_sujeto": "El dólar oficial"},
+            {"nombre": "Dólar MEP", "unidad": "$/USD (venta)", "titular_formato": "$ {}", "titular_sujeto": "El dólar MEP"},
+            {"nombre": "Dólar blue", "unidad": "$/USD (venta)", "titular_formato": "$ {}", "titular_sujeto": "El dólar blue"},
+            {"nombre": "Riesgo país (EMBI)", "unidad": "puntos básicos", "titular_sujeto": "El riesgo país"},
+            {"nombre": "Caución en pesos (1 día)", "unidad": "% TNA"},
+            {"nombre": "TIR GD30 (USD)", "unidad": "% anual", "solo_componente": True},
+            {"nombre": "Curva de rendimientos (AL30/GD30/GD35)", "vista": "overlay", "series": ["TIR GD30 (USD)"]},
+            {"nombre": "S&P MERVAL", "unidad": "puntos", "aviso": "Dato en revisión"},
+            {"nombre": "Tasa TAMAR (total bancos)", "unidad": "% TNA", "titular_sujeto": "La TAMAR"},
+        ]
+        self.cfg = {"maximo": 5, "fijos": ["dolar", "riesgo"], "una_sola": ["dolar"], "categorias": {
+            "dolar": [{"serie": "Dólar oficial"}, {"serie": "Dólar MEP"}, {"serie": "Dólar blue"}],
+            "riesgo": [{"serie": "Riesgo país (EMBI)"}],
+            "bonos": [{"serie": "TIR GD30 (USD)", "sujeto": "La TIR del GD30"}],
+            "tasas": [{"serie": "Caución en pesos (1 día)", "sujeto": "La caución en pesos a 1 día"},
+                      {"serie": "Tasa TAMAR (total bancos)"}],
+            "acciones": [{"serie": "S&P MERVAL", "sujeto": "El S&P Merval"}]}}
 
-    def _armar(self, pubs=None):
-        return dia5.armar(self.cfg, self.cards, self.inds, self.hist, pubs, HOY, set(), URL, _frec, _resumen)
+    def _armar(self, hoy=None, hora=dia5.time(6, 30), pubs=None):
+        return dia5.armar(self.cfg, self.inds, self.hist, pubs, hoy or self.HOY, FERIADOS, URL, hora=hora)
 
-    def test_sin_publicaciones_completa_con_movimientos(self):
+    def test_doble_feriado_semana(self):
         d = self._armar()
-        self.assertEqual([i["tipo"] for i in d["items"]], ["fijo", "fijo", "movimiento", "movimiento"])
-        self.assertEqual(d["items"][2]["texto"], "Dólar blue sube el 01/12")
-        nombres = " ".join(i["texto"] for i in d["items"])
-        self.assertNotIn("Viejo", nombres)          # su último dato no es del cierre
-        self.assertNotIn("En revisión", nombres)    # aviso: nunca como variable
-        self.assertEqual(d["cierre"], "2026-12-01")
-        self.assertEqual(d["cabecera"], "El día en 5 datos · cierre del mar 01/12")
-        self.assertEqual(d["cabecera_en"], "The day in 5 figures · Tue 01/12 close")
+        self.assertTrue(d["semana"])
+        self.assertEqual(d["cierre"], "2026-12-04")
+        self.assertEqual(d["comparacion"], "2026-11-27")
+        self.assertEqual(d["titulo"], "La semana en 5 datos")
+        self.assertEqual(d["sub"], "al cierre del vie 04/12 · sin rueda lun 07 y mar 08 por feriado")
+        self.assertEqual(d["sub_en"], "as of Fri 04/12 close · no trading Mon 07 and Tue 08 (holiday)")
+        textos = [i["texto"] for i in d["items"]]
+        dolares = [t for t in textos if "dólar" in t]
+        self.assertEqual(len(dolares), 1)                              # un solo dólar
+        self.assertTrue(dolares[0].startswith("El dólar MEP sube 8,0% en la semana"))
+        self.assertEqual(d["items"][0]["tipo"], "fijo")
+        self.assertFalse(any("riesgo" in t for t in textos))          # no se movió
+        self.assertFalse(any("Merval" in t for t in textos))          # en revisión
+        self.assertFalse(any("TAMAR" in t for t in textos))           # sin dato el 04/12
+        self.assertIn("La caución en pesos a 1 día sube 3,0 pp en la semana a", " ".join(textos))
+        gd30 = [i for i in d["items"] if "GD30" in i["texto"]][0]
+        self.assertEqual(gd30["href"], "serie/curva-de-rendimientos/")
 
-    def test_publicaciones_primero(self):
-        pubs = {"ipc": {"publicado_iso": "2026-12-01", "url": "serie/inflacion-mensual/",
+    def test_dia_habil_normal_compara_con_la_rueda_anterior(self):
+        self.hist = pd.concat([self.hist, _ruedas("Dólar oficial", [200.0], "2026-12-09"),
+                               _ruedas("Dólar MEP", [100.0], "2026-12-09")])
+        d = self._armar(hoy=date(2026, 12, 9), hora=dia5.time(17, 45))
+        self.assertFalse(d["semana"])
+        self.assertEqual((d["cierre"], d["comparacion"]), ("2026-12-09", "2026-12-04"))
+        self.assertEqual(d["titulo"], "El día en 5 datos")
+        self.assertEqual(d["sub"], "cierre del mié 09/12 · sin rueda lun 07 y mar 08 por feriado")
+        # todas las líneas del mismo cierre: sólo las series con dato el 09/12
+        self.assertTrue(all("dólar" in i["texto"] for i in d["items"] if i["tipo"] != "nuevo"))
+        self.assertEqual(len(d["items"]), 1)
+
+    def test_viernes_a_la_tarde_es_del_dia(self):
+        d = self._armar(hoy=date(2026, 12, 4), hora=dia5.time(17, 45))
+        self.assertFalse(d["semana"])
+        self.assertEqual((d["cierre"], d["comparacion"]), ("2026-12-04", "2026-12-03"))
+        self.assertEqual(d["sub"], "cierre del vie 04/12")
+
+    def test_domingo_es_de_la_semana(self):
+        d = self._armar(hoy=date(2026, 12, 6), hora=dia5.time(10, 0))
+        self.assertTrue(d["semana"])
+        self.assertEqual(d["sub"], "al cierre del vie 04/12")
+
+    def test_lunes_a_la_maniana_es_de_la_semana(self):
+        d = self._armar(hoy=date(2026, 11, 30), hora=dia5.time(6, 30))
+        self.assertTrue(d["semana"])
+        self.assertEqual(d["cierre"], "2026-11-27")
+
+    def test_datos_nuevos_del_periodo(self):
+        pubs = {"ipc": {"publicado_iso": "2026-12-03", "url": "serie/inflacion-mensual/",
                         "apertura": {"titular": "Inflación de noviembre: 2,0% mensual", "titular_en": "Inflation EN"}}}
-        d = self._armar(pubs)
-        self.assertEqual([i["tipo"] for i in d["items"]], ["fijo", "fijo", "nuevo", "movimiento"])
-        self.assertEqual(d["items"][2]["href"], "serie/inflacion-mensual/")
+        d = self._armar(pubs=pubs)
+        tipos = [i["tipo"] for i in d["items"]]
+        self.assertEqual(tipos[:2], ["fijo", "nuevo"])
+        self.assertEqual(d["items"][1]["href"], "serie/inflacion-mensual/")
+        self.assertLessEqual(len(d["items"]), 5)
 
-    def test_fijo_sin_titular_usa_nombre_y_valor(self):
-        self.cards["Riesgo país"].update(titular="Riesgo país", valor="985", unidad="puntos")
-        d = self._armar()
-        self.assertEqual(d["items"][1]["texto"], "Riesgo país: 985 puntos")
+    def test_tope_por_categoria(self):
+        it = lambda s, p: {"serie": s, "puntaje": p, "texto": s}
+        por_cat = {"bonos": [it("a", 9), it("b", 8), it("c", 7)], "dolar": [it("x", 1), it("y", 5)]}
+        out = dia5.seleccionar(por_cat, ["dolar"], [], 5, {"dolar"}, 2)
+        self.assertEqual([i["serie"] for i in out], ["y", "a", "b"])
 
     def test_tuit_entra_en_280(self):
         d = self._armar()
@@ -132,23 +235,15 @@ class Armar(unittest.TestCase):
         self.assertTrue(d["tuit"].endswith(URL))
         self.assertTrue(d["tuit_en"].endswith(URL + "?lang=en"))
 
-    def test_tuit_largo_saca_fechas_y_despues_lineas(self):
-        largas = [f"Una línea bastante larga número {k} que explica algo del mercado el 01/12" for k in range(5)]
-        t = dia5.tuit("Cabecera", largas, URL, r" el \d{1,2}/\d{1,2}")
-        self.assertNotIn("el 01/12", t)
+    def test_tuit_largo_saca_lineas(self):
+        largas = [f"Una línea bastante larga número {k} que explica algo del mercado y sigue un rato más" for k in range(5)]
+        t = dia5.tuit("Cabecera", largas, URL)
         self.assertLessEqual(len(t) - len(URL) + dia5.LARGO_URL_TUIT, dia5.LIMITE_TUIT)
         self.assertLess(t.count("•"), 5)
 
-    def test_tuit_conserva_la_fecha_de_otro_dia(self):
-        self.cards["Riesgo país"]["titular"] = "El riesgo país sube a 985 puntos el 30/11"
-        for n in self.cards:
-            self.cards[n]["titular_en"] = self.cards[n]["titular"].replace(" el ", " on ") + " and a long tail of words"
-        d = self._armar()
-        self.assertIn("on 30/11", d["tuit_en"])
-        self.assertNotIn("on 01/12", d["tuit_en"])
-
-    def test_sin_config(self):
-        self.assertIsNone(dia5.armar(None, {}, [], self.hist, None, HOY, set(), URL, _frec, _resumen))
+    def test_sin_config_o_sin_datos(self):
+        self.assertIsNone(dia5.armar(None, [], self.hist, None, self.HOY, set(), URL))
+        self.assertIsNone(dia5.armar(self.cfg, self.inds, self.hist.iloc[0:0], None, self.HOY, FERIADOS, URL))
 
 
 class HomeYMail(unittest.TestCase):

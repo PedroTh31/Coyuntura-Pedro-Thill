@@ -211,7 +211,22 @@
   "b5d_25": "bond yield minus the Treasury of equal duration",
   "b5n_00": "The monitor's own seasonal adjustment (robust STL on the logarithm, Cleveland et al., 1990): it does not correct for working days, holidays or Easter, and the latest months are revised with each new data point. It is not the official series.",
   "b5n_01": "In constant pesos of the latest month with published CPI: deflated by INDEC's headline CPI (quarterly series: average CPI of the quarter).",
-  "b5n_02": "Year to date: sum of the periods of the year up to the latest figure against the same periods of the previous year."
+  "b5n_02": "Year to date: sum of the periods of the year up to the latest figure against the same periods of the previous year.",
+  "estado_de_las_series": "Series status",
+  "sin_eventos_semana": "No events for the rest of the week.",
+  "la_semana_en_5_datos": "The week in 5 figures",
+  "menu_macro": "Macro",
+  "menu_mercados": "Markets",
+  "menu_cruces": "Macro-finance links",
+  "menu_pagos": "Debt payment calendar",
+  "menu_ics": "Subscribe to the calendar (.ics)",
+  "menu_diccionario": "Series dictionary",
+  "menu_acerca": "About and methodology",
+  "ninguno": "None",
+  "ver_estado_series": "See the status of the series →",
+  "proxima_semana": "Next week",
+  "normativa": "Regulations",
+  "cal_indec_no_disp": "INDEC calendar not available today."
  },
  "meses": {
   "ene": "Jan",
@@ -1000,7 +1015,13 @@
   "s68": "GDP per capita",
   "s69": "Total factor productivity",
   "s70": "Output",
-  "s71": "Argentina's TFP relative to the US"
+  "s71": "Argentina's TFP relative to the US",
+  "s72": "The GD30 yield",
+  "s73": "The AL30 yield",
+  "s74": "The GD35 yield",
+  "s75": "The 1-day peso repo rate",
+  "s76": "The BADLAR rate",
+  "s77": "The S&P Merval"
  },
  "calendario": {
   "c00": "✓ already in the monitor",

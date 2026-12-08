@@ -623,23 +623,73 @@ externos:
          url: "https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html"}
       - {tipo: minutas, titulo: "Minutas de Banxico",
          url: "https://www.banxico.org.mx/publicaciones-y-prensa/minutas-de-las-decisiones-de-politica-monetaria/minutas-politica-monetaria-ta.html"}
+  # Ronda post-Twitter, Bloque 0.8 (decisión de Pedro del 08/12/2026): organismos SIN fechas anunciadas que se
+  # muestran al publicarse (sólo en /calendario/). Ver cal_publicados.py.
+  - id: bcra_com
+    en_mail: false
+    solo_publicados: true
+    organismo: "BCRA"
+    zona: "America/Argentina/Buenos_Aires"
+    meses_alerta: 1
+    url: "https://www.bcra.gob.ar/buscador-de-comunicaciones/"
+    eventos: []
+    publicados:
+      url: "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/"
+      # último número conocido de cada letra la primera vez (después manda la caché); verificado el 08/12/2026:
+      # A 8518 (04/12), B 13269 (03/12), C 102613 (04/12). Arranca unos números antes para mostrar la última semana.
+      desde: {A: 8512, B: 13262}
+      tipos:
+        - {tipo: A, titulo: "Comunicación “A”"}
+        - {tipo: B, titulo: "Comunicación “B”"}
+  # Las "C" (~10 por día: multas, cheques rechazados, series) van aparte: en la Agenda arrancan ocultas.
+  - id: bcra_com_c
+    en_mail: false
+    solo_publicados: true
+    organismo: "BCRA"
+    zona: "America/Argentina/Buenos_Aires"
+    meses_alerta: 1
+    url: "https://www.bcra.gob.ar/buscador-de-comunicaciones/"
+    eventos: []
+    publicados:
+      url: "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/"
+      desde: {C: 102600}
+      tipos:
+        - {tipo: C, titulo: "Comunicación “C”"}
+  - id: bls
+    en_mail: false
+    solo_publicados: true
+    organismo: "BLS"
+    zona: "America/New_York"
+    meses_alerta: 1
+    url: "https://www.bls.gov/schedule/"
+    eventos: []
+    publicados:
+      url: "https://api.bls.gov/publicAPI/v2/timeseries/data/"
+      # series verificadas en la API el 08/12/2026 (último mes: CPI 2026-10, empleo 2026-11): CUUR0000SA0 = CPI-U,
+      # all items, sin desestacionalizar; CES0000000001 = total nonfarm payrolls (Employment Situation).
+      series:
+        - {tipo: cpi, id: CUUR0000SA0, desde: "2026-10", titulo: "CPI de EE.UU.", titulo_en: "US CPI",
+           url: "https://www.bls.gov/news.release/cpi.nr0.htm"}
+        - {tipo: empleo, id: CES0000000001, desde: "2026-11", titulo: "Empleo de EE.UU. (nóminas no agrícolas)",
+           titulo_en: "US payrolls (nonfarm)", url: "https://www.bls.gov/news.release/empsit.nr0.htm"}
+      tipos:
+        - {tipo: cpi, titulo: "CPI de EE.UU."}
+        - {tipo: empleo, titulo: "Empleo de EE.UU."}
 
 # Organismos SIN calendario verificable (Bloque 3, decisiones de Pedro del 04/12 y 06/12/2026): no se bajan ni se
 # les estima fecha; /calendario/ los lista con el motivo y el link a su página oficial.
 sin_calendario_externo:
   - {organismo: "BLS (EE.UU.: CPI y empleo)", organismo_en: "BLS (US: CPI and payrolls)", url: "https://www.bls.gov/schedule/",
-     motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
+     motivo: "su calendario bloquea las descargas automáticas; el CPI y el empleo aparecen en la agenda cuando su API de datos trae el mes nuevo",
+     motivo_en: "its calendar blocks automated downloads; CPI and payrolls show up in the calendar once its data API has the new month"}
   - {organismo: "ISM (EE.UU.)", organismo_en: "ISM (US)",
      url: "https://www.ismworld.org/supply-management-news-and-reports/reports/rob-report-calendar/",
-     motivo: "su calendario pide iniciar sesión", motivo_en: "its calendar requires signing in"}
+     motivo: "su calendario pide resolver un captcha", motivo_en: "its calendar asks for a captcha"}
   - {organismo: "Banco Central de Chile", organismo_en: "Central Bank of Chile",
      url: "https://www.bcentral.cl/web/banco-central/noticias-y-publicaciones/prensa/calendario-de-politica-monetaria-y-financiera",
      motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
   - {organismo: "FMI", organismo_en: "IMF", url: "https://www.imf.org/en/News",
      motivo: "bloquea las descargas automáticas", motivo_en: "blocks automated downloads"}
-  - {organismo: "BCRA: comunicaciones", organismo_en: "BCRA: communications",
-     url: "https://www.bcra.gob.ar/buscador-de-comunicaciones/",
-     motivo: "salen sin fecha anunciada", motivo_en: "issued without an announced date"}
   - {organismo: "Secretaría de Comercio", organismo_en: "Trade Secretariat",
      url: "https://www.argentina.gob.ar/economia/comercio",
      motivo: "no publica un calendario", motivo_en: "does not publish a calendar"}

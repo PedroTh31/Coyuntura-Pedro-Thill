@@ -87,7 +87,7 @@ def organismos(cfg: dict) -> list[dict]:
         org["eventos"] = [dict(e, _re=re.compile(e["regex"]) if e.get("regex") else None) for e in org["eventos"]]
         if org.get("publicados"):
             pub = dict(org["publicados"])
-            pub["tipos"] = [dict(t, _re=re.compile(t["regex"])) for t in pub["tipos"]]
+            pub["tipos"] = [dict(t, _re=re.compile(t["regex"]) if t.get("regex") else None) for t in pub["tipos"]]
             org["publicados"] = pub
         orgs.append(org)
     return orgs
@@ -103,8 +103,9 @@ def _modulos() -> dict:
     import cal_fed
     import cal_hacienda
     import cal_latam
+    import cal_publicados
     import cal_tesoro
-    return {"fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro,
+    return {"bcra_com": cal_publicados.BCRA_COM, "bcra_com_c": cal_publicados.BCRA_COM, "bls": cal_publicados.BLS, "fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro,
             "hacienda": cal_hacienda, "deuda": cal_deuda, "bea": cal_eeuu.BEA, "census": cal_eeuu.CENSUS,
             "copom": cal_latam.COPOM, "banxico": cal_latam.BANXICO}
 
@@ -178,8 +179,10 @@ def actualizar(cache: dict, cfg: dict, hoy: date, modulos: dict | None = None) -
                             + ("Se usa la caché." if previo else "Sin caché: no se muestran sus fechas.")))
         if org.get("publicados"):
             try:
-                pubs = mod.bajar_publicados(org)
                 previo = cache["publicados"].get(oid, {})
+                # Bloque 0.8 post-Twitter: los que detectan "lo nuevo" desde lo último conocido reciben la caché
+                pubs = (mod.bajar_publicados(org, previos=previo.get("items", [])) if getattr(mod, "USA_PREVIOS", False)
+                        else mod.bajar_publicados(org))
                 cache["publicados"][oid] = {"bajado": ahora,
                                             "items": fusionar_publicados(previo.get("items", []), pubs)}
                 est["publicados"] = {"fuente": "feed", "bajado": ahora, "items": len(pubs)}
@@ -201,7 +204,7 @@ def actualizar(cache: dict, cfg: dict, hoy: date, modulos: dict | None = None) -
         lim_a, lim_m = _sumar_meses(hoy, org.get("meses_alerta", 3))
         limite = date(lim_a, lim_m, 1).isoformat()
         futuros = [e for e in cache["anunciados"].get(oid, {}).get("eventos", []) if hoy.isoformat() <= e["fecha"] < limite]
-        if not futuros:
+        if not futuros and not org.get("solo_publicados"):
             semanales.append((f"externo:{oid}:sin_futuros",
                               f"El calendario de {nombre} no tiene fechas anunciadas entre hoy y fin de {ult_m:02d}/{ult_a} "
                               f"({org['url']}): ¿no las publicó todavía o cambió el formato?"))
@@ -254,7 +257,8 @@ def eventos(cache: dict, cfg: dict, hoy: date) -> list[dict]:
         for p in publicados:
             a = anunciados.pop((p["tipo"], p.get("ciclo") or p["fecha"]), None)
             unidos.append({"tipo": p["tipo"], "fecha": p["fecha"], "hora": p.get("hora") or (a or {}).get("hora"),
-                           "titulo": titulos.get(p["tipo"]) or tipos_pub[p["tipo"]], "estado": "publicado",
+                           "titulo": p.get("titulo") or titulos.get(p["tipo"]) or tipos_pub[p["tipo"]], "estado": "publicado",
+                           "titulo_en": p.get("titulo_en"),   # Bloque 0.8: un ítem con título propio (comunicación del BCRA)
                            "url": p["url"], "ciclo": p.get("ciclo"), "periodo": p.get("periodo") or (a or {}).get("periodo"),
                            "periodo_en": p.get("periodo_en") or (a or {}).get("periodo_en")})
         unidos += [{"tipo": a["tipo"], "fecha": a["fecha"], "hora": a.get("hora"), "titulo": titulos[a["tipo"]],

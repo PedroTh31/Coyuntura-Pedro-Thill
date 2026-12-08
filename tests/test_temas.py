@@ -99,7 +99,7 @@ class TestSitio(unittest.TestCase):
     def test_nav(self):
         nav = sitio.nav_sitio("../", "Precios")
         self.assertIn('href="../"', nav)
-        self.assertIn('href="../calendario/"', nav)
+        self.assertIn('href="../calendario/?vista=semana"', nav)
         self.assertIn('<a href="../precios/" class="activo">Precios</a>', nav)
 
 
@@ -139,13 +139,13 @@ class TestHome(unittest.TestCase):
                       cambio={"signo": 1, "texto": "+0,2 pp", "ref": "ago-26"}, frescura='<div class="cf">x</div>',
                       href="precios/#inflacion-mensual", mini={"x": ["a", "b"], "y": [1, 2], "u": "%", "bar": True})]
         tr = [dict(slug="precios", titulo="Precios", n=4, titulares=["La inflación mensual sube a 1,9% en septiembre"])]
-        ag = {"calendario": {"estado": "ok", "hoy": [], "semana": [{"dia": "jue 12/11", "hora": "16 h", "titulos": ["IPC de octubre"]}]},
+        ag = {"calendario": {"estado": "ok", "hoy": [], "esta_semana": [{"dia": "jue 12/11", "hora": "16 h", "titulos": ["IPC de octubre"]}]},
               "atrasados": [{"texto": "Comercio exterior (ICA) · ago-26 · ⚠ atrasado"}], "graves": [{"texto": "a"}, {"texto": "b"}]}
         out = H.html(datos, tr, ag, "07/11/2026 18:40")
         self.assertIn('href="precios/#inflacion-mensual"', out)
         self.assertIn("IPC de octubre", out)
         self.assertIn("2 series sin datos nuevos", out)
-        self.assertIn('href="calendario/#demorados"', out)
+        self.assertIn('href="estado/#demorados"', out)
         self.assertIn("▲", out)
         self.assertNotIn("pedrothill31", out)
         self.assertIn("Calendario del INDEC no disponible hoy", H.html(datos, tr, None, "x"))

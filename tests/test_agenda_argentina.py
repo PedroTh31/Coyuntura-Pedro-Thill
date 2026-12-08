@@ -95,9 +95,10 @@ class TestEventos(unittest.TestCase):
 class TestPagina(unittest.TestCase):
     def test_sin_calendario_verificable(self):
         h = P._sin_calendario_externo(CFG)
-        self.assertIn('<a href="https://www.bls.gov/schedule/">BLS (EE.UU.: CPI y empleo)</a>: bloquea las descargas automáticas', h)
+        self.assertIn('<a href="https://www.bls.gov/schedule/">BLS (EE.UU.: CPI y empleo)</a>: su calendario bloquea las '
+                      'descargas automáticas; el CPI y el empleo aparecen en la agenda', h)
         self.assertIn("Secretaría de Comercio", h)
-        self.assertIn("buscador-de-comunicaciones", h)
+        self.assertNotIn("buscador-de-comunicaciones", h)   # Bloque 0.8: las comunicaciones ya se muestran al publicarse
         self.assertEqual(P._sin_calendario_externo({}), "")
 
     def test_grupos_y_tipos(self):

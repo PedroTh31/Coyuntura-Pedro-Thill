@@ -121,6 +121,8 @@ def verificar(hoy: date, cfg: dict, cache: dict, bajar=C.bajar_mes, oficiales=fe
 
 
 def main() -> int:
+    import red
+    red.instalar()   # un organismo caído no demora la corrida (Bloque 0.1 post-Twitter)
     hoy = datetime.now(C.ZONA_AR).date()
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
     avisos = estado.setdefault("avisos", {})

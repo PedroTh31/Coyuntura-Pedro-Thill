@@ -151,24 +151,46 @@ class TestHtml(unittest.TestCase):
         c = c or ctx()
         return P.html(self._agenda(c), meses(c, ("2026-10", "2026-11")), A.proximas(c, CFG), ["Base monetaria"], c, CFG)
 
+    def _estado(self, c=None):
+        c = c or ctx()
+        return P.html_estado(self._agenda(c), A.proximas(c, CFG), ["Base monetaria"], c, CFG)
+
     def test_secciones_y_textos_de_la_agenda(self):
         h = self._html()
         self.assertIn("No hay publicaciones: hoy no es día hábil.", h)             # sábado 07/11
         self.assertIn("Feriado · Visita de Su Santidad el Papa León XIV", h)        # lunes 9 en "Esta semana"
         self.assertIn("<b>IPC de octubre</b> · INDEC · 16 h", h)
         self.assertIn("hoy el monitor muestra", h)
+        # Bloque 0.5/0.6 post-Twitter: lo técnico va a /estado/; en la Agenda, sólo el link
+        self.assertIn('<a href="../estado/"', h)
+        for fuera in ('id="demorados"', "Cada publicación en el monitor", "Sin calendario oficial (",
+                      "Organismos sin calendario verificable", "sin publicaciones de las que usa el monitor"):
+            self.assertNotIn(fuera, h)
+        self.assertIn('"demorados": "../estado/#demorados"', h)                   # las anclas viejas redirigen
+
+    def test_estado_de_las_series(self):
+        h = self._estado()
+        self.assertIn("Cada publicación en el monitor", h)
         self.assertIn('<span class="atr">⚠ atrasado</span>', h)
         self.assertIn("sep-26 se publicó el 19/10", h)
         self.assertIn('<div class="cf grave">⏸ Tipo de cambio real multilateral', h)
         self.assertIn("Sin calendario oficial (1 series)", h)
         self.assertIn('id="demorados"', h)
+        self.assertIn('id="sin-calendario"', h)
+        self.assertIn("jue 12/11, 16 h", h)
+        self.assertIn('<details class="menu activo"><summary>Datos</summary>', h)                               # menú Datos
+        self.assertIn("Calendario del INDEC no disponible hoy", P.html_estado(None, {}, [], ctx(), CFG))
 
     def test_esta_semana_sin_el_proximo_que_repite_la_fecha_del_dia(self):
         h = self._html()
-        semana = h[h.index("Esta semana"):h.index("Cada publicación en el monitor")]
+        semana = h[h.index("Esta semana"):h.index("Ver estado de las series")]
         self.assertIn('hoy el monitor muestra <span class="per">sep-26</span> · <span class="ok">✓ al día</span></div>', semana)
         self.assertNotIn("próximo", semana)
-        self.assertIn("jue 12/11, 16 h", h[h.index("Cada publicación en el monitor"):])   # la tabla no cambia
+
+    def test_esta_semana_sin_dias_vacios(self):
+        h = self._html()
+        semana = h[h.index("Esta semana"):h.index("Ver estado de las series")]
+        self.assertNotIn("c-nada", semana)
 
     def test_las_publicaciones_que_no_usa_el_monitor_van_ocultas(self):
         h = self._html()
@@ -177,7 +199,7 @@ class TestHtml(unittest.TestCase):
                       'Calendario-Fecha-0">Índice de producción industrial pesquero (IPI pesquero)</a></div>', h)
         self.assertIn(".m-otra { display:none;", h)
         self.assertIn('data-f="indec_otras"', h)
-        self.assertIn("(q.get('ocultar') || 'indec_otras')", h)
+        self.assertIn("q.has('ocultar') ? q.get('ocultar') : 'indec_otras,bcra_com_c'", h)
 
     def test_nada_estimado(self):
         self.assertNotIn("estimad", self._html().lower().replace("no se les estima", ""))

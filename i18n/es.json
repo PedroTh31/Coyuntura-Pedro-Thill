@@ -211,7 +211,22 @@
   "b5d_25": "TIR del bono menos el Treasury de igual duración",
   "b5n_00": "Desestacionalización propia del monitor (STL robusto sobre el logaritmo, Cleveland et al., 1990): no corrige por días hábiles, feriados ni Semana Santa, y los últimos meses se revisan con cada dato nuevo. No es la serie oficial.",
   "b5n_01": "En pesos constantes del último mes con IPC publicado: deflactada por el IPC nivel general del INDEC (trimestrales: IPC promedio del trimestre).",
-  "b5n_02": "Acumulado en el año: suma de los períodos del año hasta el último dato contra los mismos períodos del año anterior."
+  "b5n_02": "Acumulado en el año: suma de los períodos del año hasta el último dato contra los mismos períodos del año anterior.",
+  "estado_de_las_series": "Estado de las series",
+  "sin_eventos_semana": "Sin eventos en lo que queda de la semana.",
+  "la_semana_en_5_datos": "La semana en 5 datos",
+  "menu_macro": "Macro",
+  "menu_mercados": "Mercados",
+  "menu_cruces": "Cruces macro-finanzas",
+  "menu_pagos": "Calendario de pagos de deuda",
+  "menu_ics": "Suscribirse al calendario (.ics)",
+  "menu_diccionario": "Diccionario de series",
+  "menu_acerca": "Acerca y metodología",
+  "ninguno": "Ninguno",
+  "ver_estado_series": "Ver estado de las series →",
+  "proxima_semana": "Próxima semana",
+  "normativa": "Normativa",
+  "cal_indec_no_disp": "Calendario del INDEC no disponible hoy."
  },
  "meses": {
   "ene": "ene",
@@ -1000,7 +1015,13 @@
   "s68": "El PBI per cápita",
   "s69": "La productividad total de los factores",
   "s70": "El producto",
-  "s71": "La PTF de Argentina relativa a EE.UU."
+  "s71": "La PTF de Argentina relativa a EE.UU.",
+  "s72": "La TIR del GD30",
+  "s73": "La TIR del AL30",
+  "s74": "La TIR del GD35",
+  "s75": "La caución en pesos a 1 día",
+  "s76": "La BADLAR",
+  "s77": "El S&P Merval"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

@@ -186,7 +186,7 @@ class TestLinksEnPantalla(unittest.TestCase):
 
     def test_home(self):
         import pagina_home as H
-        h = H._franja({"calendario": {**self.vista(), "estado": "ok"}})
+        h = H.html_agenda({"calendario": {**self.vista(), "estado": "ok"}})
         self.assertIn(f'<a href="{LLAMADO.format(16)}">Licitación del Tesoro — 11/11', h)
         self.assertIn("Finanzas", h)
         self.assertNotIn("INDEC · ", h)   # la franja ya no rotula "INDEC" a otro organismo

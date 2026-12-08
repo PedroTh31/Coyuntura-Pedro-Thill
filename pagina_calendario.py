@@ -28,6 +28,10 @@ import i18n
 import sitio
 
 SALIDA = Path(__file__).resolve().parent / "docs" / "calendario" / "index.html"
+SALIDA_ESTADO = Path(__file__).resolve().parent / "docs" / "estado" / "index.html"
+# Ronda post-Twitter, Bloque 0.5/0.6: lo "técnico" de la Agenda (estado de cada publicación, datos demorados, series y
+# organismos sin calendario) va en /estado/ (menú Datos); las anclas viejas de la Agenda redirigen ahí.
+ANCLAS_ESTADO = {"demorados": "../estado/#demorados", "sin-calendario": "../estado/#sin-calendario"}
 URL_CALENDARIO_INDEC = "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
 URL_RSS_FED = "https://www.federalreserve.gov/feeds/press_monetary.xml"
 MESES_CORTOS = F.MESES_CORTOS
@@ -110,6 +114,9 @@ CSS = """
   .sem-nav button { font:inherit; background:none; border:1px solid var(--linea); padding:2px 8px; cursor:pointer; color:var(--texto-2); }
   .sem-nav button:disabled { opacity:.35; cursor:default; }
   .f-off { display:none !important; }
+  .ver-estado { font-size:13px; margin:6px 0 4px; } .ver-estado a { color:var(--principal-2); }
+  .chip-t { font:inherit; font-size:12px; background:none; border:0; color:var(--principal-2); text-decoration:underline;
+            cursor:pointer; padding:2px 4px; }
   @media (max-width:760px) {
     .cal-h2 { font-size:23px; }
     .c-top { grid-template-columns:minmax(0,1fr); }
@@ -126,7 +133,16 @@ JS = r"""
 (function () {
   const en = () => document.documentElement.lang === 'en', L = (es, eng) => en() ? eng : es;
   const q = new URLSearchParams(location.search);
-  const ocultos = new Set((q.get('ocultar') || 'indec_otras').split(',').filter(Boolean));
+  // Un solo estado (ronda post-Twitter, Bloque 0.7): qué ORGANISMOS están ocultos. Los chips de tipo son atajos que
+  // prenden o apagan todos los organismos de ese tipo (y se ven prendidos si alguno está visible): apagar y volver a
+  // prender cualquier chip deja todo como estaba, y la URL guarda exactamente eso. Sin ?ocultar= (primera visita):
+  // "INDEC: otras publicaciones" y las comunicaciones "C" del BCRA (~10 por día) ocultas; con ?ocultar= vacío: todo
+  // visible.
+  const ocultos = new Set((q.has('ocultar') ? q.get('ocultar') : 'indec_otras,bcra_com_c').split(',').filter(Boolean));
+  const orgs = [...document.querySelectorAll('.chip[data-f]')];
+  [...ocultos].filter(x => x.startsWith('t:')).forEach(t => {   // enlaces viejos: t:<tipo> = sus organismos
+    ocultos.delete(t); orgs.filter(c => c.dataset.k === t.slice(2)).forEach(c => ocultos.add(c.dataset.f)); });
+  const deTipo = (t) => orgs.filter(c => c.dataset.k === t);
   let vista = q.get('vista') === 'semana' ? 'semana' : 'mes';
   function guardar() {   // el estado va en la URL: "Copiar enlace" copia la vista y los filtros
     const p = new URLSearchParams(location.search);
@@ -136,8 +152,9 @@ JS = r"""
   }
   function filtrar() {
     document.body.classList.toggle('otras', !ocultos.has('indec_otras'));
-    document.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('f-off', ocultos.has(x.dataset.g) || ocultos.has('t:' + x.dataset.k)));
-    document.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', !ocultos.has(c.dataset.f)));
+    document.querySelectorAll('[data-g]').forEach(x => x.classList.toggle('f-off', ocultos.has(x.dataset.g)));
+    orgs.forEach(c => c.classList.toggle('on', !ocultos.has(c.dataset.f)));
+    document.querySelectorAll('.chip[data-t]').forEach(c => c.classList.toggle('on', deTipo(c.dataset.t).some(o => !ocultos.has(o.dataset.f))));
     document.querySelectorAll('.l-fila').forEach(r => {   // lista (celular): fuera las filas sin nada visible
       const items = r.querySelectorAll('[data-g]'), fer = r.querySelector('.m-fer-l');
       r.classList.toggle('f-off', !fer && items.length > 0 && [...items].every(x => x.classList.contains('f-off')));
@@ -153,8 +170,16 @@ JS = r"""
   }));
   const mq = q.get('mes'), tm = mq && document.querySelector(`.tab[data-mes="${mq}"]`); if (tm) tm.click();
   document.querySelectorAll('.btn-vista').forEach(b => b.addEventListener('click', () => { vista = b.dataset.v; mostrarVista(); guardar(); }));
-  document.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+  orgs.forEach(c => c.addEventListener('click', () => {
     ocultos.has(c.dataset.f) ? ocultos.delete(c.dataset.f) : ocultos.add(c.dataset.f); filtrar(); guardar();
+  }));
+  document.querySelectorAll('.chip[data-t]').forEach(c => c.addEventListener('click', () => {
+    const os = deTipo(c.dataset.t), alguno = os.some(o => !ocultos.has(o.dataset.f));
+    os.forEach(o => alguno ? ocultos.add(o.dataset.f) : ocultos.delete(o.dataset.f)); filtrar(); guardar();
+  }));
+  document.querySelectorAll('[data-todos]').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.todos === '1') ocultos.clear(); else orgs.forEach(o => ocultos.add(o.dataset.f));
+    filtrar(); guardar();
   }));
   // semanas
   const sems = [...document.querySelectorAll('.sem')];
@@ -183,7 +208,7 @@ JS = r"""
     const utc = (f, h) => { const d = new Date(`${f}T${h}:00-03:00`); return d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     const sello = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
     const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Monitor de coyuntura//Agenda//ES', 'CALSCALE:GREGORIAN'];
-    E.filter(e => !ocultos.has(e.g) && !ocultos.has('t:' + e.k)).forEach((e, i) => {
+    E.filter(e => !ocultos.has(e.g)).forEach((e, i) => {
       const fin = new Date(e.f + 'T12:00:00Z'); fin.setUTCDate(fin.getUTCDate() + 1);
       lin.push('BEGIN:VEVENT', `UID:${ymd(e.f)}-${e.g}-${i}@monitor-coyuntura`, `DTSTAMP:${sello}`,
         ...(e.h ? [`DTSTART:${utc(e.f, e.h)}`, `DURATION:PT30M`] : [`DTSTART;VALUE=DATE:${ymd(e.f)}`, `DTEND;VALUE=DATE:${fin.toISOString().slice(0, 10).replace(/-/g, '')}`]),
@@ -260,7 +285,7 @@ def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict) -> str:
         seguidas = [p for p in dia.get("publicaciones", []) if p["pid"]]
         externos = [p for p in dia.get("publicaciones", []) if p.get("externo")]
         feriado = dia.get("feriado")
-        if d.weekday() >= 5 and not seguidas and not externos and not feriado:
+        if not seguidas and not externos and not feriado:   # sólo los días con eventos (ronda post-Twitter, 0.10)
             d += timedelta(days=1)
             continue
         cont = f'<span class="c-fer">Feriado · {escape(feriado)}</span>' if feriado else ""
@@ -273,11 +298,9 @@ def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict) -> str:
         for p in externos:
             hora = f' · {escape(p["hora"])}' if p["hora"] else ""
             cont += f'<div class="c-ext"><span class="org">{escape(p["organismo"])}</span><b>{_link(p["titulo"], p.get("url"))}</b>{hora}</div>'
-        if not cont:
-            cont = '<div class="c-nada">sin publicaciones de las que usa el monitor</div>'
         salida += f'<div class="c-dia{" c-dia-fer" if feriado else ""}">{_tile(d)}<div class="c-cont">{cont}</div></div>'
         d += timedelta(days=1)
-    return salida
+    return salida or '<p class="c-vacio">Sin eventos en lo que queda de la semana.</p>'
 
 
 def _estado(cfg: dict, publicaciones: dict, prox: dict) -> str:
@@ -313,12 +336,16 @@ GRUPOS = [("indec", "INDEC", "INDEC"), ("indec_otras", "INDEC: otras publicacion
           ("tesoro", "Finanzas", "Finance Secretariat"), ("deuda", "Finanzas: deuda", "Finance: debt"), ("pagos", "Deuda", "Debt"),
           ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE"),
           ("copom", "Copom (Brasil)", "Copom (Brazil)"), ("banxico", "Banxico (México)", "Banxico (Mexico)"),
-          ("bea", "BEA (EE.UU.)", "BEA (US)"), ("census", "Census (EE.UU.)", "Census (US)")]
+          ("bea", "BEA (EE.UU.)", "BEA (US)"), ("census", "Census (EE.UU.)", "Census (US)"), ("bls", "BLS (EE.UU.)", "BLS (US)"),
+          ("bcra_com", "BCRA: comunicaciones A y B", "BCRA: communications A and B"),
+          ("bcra_com_c", "BCRA: comunicaciones C", "BCRA: communications C")]
 TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary policy"), ("informes", "Informes", "Reports"),
-         ("licitaciones", "Licitaciones", "Auctions"), ("pagos", "Pagos de deuda", "Debt payments")]
+         ("licitaciones", "Licitaciones", "Auctions"), ("pagos", "Pagos de deuda", "Debt payments"),
+         ("normas", "Normativa", "Regulations")]
 TIPO_DE = {"indec": "datos", "indec_otras": "datos", "fed": "tasas", "bce": "tasas", "boj": "tasas", "boe": "tasas",
            "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos", "hacienda": "datos", "deuda": "datos",
-           "bea": "datos", "census": "datos", "copom": "tasas", "banxico": "tasas"}
+           "bea": "datos", "census": "datos", "copom": "tasas", "banxico": "tasas", "bls": "datos", "bcra_com": "normas",
+           "bcra_com_c": "normas"}
 
 
 def grupo(p: dict) -> str:
@@ -410,10 +437,12 @@ def _semanas(meses: list[dict], hoy: date) -> str:
 
 def _filtros(meses: list[dict]) -> str:
     hay = {grupo(p) for m in meses for d in m["dias"] for p in d["publicaciones"]}
-    chip = lambda f, es, en: f'<button type="button" class="chip on" data-f="{f}"{i18n.attr_en(en)}>{escape(es)}</button>'   # noqa: E731
-    orgs = "".join(chip(g, es, en) for g, es, en in GRUPOS if g in hay)
-    tipos = "".join(chip("t:" + k, es, en) for k, es, en in TIPOS if any(TIPO_DE.get(g) == k for g in hay))
-    return (f'<div class="filtros"><div class="fl"><span{i18n.attr_en("Agency:")}>Organismo:</span>{orgs}</div>'
+    chip = lambda attrs, es, en: f'<button type="button" class="chip on" {attrs}{i18n.attr_en(en)}>{escape(es)}</button>'   # noqa: E731
+    orgs = "".join(chip(f'data-f="{g}" data-k="{TIPO_DE.get(g, "otros")}"', es, en) for g, es, en in GRUPOS if g in hay)
+    tipos = "".join(chip(f'data-t="{k}"', es, en) for k, es, en in TIPOS if any(TIPO_DE.get(g) == k for g in hay))
+    todos = (f'<button type="button" class="chip-t" data-todos="1"{i18n.attr_en("All")}>Todos</button>'
+             f'<button type="button" class="chip-t" data-todos="0"{i18n.attr_en("None")}>Ninguno</button>')
+    return (f'<div class="filtros"><div class="fl"><span{i18n.attr_en("Agency:")}>Organismo:</span>{orgs}{todos}</div>'
             f'<div class="fl"><span{i18n.attr_en("Type:")}>Tipo:</span>{tipos}</div></div>')
 
 
@@ -457,15 +486,6 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     leyenda = " · ".join(f"{mk} {t}" for mk, t in (MARCA["incorporado"], MARCA["publicado"], MARCA["atrasado"])) + \
         " · sin marca: todavía no se publicó. Todos los eventos llevan link: el informe si ya salió; si no, la página " \
         "oficial de la publicación o del organismo. Otros organismos: «anunciado», fecha anunciada sin publicación encontrada"
-    atr = "".join(f'<li>{escape(a["texto"])}</li>' for a in agenda.get("atrasados", []))
-    graves = "".join(f'<li><div class="cf grave">{escape(g["texto"])}</div></li>' for g in agenda.get("graves", []))
-    demorados = (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
-    if not demorados:
-        demorados = '<p class="c-vacio">No hay datos demorados.</p>'
-    sin_cal_en = ("Updated when the source publishes; the monitor does not make up a date for them: "
-                  + escape(", ".join(i18n.traducir(n) or n for n in sin_cal)) + ".") if sin_cal else ""
-    sin_cal_html = (f'<p class="bajada"{i18n.attr_en_html(sin_cal_en)}>Se actualizan cuando publica la fuente; el monitor no les inventa fecha: '
-                    f'{escape(", ".join(sin_cal))}.</p>') if sin_cal else ""
     ev_json = json.dumps(eventos_json(meses), ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     cuerpo = f"""
 <h2 class="cal-h2">Calendario de publicaciones</h2>
@@ -477,7 +497,7 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
   <section><h3 class="grupo">Hoy · {A.dia_corto(ctx.hoy)}</h3>{_hoy(cal, ctx)}</section>
   <section><h3 class="grupo">Esta semana · hasta el {escape(cal.get("hasta", ""))}</h3>{_semana(cal, ctx, dias, publicaciones)}</section>
 </div>
-<section><h3 class="grupo">Cada publicación en el monitor</h3>{_estado(cfg, publicaciones, prox)}</section>
+<p class="ver-estado"><a href="../estado/"{i18n.attr_en("See the status of the series →")}>Ver estado de las series →</a></p>
 <section id="calendario">
   <div class="mes-h"><h3 class="grupo">Calendario</h3>
     <div class="vistas"><button type="button" class="tab btn-vista" data-v="semana"{i18n.attr_en("Week")}>Semana</button><button type="button" class="tab btn-vista activo" data-v="mes"{i18n.attr_en("Month")}>Mes</button></div></div>
@@ -491,9 +511,6 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
   <p class="leyenda">{escape(leyenda)}</p>
 </section>
 <script type="application/json" id="eventos-json">{ev_json}</script>
-<section id="demorados"><h3 class="grupo">Datos demorados</h3>{demorados}</section>
-{f'<section><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
-{_sin_calendario_externo(cfg)}
 """
     externos = " · ".join(f'<a href="{escape(o["url"])}">{escape(o["organismo"])}</a>' for o in cfg.get("externos") or [])
     pie = (f'Fechas: <a href="{URL_CALENDARIO_INDEC}">calendario oficial del INDEC</a>'
@@ -511,7 +528,46 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
     pie = f'<span{i18n.attr_en_html(pie_en)}>{pie}</span>'
     return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
                         sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
-                        ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
+                        ruta="calendario/", head=sitio.js_anclas(ANCLAS_ESTADO),
+                        descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
+
+
+BAJADA_ESTADO_EN = ('Which period of each INDEC release the monitor shows, whether it is up to date and when the next one '
+                    'comes out; data delayed at the source; and series and agencies without an official calendar. The '
+                    'release calendar is in the <a href="../calendario/">Agenda</a>.')
+
+
+def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict) -> str:
+    """Estado de las series (/estado/, menú Datos; ronda post-Twitter, Bloque 0.5/0.6): cada publicación del INDEC en el
+    monitor (período, estado, próxima), datos demorados, series sin calendario oficial y organismos sin calendario
+    verificable. Los mismos datos que antes estaban al pie de la Agenda."""
+    ahora_txt = ctx.ahora.strftime("%d/%m/%Y %H:%M")
+    sub = f"Estado de las series · actualizado {ahora_txt}"
+    if agenda is None:
+        cuerpo = ('<h2 class="cal-h2">Estado de las series</h2>'
+                  '<p class="aviso">Calendario del INDEC no disponible hoy: no se muestra el estado de las publicaciones.</p>'
+                  + _sin_calendario_externo(cfg))
+    else:
+        atr = "".join(f'<li>{escape(a["texto"])}</li>' for a in agenda.get("atrasados", []))
+        graves = "".join(f'<li><div class="cf grave">{escape(g["texto"])}</div></li>' for g in agenda.get("graves", []))
+        demorados = (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
+        if not demorados:
+            demorados = '<p class="c-vacio">No hay datos demorados.</p>'
+        sin_cal_en = ("Updated when the source publishes; the monitor does not make up a date for them: "
+                      + escape(", ".join(i18n.traducir(n) or n for n in sin_cal)) + ".") if sin_cal else ""
+        sin_cal_html = (f'<p class="bajada"{i18n.attr_en_html(sin_cal_en)}>Se actualizan cuando publica la fuente; el '
+                        f'monitor no les inventa fecha: {escape(", ".join(sin_cal))}.</p>') if sin_cal else ""
+        cuerpo = f"""
+<h2 class="cal-h2">Estado de las series</h2>
+<p class="bajada"{i18n.attr_en_html(BAJADA_ESTADO_EN)}>Qué período de cada publicación del INDEC muestra el monitor, si está al día y cuándo sale la próxima; los datos demorados en la fuente; y las series y organismos sin calendario oficial. El calendario de publicaciones está en la <a href="../calendario/">Agenda</a>.</p>
+<section id="publicaciones"><h3 class="grupo">Cada publicación en el monitor</h3>{_estado(cfg, agenda["publicaciones"], prox)}</section>
+<section id="demorados"><h3 class="grupo">Datos demorados</h3>{demorados}</section>
+{f'<section id="sin-calendario-oficial"><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
+{_sin_calendario_externo(cfg)}
+"""
+    return sitio.pagina("Estado de las series · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
+                        sitio.nav_sitio("../", sitio.NAV_DATOS), cuerpo, css=CSS, pie=sitio.pie_sitio("../"),
+                        ruta="estado/", descripcion="Estado de las series del monitor: período de cada publicación del INDEC, datos demorados y series sin calendario oficial.")
 
 
 def _sin_calendario_externo(cfg: dict) -> str:
@@ -558,9 +614,11 @@ def ics(eventos: list[dict], ahora: datetime) -> str:
 
 
 def generar(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict,
-            ruta: Path = SALIDA) -> Path:
+            ruta: Path = SALIDA, ruta_estado: Path = SALIDA_ESTADO) -> Path:
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(html(agenda, meses, prox, sin_cal, ctx, cfg), encoding="utf-8")
+    ruta_estado.parent.mkdir(parents=True, exist_ok=True)
+    ruta_estado.write_text(html_estado(agenda, prox, sin_cal, ctx, cfg), encoding="utf-8")
     if agenda is not None:
         (ruta.parent / "agenda.ics").write_text(ics(eventos_json(meses), ctx.ahora), encoding="utf-8", newline="")
     return ruta

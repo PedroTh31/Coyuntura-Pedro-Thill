@@ -559,6 +559,43 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   - `unidad_linea:` en `vista: balance_cambiario` = unidad de la línea, que es también la del valor de la
     card (ej. reservas en millones de USD, con las barras de compras netas en millones de $).
 
+- **Ronda post-Twitter, Bloque 0** (08/12/2026, `PROMPT_ronda_post_twitter.md`):
+  - **Corte por servidor caído** (`red.py`, `red.instalar()` al principio de run.py y de verificar_calendario.py): envuelve
+    `HTTPAdapter.send`; tras 3 fallas SEGUIDAS de un host (conexión, timeout o 500/502-504/520-524; un 404 no cuenta) el
+    resto de la corrida falla al instante con `red.CircuitoAbierto` (subclase de `requests.ConnectionError`) y cada fuente
+    usa su respaldo. Los bucles de reintento cortan con `red.abierto(e)`. Hosts cortados: `servidores_caidos` de
+    `ultima_corrida.json`. Motivo: las corridas del 05-07/12/2026 se cancelaron por tiempo con apis.datos.gob.ar caída
+    (`timeout-minutes` de coyuntura.yml: 50). Tests: `tests/test_red.py`.
+  - **El día / La semana en 5 datos** (`dia5.py`, reescrito; `home: dia_en_5:` del yaml = `categorias`, `fijos`,
+    `una_sola`, `max_por_categoria`): la rueda de referencia es la última con datos (antes de las 17 h, la de ayer o
+    anterior); variación contra la rueda anterior; "La semana en 5 datos" (contra la rueda <= referencia − 7 días) si
+    entre la referencia y hoy hay un fin de semana o 2+ días sin rueda; el subtítulo nombra los feriados ("sin rueda lun
+    07 y mar 08 por feriado"). Una sola línea de dólar, sólo líneas que se movieron, ordenadas por movimiento / desvío
+    de sus variaciones, a lo sumo 2 por categoría; nunca series con `aviso`/`ocultar_variacion`. Tests con fechas fijas:
+    `tests/test_dia5.py`.
+  - **Menú** (`sitio.nav_sitio`, aprobado por Pedro): Pulso + desplegables Macro · Mercados · Agenda · Datos (`<details>`,
+    `sitio.JS_MENU` cierra los otros, Esc y clic afuera). Tema -> menú en `sitio.MENU_DE` (un tema nuevo se agrega ahí:
+    `tests/test_sitio_menu.py` lo exige), orden en `ORDEN_MACRO`/`ORDEN_MERCADOS`, rótulos en `ROTULO_MENU`. Datos:
+    Descargas, Diccionario (`descargas/#diccionario`), Estado de las series, Acerca.
+  - **Estado de las series** (`docs/estado/index.html`, `pagina_calendario.html_estado`): la tabla "Cada publicación en
+    el monitor", datos demorados, sin calendario oficial y organismos sin calendario verificable salieron de la Agenda
+    (sus anclas viejas redirigen, `ANCLAS_ESTADO`). Los "datos demorados" de la home linkean a `estado/#demorados`.
+  - **Agenda de la home** (`pagina_home.html_agenda`, alternativa B elegida por Pedro): Hoy (o el feriado), Esta semana
+    (de mañana al domingo) y Próxima semana (lunes a domingo), claves `esta_semana`/`proxima_semana` de
+    `agenda.armar_calendario` (la `semana` del mail no cambió); un día con su fecha en serif y sus eventos (organismo ·
+    evento · hora, ↗ si hay link); sólo días con eventos, en la home, la Agenda y el mail.
+  - **Filtros de la Agenda**: un solo estado (organismos ocultos) en la URL (`?ocultar=`); los chips de tipo prenden o
+    apagan todos sus organismos; Todos/Ninguno; ocultos de entrada: `indec_otras` y `bcra_com_c`. Test en navegador:
+    `tests/test_filtros_calendario_navegador.py` (Playwright; se saltea si no está).
+  - **Organismos sólo con publicados** (`cal_publicados.py`, `solo_publicados: true` en `externos:`, decisión de Pedro):
+    comunicaciones del BCRA (`bcra_com` = A y B, `bcra_com_c` = C, ~10 por día, oculta de entrada): HEAD a los números
+    siguientes al último conocido (`desde:` del yaml la primera vez, después la caché) en
+    `bcra.gob.ar/archivos/Pdfs/comytexord/<letra><n>.pdf`, fecha y asunto del encabezado del PDF; y CPI/empleo de la
+    BLS (`bls`): una consulta diaria a api.bls.gov; un mes nuevo se registra con la fecha en que lo DETECTÓ el monitor
+    (el título lo dice; la BLS no la informa). Sólo en /calendario/ (`en_mail: false`). ISM (captcha), Banco Central de
+    Chile y FMI (anti-bot) y Secretaría de Comercio (sin calendario) siguen en `sin_calendario_externo:`. Tests:
+    `tests/test_cal_publicados.py` (fixtures reales `tests/fixtures/cal_bcra_com_*`, `cal_bls_*`).
+
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,
   fiscal, empleo, comercio exterior). Es el backbone. **Fallback al CSV de distribución**

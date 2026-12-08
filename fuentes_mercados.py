@@ -33,6 +33,7 @@ from pathlib import Path
 import pandas as pd
 
 import fetchers
+import red
 
 RAIZ = Path(__file__).resolve().parent
 ESTADO = RAIZ / "data" / "mercados_estado.json"
@@ -417,6 +418,8 @@ def fetch_byma_cierres(ticker: str, desde: pd.Timestamp) -> pd.DataFrame:
             break
         except (requests.RequestException, ValueError) as e:
             ultimo = e
+            if red.abierto(e):
+                break
             time.sleep(2 * (intento + 1))
     else:
         raise RuntimeError(f"BYMA {ticker}D 24HS: {ultimo}")

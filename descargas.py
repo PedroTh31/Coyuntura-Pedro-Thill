@@ -269,7 +269,7 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
     temas = list(dict.fromkeys(f.get("tema", "") for f in filas if f.get("tema")))
     orden = [t for t, _ in (temas_nav or [])]
     temas.sort(key=lambda t: orden.index(t) if t in orden else len(orden))
-    filtros = ('<div class="dic-filtros"><label>Buscar <input id="dic-buscar" type="search" aria-label="Buscar"></label>'
+    filtros = ('<div class="dic-filtros" id="diccionario"><label>Buscar <input id="dic-buscar" type="search" aria-label="Buscar"></label>'
                '<label>Tema <select id="dic-tema"><option value="">Todos</option>'
                + "".join(f'<option value="{escape(t)}">{escape(t)}</option>' for t in temas)
                + f'</select></label> <span class="dic-n"><span id="dic-cuenta">{len(filas)}</span> series</span></div>')

@@ -5,7 +5,7 @@ Nada se recalcula: los datos clave toman valor y variación de la MISMA card que
 cards que devuelve dashboard.generar); la línea de frescura y el mini gráfico son los de la serie que
 resume esa card (dashboard._serie_resumen), sin las otras series de una card combinada. El EMAE general (decisión D3) no tiene card: se le aplica la misma
 función de la card (dashboard._completar_card / _linea_frescura) sin registrarlo en la agenda del mail.
-La franja Hoy / Esta semana y los datos demorados salen de la agenda (agenda.armar), igual que el mail
+La agenda (Hoy / Esta semana / Próxima semana, Bloque 0.4 post-Twitter) y los datos demorados salen de la agenda (agenda.armar), igual que el mail
 y el calendario.
 
 Las anclas del dashboard viejo (index.html#precios, ..., las de los mails ya enviados) se redirigen a la
@@ -32,15 +32,23 @@ CHART_JS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
 TITULO_SITIO = "Monitor de coyuntura · Argentina"
 
 CSS = """
-  .franja { background:var(--franja-fondo); margin-top:0; }
-  .franja .wrap { display:flex; align-items:center; flex-wrap:wrap; gap:8px 26px; padding-top:10px; padding-bottom:10px; font-size:13px; }
-  .f-lbl { font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); margin-right:8px; }
-  .f-sem { display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; }
-  .f-pub b { color:var(--principal-1); } .f-pub span { color:var(--texto-3); }
-  .f-sem .f-pub { display:inline-flex; align-items:center; gap:8px; }
-  .f-tt { display:flex; flex-direction:column; line-height:1.25; } .f-tt b { color:var(--texto); font-weight:600; }
-  .f-tt span { font-size:11px; }
-  .f-cal { margin-left:auto; font-weight:600; }
+  /* Agenda de la home (ronda post-Twitter, Bloque 0.4, alternativa B elegida por Pedro): cada día con la fecha
+     grande en serif y sus eventos (organismo · evento · hora); ↗ donde hay link. Esta semana y Próxima semana en dos
+     columnas en escritorio, una en el celular. Sólo días con eventos. */
+  .ag-cols { display:grid; grid-template-columns:1fr 1fr; gap:0 40px; }
+  .ag-st { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3);
+    margin:14px 0 2px; }
+  .ag-dia { display:grid; grid-template-columns:54px 1fr; gap:0 12px; padding:9px 0; border-bottom:1px solid var(--linea); }
+  .ag-d { text-align:center; line-height:1.05; padding-top:2px; }
+  .ag-d .dn { font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:700; }
+  .ag-d .dd { font-family:var(--fuente-titulares); font-size:24px; font-weight:700; color:var(--principal-1); }
+  .ag-ev { display:grid; grid-template-columns:76px 1fr auto; gap:0 10px; padding:3px 0; font-size:14px; align-items:baseline; }
+  .ag-ev .org { font-size:10.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--texto-3); }
+  .ag-ev .hr { font-size:12px; color:var(--texto-2); white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .ag-ev a { color:var(--texto); } .ag-ev a:hover { text-decoration:underline; }
+  .ag-ev .ico { font-size:11px; color:var(--principal-2); margin-left:4px; vertical-align:1px; }
+  .ag-fer { font-size:13px; color:var(--texto-2); background:var(--principal-contexto); padding:7px 10px;
+    border-left:3px solid var(--principal-3); margin-top:6px; }
   .h-sec { margin-top:30px; }
   .h-tit { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 12px; border-top:1px solid var(--texto); padding-top:8px; }
   .h-tit h2 { font-size:22px; margin:0; }
@@ -86,7 +94,7 @@ CSS = """
   @media (max-width:760px) {
     .dkgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:18px; }
     .dk-v .cv { font-size:22px; }
-    .f-cal { margin-left:0; }
+    .ag-cols { grid-template-columns:1fr; } .ag-ev { grid-template-columns:64px 1fr; } .ag-ev .hr { grid-column:2; }
     .h-tit h2 { font-size:19px; }
   }
   @media (max-width:420px) { .tmgrid { grid-template-columns:minmax(0, 1fr); } }
@@ -157,7 +165,7 @@ JS_DIA5 = """
     c.font = `600 15px ${sans}`; c.fillStyle = T.texto_3;
     c.fillText(en() ? 'ARGENTINA ECONOMIC MONITOR' : 'MONITOR DE COYUNTURA · ARGENTINA', P, 44);
     c.font = `700 46px ${serif}`; c.fillStyle = T.texto;
-    c.fillText(en() ? 'The day in 5 figures' : 'El día en 5 datos', P, 70);
+    c.fillText(en() ? D.titulo_en : D.titulo, P, 70);
     c.font = `20px ${sans}`; c.fillStyle = T.texto_2;
     c.fillText(en() ? D.sub_en : D.sub, P, 128);
     let y = arriba;
@@ -172,7 +180,8 @@ JS_DIA5 = """
     c.font = `15px ${sans}`; c.fillStyle = T.texto_3;
     c.fillText((en() ? 'by Pedro Thill · ' : 'por Pedro Thill · ') + location.host + location.pathname.replace(/index[.]html$/, ''), P, H - 50);
     out.toBlob(b => { if (!b) return; const a = document.createElement('a');
-      a.href = URL.createObjectURL(b); a.download = (en() ? 'the-day-in-5-figures-' : 'el-dia-en-5-datos-') + (D.cierre || D.fecha) + '.png';
+      a.href = URL.createObjectURL(b); a.download = (D.semana ? (en() ? 'the-week-in-5-figures-' : 'la-semana-en-5-datos-')
+        : (en() ? 'the-day-in-5-figures-' : 'el-dia-en-5-datos-')) + (D.cierre || D.fecha) + '.png';
       document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }, 'image/png');
   });
 })();
@@ -183,6 +192,8 @@ ETIQUETA_D5 = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
 
 def _sub_dia5(dia: dict) -> tuple[str, str]:
     """"cierre del lun 30/11" / "Mon 30/11 close": lo que sigue al título en la cabecera de dia5."""
+    if "sub" in dia:
+        return dia["sub"], dia.get("sub_en", dia["sub"])
     cab, cab_en = dia.get("cabecera", ""), dia.get("cabecera_en", "")
     return (cab.split(" · ", 1)[1] if " · " in cab else ""), (cab_en.split(" · ", 1)[1] if " · " in cab_en else "")
 
@@ -198,16 +209,15 @@ def html_dia5(dia: dict | None) -> str:
         href = f' href="{escape(it["href"])}"' if it.get("href") else ""
         lis += f"<li><a{href}>{cont}</a></li>"
     sub, sub_en = _sub_dia5(dia)
-    return (f'<section class="h-sec d5" id="el-dia"><div class="h-tit"><h2>El día en 5 datos</h2>'
+    titulo = dia.get("titulo", "El día en 5 datos")
+    return (f'<section class="h-sec d5" id="el-dia"><div class="h-tit"><h2{i18n.attr_en(dia.get("titulo_en"))}>{escape(titulo)}</h2>'
             f'<span class="h-sub"{i18n.attr_en(sub_en)}>{escape(sub)}</span></div>'
             f'<ol class="d5-l">{lis}</ol>'
             '<div class="d5-acc"><button type="button" class="d5-btn" data-d5="copiar">Copiar para X</button>'
             '<button type="button" class="d5-btn" data-d5="png">Descargar imagen</button>'
             '<span class="d5-ok" aria-live="polite" data-ok="Copiado: pegalo en X." data-ok-en="Copied: paste it on X."'
             ' data-error="No se pudo copiar." data-error-en="Could not copy."></span></div>'
-            '<p class="d5-como">Las tres primeras líneas salen todos los días. Las otras dos son los datos del INDEC '
-            'publicados en los últimos días hábiles o, si no hubo, las series diarias que más se movieron respecto de '
-            'su variación habitual.</p></section>')
+            f'<p class="d5-como"{i18n.attr_en(dia.get("nota_en"))}>{escape(dia.get("nota", ""))}</p></section>')
 
 
 # Párrafos de Acerca en inglés (versión en inglés del sitio, data-en-html: llevan links)
@@ -334,25 +344,52 @@ def _link(titulo: str, url: str | None) -> str:
     return f'<a href="{escape(url)}">{escape(titulo)}</a>' if url else escape(titulo)
 
 
-def _franja(agenda: dict | None) -> str:
+ICONO_LINK = '<span class="ico" aria-hidden="true">↗</span>'
+
+
+def _ag_ev(org: str, titulo: str, url: str | None, hora: str) -> str:
+    tit = f'<a href="{escape(url)}">{escape(titulo)}</a>{ICONO_LINK}' if url else escape(titulo)
+    return (f'<div class="ag-ev"><span class="org">{escape(org)}</span><span>{tit}</span>'
+            f'<span class="hr">{escape(hora or "")}</span></div>')
+
+
+def _ag_dias(items: list[dict]) -> str:
+    """Bloques de día de la agenda (agenda.armar_calendario: "semana"/"proxima_semana", uno por día y hora), sólo
+    los días con eventos, en el orden de la agenda."""
+    por_dia: dict[str, list[str]] = {}
+    for it in items:
+        urls = it.get("urls") or [None] * len(it["titulos"])
+        por_dia.setdefault(it["dia"], []).extend(_ag_ev(it.get("fuente", "INDEC"), t, u, it["hora"])
+                                                 for t, u in zip(it["titulos"], urls))
+    out = ""
+    for dia, evs in por_dia.items():
+        sem, _, ddmm = dia.partition(" ")
+        out += (f'<div class="ag-dia"><div class="ag-d"><div class="dn">{escape(sem)}</div>'
+                f'<div class="dd">{escape(ddmm.split("/")[0])}</div></div><div>{"".join(evs)}</div></div>')
+    return out
+
+
+def html_agenda(agenda: dict | None) -> str:
+    """Sección Agenda de la home (Bloque 0.4 post-Twitter, alternativa B): Hoy, Esta semana y Próxima semana."""
     cal = (agenda or {}).get("calendario") or {}
+    sub_en = 'releases from INDEC, the BCRA, the Treasury, Finance, the Fed and the ECB · <a href="calendario/">full calendar →</a>'
+    tit = (f'<div class="h-tit"><h2>Agenda</h2><span class="h-sub"{i18n.attr_en_html(sub_en)}>publicaciones del INDEC, el BCRA, '
+           'Hacienda, Finanzas, la FED y el BCE · <a href="calendario/">calendario completo →</a></span></div>')
     if not agenda or cal.get("estado") == "no_disponible":
-        cont = '<span>Calendario del INDEC no disponible hoy.</span>'
-    else:
-        if cal.get("hoy"):
-            hoy = " · ".join(f'<span class="f-pub"><b>{_link(i["titulo"], i.get("url"))}</b> <span>{escape(i["hora"])}</span></span>'
-                             for i in cal["hoy"])
-        elif cal.get("feriado_hoy"):
-            hoy = f'feriado ({escape(cal["feriado_hoy"])})'
-        else:
-            hoy = "no se publica nada de lo que usa el monitor"
-        sem = "".join(f'<span class="f-pub">{_tile_dia(d["dia"])}<span class="f-tt"><b>'
-                      f'{", ".join(_link(t, u) for t, u in zip(d["titulos"], d.get("urls") or [None] * len(d["titulos"])))}</b>'
-                      f'<span>{escape(" · ".join(x for x in (d.get("fuente", "INDEC"), d["hora"]) if x))}</span></span></span>'
-                      for d in cal.get("semana", []))
-        cont = (f'<span><span class="f-lbl">Hoy</span>{hoy}</span>'
-                f'<span class="f-sem"><span class="f-lbl">Esta semana</span>{sem or "sin publicaciones del INDEC que use el monitor"}</span>')
-    return f'<div class="franja"><div class="wrap">{cont}<a class="f-cal" href="calendario/">{sitio.NAV_AGENDA} →</a></div></div>'
+        return f'<section class="h-sec ag" id="agenda">{tit}<p class="h-nada">Calendario del INDEC no disponible hoy.</p></section>'
+    hoy = ""
+    if cal.get("hoy"):
+        evs = "".join(_ag_ev(i.get("fuente", "INDEC"), i["titulo"], i.get("url"), i["hora"]) for i in cal["hoy"])
+        hoy = f'<div class="ag-st">Hoy</div><div class="ag-dia"><div class="ag-d"><div class="dd">·</div></div><div>{evs}</div></div>'
+    elif cal.get("feriado_hoy"):
+        fer_en = f'Holiday ({cal["feriado_hoy"]}): INDEC does not publish and the BCRA and BYMA are closed.'
+        hoy = (f'<div class="ag-st">Hoy</div><div class="ag-fer"{i18n.attr_en(fer_en)}>Feriado · {escape(cal["feriado_hoy"])}: '
+               'no publica el INDEC ni operan el BCRA y BYMA.</div>')
+    sem, prox = _ag_dias(cal.get("esta_semana") or []), _ag_dias(cal.get("proxima_semana") or [])
+    cols = ((f'<div><div class="ag-st">Esta semana</div>{sem}</div>' if sem else "")
+            + (f'<div><div class="ag-st">Próxima semana</div>{prox}</div>' if prox else ""))
+    cuerpo = hoy + (f'<div class="ag-cols">{cols}</div>' if cols else "")
+    return f'<section class="h-sec ag" id="agenda">{tit}{cuerpo or "<p class=h-nada>Sin eventos en lo que queda de la semana.</p>"}</section>'
 
 
 def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None,
@@ -377,10 +414,10 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
     if graves:
         n = len(graves)
         demorados += (f'<p class="h-nada">{"Una serie" if n == 1 else f"{n} series"} sin datos nuevos de la fuente hace más de '
-                      f'3 meses. <a href="calendario/#demorados">Ver {"cuál" if n == 1 else "cuáles"} →</a></p>')
+                      f'3 meses. <a href="estado/#demorados">Ver {"cuál" if n == 1 else "cuáles"} →</a></p>')
     if not demorados:
         demorados = '<p class="h-nada">No hay datos demorados.</p>'
-    cuerpo = html_dia5(dia) + f"""
+    cuerpo = html_dia5(dia) + html_agenda(agenda) + f"""
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>
@@ -398,8 +435,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                           inicio="./", ruta="",
                           descripcion="Los datos de la economía argentina, al día: precios, actividad, empleo, dólar, tasas, fiscal y mercados, con fuentes oficiales y el calendario de publicaciones.",
                           head=js_redireccion() + f'\n<script src="{CHART_JS}"></script>')
-    # la franja Hoy / Esta semana va pegada debajo del nav, a todo el ancho
-    return pagina.replace("</nav>\n<main", f"</nav>\n{_franja(agenda)}\n<main", 1)
+    return pagina
 
 
 def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html",

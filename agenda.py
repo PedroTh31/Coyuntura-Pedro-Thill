@@ -172,7 +172,7 @@ def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
     out = {"fecha": hoy.isoformat(), "estado": "ok", "bajado": None,
            "feriado_hoy": None if habil else ctx.nombres_feriados.get(hoy),
            "primer_habil_semana": primer_habil_de_la_semana(hoy, ctx.no_habiles),
-           "hoy": [], "semana": [], "hasta": dia_corto(fin), "proxima": None}
+           "hoy": [], "semana": [], "esta_semana": [], "proxima_semana": [], "hasta": dia_corto(fin), "proxima": None}
     if ctx.fechas is None:
         out["estado"] = "no_disponible"
         return out
@@ -202,18 +202,29 @@ def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
                                                  "externo": True, **({"url": _link(e)} if _link(e) else {})})
                 for e in externos if e["fecha_ar"] == hoy.isoformat()]
     out["hoy"] = [x for _, x in sorted(del_dia, key=lambda z: z[0])]
-    filas: dict[tuple, list] = {}
-    for f, h, _, t, _fu, u in items:
-        if hoy < f <= fin:
-            filas.setdefault((f, h), []).append((t, u))
-    semana = [((f, h, 0), {"dia": dia_corto(f), "hora": F._hora(h), "titulos": [t for t, _ in ts], "urls": [u for _, u in ts]})
-              for (f, h), ts in filas.items()]
-    for e in externos:   # mismo formato que las del INDEC: hora AR (hora local) + nombre del evento
-        f = date.fromisoformat(e["fecha_ar"])
-        if f > hoy:
-            semana.append(((f, e["hora_ar"] or "99:99", 1), {"dia": dia_corto(f), "hora": e["hora_txt"], "titulos": [e["titulo"]],
-                                                             "urls": [_link(e)], "fuente": e["organismo"]}))
-    out["semana"] = [x for _, x in sorted(semana, key=lambda z: z[0])]
+    todos_ext = [e for e in ctx.externos if e.get("en_mail", True)]
+
+    def entre(d0: date, d1: date) -> list[dict]:
+        """Filas (día, hora) con eventos en (d0, d1], en orden; sólo días con eventos."""
+        filas: dict[tuple, list] = {}
+        for f, h, _, t, _fu, u in items:
+            if d0 < f <= d1:
+                filas.setdefault((f, h), []).append((t, u))
+        sem = [((f, h, 0), {"dia": dia_corto(f), "hora": F._hora(h),
+                            "titulos": [t for t, _ in ts], "urls": [u for _, u in ts]}) for (f, h), ts in filas.items()]
+        for e in todos_ext:   # mismo formato que las del INDEC: hora AR (hora local) + nombre del evento
+            f = date.fromisoformat(e["fecha_ar"])
+            if d0 < f <= d1:
+                sem.append(((f, e["hora_ar"] or "99:99", 1), {"dia": dia_corto(f), "hora": e["hora_txt"],
+                                                              "titulos": [e["titulo"]], "urls": [_link(e)], "fuente": e["organismo"]}))
+        return [x for _, x in sorted(sem, key=lambda z: z[0])]
+
+    out["semana"] = entre(hoy, fin)
+    # Home (ronda post-Twitter, Bloque 0.4): semanas calendario. Esta semana = de mañana al domingo; próxima = lunes
+    # a domingo siguientes. La ventana del mail ("semana") no cambia acá (Bloque 1).
+    domingo = hoy + timedelta(days=6 - hoy.weekday())
+    out["esta_semana"] = entre(hoy, domingo)
+    out["proxima_semana"] = entre(domingo, domingo + timedelta(days=7))
     if not out["semana"]:
         prox = next((x for x in items if x[0] > fin), None)
         if prox:

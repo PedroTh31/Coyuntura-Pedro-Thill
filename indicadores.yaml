@@ -305,13 +305,36 @@ coyuntura:
   - {grupo: "Empleo y comercio exterior", serie: "Importaciones totales", etiqueta: "Importaciones (USD)"}
 
 home:
-  # El día en 5 datos (dia5.py, criterio híbrido de Pedro, 02/12/2026): los `fijos` todos los días (su titular)
-  # + `variables` líneas: publicaciones del INDEC de los últimos `ventana_habiles` días hábiles o, si no alcanzan,
-  # las diarias con titular que más se movieron respecto de su variación habitual.
+  # El día en 5 datos (dia5.py; lógica de la ronda post-Twitter, Bloque 0.9, 08/12/2026): cierre de la última rueda
+  # contra la anterior (o contra la semana después de un fin de semana o de 2+ días sin rueda). Primero las
+  # categorías `fijos` (si se movieron), después los datos del INDEC publicados en el período, después la serie que
+  # más se movió de cada categoría que falte; `una_sola`: nunca más de una línea de esa categoría. `serie` = nombre
+  # de la serie en el histórico; `sujeto` (con artículo, define el verbo) si la serie no tiene `titular_sujeto`;
+  # su traducción va en la sección `sujetos` de i18n.
   dia_en_5:
-    fijos: ["Dólar oficial", "Brecha cambiaria (CCL/oficial)", "Riesgo país (EMBI)"]
-    variables: 2
-    ventana_habiles: 3
+    maximo: 5
+    max_por_categoria: 2
+    fijos: [dolar, riesgo]
+    una_sola: [dolar]
+    categorias:
+      dolar:
+        - {serie: "Dólar oficial"}
+        - {serie: "Dólar MEP"}
+        - {serie: "Dólar CCL"}
+        - {serie: "Dólar blue"}
+        - {serie: "Brecha cambiaria (CCL/oficial)"}
+      riesgo:
+        - {serie: "Riesgo país (EMBI)"}
+      bonos:
+        - {serie: "TIR GD30 (USD)", sujeto: "La TIR del GD30"}
+        - {serie: "TIR AL30 (USD)", sujeto: "La TIR del AL30"}
+        - {serie: "TIR GD35 (USD)", sujeto: "La TIR del GD35"}
+      tasas:
+        - {serie: "Caución en pesos (1 día)", sujeto: "La caución en pesos a 1 día"}
+        - {serie: "Tasa TAMAR (total bancos)"}
+        - {serie: "Tasa BADLAR (bancos privados)", sujeto: "La BADLAR"}
+      acciones:
+        - {serie: "S&P MERVAL", sujeto: "El S&P Merval"}
   datos_clave:
     - {card: "Inflación mensual (IPC)", etiqueta: "Inflación mensual"}
     - {card: "Inflación interanual (IPC)", etiqueta: "Inflación interanual"}

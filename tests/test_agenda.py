@@ -355,3 +355,43 @@ class TestLinkIndec(unittest.TestCase):
              '<div class="cal-content text-calendario text-center">16:00hs</div></div>')
         ps = C.parsear_mes(h, 2026, 12)
         self.assertEqual([p.link for p in ps], ["https://www.indec.gob.ar/uploads/informesdeprensa/a.pdf", None])
+
+
+class TestSemanasHome(unittest.TestCase):
+    """Ronda post-Twitter, Bloque 0.4/0.11: Esta semana (mañana al domingo) y Próxima semana (lunes a domingo), sólo
+    días con eventos; lunes, viernes, domingo y feriado."""
+
+    def dias(self, c, clave):
+        return [x["dia"] for x in c[clave]]
+
+    def test_lunes(self):
+        c = cal(datetime(2026, 11, 16, 8, 0))       # lun 16/11: ICA el jue 19
+        self.assertEqual(self.dias(c, "esta_semana"), ["jue 19/11"])
+        self.assertEqual(c["proxima_semana"], [])   # 23 al 29/11: nada
+
+    def test_viernes(self):
+        c = cal(datetime(2026, 12, 11, 8, 0))       # vie 11/12: nada sáb/dom; la próxima trae IPC, salarios, ICA...
+        self.assertEqual(c["esta_semana"], [])
+        self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
+
+    def test_domingo(self):
+        c = cal(datetime(2026, 12, 13, 10, 0))      # dom 13/12: esta semana terminó, la próxima es la del 14
+        self.assertEqual(c["esta_semana"], [])
+        self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
+
+    def test_feriado(self):
+        c = cal(datetime(2026, 12, 8, 7, 0))        # mar 08/12, feriado
+        self.assertEqual(c["feriado_hoy"], "Inmaculada Concepción de María")
+        self.assertEqual(c["hoy"], [])
+        self.assertEqual(c["esta_semana"], [])
+        self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
+
+    def test_home(self):
+        import pagina_home as H
+        h = H.html_agenda({"calendario": cal(datetime(2026, 12, 8, 7, 0))})
+        self.assertIn("Feriado · Inmaculada Concepción de María", h)
+        self.assertNotIn("Esta semana", h)            # sin eventos: no se imprime
+        self.assertIn("Próxima semana", h)
+        self.assertEqual(h.count('class="ag-dia"'), 3)
+        self.assertIn('<div class="dd">15</div>', h)
+        self.assertIn('class="ico"', h)

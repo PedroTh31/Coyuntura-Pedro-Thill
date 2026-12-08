@@ -48,6 +48,7 @@ import fuentes_indec
 import fuentes_datos_gob
 import fuentes_trabajo
 import fuentes_mercados
+import red
 
 RAIZ = Path(__file__).resolve().parent
 CONFIG = RAIZ / "indicadores.yaml"
@@ -113,6 +114,8 @@ def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuen
         "agenda": agenda_mail,
         # El día en 5 datos (dia5.py): las mismas líneas de la home, para el mail (sólo si es de hoy).
         "dia5": dia_en_5,
+        # Servidores que fallaron red.UMBRAL veces seguidas: el resto de la corrida no les pidió (red.py).
+        "servidores_caidos": red.caidos(),
     }
     ULTIMA_CORRIDA.parent.mkdir(exist_ok=True)
     ULTIMA_CORRIDA.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -666,6 +669,7 @@ def main():
     # En Actions la salida va a un pipe: sin esto, el log queda en el buffer y una corrida cortada por
     # timeout no muestra en qué fuente se colgó (11/11/2026).
     sys.stdout.reconfigure(line_buffering=True)
+    red.instalar()   # Bloque 0.1 post-Twitter: un servidor caído no agota el límite de tiempo de Actions
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     start = cfg.get("start_date")
     _RESOLVER_DG = fuentes_datos_gob.ResolverDatosGob(cfg.get("fallback_csv_excluir"))
@@ -848,10 +852,10 @@ def main():
     # Ronda Twitter, Bloque 1: El día en 5 datos (home, mail y para compartir). Sin él, la home sale sin la sección.
     dia_en_5 = None
     try:
-        dia_en_5 = dia5.armar((cfg.get("home") or {}).get("dia_en_5"), cards_sitio, indicadores, historico,
+        dia_en_5 = dia5.armar((cfg.get("home") or {}).get("dia_en_5"), indicadores + financiera_propios, historico,
                               (agenda_mail or {}).get("publicaciones"), hoy_ar().date(),
                               ctx_mail.no_habiles if ctx_mail is not None else set(), sitio.URL_SITIO,
-                              frescura.frecuencia_de, dashboard._serie_resumen)
+                              hora=datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).time())
     except Exception as e:
         print(f"::warning title=El día en 5 datos::no se pudo armar: {type(e).__name__}: {e}")
     # Bloque E2: home (docs/index.html) y Acerca. Si falla, queda la home de la corrida anterior.

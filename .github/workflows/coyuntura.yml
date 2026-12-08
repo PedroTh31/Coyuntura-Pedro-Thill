@@ -23,7 +23,9 @@ env:
 jobs:
   actualizar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # 50 (antes 30): con datos.gob.ar caída una corrida normal ya tarda 17-20 min. Un servidor caído no suma
+    # más que 3 fallas (red.py, Bloque 0.1 post-Twitter): las de 05, 06 y 07/12/2026 se cortaron a los 30.
+    timeout-minutes: 50
     steps:
       - name: Registrar disparo
         run: echo "Disparado por ${{ github.event_name }} · $(TZ=America/Argentina/Buenos_Aires date '+%Y-%m-%d %H:%M:%S') AR"

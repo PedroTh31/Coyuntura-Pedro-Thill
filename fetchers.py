@@ -28,6 +28,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import requests
 import pandas as pd
+
+import red
 import xlrd
 import openpyxl
 import pdfplumber
@@ -56,6 +58,8 @@ def _get(url: str, params: dict | None = None, reintentos: int = 3) -> requests.
             return r
         except requests.RequestException as e:
             ultimo_error = e
+            if red.abierto(e):
+                break
             time.sleep(2 * (intento + 1))
     raise RuntimeError(f"Falló la consulta a {url}: {ultimo_error}")
 
@@ -279,6 +283,8 @@ def fetch_bcra(id_variable: int, start_date: str | None = None) -> pd.DataFrame:
                     break
             except (requests.RequestException, ValueError, KeyError, TypeError) as e:
                 ultimo_error = f"v4.0 desde={desde}: {e}"
+                if red.abierto(e):
+                    break
                 time.sleep(2 * (intento + 1))  # backoff antes del próximo reintento
         if filas:
             break
@@ -949,6 +955,8 @@ def fetch_byma_indice(symbol: str, start_date: str | None = None) -> pd.DataFram
             break
         except requests.RequestException as e:
             ultimo_error = e
+            if red.abierto(e):
+                break
             time.sleep(2 * (intento + 1))
     else:
         print(f"  [ADVERTENCIA] fetch_byma_indice symbol={symbol}: {ultimo_error}")
@@ -1218,6 +1226,8 @@ def _indec_get(tabla: str, params: dict, token: str) -> requests.Response:
             r = requests.get(url, params=params, headers=headers, timeout=TIMEOUT)
         except requests.RequestException as e:
             ultimo = f"error de red ({type(e).__name__})"
+            if red.abierto(e):
+                break
         else:
             if r.status_code in (401, 403):
                 raise IndecAuthError(f"API INDEC tabla={tabla}: HTTP {r.status_code} "

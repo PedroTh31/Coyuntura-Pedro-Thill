@@ -1,7 +1,7 @@
 """Secciones del mail diario del Bloque B3 (PROMPT_ronda_macro_indec.md, diseño aprobado por Pedro el
 07/11/2026): "Dato nuevo", "Hoy se publica" y "Esta semana". La sección "Datos demorados" se sacó del mail
 el 11/11/2026 (decisión de Pedro: no va nunca, ni con datos muy viejos); sigue en la página del calendario
-(/calendario/#demorados) y en el aviso semanal de atrasados a Pedro (agenda.avisar_atrasados).
+(/estado/#demorados) y en el aviso semanal de atrasados a Pedro (agenda.avisar_atrasados).
 
 No recalcula nada: lee la clave "agenda" que run.py dejó en data/ultima_corrida.json (ver agenda.py)
 y el estado del último envío (data/mail_enviado.json, que commitea email_diario.yml):
@@ -110,8 +110,8 @@ def html_dia5(vista: dict, dashboard_url: str) -> str:
     if not d5:
         return ""
     etiqueta = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
-    sub = d5["cabecera"].split(" · ", 1)[1] if " · " in d5["cabecera"] else ""
-    filas = _titulo_seccion("El día en 5 datos", sub)
+    sub = d5.get("sub") or (d5["cabecera"].split(" · ", 1)[1] if " · " in d5["cabecera"] else "")
+    filas = _titulo_seccion(d5.get("titulo", "El día en 5 datos"), sub)
     for k, it in enumerate(d5["items"], 1):
         tag = (f'<div style="font-size:10px;color:{T["texto_3"]};letter-spacing:.06em;text-transform:uppercase">'
                f'{etiqueta[it["tipo"]]}</div>') if it["tipo"] in etiqueta else ""
