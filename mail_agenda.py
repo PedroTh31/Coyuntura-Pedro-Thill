@@ -158,15 +158,28 @@ def html_calendario(vista: dict) -> str:
                       f'{escape(it["hora"])} <span style="font-size:12px;color:{T["texto_2"]}">· el dato llega en el '
                       'próximo mail</span></td></tr>')
         salida += _tabla(filas, f'margin-top:12px;background:{T["principal_contexto"]}')
-    filas = _titulo_seccion("Esta semana", "publicaciones del INDEC y de otros organismos")
+    # Ronda post-Twitter, Bloque 1: Esta semana (mañana al viernes) y Próxima semana (lunes a viernes), sólo días con
+    # eventos; una sección vacía no se imprime (el viernes queda sólo la próxima).
     borde = f'border-top:1px solid {T["principal_contexto"]}'
-    for it in cal["semana"]:
-        filas += (f'<tr><td style="padding:4px 0;width:80px;font-size:13px;color:{T["texto_2"]};{borde};vertical-align:top">'
-                  f'{escape(it["dia"])}</td><td style="padding:4px 8px 4px 0;width:44px;white-space:nowrap;font-size:13px;color:{T["texto_2"]};'
-                  f'{borde};vertical-align:top">{escape(it["hora"])}</td><td style="padding:4px 0;font-size:13px;'
-                  f'color:{T["texto"]};{borde}">{"<br>".join(_link(t, u) for t, u in zip(it["titulos"], it.get("urls") or [None] * len(it["titulos"])))}</td></tr>')
-    if not cal["semana"]:
-        texto = f'Sin publicaciones hasta el {cal["hasta"]}.'
+    filas = ""
+    for clave, titulo, sub in (("esta_semana", "Esta semana", "publicaciones del INDEC y de otros organismos"),
+                               ("proxima_semana", "Próxima semana", "")):
+        items = cal.get(clave)
+        if items is None and clave == "esta_semana":   # agenda de una versión anterior
+            items = cal.get("semana") or []
+        if not items:
+            continue
+        if filas:   # aire entre las dos semanas
+            filas += '<tr><td colspan="3" style="padding:0;height:12px;line-height:12px;font-size:1px">&nbsp;</td></tr>'
+        filas += _titulo_seccion(titulo, sub)
+        for it in items:
+            filas += (f'<tr><td style="padding:4px 0;width:80px;font-size:13px;color:{T["texto_2"]};{borde};vertical-align:top">'
+                      f'{escape(it["dia"])}</td><td style="padding:4px 8px 4px 0;width:44px;white-space:nowrap;font-size:13px;color:{T["texto_2"]};'
+                      f'{borde};vertical-align:top">{escape(it["hora"])}</td><td style="padding:4px 0;font-size:13px;'
+                      f'color:{T["texto"]};{borde}">{"<br>".join(_link(t, u) for t, u in zip(it["titulos"], it.get("urls") or [None] * len(it["titulos"])))}</td></tr>')
+    if not filas:
+        filas = _titulo_seccion("Esta semana", "publicaciones del INDEC y de otros organismos")
+        texto = "Sin eventos en lo que queda de la semana ni en la próxima."
         if cal.get("proxima"):
             pr = cal["proxima"]
             texto += f' Próxima: {pr["titulo"]} · {pr["dia"]} · {pr["hora"]}.'

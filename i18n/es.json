@@ -226,7 +226,9 @@
   "ver_estado_series": "Ver estado de las series →",
   "proxima_semana": "Próxima semana",
   "normativa": "Normativa",
-  "cal_indec_no_disp": "Calendario del INDEC no disponible hoy."
+  "cal_indec_no_disp": "Calendario del INDEC no disponible hoy.",
+  "sin_eventos_proxima": "Sin eventos la semana próxima.",
+  "sin_eventos_dos": "Sin eventos en lo que queda de la semana ni en la próxima."
  },
  "meses": {
   "ene": "ene",

@@ -276,11 +276,17 @@ def _hoy(cal: dict, ctx: F.Contexto) -> str:
     return '<p class="c-vacio">Hoy no se publica nada de lo que usa el monitor.</p>'
 
 
-def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict) -> str:
+def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict, proxima: bool = False) -> str:
+    """Esta semana (mañana al viernes) o, con `proxima`, la próxima (lunes a viernes): agenda.semanas, Bloque 1."""
     if cal.get("estado") == "no_disponible":
         return '<p class="c-vacio">Calendario del INDEC no disponible hoy.</p>'
-    salida, d, fin = "", ctx.hoy + timedelta(days=1), A.fin_ventana(ctx)
+    viernes, lunes, viernes_prox = A.semanas(ctx.hoy)
+    d, fin = (lunes, viernes_prox) if proxima else (ctx.hoy + timedelta(days=1), viernes)
+    salida = ""
     while d <= fin:
+        if d.weekday() >= 5:
+            d += timedelta(days=1)
+            continue
         dia = dias.get(d.isoformat(), {})
         seguidas = [p for p in dia.get("publicaciones", []) if p["pid"]]
         externos = [p for p in dia.get("publicaciones", []) if p.get("externo")]
@@ -300,6 +306,8 @@ def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict) -> str:
             cont += f'<div class="c-ext"><span class="org">{escape(p["organismo"])}</span><b>{_link(p["titulo"], p.get("url"))}</b>{hora}</div>'
         salida += f'<div class="c-dia{" c-dia-fer" if feriado else ""}">{_tile(d)}<div class="c-cont">{cont}</div></div>'
         d += timedelta(days=1)
+    if proxima:
+        return salida or '<p class="c-vacio">Sin eventos la semana próxima.</p>'
     return salida or '<p class="c-vacio">Sin eventos en lo que queda de la semana.</p>'
 
 
@@ -495,7 +503,8 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
 {aviso}
 <div class="c-top">
   <section><h3 class="grupo">Hoy · {A.dia_corto(ctx.hoy)}</h3>{_hoy(cal, ctx)}</section>
-  <section><h3 class="grupo">Esta semana · hasta el {escape(cal.get("hasta", ""))}</h3>{_semana(cal, ctx, dias, publicaciones)}</section>
+  <section><h3 class="grupo">Esta semana</h3>{_semana(cal, ctx, dias, publicaciones)}
+    <h3 class="grupo">Próxima semana</h3>{_semana(cal, ctx, dias, publicaciones, proxima=True)}</section>
 </div>
 <p class="ver-estado"><a href="../estado/"{i18n.attr_en("See the status of the series →")}>Ver estado de las series →</a></p>
 <section id="calendario">

@@ -87,8 +87,8 @@ class TestCalendario(unittest.TestCase):
         c = cal(datetime(2026, 11, 11, 6, 30))
         self.assertEqual(c["estado"], "ok")
         self.assertEqual(c["hoy"], [])
-        self.assertEqual(c["hasta"], "mar 17/11")      # 11, 12, 13, 16, 17
-        self.assertEqual([(s["dia"], s["hora"], s["titulos"]) for s in c["semana"]],
+        self.assertEqual(c["hasta"], "vie 13/11")      # Bloque 1: hasta el viernes
+        self.assertEqual([(s["dia"], s["hora"], s["titulos"]) for s in c["esta_semana"]],
                          [("jue 12/11", "16 h", ["IPC de octubre"]),
                           ("vie 13/11", "16 h", ["Índice de salarios de septiembre"])])
         self.assertTrue(c["primer_habil_semana"])      # lunes y martes fueron feriados
@@ -101,10 +101,10 @@ class TestCalendario(unittest.TestCase):
         self.assertEqual([s["titulos"] for s in c["semana"]], [["Índice de salarios de septiembre"]])
         self.assertFalse(c["primer_habil_semana"])
 
-    def test_viernes_incluye_la_semana_siguiente(self):
-        c = cal(datetime(2026, 11, 13, 6, 30))
-        self.assertEqual(c["hasta"], "jue 19/11")      # 13, 16, 17, 18, 19
-        self.assertEqual([(s["dia"], s["titulos"]) for s in c["semana"]],
+    def test_viernes_esta_semana_vacia_y_la_proxima_manda(self):
+        c = cal(datetime(2026, 11, 13, 6, 30))       # vie 13/11 (Bloque 1)
+        self.assertEqual(c["esta_semana"], [])
+        self.assertEqual([(s["dia"], s["titulos"]) for s in c["proxima_semana"]],
                          [("jue 19/11", ["Comercio exterior (ICA) de octubre"])])
 
     def test_lunes_empieza_hoy(self):
@@ -116,17 +116,20 @@ class TestCalendario(unittest.TestCase):
         c = cal(datetime(2026, 11, 9, 6, 30))
         self.assertEqual(c["feriado_hoy"], "Visita de Su Santidad el Papa León XIV")
         self.assertFalse(c["primer_habil_semana"])
-        self.assertEqual(c["hasta"], "mar 17/11")      # los 5 hábiles siguientes: 11..17
+        self.assertEqual(c["hasta"], "vie 13/11")
+        # semana con dos feriados (lun 9 y mar 10): esta semana = mié a vie, con lo que hay; la próxima, lun 16 a vie 20
+        self.assertEqual([s["dia"] for s in c["esta_semana"]], ["jue 12/11", "vie 13/11"])
+        self.assertEqual([s["dia"] for s in c["proxima_semana"]], ["jue 19/11"])
 
     def test_semana_sin_publicaciones_muestra_la_proxima(self):
-        c = cal(datetime(2026, 11, 25, 6, 30))
-        self.assertEqual(c["semana"], [])
-        self.assertEqual(c["hasta"], "mar 01/12")
+        c = cal(datetime(2026, 11, 25, 6, 30))       # mié 25/11: nada hasta el vie 27 ni del 30/11 al 04/12
+        self.assertEqual((c["esta_semana"], c["proxima_semana"]), ([], []))
+        self.assertEqual(c["hasta"], "vie 27/11")
         self.assertEqual(c["proxima"], {"titulo": "IPC de noviembre", "dia": "mar 15/12", "hora": "16 h"})
 
     def test_dos_publicaciones_el_mismo_dia_y_trimestral(self):
         c = cal(datetime(2026, 12, 14, 6, 30), meses={**MESES})
-        dias = {s["dia"]: s["titulos"] for s in c["semana"]}
+        dias = {s["dia"]: s["titulos"] for s in c["esta_semana"]}
         self.assertEqual(dias["mié 16/12"], ["Índice de salarios de octubre",
                                              "Informe de avance del nivel de actividad del tercer trimestre"])
         self.assertEqual(dias["vie 18/12"], ["Comercio exterior (ICA) de noviembre",
@@ -357,34 +360,44 @@ class TestLinkIndec(unittest.TestCase):
         self.assertEqual([p.link for p in ps], ["https://www.indec.gob.ar/uploads/informesdeprensa/a.pdf", None])
 
 
-class TestSemanasHome(unittest.TestCase):
-    """Ronda post-Twitter, Bloque 0.4/0.11: Esta semana (mañana al domingo) y Próxima semana (lunes a domingo), sólo
-    días con eventos; lunes, viernes, domingo y feriado."""
+class TestSemanasHabiles(unittest.TestCase):
+    """Ronda post-Twitter, Bloque 1: Esta semana = mañana al viernes; Próxima semana = lunes a viernes; sólo días con
+    eventos. Lunes, jueves, viernes, domingo y semana con feriado (home y mail usan las mismas claves)."""
 
     def dias(self, c, clave):
         return [x["dia"] for x in c[clave]]
 
     def test_lunes(self):
-        c = cal(datetime(2026, 11, 16, 8, 0))       # lun 16/11: ICA el jue 19
+        c = cal(datetime(2026, 11, 16, 8, 0))       # lun 16/11: ICA el jue 19; la semana del 23 (feriado) sin nada
         self.assertEqual(self.dias(c, "esta_semana"), ["jue 19/11"])
-        self.assertEqual(c["proxima_semana"], [])   # 23 al 29/11: nada
+        self.assertEqual(c["proxima_semana"], [])
+
+    def test_jueves(self):
+        c = cal(datetime(2026, 11, 12, 8, 0))       # jue 12/11: hoy el IPC; mañana salarios; la próxima, el ICA
+        self.assertEqual([x["titulo"] for x in c["hoy"]], ["IPC de octubre"])
+        self.assertEqual(self.dias(c, "esta_semana"), ["vie 13/11"])
+        self.assertEqual(self.dias(c, "proxima_semana"), ["jue 19/11"])
 
     def test_viernes(self):
-        c = cal(datetime(2026, 12, 11, 8, 0))       # vie 11/12: nada sáb/dom; la próxima trae IPC, salarios, ICA...
+        c = cal(datetime(2026, 12, 11, 8, 0))       # vie 11/12: esta semana vacía, la próxima es lo principal
         self.assertEqual(c["esta_semana"], [])
         self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
 
     def test_domingo(self):
-        c = cal(datetime(2026, 12, 13, 10, 0))      # dom 13/12: esta semana terminó, la próxima es la del 14
+        c = cal(datetime(2026, 12, 13, 10, 0))      # dom 13/12: la próxima es la que empieza mañana
         self.assertEqual(c["esta_semana"], [])
         self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
 
-    def test_feriado(self):
-        c = cal(datetime(2026, 12, 8, 7, 0))        # mar 08/12, feriado
+    def test_semana_con_feriado(self):
+        c = cal(datetime(2026, 12, 8, 7, 0))        # mar 08/12, feriado (y el lun 07)
         self.assertEqual(c["feriado_hoy"], "Inmaculada Concepción de María")
-        self.assertEqual(c["hoy"], [])
-        self.assertEqual(c["esta_semana"], [])
+        self.assertEqual((c["hoy"], c["esta_semana"]), ([], []))
         self.assertEqual(self.dias(c, "proxima_semana"), ["mar 15/12", "mié 16/12", "vie 18/12"])
+
+    def test_sin_fines_de_semana(self):
+        fechas = {**FECHAS, "ica": _pubs(("2026-11-21", "16:00", "Octubre de 2026"))}   # un sábado (hipotético)
+        c = cal(datetime(2026, 11, 16, 8, 0), fechas=fechas)
+        self.assertEqual(c["esta_semana"], [])
 
     def test_home(self):
         import pagina_home as H
@@ -395,3 +408,14 @@ class TestSemanasHome(unittest.TestCase):
         self.assertEqual(h.count('class="ag-dia"'), 3)
         self.assertIn('<div class="dd">15</div>', h)
         self.assertIn('class="ico"', h)
+
+    def test_mail(self):
+        import mail_agenda as MA
+        h = MA.html_calendario({"calendario": cal(datetime(2026, 11, 12, 8, 0))})
+        self.assertIn("Esta semana", h)
+        self.assertIn("Próxima semana", h)
+        self.assertLess(h.index("Índice de salarios de septiembre"), h.index("Próxima semana"))
+        self.assertGreater(h.index("Comercio exterior (ICA) de octubre"), h.index("Próxima semana"))
+        h = MA.html_calendario({"calendario": cal(datetime(2026, 12, 11, 8, 0))})   # viernes
+        self.assertNotIn("Esta semana", h)
+        self.assertIn("Próxima semana", h)

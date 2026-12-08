@@ -134,7 +134,7 @@ class TestHtml(unittest.TestCase):
     def test_semana_vacia(self):
         h = self.html(uc(semana=[], hasta="mar 01/12",
                          proxima={"titulo": "IPC de noviembre", "dia": "mar 15/12", "hora": "16 h"}))
-        self.assertIn("Sin publicaciones hasta el mar 01/12. Próxima: IPC de noviembre · mar 15/12 · 16 h.", h)
+        self.assertIn("Sin eventos en lo que queda de la semana ni en la próxima. Próxima: IPC de noviembre · mar 15/12 · 16 h.", h)
 
     def test_calendario_no_disponible(self):
         h = self.html(uc(estado="no_disponible"))

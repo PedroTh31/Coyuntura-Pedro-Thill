@@ -214,8 +214,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 
 - **Calendario y avisos en el mail diario** (Bloque B3, diseño aprobado por Pedro el 07/11/2026):
   - `agenda.py` (funciones puras) arma en `run.py`, después del dashboard macro, la clave `agenda` de
-    `data/ultima_corrida.json`: `calendario` (hoy / esta semana = hoy + 4 días hábiles, o los 5
-    siguientes si hoy no es hábil / próxima, feriado, primer día hábil de la semana, estado de la
+    `data/ultima_corrida.json`: `calendario` (hoy / `esta_semana` = de mañana al viernes /
+    `proxima_semana` = lunes a viernes siguientes, sin fines de semana, Bloque 1 post-Twitter / próxima, feriado, primer día hábil de la semana, estado de la
     caché: `ok`, `cache_vieja` si un mes de la ventana se bajó hace más de 7 días, `no_disponible`),
     `publicaciones` (por publicación de `calendario.yaml`: período del dashboard, estado del B2 y
     bloque "Dato nuevo" según `apertura`), `atrasados` (uno por publicación) y `graves` (deduplicados
@@ -581,8 +581,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     el monitor", datos demorados, sin calendario oficial y organismos sin calendario verificable salieron de la Agenda
     (sus anclas viejas redirigen, `ANCLAS_ESTADO`). Los "datos demorados" de la home linkean a `estado/#demorados`.
   - **Agenda de la home** (`pagina_home.html_agenda`, alternativa B elegida por Pedro): Hoy (o el feriado), Esta semana
-    (de mañana al domingo) y Próxima semana (lunes a domingo), claves `esta_semana`/`proxima_semana` de
-    `agenda.armar_calendario` (la `semana` del mail no cambió); un día con su fecha en serif y sus eventos (organismo ·
+    (de mañana al viernes) y Próxima semana (lunes a viernes), claves `esta_semana`/`proxima_semana` de
+    `agenda.armar_calendario` (`agenda.semanas`; Bloque 1: también el mail y la Agenda; `semana` = alias de
+    `esta_semana`); un día con su fecha en serif y sus eventos (organismo ·
     evento · hora, ↗ si hay link); sólo días con eventos, en la home, la Agenda y el mail.
   - **Filtros de la Agenda**: un solo estado (organismos ocultos) en la URL (`?ocultar=`); los chips de tipo prenden o
     apagan todos sus organismos; Todos/Ninguno; ocultos de entrada: `indec_otras` y `bcra_com_c`. Test en navegador:

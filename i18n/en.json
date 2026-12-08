@@ -226,7 +226,9 @@
   "ver_estado_series": "See the status of the series →",
   "proxima_semana": "Next week",
   "normativa": "Regulations",
-  "cal_indec_no_disp": "INDEC calendar not available today."
+  "cal_indec_no_disp": "INDEC calendar not available today.",
+  "sin_eventos_proxima": "No events next week.",
+  "sin_eventos_dos": "No events for the rest of this week or next week."
  },
  "meses": {
   "ene": "Jan",

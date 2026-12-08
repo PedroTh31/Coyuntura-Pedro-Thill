@@ -26,7 +26,6 @@ import frescura as F
 DIAS_SEMANA = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 ORDINALES = {1: "primer", 2: "segundo", 3: "tercer", 4: "cuarto"}
 CACHE_VIEJA_DIAS = 7          # un mes de la ventana bajado hace más que esto: "caché vieja"
-VENTANA_DIAS_HABILES = 5      # "Esta semana": hoy + los 4 días hábiles siguientes
 UMBRAL_SIN_CAMBIO = 0.05
 ESTADO_AVISOS = C.RAIZ / "data" / "frescura_estado.json"
 REPETIR_AVISO_DIAS = 7
@@ -140,11 +139,20 @@ def primer_habil_de_la_semana(hoy: date, no_habiles: set) -> bool:
         C.es_habil(hoy - timedelta(days=k), no_habiles) for k in range(1, hoy.weekday() + 1))
 
 
+def semanas(hoy: date) -> tuple[date, date, date]:
+    """(viernes de esta semana, lunes y viernes de la próxima). Ronda post-Twitter, Bloque 1: "Esta semana" = de mañana
+    al viernes (un sábado o domingo, nada: el viernes ya pasó); "Próxima semana" = lunes a viernes siguientes (un
+    domingo, la que empieza mañana). Los fines de semana no cuentan; los feriados sí (el INDEC publica en la fecha de
+    su calendario aunque sea feriado: el día se muestra si tiene eventos)."""
+    viernes = hoy + timedelta(days=4 - hoy.weekday())
+    lunes = hoy + timedelta(days=7 - hoy.weekday())
+    return viernes, lunes, lunes + timedelta(days=4)
+
+
 def fin_ventana(ctx: F.Contexto) -> date:
-    """Último día de "Esta semana": hoy + los 4 días hábiles siguientes (si hoy no es hábil, los 5
-    siguientes). La usan el mail y la página del calendario (Bloque E1)."""
-    habil = C.es_habil(ctx.hoy, ctx.no_habiles)
-    return C.sumar_dias_habiles(ctx.hoy, VENTANA_DIAS_HABILES - 1 if habil else VENTANA_DIAS_HABILES, ctx.no_habiles)
+    """Último día de "Esta semana" (el viernes; un fin de semana, el viernes que pasó: ventana vacía). La usan la home,
+    el mail y la página del calendario."""
+    return semanas(ctx.hoy)[0]
 
 
 URL_CALENDARIO_INDEC = "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
@@ -163,12 +171,12 @@ def _link(e: dict) -> str | None:
 
 
 def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
-    """Ventana = hoy + los 4 días hábiles siguientes (si hoy no es hábil, los 5 siguientes). Las
-    publicaciones se muestran en la fecha del calendario del INDEC aunque caigan en un día que
-    calendario.yaml marca como no hábil (los feriados sólo definen la ventana)."""
+    """Hoy, esta semana (mañana al viernes) y la próxima (lunes a viernes): `semanas`, Bloque 1 post-Twitter. Las
+    publicaciones se muestran en la fecha del calendario del INDEC aunque caigan en un día que calendario.yaml marca
+    como no hábil; los fines de semana no entran."""
     hoy = ctx.hoy
     habil = C.es_habil(hoy, ctx.no_habiles)
-    fin = fin_ventana(ctx)
+    fin, lunes_prox, fin_prox = semanas(hoy)
     out = {"fecha": hoy.isoformat(), "estado": "ok", "bajado": None,
            "feriado_hoy": None if habil else ctx.nombres_feriados.get(hoy),
            "primer_habil_semana": primer_habil_de_la_semana(hoy, ctx.no_habiles),
@@ -176,7 +184,7 @@ def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
     if ctx.fechas is None:
         out["estado"] = "no_disponible"
         return out
-    meses = {f"{hoy.year}-{hoy.month:02d}", f"{fin.year}-{fin.month:02d}"}
+    meses = {f"{hoy.year}-{hoy.month:02d}", f"{fin_prox.year}-{fin_prox.month:02d}"}
     bajados = [ctx.meses_bajado.get(m) for m in sorted(meses)]
     if any(b is None for b in bajados):
         out["estado"] = "no_disponible"
@@ -208,25 +216,25 @@ def armar_calendario(ctx: F.Contexto, cfg: dict) -> dict:
         """Filas (día, hora) con eventos en (d0, d1], en orden; sólo días con eventos."""
         filas: dict[tuple, list] = {}
         for f, h, _, t, _fu, u in items:
-            if d0 < f <= d1:
+            if d0 < f <= d1 and f.weekday() < 5:
                 filas.setdefault((f, h), []).append((t, u))
         sem = [((f, h, 0), {"dia": dia_corto(f), "hora": F._hora(h),
                             "titulos": [t for t, _ in ts], "urls": [u for _, u in ts]}) for (f, h), ts in filas.items()]
         for e in todos_ext:   # mismo formato que las del INDEC: hora AR (hora local) + nombre del evento
             f = date.fromisoformat(e["fecha_ar"])
-            if d0 < f <= d1:
+            if d0 < f <= d1 and f.weekday() < 5:
                 sem.append(((f, e["hora_ar"] or "99:99", 1), {"dia": dia_corto(f), "hora": e["hora_txt"],
                                                               "titulos": [e["titulo"]], "urls": [_link(e)], "fuente": e["organismo"]}))
         return [x for _, x in sorted(sem, key=lambda z: z[0])]
 
-    out["semana"] = entre(hoy, fin)
-    # Home (ronda post-Twitter, Bloque 0.4): semanas calendario. Esta semana = de mañana al domingo; próxima = lunes
-    # a domingo siguientes. La ventana del mail ("semana") no cambia acá (Bloque 1).
-    domingo = hoy + timedelta(days=6 - hoy.weekday())
-    out["esta_semana"] = entre(hoy, domingo)
-    out["proxima_semana"] = entre(domingo, domingo + timedelta(days=7))
-    if not out["semana"]:
-        prox = next((x for x in items if x[0] > fin), None)
+    # Ronda post-Twitter, Bloque 1: home, mail y Agenda con la semana hábil (ver `semanas`). "semana" queda como
+    # alias de "esta_semana" (ultima_corrida.json de días anteriores).
+    out["esta_semana"] = entre(hoy, fin)
+    out["proxima_semana"] = entre(lunes_prox - timedelta(days=1), fin_prox)
+    out["semana"] = out["esta_semana"]
+    out["hasta_proxima"] = dia_corto(fin_prox)
+    if not out["esta_semana"] and not out["proxima_semana"]:
+        prox = next((x for x in items if x[0] > fin_prox), None)
         if prox:
             out["proxima"] = {"titulo": prox[3], "dia": dia_corto(prox[0]), "hora": F._hora(prox[1])}
     return out
