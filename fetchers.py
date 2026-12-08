@@ -308,7 +308,8 @@ def fetch_bcra(id_variable: int, start_date: str | None = None) -> pd.DataFrame:
 # promedio_corridos = cada día del mes vale lo del último día hábil informado (fines de semana y feriados
 # arrastran el dato anterior) y se promedia: es lo que publica datos.gob.ar como "promedio mensual" (base
 # monetaria y M2: diferencia 0,000-0,012% en los 24 meses comparados el 08/11/2026).
-AGREGACIONES_MENSUALES = ("promedio_corridos", "promedio_habiles", "fin_de_mes")
+# suma = flujos diarios (ej. factores de explicación de la base monetaria, Bloque 8 post-Twitter): total del mes.
+AGREGACIONES_MENSUALES = ("promedio_corridos", "promedio_habiles", "fin_de_mes", "suma")
 
 
 def agregar_mensual(df: pd.DataFrame, regla: str) -> pd.DataFrame:
@@ -327,6 +328,8 @@ def agregar_mensual(df: pd.DataFrame, regla: str) -> pd.DataFrame:
         m = s.reindex(dias).ffill().resample("MS").mean()
     elif regla == "promedio_habiles":
         m = s.resample("MS").mean()
+    elif regla == "suma":
+        m = s.resample("MS").sum(min_count=1)
     else:
         m = s.resample("MS").last()
     hoy = hoy_ar()
@@ -1382,6 +1385,13 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
         return fetch_argentinadatos(indicador["endpoint"], start_date)
     if fuente == "dolar":
         return fetch_dolar(indicador["casa"], start_date)
+    if fuente == "bcra" and indicador.get("id_variables"):
+        # Suma de varias variables del BCRA (Bloque 8 post-Twitter, ej. "operaciones con el Tesoro" = compras de divisas
+        # al Tesoro + adelantos transitorios + utilidades + resto): se suman por fecha y después se mensualiza.
+        partes = [fetch_bcra_historia(v, indicador.get("desde_historia") or start_date) for v in indicador["id_variables"]]
+        s = pd.concat([p.set_index("fecha")["valor"] for p in partes], axis=1).fillna(0).sum(axis=1)
+        df = s.rename_axis("fecha").reset_index(name="valor")
+        return agregar_mensual(df, indicador["agregacion_mensual"]) if indicador.get("agregacion_mensual") else df
     if fuente == "bcra":
         if indicador.get("agregacion_mensual"):   # serie mensual armada desde la diaria, historia completa
             return agregar_mensual(fetch_bcra_historia(indicador["id_variable"], start_date),

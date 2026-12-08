@@ -155,9 +155,48 @@ def _fila(serie, ind):
             [["fecha", "indicador", "bloque", "unidad", "valor"]])
 
 
+def _lado(ind, clave, start):
+    """Un lado de un cálculo: `<clave>: {fuente...}` (sub-indicador: `fuente_primaria: indec_api` va por el resolver del
+    INDEC, el resto por `traer`), `<clave>_ids: [...]` (suma de varios ids de datos.gob.ar, por fecha) o `<clave>_id`."""
+    sub = ind.get(clave)
+    if isinstance(sub, dict):
+        if sub.get("fuente_primaria") == "indec_api":
+            return _RESOLVER.serie_directa(dict(sub, nombre=sub.get("nombre") or f"{ind['nombre']} ({clave})"), start)
+        return traer(sub, start)
+    if ind.get(f"{clave}_ids"):
+        partes = [_dg(i, start).set_index("fecha")["valor"] for i in ind[f"{clave}_ids"]]
+        s = pd.concat(partes, axis=1, join="inner").sum(axis=1)
+        return s.rename_axis("fecha").reset_index(name="valor")
+    return _dg(ind[f"{clave}_id"], start)
+
+
+def _pct_pbi(num, pbi, flujo):
+    """Bloque 8 post-Twitter: % del PBI nominal anual. El PIB trimestral a precios corrientes del INDEC (dataset 4.4) viene
+    en VALORES ANUALIZADOS (cada trimestre ~ el PBI de un año), así que el PBI anual es el PROMEDIO de los últimos 4
+    trimestres. Una serie mensual: un STOCK (base monetaria, M2) entra como promedio del trimestre; un FLUJO
+    (recaudación), como la suma de los últimos 12 meses; sólo trimestres completos. Una serie ya trimestral del mismo
+    dataset (inversión, también anualizada) entra como promedio de los últimos 4 trimestres."""
+    s = num.assign(fecha=pd.to_datetime(num["fecha"])).set_index("fecha")["valor"].sort_index()
+    mensual = len(s) > 1 and s.index.to_series().diff().median() < pd.Timedelta(days=45)
+    q = s.resample("QS")
+    n = q.count()
+    trim = (q.sum() if flujo and mensual else q.mean())[n >= (3 if mensual else 1)]
+    if flujo and mensual:
+        trim = trim.rolling(4, min_periods=4).sum()
+    elif not mensual:
+        trim = trim.rolling(4, min_periods=4).mean()
+    p = pbi.assign(fecha=pd.to_datetime(pbi["fecha"])).set_index("fecha")["valor"].sort_index()
+    anual = p.rolling(4, min_periods=4).mean()
+    r = (trim / anual * 100).dropna()
+    return r.rename_axis("fecha").reset_index(name="valor")
+
+
 def _calcular(ind, start):
     """Series derivadas: 'suma' (ej. M1) o 'real' (ej. salario real deflactado por IPC)."""
     tipo = ind["calculo"]
+    if tipo == "pct_pbi":
+        # `numerador` (como en `ratio`) sobre el PBI nominal anual (`pbi_id`, trimestral); `flujo: true` = suma.
+        return _pct_pbi(_lado(ind, "numerador", start), _dg(ind["pbi_id"], start), bool(ind.get("flujo")))
     if tipo == "suma":
         partes = [_dg(cid, start) for cid in ind["componentes"]]
         s = partes[0].rename(columns={"valor": "v0"})[["fecha", "v0"]]
@@ -178,9 +217,8 @@ def _calcular(ind, start):
         # rebase ni indexar -- el valor crudo del cociente es la unidad que importa (ej. "canastas que
         # compra un salario"). Cada lado es un id de datos_gob (`numerador_id`) o una fuente propia
         # declarada como sub-indicador (`numerador: {fuente: ...}`, ej. el RIPTE de la Secretaría de Trabajo).
-        num = (traer(ind["numerador"], start) if isinstance(ind.get("numerador"), dict)
-               else _dg(ind["numerador_id"], start)).rename(columns={"valor": "num"})
-        den = _dg(ind["denominador_id"], start).rename(columns={"valor": "den"})
+        num = _lado(ind, "numerador", start).rename(columns={"valor": "num"})
+        den = _lado(ind, "denominador", start).rename(columns={"valor": "den"})
         s = num.merge(den, on="fecha", how="inner").sort_values("fecha")
         s = s[s["den"] > 0]
         s["valor"] = s["num"] / s["den"]
@@ -210,8 +248,7 @@ def _calcular(ind, start):
     if tipo == "real":
         # La nominal es un id de datos_gob (`nominal_id`) o una fuente propia (`nominal: {fuente: ...}`,
         # ej. préstamos por línea del BCRA promediados por mes), igual que el numerador de `ratio`.
-        nom = (traer(ind["nominal"], start) if isinstance(ind.get("nominal"), dict)
-               else _dg(ind["nominal_id"], start)).rename(columns={"valor": "nom"})
+        nom = _lado(ind, "nominal", start).rename(columns={"valor": "nom"})
         ipc = _dg(ind["deflactor_id"], start).rename(columns={"valor": "ipc"})
         s = nom.merge(ipc, on="fecha", how="inner")
         s = s[s["ipc"] > 0].sort_values("fecha")
@@ -227,7 +264,9 @@ def _calcular(ind, start):
             if ipc_base.empty or not ipc_base.iloc[0] > 0:
                 raise ValueError(f"'base_fecha' {base_fecha} sin dato de IPC ({ind['deflactor_id']}) en {ind['nombre']}")
             s["valor"] = s["nom"] * ipc_base.iloc[0] / s["ipc"]
-            return s[["fecha", "valor"]]
+            if ind.get("acumular_12m"):   # Bloque 8: flujo en pesos constantes, suma de los últimos 12 meses
+                s["valor"] = s["valor"].rolling(12, min_periods=12).sum()
+            return s[["fecha", "valor"]].dropna()
         s["valor"] = s["nom"] / s["ipc"]
         s["valor"] = s["valor"] / s["valor"].iloc[0] * 100   # base 100 al inicio de la serie
         return s[["fecha", "valor"]]
@@ -742,8 +781,8 @@ def main(modo: str = "completa"):
                 serie = _calcular(ind, start)
             elif ind.get("fuente_primaria") == "indec_api":
                 serie = _RESOLVER.serie_directa(ind, start)
-            elif ind.get("fuente") == "datos_gob":
-                serie = _RESOLVER_DG.serie(ind["id"], start)
+            elif ind.get("fuente") == "datos_gob":   # `desde_historia`: más atrás que start_date (Bloque 8)
+                serie = _RESOLVER_DG.serie(ind["id"], ind.get("desde_historia") or start)
             else:
                 serie = traer(ind, start_date=start)
             if ind.get("fecha_fin_mes") and not serie.empty:

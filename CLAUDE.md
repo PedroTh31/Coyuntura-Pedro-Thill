@@ -620,6 +620,25 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 
 - **Líneas de gobierno y variantes de card** (ronda post-Twitter, Bloque 6, decisiones de Pedro del 08/12/2026): `gobiernos.yaml` (fecha de asunción de la página oficial de cada presidente en Casa Rosada, `fuente:` por fila; Alberto Fernández y Milei, de la nota de asunción) + `gobiernos.py`. `gobiernos: true` en una card -> en su página de serie, botón "Gobiernos" (apagado de entrada, `localStorage` `coy_gobiernos`, vale para todas las series) que prende el plugin `lineasGobierno` (gris punteado, rótulo vertical, sólo en el rango visible) y la nota `gobiernos.NOTA_ES/EN`. Nunca en paneles de mercado ni minis. De facto: UNA línea por período, "Gobierno de facto (Onganía, Levingston, Lanusse)" (todos los de la galería oficial). Sin línea: reelecciones e interinos de períodos constitucionales (Lastiri; Puerta, Rodríguez Saá y Camaño: sólo Duhalde), nombrados en la nota. `variantes: [{clave, series, unidad}]` en una card = botones propios en "Ver:" (reemplazan a las transformaciones genéricas; `rotulo_base:` = rótulo del primero), una serie por serie de la card; hoy "Inflación mensual por categoría": m/m · i.a. (v_ia publicada por el INDEC, desde dic-2017), con el nivel general como línea de contexto. `fechas_mes: true` = fechas de las series al primer día del mes (la inflación mensual se guarda a fin de mes); `leyenda_corta: true` = la leyenda usa la `etiqueta:` de cada serie. Tests: `tests/test_gobiernos.py`.
 
+- **Secciones flacas** (ronda post-Twitter, Bloque 8, lista aprobada por Pedro el 08/12/2026; NO: Gini ni brecha de deciles).
+  Dinero: factores de explicación de la base (BCRA 47-59 agrupados en 4, `agregacion_mensual: suma` = flujo del mes) y su
+  composición (17-19), en barras apiladas (`vista: incidencia_stack` + `apilar_valores: true`: apila los valores tal cual,
+  sin variación ni `peso_nacional`); base y M2 transaccional privado (197) en pesos constantes y en % del PBI; pasivos
+  remunerados (pases pasivos 152, LELIQ 155, LEFI 196); las 3 cards de depósitos pasaron de Crédito a Dinero. Tasas: tasa de
+  política (160, termina el 10/07/2025, `marca_fecha`) y "Tasas del mercado de dinero" (call BAIBAR 146, pases entre terceros
+  150, TM20 141 y la caución). Pobreza: hogares (`pobreza_eph`), canasta de crianza (`canasta-crianza`, columna de período
+  `Periodo`: `indec: {columna_periodo:}`), salario mínimo/jubilación mínima/AUH en % de la CBT del hogar de 4 y CBA/CBT reales.
+  Empleo: salario mínimo (57.1, `hasta_hoy`: la fuente publica meses futuros) y haber mínimo (58.1), corrientes y reales.
+  Fiscal: gasto primario por partida (IMIG, distribución mensual 452.3; ojo: varios ids de esa distribución empiezan con
+  "452.2_"), real y sumado 12 meses (`acumular_12m: true` en `calculo: real`), y presión tributaria. Estructural: inversión
+  en % del PBI (total, construcción, equipo) y gasto consolidado en % del PBI (451.2, desde 1980: `desde_historia:` en una
+  `fuente: datos_gob`). Mecanismos nuevos: `fuente: bcra` + `id_variables: [...]` (suma por fecha y después mensualiza);
+  `calculo: pct_pbi` + `numerador` + `pbi_id` (+ `flujo: true`): **el PIB trimestral a precios corrientes del INDEC
+  (4.4_OGP_2004_T_17) viene ANUALIZADO** (cada trimestre ~ un año de PBI), así que el PBI anual es el PROMEDIO de 4 trimestres;
+  un stock mensual entra como promedio del trimestre, un flujo mensual como suma de 12 meses, una serie trimestral del mismo
+  dataset como promedio de 4. Cualquier lado de `ratio`/`real`/`pct_pbi` puede ser `<lado>_id`, `<lado>_ids: [...]` (suma) o
+  `<lado>: {fuente...}` (también `fuente_primaria: indec_api`), vía `run._lado`. Tests: `tests/test_series_b8.py`.
+
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,
   fiscal, empleo, comercio exterior). Es el backbone. **Fallback al CSV de distribución**

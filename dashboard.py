@@ -562,13 +562,14 @@ def _serie_incidencia(idx, ind, historico, indicadores_por_nombre):
     """
     partes = []
     fechas_todas = set()
+    directo = bool(ind.get("apilar_valores"))   # Bloque 8: apila los valores tal cual (ej. factores de la base)
     for nombre_serie in ind["series"]:
-        peso = indicadores_por_nombre.get(nombre_serie, {}).get("peso_nacional")
+        peso = 1.0 if directo else indicadores_por_nombre.get(nombre_serie, {}).get("peso_nacional")
         g = historico[historico["indicador"] == nombre_serie].sort_values("fecha")
         if g.empty or peso is None:
             continue
         g = g.copy()
-        g["incidencia"] = g["valor"].pct_change() * 100 * peso
+        g["incidencia"] = g["valor"] if directo else g["valor"].pct_change() * 100 * peso
         g = g.dropna(subset=["incidencia"])
         partes.append((nombre_serie, peso, g))
         fechas_todas.update(g["fecha"])
@@ -596,7 +597,7 @@ def _serie_incidencia(idx, ind, historico, indicadores_por_nombre):
 
     datasets = []
     for i, (nombre_serie, peso, g) in enumerate(principales):
-        etiqueta = nombre_serie.replace("IPC división: ", "")
+        etiqueta = ETIQUETA_DE.get(nombre_serie) or nombre_serie.replace("IPC división: ", "")
         valores_por_fecha = dict(zip(g["fecha"], g["incidencia"]))
         def _en(fechas_, vpf=valores_por_fecha):
             return [round(float(vpf[d]), 3) if d in vpf else None for d in fechas_]

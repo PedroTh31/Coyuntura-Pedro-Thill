@@ -446,5 +446,73 @@
  "3005c0504eec": {
   "serie": "PTF de Argentina relativa a EE.UU. (Penn World Table)",
   "en": "Argentina's total factor productivity level as a percentage of the United States', at current purchasing power parities, from Penn World Table 11.0 (Feenstra, Inklaar and Timmer, Groningen Growth and Development Centre, <a href=\"https://doi.org/10.34894/FABVLR\" target=\"_blank\" rel=\"noopener\">doi:10.34894/FABVLR</a>, variable ctfp, published with US = 1 and multiplied by 100 by the monitor; CC-BY 4.0 license), annual, since 1954. It measures the productivity gap with the US in each year; for Argentina's evolution over time, the TFP card uses the constant-national-prices variable. 2- to 3-year lag."
+ },
+ "833dd7a2678f": {
+  "serie": "Factores de explicación de la base monetaria",
+  "en": "Monetary effect of each BCRA operation on the monetary base, sum of the month's daily movements, in billions of current pesos (BCRA Monetary Statistics API v4.0, variables 46 to 59, 'Factores de explicación de la variación de la base monetaria', daily since 2003). Grouped by the monitor: FX purchases from the private sector (47); Treasury = FX purchases from the Treasury, temporary advances, profit transfers and other operations with the Treasury (48 to 51); BCRA repos and bills = repos, LELIQ and NOTALQ, LEBAC and NOBAC, and fiscal liquidity bills (52, 53, 56 and 58); other = rediscounts and advances, interest and premiums, quasi-currency redemptions and other operations (54, 55, 57 and 59). The four bars of a month add up to the total change in the base reported by the BCRA (variable 46). The current month is excluded."
+ },
+ "c566eda913df": {
+  "serie": "Composición de la base monetaria",
+  "en": "Components of the monetary base: currency held by the public (variable 17), cash in financial institutions (18) and bank current-account deposits at the BCRA (19), from the BCRA Monetary Statistics API v4.0, daily balances in millions of $ turned into monthly figures as the average over calendar days (the same criterion as the monetary base card above), in billions of current pesos. The current month is excluded."
+ },
+ "b266ac4c4483": {
+  "serie": "Base monetaria y M2 transaccional en pesos constantes",
+  "en": "Monetary base (BCRA, variable 15) and private-sector transactional M2 (variable 197: currency held by the public plus private-sector peso current and savings accounts, since Jan-2021), monthly average over calendar days of the daily balances from the BCRA Monetary Statistics API v4.0, deflated by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26) and expressed in Oct-2026 pesos. The real base starts in Dec-2016 (start of the national CPI)."
+ },
+ "6f0461d0cf14": {
+  "serie": "Base monetaria y M2 transaccional sobre el PBI",
+  "en": "Quarterly average of the monetary base (BCRA, variable 15) and of private-sector transactional M2 (variable 197, since 2021), over annual nominal GDP (INDEC, GDP at current prices, 4.4_OGP_2004_T_17, via datos.gob.ar), in %. The BCRA's daily balances are averaged by month (calendar days) and then by quarter; complete quarters only. INDEC publishes quarterly GDP at annualized values: annual GDP is the average of the last 4 quarters, so the ratio carries no GDP seasonality."
+ },
+ "93c9738726d3": {
+  "serie": "Pasivos remunerados del BCRA (pesos constantes)",
+  "en": "Stock of the liabilities on which the BCRA pays interest: reverse repos (variable 152, including repos with mutual funds), LELIQ and NOTALQ (155) and LEFI held by banks, at technical value (196; they existed from Jul-2024 to Jul-2025; reverse repos are 0 since Aug-2024), from the BCRA Monetary Statistics API v4.0. Daily balances averaged by month (calendar days), deflated by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26) and expressed in Oct-2026 pesos, since Dec-2016."
+ },
+ "028f7b5220ca": {
+  "serie": "Tasa de política monetaria (BCRA)",
+  "en": "BCRA monetary policy rate, in % nominal annual (BCRA Monetary Statistics API v4.0, variable 160, since Dec-2015): the rate on LEBAC, LELIQ or reverse repos depending on the period. The API reports it until 10/07/2025 (LEFI, variable 196, end on 11/07/2025) and has published no policy rate since: the series stays as a historical reference."
+ },
+ "59f50b20558f": {
+  "serie": "Salario mínimo y jubilación mínima",
+  "en": "Monthly minimum wage (Consejo del Salario, datos.gob.ar 57.1_SMVMM_0_M_34, since 1965) and minimum pension (ANSES, 58.1_MP_0_M_24, since 1971), in current pesos, without extraordinary bonuses. The minimum wage is set in advance: future months already published by the source are not shown."
+ },
+ "5accd45c9ec1": {
+  "serie": "Salario mínimo y jubilación mínima en pesos constantes",
+  "en": "Minimum wage (datos.gob.ar 57.1_SMVMM_0_M_34) and minimum pension (58.1_MP_0_M_24) deflated by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26) and expressed in Oct-2026 pesos, since Dec-2016 (start of the national CPI). Without extraordinary bonuses to retirees."
+ },
+ "0d52a36f918a": {
+  "serie": "Pobreza e indigencia en hogares (EPH)",
+  "en": "Percentage of households with income below the poverty line (total basic basket) and the extreme poverty line (basic food basket), Permanent Household Survey, total of 31 urban areas, half-yearly, since the 2nd half of 2016, from the INDEC API (table <a href=\"https://api.indec.gob.ar/datasets/pobreza_eph\" target=\"_blank\" rel=\"noopener\">pobreza_eph</a>). It is lower than poverty among people because poor households have, on average, more members. The latest half-year may be provisional."
+ },
+ "a8a33841b60a": {
+  "serie": "Canasta de crianza por edad",
+  "en": "Monthly cost of raising a child by age, in current pesos: goods and services (the total basic basket for the age bracket) plus the cost of care time, valued at the wage of domestic workers. INDEC, API (table <a href=\"https://api.indec.gob.ar/datasets/canasta-crianza\" target=\"_blank\" rel=\"noopener\">canasta-crianza</a>), monthly since Jan-2020."
+ },
+ "b75471d5b7c2": {
+  "serie": "Salario mínimo, jubilación mínima y AUH frente a la canasta básica",
+  "en": "How much of the total basic basket (poverty line) of a 4-member household each income covers, in %: minimum wage (datos.gob.ar 57.1_SMVMM_0_M_34), minimum pension (58.1_MP_0_M_24) and the Universal Child Allowance per child (165.1_AAUH_0_0_3), over the CBT of INDEC's \"Hogar 2\" (API, table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>; a 35-year-old man, a 31-year-old woman and two children aged 6 and 8). Gross amounts, without extraordinary bonuses to retirees or deductions. 100% = the income is just enough for that household not to be poor. Since Apr-2016 (start of INDEC's CBT)."
+ },
+ "179fb9a5aa1f": {
+  "serie": "Canastas básicas en términos reales (frente al IPC)",
+  "en": "Value of the basic food basket (CBA) and the total basic basket (CBT) of \"Hogar 2\" (INDEC API, table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>) divided by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26), index Dec-2016 = 100. Above 100, the baskets became more expensive than prices as a whole since Dec-2016 (the CBA is measured in Greater Buenos Aires; the CPI, nationwide)."
+ },
+ "14974801e726": {
+  "serie": "Inversión (% del PBI): total, construcción y equipo",
+  "en": "Gross fixed capital formation in total, in construction and in durable production equipment (machinery, equipment and transport material), at current prices, over GDP at current prices (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar: 4.4_DGI_2004_T_19, 4.4_DGIC_2004_T_32, 4.4_DGIEDP_2004_T_45 and 4.4_OGP_2004_T_17, annualized quarterly values), average of the last four quarters of each, in %. Construction and equipment do not add up to the total: the rest of fixed assets is missing."
+ },
+ "b783dc4b204b": {
+  "serie": "Gasto público consolidado (% del PBI)",
+  "en": "Consolidated public spending of the Nation, the provinces and the municipalities, in % of GDP, annual since 1980 (Ministry of Economy, via datos.gob.ar, 451.2_GPC_PIBPIB_0_0_7_85). It is published with a lag of several years."
+ },
+ "db000525cd02": {
+  "serie": "Gasto primario por partida (pesos constantes, 12 meses)",
+  "en": "Spending of the non-financial National Public Sector by item, cash basis, from the Monthly Revenue and Spending Report of the Treasury Secretariat (datos.gob.ar, dataset 452, monthly distribution 452.3, since Jan-2016): contributory pensions; family and universal allowances; economic subsidies to energy and transport; current transfers to provinces (education, social security, social development, health and other, added up by the monitor) and capital spending (all functions, nation and transfers to provinces, plus the Federal Solidarity Fund, added up by the monitor). Each month is deflated by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26) to Oct-2026 pesos and the last 12 months are added up (removes seasonality, such as the year-end bonus). Log scale: pensions are many times larger than the rest."
+ },
+ "6b7cce9077ab": {
+  "serie": "Presión tributaria nacional (% del PBI)",
+  "en": "Total national tax revenue (taxes and social security, ARCA, datos.gob.ar 142.3_TOTAL_2001_M_26) over the last 12 months divided by annual nominal GDP (INDEC, 4.4_OGP_2004_T_17, annualized quarterly values: average of the last 4 quarters), in %, computed at the close of each quarter. It includes what is later shared with the provinces; it does not include provincial or municipal taxes, so it is lower than the country's total tax burden."
+ },
+ "f935e6b1ea96": {
+  "serie": "Tasas del mercado de dinero",
+  "en": "Rates on very short-term peso loans, in % nominal annual: call rate among private banks (BAIBAR, variable 146 of the BCRA Monetary Statistics API v4.0), overnight third-party repos (150), TM20 of public and private banks (141, time deposits of 20 million pesos or more at 30-35 days) and the peso stock-exchange repo (caución) at the shortest term of the day (MAE, see the caución card). Daily."
  }
 }

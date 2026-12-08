@@ -36,7 +36,7 @@ class TestMapeoTemas(unittest.TestCase):
         for n in ("Tasa TAMAR bancos privados (bonos duales)", "Tasa BADLAR (bancos privados)",
                   "Tasa de plazo fijo a 30 días"):
             self.assertEqual(de[n], "tasas", n)
-        self.assertEqual(de["Depósitos: sector privado en pesos"], "credito")
+        self.assertEqual(de["Depósitos: sector privado en pesos"], "dinero")   # Bloque 8 post-Twitter (Pedro)
         self.assertEqual(de["Base monetaria"], "dinero")
         for n in ("Caución en pesos (1 día)", "Caución en dólares (1 día)",
                   "CER (Coeficiente de Estabilización de Referencia)", T.ACCIONES):

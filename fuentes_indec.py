@@ -102,7 +102,7 @@ class ResolverIndec:
         else:
             try:
                 df = fetch_indec_api(spec["tabla"], spec["filtros"], columna_valor=spec.get("columna", "valor"),
-                                     start_date=self.start)
+                                     columna_periodo=spec.get("columna_periodo", "periodo"), start_date=self.start)
                 if df.empty:
                     motivo = "la API devolvió 0 filas"
                 else:
