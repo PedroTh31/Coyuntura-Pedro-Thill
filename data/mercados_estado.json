@@ -9,11 +9,11 @@
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-07",
+    "fecha": "2026-12-08",
     "resumen": {
       "bono_usd:AE38": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-23",
@@ -24,7 +24,7 @@
       },
       "bono_usd:AL29": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-23",
@@ -35,7 +35,7 @@
       },
       "bono_usd:AL30": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-23",
@@ -46,7 +46,7 @@
       },
       "bono_usd:AL35": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-23",
@@ -57,7 +57,7 @@
       },
       "bono_usd:AL41": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-23",
@@ -68,7 +68,7 @@
       },
       "bono_usd:GD29": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-27",
@@ -79,7 +79,7 @@
       },
       "bono_usd:GD30": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-24",
@@ -90,7 +90,7 @@
       },
       "bono_usd:GD35": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-27",
@@ -101,7 +101,7 @@
       },
       "bono_usd:GD38": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-30",
@@ -112,7 +112,7 @@
       },
       "bono_usd:GD41": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-09-30",
@@ -123,7 +123,7 @@
       },
       "bono_usd:GD46": {
         "byma_cruce": {
-          "dias": 101,
+          "dias": 102,
           "distintos": 0
         },
         "desde": "2021-11-10",

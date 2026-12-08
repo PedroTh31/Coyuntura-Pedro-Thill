@@ -7633,6 +7633,7 @@
 2026-12-05,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2026-12-06,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2026-12-07,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
+2026-12-08,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -8461,6 +8462,7 @@
 2026-12-05,CER (Coeficiente de Estabilización de Referencia),mercados,índice,883.41712601953
 2026-12-06,CER (Coeficiente de Estabilización de Referencia),mercados,índice,884.0581743118
 2026-12-07,CER (Coeficiente de Estabilización de Referencia),mercados,índice,884.69968777832
+2026-12-08,CER (Coeficiente de Estabilización de Referencia),mercados,índice,885.34166675667
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -11929,6 +11931,7 @@
 2026-12-05,Canje MEP/CCL,mercados,%,5.40556827769072
 2026-12-06,Canje MEP/CCL,mercados,%,5.40556827769072
 2026-12-07,Canje MEP/CCL,mercados,%,5.40556827769072
+2026-12-08,Canje MEP/CCL,mercados,%,5.18371519634373
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -21558,6 +21561,7 @@
 2026-12-05,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2026-12-06,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2026-12-07,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
+2026-12-08,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -24520,6 +24524,7 @@
 2026-12-05,Dólar MEP,monetario_financiero,$/USD (venta),1659.4
 2026-12-06,Dólar MEP,monetario_financiero,$/USD (venta),1659.4
 2026-12-07,Dólar MEP,monetario_financiero,$/USD (venta),1659.4
+2026-12-08,Dólar MEP,monetario_financiero,$/USD (venta),1662.9
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -30338,6 +30343,7 @@
 2026-12-05,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2026-12-06,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2026-12-07,Dólar blue,monetario_financiero,$/USD (venta),1660.0
+2026-12-08,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -42222,6 +42228,7 @@
 2026-12-05,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-06,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-07,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
+2026-12-08,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -74692,6 +74699,7 @@
 2026-12-02,Riesgo país (EMBI),monetario_financiero,puntos básicos,996.0
 2026-12-03,Riesgo país (EMBI),monetario_financiero,puntos básicos,984.0
 2026-12-04,Riesgo país (EMBI),monetario_financiero,puntos básicos,923.0
+2026-12-07,Riesgo país (EMBI),monetario_financiero,puntos básicos,951.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
@@ -116785,3 +116793,4 @@
 2026-12-05,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.0
 2026-12-06,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.02
 2026-12-07,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.05
+2026-12-08,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.07
