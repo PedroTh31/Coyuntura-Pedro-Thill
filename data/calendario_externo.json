@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -86,7 +86,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -176,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -445,8 +445,16 @@
     }
    ]
   },
+  "bcra_com": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "eventos": []
+  },
+  "bcra_com_c": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "eventos": []
+  },
   "bea": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -940,8 +948,12 @@
     }
    ]
   },
+  "bls": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "eventos": []
+  },
   "boe": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1026,7 +1038,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1111,7 +1123,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1291,7 +1303,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2026,7 +2038,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2103,7 +2115,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2228,7 +2240,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2377,7 +2389,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2797,8 +2809,282 @@
   }
  },
  "publicados": {
+  "bcra_com": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "items": [
+    {
+     "fecha": "2026-11-20",
+     "hora": null,
+     "numero": 13263,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13263: Acondicionamiento Billetes Buen Uso Prorroga de Disposicion transitoria",
+     "titulo_en": "BCRA Communication “B” 13263 (in Spanish): Acondicionamiento Billetes Buen Uso Prorroga de Disposicion transitoria",
+     "titulo_fuente": "Acondicionamiento Billetes Buen Uso Prorroga de Disposicion transitoria",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13263.pdf"
+    },
+    {
+     "fecha": "2026-11-20",
+     "hora": null,
+     "numero": 13264,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13264: OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "titulo_en": "BCRA Communication “B” 13264 (in Spanish): OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "titulo_fuente": "OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13264.pdf"
+    },
+    {
+     "fecha": "2026-11-20",
+     "hora": null,
+     "numero": 13265,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13265: OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_en": "BCRA Communication “B” 13265 (in Spanish): OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_fuente": "OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13265.pdf"
+    },
+    {
+     "fecha": "2026-11-26",
+     "hora": null,
+     "numero": 8513,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8513: Proveedores no Financieros de Crédito. Adecuaciones",
+     "titulo_en": "BCRA Communication “A” 8513 (in Spanish): Proveedores no Financieros de Crédito. Adecuaciones",
+     "titulo_fuente": "Proveedores no Financieros de Crédito. Adecuaciones",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8513.pdf"
+    },
+    {
+     "fecha": "2026-11-26",
+     "hora": null,
+     "numero": 13266,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13266: OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_en": "BCRA Communication “B” 13266 (in Spanish): OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_fuente": "OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13266.pdf"
+    },
+    {
+     "fecha": "2026-11-27",
+     "hora": null,
+     "numero": 8514,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8514: Fondo de Asistencia Laboral. Adecuaciones al Plan de Cuentas",
+     "titulo_en": "BCRA Communication “A” 8514 (in Spanish): Fondo de Asistencia Laboral. Adecuaciones al Plan de Cuentas",
+     "titulo_fuente": "Fondo de Asistencia Laboral. Adecuaciones al Plan de Cuentas",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8514.pdf"
+    },
+    {
+     "fecha": "2026-11-30",
+     "hora": null,
+     "numero": 8515,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8515: Comunicación A 8471. Actualización de textos ordenados",
+     "titulo_en": "BCRA Communication “A” 8515 (in Spanish): Comunicación A 8471. Actualización de textos ordenados",
+     "titulo_fuente": "Comunicación A 8471. Actualización de textos ordenados",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8515.pdf"
+    },
+    {
+     "fecha": "2026-11-30",
+     "hora": null,
+     "numero": 8516,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8516: Operaciones al Contado a Liquidar y a Término, Pases, Cauciones, otros Derivados y con Fondos Comunes de Inversión. P…",
+     "titulo_en": "BCRA Communication “A” 8516 (in Spanish): Operaciones al Contado a Liquidar y a Término, Pases, Cauciones, otros Derivados y con Fondos Comunes de Inversión. P…",
+     "titulo_fuente": "Operaciones al Contado a Liquidar y a Término, Pases, Cauciones, otros Derivados y con Fondos Comunes de Inversión. P…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8516.pdf"
+    },
+    {
+     "fecha": "2026-12-01",
+     "hora": null,
+     "numero": 13267,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13267: Series estadísticas vinculadas con la tasa de interés - Comunicación “A” 1828 y Comunicado 14290",
+     "titulo_en": "BCRA Communication “B” 13267 (in Spanish): Series estadísticas vinculadas con la tasa de interés - Comunicación “A” 1828 y Comunicado 14290",
+     "titulo_fuente": "Series estadísticas vinculadas con la tasa de interés - Comunicación “A” 1828 y Comunicado 14290",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13267.pdf"
+    },
+    {
+     "fecha": "2026-12-03",
+     "hora": null,
+     "numero": 8517,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8517: Financiamiento al sector público no financiero. Programa de Títulos Públicos en el Mercado Local de Capitales de la P…",
+     "titulo_en": "BCRA Communication “A” 8517 (in Spanish): Financiamiento al sector público no financiero. Programa de Títulos Públicos en el Mercado Local de Capitales de la P…",
+     "titulo_fuente": "Financiamiento al sector público no financiero. Programa de Títulos Públicos en el Mercado Local de Capitales de la P…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8517.pdf"
+    },
+    {
+     "fecha": "2026-12-03",
+     "hora": null,
+     "numero": 13268,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13268: Llamado a licitación de depósitos a plazo fijo UVA del Fondo de Garantía de Sustentabilidad con destino a créditos hi…",
+     "titulo_en": "BCRA Communication “B” 13268 (in Spanish): Llamado a licitación de depósitos a plazo fijo UVA del Fondo de Garantía de Sustentabilidad con destino a créditos hi…",
+     "titulo_fuente": "Llamado a licitación de depósitos a plazo fijo UVA del Fondo de Garantía de Sustentabilidad con destino a créditos hi…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13268.pdf"
+    },
+    {
+     "fecha": "2026-12-03",
+     "hora": null,
+     "numero": 13269,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13269: OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_en": "BCRA Communication “B” 13269 (in Spanish): OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_fuente": "OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13269.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 8518,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8518: Proveedores de Servicios de Pago. Actualización",
+     "titulo_en": "BCRA Communication “A” 8518 (in Spanish): Proveedores de Servicios de Pago. Actualización",
+     "titulo_fuente": "Proveedores de Servicios de Pago. Actualización",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8518.pdf"
+    }
+   ]
+  },
+  "bcra_com_c": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "items": [
+    {
+     "fecha": "2026-12-03",
+     "hora": null,
+     "numero": 102601,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102601: Suspensión de Operaciones de Cambio. EX2025-00083001-GDEBCRA-GFANA#BCRA",
+     "titulo_en": "BCRA Communication “C” 102601 (in Spanish): Suspensión de Operaciones de Cambio. EX2025-00083001-GDEBCRA-GFANA#BCRA",
+     "titulo_fuente": "Suspensión de Operaciones de Cambio. EX2025-00083001-GDEBCRA-GFANA#BCRA",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102601.pdf"
+    },
+    {
+     "fecha": "2026-12-03",
+     "hora": null,
+     "numero": 102602,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102602: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102602 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102602.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102603,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102603: Agroganadera WS S.A. - EX-2023-00150250GDEBCRA-GFC#BCRA",
+     "titulo_en": "BCRA Communication “C” 102603 (in Spanish): Agroganadera WS S.A. - EX-2023-00150250GDEBCRA-GFC#BCRA",
+     "titulo_fuente": "Agroganadera WS S.A. - EX-2023-00150250GDEBCRA-GFC#BCRA",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102603.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102604,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102604: Cheques rechazados y denunciados. Resultados de validación diaria de los días 30/11, 01/12 y 02/12/2026",
+     "titulo_en": "BCRA Communication “C” 102604 (in Spanish): Cheques rechazados y denunciados. Resultados de validación diaria de los días 30/11, 01/12 y 02/12/2026",
+     "titulo_fuente": "Cheques rechazados y denunciados. Resultados de validación diaria de los días 30/11, 01/12 y 02/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102604.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102605,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102605: Cobro de multas por cheques rechazados",
+     "titulo_en": "BCRA Communication “C” 102605 (in Spanish): Cobro de multas por cheques rechazados",
+     "titulo_fuente": "Cobro de multas por cheques rechazados",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102605.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102606,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102606: Sistema Nacional de Pagos – Transferencias – Normas Complementarias. Equivalencia aproximada en pesos de parámetros d…",
+     "titulo_en": "BCRA Communication “C” 102606 (in Spanish): Sistema Nacional de Pagos – Transferencias – Normas Complementarias. Equivalencia aproximada en pesos de parámetros d…",
+     "titulo_fuente": "Sistema Nacional de Pagos – Transferencias – Normas Complementarias. Equivalencia aproximada en pesos de parámetros d…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102606.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102607,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102607: Helitours SA -EX-2024-00172146- - GDEBCRA-GFC#BCRA-",
+     "titulo_en": "BCRA Communication “C” 102607 (in Spanish): Helitours SA -EX-2024-00172146- - GDEBCRA-GFC#BCRA-",
+     "titulo_fuente": "Helitours SA -EX-2024-00172146- - GDEBCRA-GFC#BCRA-",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102607.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102608,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102608: Reservas Internacionales del B.C.R.A. al 02/12/2026",
+     "titulo_en": "BCRA Communication “C” 102608 (in Spanish): Reservas Internacionales del B.C.R.A. al 02/12/2026",
+     "titulo_fuente": "Reservas Internacionales del B.C.R.A. al 02/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102608.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102609,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102609: Pasivos Monetarios del B.C.R.A. al 02/12/2026",
+     "titulo_en": "BCRA Communication “C” 102609 (in Spanish): Pasivos Monetarios del B.C.R.A. al 02/12/2026",
+     "titulo_fuente": "Pasivos Monetarios del B.C.R.A. al 02/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102609.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102610,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102610: Compensación de gastos operativos",
+     "titulo_en": "BCRA Communication “C” 102610 (in Spanish): Compensación de gastos operativos",
+     "titulo_fuente": "Compensación de gastos operativos",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102610.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102611,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102611: Sanciones impuestas por infracciones a las normas legales y reglamentarias de orden financiero",
+     "titulo_en": "BCRA Communication “C” 102611 (in Spanish): Sanciones impuestas por infracciones a las normas legales y reglamentarias de orden financiero",
+     "titulo_fuente": "Sanciones impuestas por infracciones a las normas legales y reglamentarias de orden financiero",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102611.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102612,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102612: Tipo de Cambio de Referencia",
+     "titulo_en": "BCRA Communication “C” 102612 (in Spanish): Tipo de Cambio de Referencia",
+     "titulo_fuente": "Tipo de Cambio de Referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102612.pdf"
+    },
+    {
+     "fecha": "2026-12-04",
+     "hora": null,
+     "numero": 102613,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102613: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102613 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102613.pdf"
+    }
+   ]
+  },
+  "bls": {
+   "bajado": "2026-12-08T11:55:21-03:00",
+   "items": []
+  },
   "fed": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -2866,7 +3152,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-08T10:31:02-03:00",
+   "bajado": "2026-12-08T11:55:21-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",

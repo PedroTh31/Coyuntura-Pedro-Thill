@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-08",
-  "hora": "10:47:02",
+  "hora": "12:04:37",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "parcial",
   "disparo": "workflow_dispatch",
@@ -1467,6 +1467,182 @@
           "fuente": "Finanzas"
         }
       ],
+      "esta_semana": [
+        {
+          "dia": "mié 09/12",
+          "hora": "16 h",
+          "titulos": [
+            "IPI manufacturero de octubre",
+            "IPI minero de octubre",
+            "ISAC de octubre"
+          ],
+          "urls": [
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          ]
+        },
+        {
+          "dia": "mié 09/12",
+          "hora": "16:00 AR (14:00 ET)",
+          "titulos": [
+            "Decisión de tasa (FOMC)"
+          ],
+          "urls": [
+            "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          ],
+          "fuente": "FED"
+        },
+        {
+          "dia": "mié 09/12",
+          "hora": "",
+          "titulos": [
+            "Informe Monetario Mensual"
+          ],
+          "urls": [
+            "https://www.bcra.gob.ar/informe-monetario-mensual/"
+          ],
+          "fuente": "BCRA"
+        },
+        {
+          "dia": "mié 09/12",
+          "hora": "",
+          "titulos": [
+            "Llamado a licitación del Tesoro — 11/12"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
+        },
+        {
+          "dia": "vie 11/12",
+          "hora": "",
+          "titulos": [
+            "Licitación del Tesoro — 11/12 (resultados el mismo día por la tarde)"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
+        }
+      ],
+      "proxima_semana": [
+        {
+          "dia": "mar 15/12",
+          "hora": "16 h",
+          "titulos": [
+            "IPC de noviembre",
+            "Canastas básicas (CBA y CBT) de noviembre"
+          ],
+          "urls": [
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          ]
+        },
+        {
+          "dia": "mar 15/12",
+          "hora": "16:00 AR",
+          "titulos": [
+            "Reporte mensual de la deuda pública de noviembre"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda"
+          ],
+          "fuente": "Finanzas"
+        },
+        {
+          "dia": "mar 15/12",
+          "hora": "",
+          "titulos": [
+            "Pagos de deuda: vencen TTD26, TZXD6"
+          ],
+          "urls": [
+            "https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/"
+          ],
+          "fuente": "Deuda"
+        },
+        {
+          "dia": "mar 15/12",
+          "hora": "",
+          "titulos": [
+            "Liquidación de la licitación del Tesoro — 11/12"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/licitaciones"
+          ],
+          "fuente": "Finanzas"
+        },
+        {
+          "dia": "mié 16/12",
+          "hora": "16 h",
+          "titulos": [
+            "Índice de salarios de octubre",
+            "Informe de avance del nivel de actividad del tercer trimestre"
+          ],
+          "urls": [
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          ]
+        },
+        {
+          "dia": "jue 17/12",
+          "hora": "16 h",
+          "titulos": [
+            "Precios mayoristas (SIPM) de noviembre",
+            "Costo de la construcción (ICC) de noviembre"
+          ],
+          "urls": [
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          ]
+        },
+        {
+          "dia": "jue 17/12",
+          "hora": "",
+          "titulos": [
+            "Decisión de tasa (BCE)"
+          ],
+          "urls": [
+            "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
+          ],
+          "fuente": "BCE"
+        },
+        {
+          "dia": "jue 17/12",
+          "hora": "",
+          "titulos": [
+            "Resultado fiscal de noviembre"
+          ],
+          "urls": [
+            "https://www.argentina.gob.ar/economia/sechacienda/noticias"
+          ],
+          "fuente": "Hacienda"
+        },
+        {
+          "dia": "vie 18/12",
+          "hora": "16 h",
+          "titulos": [
+            "Comercio exterior (ICA) de noviembre",
+            "Mercado de trabajo (EPH) del tercer trimestre"
+          ],
+          "urls": [
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0",
+            "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          ]
+        },
+        {
+          "dia": "vie 18/12",
+          "hora": "",
+          "titulos": [
+            "Informe sobre Bancos"
+          ],
+          "urls": [
+            "https://www.bcra.gob.ar/informe-sobre-bancos/"
+          ],
+          "fuente": "BCRA"
+        }
+      ],
       "hasta": "mar 15/12",
       "proxima": null
     },
@@ -2055,44 +2231,83 @@
   },
   "dia5": {
     "fecha": "2026-12-08",
-    "cierre": "2026-12-08",
-    "cabecera": "El día en 5 datos · cierre del mar 08/12",
-    "cabecera_en": "The day in 5 figures · Tue 08/12 close",
+    "cierre": "2026-12-04",
+    "comparacion": "2026-11-27",
+    "semana": true,
+    "titulo": "La semana en 5 datos",
+    "titulo_en": "The week in 5 figures",
+    "sub": "al cierre del vie 04/12 · sin rueda lun 07 y mar 08 por feriado",
+    "sub_en": "as of Fri 04/12 close · no trading Mon 07 and Tue 08 (holiday)",
+    "cabecera": "La semana en 5 datos · al cierre del vie 04/12 · sin rueda lun 07 y mar 08 por feriado",
+    "cabecera_en": "The week in 5 figures · as of Fri 04/12 close · no trading Mon 07 and Tue 08 (holiday)",
     "items": [
       {
         "tipo": "fijo",
-        "texto": "El dólar oficial se mantiene en $ 1.645 el 08/12",
-        "texto_en": "The official dollar holds at ARS 1,645 on 08/12",
-        "href": "serie/dolar-oficial/"
+        "serie": "Brecha cambiaria (CCL/oficial)",
+        "texto": "La brecha cambiaria baja 2,4 pp en la semana a 6,4%",
+        "texto_en": "The FX gap falls 2.4 pp this week to 6.4%",
+        "href": "serie/brecha-cambiaria/",
+        "valor": 6.4195,
+        "variacion": -2.3744,
+        "kind": "pp",
+        "puntaje": 2.15,
+        "categoria": "dolar"
       },
       {
         "tipo": "fijo",
-        "texto": "La brecha cambiaria se mantiene en 6,3% el 08/12",
-        "texto_en": "The FX gap holds at 6.3% on 08/12",
-        "href": "serie/brecha-cambiaria/"
-      },
-      {
-        "tipo": "fijo",
-        "texto": "El riesgo país sube a 951 puntos el 07/12",
-        "texto_en": "Country risk rises to 951 points on 07/12",
-        "href": "serie/riesgo-pais/"
-      },
-      {
-        "tipo": "movimiento",
-        "texto": "El dólar MEP sube a $ 1.663 el 08/12",
-        "texto_en": "The MEP dollar rises to ARS 1,663 on 08/12",
-        "href": "serie/dolar-mep/",
-        "puntaje": 0.37
+        "serie": "Riesgo país (EMBI)",
+        "texto": "El riesgo país baja 37 puntos en la semana a 923",
+        "texto_en": "Country risk falls 37 points this week to 923",
+        "href": "serie/riesgo-pais/",
+        "valor": 923.0,
+        "variacion": -37.0,
+        "kind": "pb",
+        "puntaje": 0.74,
+        "categoria": "riesgo"
       },
       {
         "tipo": "movimiento",
-        "texto": "El dólar blue se mantiene en $ 1.660 el 08/12",
-        "texto_en": "The blue dollar holds at ARS 1,660 on 08/12",
-        "href": "serie/dolar-blue/",
-        "puntaje": 0.0
+        "serie": "TIR GD30 (USD)",
+        "texto": "La TIR del GD30 baja 1,5 pp en la semana a 13,4%",
+        "texto_en": "The GD30 yield falls 1.5 pp this week to 13.4%",
+        "href": "serie/curva-de-rendimientos/",
+        "valor": 13.3956,
+        "variacion": -1.5458,
+        "kind": "pp",
+        "puntaje": 1.59,
+        "categoria": "bonos"
+      },
+      {
+        "tipo": "movimiento",
+        "serie": "Caución en pesos (1 día)",
+        "texto": "La caución en pesos a 1 día sube 4,1 pp en la semana a 25,5%",
+        "texto_en": "The 1-day peso repo rate rises 4.1 pp this week to 25.5%",
+        "href": "serie/caucion-en-pesos/",
+        "valor": 25.5275,
+        "variacion": 4.1041,
+        "kind": "pp",
+        "puntaje": 0.65,
+        "categoria": "tasas"
+      },
+      {
+        "tipo": "movimiento",
+        "serie": "TIR AL30 (USD)",
+        "texto": "La TIR del AL30 baja 1,5 pp en la semana a 16,2%",
+        "texto_en": "The AL30 yield falls 1.5 pp this week to 16.2%",
+        "href": "serie/curva-de-rendimientos/",
+        "valor": 16.1607,
+        "variacion": -1.531,
+        "kind": "pp",
+        "puntaje": 1.52,
+        "categoria": "bonos"
       }
     ],
-    "tuit": "El día en 5 datos · cierre del mar 08/12\n\n• El dólar oficial se mantiene en $ 1.645\n• La brecha cambiaria se mantiene en 6,3%\n• El riesgo país sube a 951 puntos el 07/12\n• El dólar MEP sube a $ 1.663\n• El dólar blue se mantiene en $ 1.660\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
-    "tuit_en": "The day in 5 figures · Tue 08/12 close\n\n• The official dollar holds at ARS 1,645\n• The FX gap holds at 6.3%\n• Country risk rises to 951 points on 07/12\n• The MEP dollar rises to ARS 1,663\n• The blue dollar holds at ARS 1,660\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
+    "nota": "Cierre de la última rueda contra la anterior (o contra la semana, después de un fin de semana o de feriados): un solo dólar, sólo lo que se movió, primero lo que más se apartó de su variación habitual, y los datos del INDEC publicados en el período.",
+    "nota_en": "Close of the last trading day against the previous one (or against the week, after a weekend or holidays): a single dollar rate, only what moved, first what moved most relative to its usual change, plus INDEC releases of the period.",
+    "tuit": "La semana en 5 datos · al cierre del vie 04/12 · sin rueda lun 07 y mar 08 por feriado\n\n• La brecha cambiaria baja 2,4 pp en la semana a 6,4%\n• El riesgo país baja 37 puntos en la semana a 923\n• La TIR del GD30 baja 1,5 pp en la semana a 13,4%\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/",
+    "tuit_en": "The week in 5 figures · as of Fri 04/12 close · no trading Mon 07 and Tue 08 (holiday)\n\n• The FX gap falls 2.4 pp this week to 6.4%\n• Country risk falls 37 points this week to 923\n• The GD30 yield falls 1.5 pp this week to 13.4%\n\nhttps://pedroth31.github.io/Coyuntura-Pedro-Thill/?lang=en"
+  },
+  "servidores_caidos": {
+    "apis.datos.gob.ar": "HTTP 521"
   }
 }
