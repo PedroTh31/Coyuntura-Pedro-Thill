@@ -231,15 +231,17 @@ temas:
 # /mercados/. Cada tile = último dato de `serie` (una serie del histórico, por su nombre) y su variación en el período
 # que elige el lector; `var`: pct (niveles) | pp (tasas, brecha) | pb (riesgo país); `card`: la página de serie a la que
 # linkea (si no, la de `serie`); `banda`: distancia del tipo de cambio al techo. Las etiquetas van en i18n (ui).
+# `vivo:` (Bloque 5 post-Twitter): casas de DolarApi con las que el tile se actualiza en rueda (una = su venta; dos =
+# brecha (primera / segunda − 1) × 100). Las mismas casas que la serie del histórico (ArgentinaDatos declara a DolarApi).
 mercado_hoy:
   tiles:
     - {serie: "Riesgo país (EMBI)", etiqueta: "Riesgo país", var: pb, dec: 0, sufijo: " pb"}
-    - {serie: "Dólar MEP", etiqueta: "MEP", prefijo: "$ "}
-    - {serie: "Dólar CCL", etiqueta: "CCL", prefijo: "$ "}
+    - {serie: "Dólar MEP", etiqueta: "MEP", prefijo: "$ ", vivo: [bolsa]}
+    - {serie: "Dólar CCL", etiqueta: "CCL", prefijo: "$ ", vivo: [contadoconliqui]}
     - {serie: "Dólar mayorista (A3500)", etiqueta: "A3500", prefijo: "$ ", card: "Dólar mayorista y banda cambiaria"}
     - {etiqueta: "Distancia al techo de la banda", dec: 1, prefijo: "$ ", card: "Dólar mayorista y banda cambiaria",
        banda: {tc: "Dólar mayorista (A3500)", techo: "Banda cambiaria: límite superior", piso: "Banda cambiaria: límite inferior"}}
-    - {serie: "Brecha cambiaria (CCL/oficial)", etiqueta: "Brecha", var: pp, dec: 1, sufijo: "%"}
+    - {serie: "Brecha cambiaria (CCL/oficial)", etiqueta: "Brecha", var: pp, dec: 1, sufijo: "%", vivo: [contadoconliqui, oficial]}
     - {serie: "Caución en pesos (1 día)", etiqueta: "Caución 1 día", var: pp, sufijo: "%"}
     - {serie: "Tasa TAMAR (total bancos)", etiqueta: "TAMAR", var: pp, sufijo: "%"}
     - {serie: "CER (Coeficiente de Estabilización de Referencia)", etiqueta: "CER", dec: 4}

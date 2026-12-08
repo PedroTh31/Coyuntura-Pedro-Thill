@@ -21,6 +21,7 @@ import pandas as pd
 
 import calendario_indec as C
 import i18n
+import vivo as V
 import sitio
 
 PERIODOS = [("r1", "1 rueda", "1 session"), ("r5", "5 ruedas", "5 sessions"), ("m1", "1 mes", "1 month"),
@@ -125,7 +126,7 @@ def tiles(cfg_tiles: list[dict], historico: pd.DataFrame, indicadores: list[dict
         ind_card = _ind(indicadores, card)
         base = {"etiqueta": t["etiqueta"], "etiqueta_en": i18n.traducir(t["etiqueta"]) or t["etiqueta"],
                 "href": f"serie/{sitio.slug(card, ind_card)}/", "dec": t.get("dec", 2), "prefijo": t.get("prefijo", ""),
-                "sufijo": t.get("sufijo", ""), "var": t.get("var", "pct")}
+                "sufijo": t.get("sufijo", ""), "var": t.get("var", "pct"), "vivo": t.get("vivo")}
         if t.get("banda"):
             b = t["banda"]
             tc, techo, piso = (serie(historico, b[k], hoy) for k in ("tc", "techo", "piso"))
@@ -265,7 +266,8 @@ def armar(cfg: dict, historico: pd.DataFrame, indicadores: list[dict], hoy: pd.T
             ln["es"] += f" (dato del {ln['fecha']:%d/%m})"
             ln["en"] += f" (data as of {ln['fecha']:%d/%m})"
         ln["fecha"] = None
-    return {"fecha": fecha.strftime("%Y-%m-%d"), "tiles": ts, "familias": fams, "cierre": lineas}
+    return {"fecha": fecha.strftime("%Y-%m-%d"), "tiles": ts, "familias": fams, "cierre": lineas,
+            "feriados": V.feriados(no_habiles, fecha.date())}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -341,6 +343,18 @@ window.addEventListener('load', function () {
   function todo() { tiles(); fam(); root.querySelectorAll('.mh-sel button').forEach(b => b.classList.toggle('on', b.dataset.per === per)); }
   root.querySelectorAll('.mh-sel button').forEach(b => b.addEventListener('click', () => { per = b.dataset.per; todo(); }));
   todo();
+  // En rueda (vivo.py): los tiles con `vivo` (casas de DolarApi) suman el dato de hoy, sólo si DolarApi lo actualizó hoy.
+  Vivo.iniciar({raiz:root, urls:[Vivo.DOLARAPI], feriados:P.feriados || [], cierre:P.fecha, aplicar:ds => {
+    const hoy = Vivo.hoy(), casa = c => (ds[0] || []).find(x => x.casa === c && x.venta && x.fechaActualizacion && Vivo.fechaAR(x.fechaActualizacion) === hoy);
+    let k = 0;
+    P.tiles.forEach(t => { if (!t.vivo || t.revision) return;
+      const cs = t.vivo.map(casa); if (cs.some(x => !x)) return;
+      const v = cs.length === 1 ? cs[0].venta : (cs[0].venta / cs[1].venta - 1) * 100;
+      const u = t.puntos[t.puntos.length - 1];
+      if (u && u[0] === hoy) u[1] = v; else t.puntos.push([hoy, v]);
+      k++; });
+    if (!k) return false;
+    tiles(); }});
 });
 </script>"""
 
@@ -374,8 +388,8 @@ def html(panel: dict | None, raiz: str = "../") -> str:
             f'<h3 class="sub"{i18n.attr_en("The close · " + f)}>El cierre · {f}</h3>'
             f'<ul class="mh-cierre">{cierre_li}</ul>'
             f'<div class="mh-sel"><span{i18n.attr_en("Change over:")}>Variación en:</span>{botones}</div>'
-            '<div class="mh-tiles"></div>'
+            f'{V.html_sello(panel["fecha"])}<div class="mh-tiles"></div>'
             f'<h3 class="sub"{i18n.attr_en("Dollar bonds by family")}>Bonos en dólares por familia</h3>'
             '<div class="tabla-scroll"><table class="tabla mh-fam"></table></div>'
-            f'<p class="nota"{i18n.attr_en(NOTA_EN)}>{escape(NOTA_ES)}</p></div>'
-            + JS.replace("__DATOS__", datos))
+            f'<p class="nota"{i18n.attr_en(NOTA_EN)}>{escape(NOTA_ES)}</p>{V.html_nota()}</div>'
+            + V.incluir() + JS.replace("__DATOS__", datos))

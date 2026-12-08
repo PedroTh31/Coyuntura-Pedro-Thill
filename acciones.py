@@ -21,6 +21,7 @@ from pathlib import Path
 import pandas as pd
 
 import i18n
+import vivo as V
 
 URL_BYMA = "https://open.bymadata.com.ar/vanoms-be-core/rest/api/bymadata/free/leading-equity"
 URL_HIST = "https://data912.com/historical/stocks/{}"
@@ -148,12 +149,30 @@ def _fx(fx: pd.Series | None, fecha):
     return float(sub.iloc[-1]) if not sub.empty else None
 
 
-def fila(simbolo: str, s: pd.Series, fx: dict) -> dict | None:
+def bases_vivo(s: pd.Series, fx: dict, fecha_vivo) -> dict:
+    """Precio en pesos y dólar MEP/CCL de referencia de cada período para la rueda de `fecha_vivo` (vivo.py): los
+    mismos `_base` de `fila`, con la rueda en curso como último dato. None si el período cruza un salto sin ajustar."""
+    if fecha_vivo is None or s.empty or pd.Timestamp(fecha_vivo) <= s.index[-1]:
+        return {}
+    s2 = pd.concat([s, pd.Series([float(s.iloc[-1])], index=[pd.Timestamp(fecha_vivo)])])
+    sal = saltos(s)
+    out = {}
+    for p in PERIODOS:
+        b = _base(s2, p)
+        if not b or any(d > b[0] for d, _ in sal):
+            out[p] = None
+            continue
+        out[p] = {"ars": b[1], "mep": _fx(fx.get("mep"), b[0]), "ccl": _fx(fx.get("ccl"), b[0])}
+    return out
+
+
+def fila(simbolo: str, s: pd.Series, fx: dict, fecha_vivo=None) -> dict | None:
     if len(s) < 2:
         return None
     f = s.index[-1]
     sal = saltos(s)
-    out = {"simbolo": simbolo, "fecha": f.strftime("%Y-%m-%d"), "precio": {}, "var": {}, "saltos": []}
+    out = {"simbolo": simbolo, "fecha": f.strftime("%Y-%m-%d"), "precio": {}, "var": {}, "saltos": [],
+           "bases": bases_vivo(s, fx, fecha_vivo)}
     for mon in ("ars", "mep", "ccl"):
         tc = (lambda d: 1.0) if mon == "ars" else (lambda d, m=mon: _fx(fx.get(m), d))   # noqa: E731
         t = tc(f)
@@ -181,12 +200,18 @@ def con_saltos(historias: dict, desde) -> list:
     return out
 
 
-def armar(univ: dict, historias: dict, fx: dict, byma_hist: dict | None = None) -> dict | None:
+def armar(univ: dict, historias: dict, fx: dict, byma_hist: dict | None = None, no_habiles: set | None = None) -> dict | None:
+    """`no_habiles`: para la rueda siguiente al último cierre (vivo.py); sin él, el panel no se actualiza en rueda."""
+    import calendario_indec as C
+    ultimos = [serie_de(historias.get(s)).index.max() for s in univ["simbolos"]]
+    ultimos = [u for u in ultimos if pd.notna(u)]
+    fecha_vivo = (C.sumar_dias_habiles(max(ultimos).date(), 1, no_habiles)
+                  if ultimos and no_habiles is not None else None)
     filas, cruces, faltan = [], {}, []
     for sim in univ["simbolos"]:
         s = serie_de(historias.get(sim))
         s, aplicados = ajustar(s, (byma_hist or {}).get(sim))
-        r = fila(sim, s, fx)
+        r = fila(sim, s, fx, fecha_vivo)
         if r is None:
             faltan.append(sim)
             continue
@@ -200,7 +225,9 @@ def armar(univ: dict, historias: dict, fx: dict, byma_hist: dict | None = None) 
     fecha = max(r["fecha"] for r in filas)
     return {"fecha": fecha, "filas": filas, "universo_fecha": univ["fecha"], "universo_fuente": univ["fuente"],
             "cruce_max": max(cruces.values()) if cruces else None, "faltan": faltan,
-            "fuera_tolerancia": sorted(k for k, v in cruces.items() if v > TOLERANCIA_BYMA)}
+            "fuera_tolerancia": sorted(k for k, v in cruces.items() if v > TOLERANCIA_BYMA),
+            "vivo_fecha": fecha_vivo.isoformat() if fecha_vivo else None,
+            "feriados": V.feriados(no_habiles, max(ultimos).date()) if fecha_vivo else []}
 
 
 # ------------------------------------------------------------------------------------------------
@@ -256,6 +283,21 @@ window.addEventListener('load', function () {
   root.querySelectorAll('.al-sel button').forEach(b => b.addEventListener('click', () => {
     if (b.dataset.m) mon = b.dataset.m; else per = b.dataset.p; dibujar(); }));
   dibujar();
+  // En rueda (vivo.py): último precio de data912 y MEP/CCL de DolarApi, contra las bases que dejó la corrida para la
+  // rueda de P.vivo_fecha (si hoy es otro día, el panel queda con el cierre).
+  if (P.vivo_fecha) Vivo.iniciar({raiz:root, urls:[Vivo.DATA912 + 'arg_stocks', Vivo.DOLARAPI], feriados:P.feriados || [], cierre:P.fecha, aplicar:ds => {
+    if (Vivo.hoy() !== P.vivo_fecha) return false;
+    const vv = {}; (ds[0] || []).forEach(x => { if (x && x.c) vv[x.symbol] = x; });
+    const casa = c => { const x = (ds[1] || []).find(y => y.casa === c); return x && x.venta ? x.venta : null; };
+    const tc = {ars:1, mep:casa('bolsa'), ccl:casa('contadoconliqui')}; let k = 0;
+    P.filas.forEach(f => { const x = vv[f.simbolo]; if (!x || !f.bases) return;
+      ['ars', 'mep', 'ccl'].forEach(m => { const t = tc[m];
+        f.precio[m] = t ? x.c / t : null;
+        PER.forEach(p => { const b = f.bases[p], tb = b ? (m === 'ars' ? 1 : b[m]) : null;
+          f.var[m][p] = b && t && tb ? ((x.c / t) / (b.ars / tb) - 1) * 100 : null; }); });
+      f.fecha = P.vivo_fecha; k++; });
+    if (!k) return false;
+    P.fecha = P.vivo_fecha; dibujar(); }});
 });
 </script>"""
 
@@ -321,7 +363,8 @@ def html(panel: dict | None) -> str:
            + btn("p", "d", "1 rueda", "1 session", True) + btn("p", "s", "5 ruedas", "5 sessions")
            + btn("p", "m", "1 mes", "1 month") + btn("p", "a", "En el año", "YTD") + '</div>')
     return (CSS + '<div id="panel-lider">'
-            f'<h3 class="sub"{i18n.attr_en("BYMA leading panel · close of " + f)}>Panel líder de BYMA · cierre del {f}</h3>'
+            f'<h3 class="sub"{i18n.attr_en("BYMA leading panel")}>Panel líder de BYMA</h3>'
+            f'{V.html_sello(panel["fecha"])}'
             + sel + '<div class="al-heat"></div><div class="tabla-scroll"><table class="tabla al-t"></table></div>'
-            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p></div>'
-            + JS.replace("__PANEL__", json.dumps(panel, ensure_ascii=False)))
+            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p>{V.html_nota()}</div>'
+            + V.incluir() + JS.replace("__PANEL__", json.dumps(panel, ensure_ascii=False, default=float)))

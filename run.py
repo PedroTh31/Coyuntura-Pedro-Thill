@@ -1164,7 +1164,8 @@ def _panel_lider(historico):
                 byma_hist[sim] = acciones.serie_byma(h.json())
             except Exception as e:
                 print(f"::warning title=Panel líder::histórico de BYMA {sim}: {type(e).__name__}: {e}")
-        panel = acciones.armar(univ, historias, fx, byma_hist)
+        panel = acciones.armar(univ, historias, fx, byma_hist,
+                               calendario_indec.feriados(calendario_indec.cargar_config()))
         for r in panel["filas"] if panel else []:
             for d, f in r.get("ajustes", []):
                 print(f"Panel líder: {r['simbolo']} ajustado por un evento del {d} (factor {f}, verificado contra BYMA)")

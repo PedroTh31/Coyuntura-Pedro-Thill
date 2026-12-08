@@ -28,6 +28,7 @@ import yaml
 import calendario_indec as C
 import fuentes_mercados as fm
 import i18n
+import vivo as V
 
 RAIZ = Path(__file__).resolve().parent
 OFICIALES = RAIZ / "fuentes" / "flujos_bonos_oficiales.yaml"
@@ -357,7 +358,9 @@ def armar(universo: list[dict], vivo: dict, fecha_cierre: pd.Timestamp, no_habil
         p_mep, v_mep = _precio(vivo, sim + "D")
         p_ccl, v_ccl = _precio(vivo, sim + "C")
         p_ars, v_ars = _precio(vivo, t)
-        fila = {"ticker": t, "familia": b["familia"], "ley": b.get("ley"), "par": b.get("par"), "origen": origen,
+        fila = {"ticker": t, "simbolo": sim, "familia": b["familia"], "ley": b.get("ley"), "par": b.get("par"), "origen": origen,
+                # flujos futuros (después del cierre) para recalcular en rueda con la liquidación del día (vivo.py)
+                "flujos": [[f.strftime("%Y-%m-%d"), round(float(cf), 6)] for f, cf in fl if f > fecha_cierre],
                 "vencimiento": max(f for f, _ in fl).strftime("%Y-%m-%d"),
                 "precio": {"mep": p_mep, "ccl": p_ccl, "ars": p_ars}, "var": {"mep": v_mep, "ccl": v_ccl, "ars": v_ars},
                 "mep": metricas(p_mep, liq, fl), "ccl": metricas(p_ccl, liq, fl),
@@ -377,6 +380,7 @@ def armar(universo: list[dict], vivo: dict, fecha_cierre: pd.Timestamp, no_habil
         spreads[mon] = spreads_ley(filas, mon)
         trs[mon] = tramos(filas, mon)
     return {"fecha": fecha_cierre.strftime("%Y-%m-%d"), "hora": hora, "liquidacion": liq.strftime("%Y-%m-%d"), "mep": mep,
+            "feriados": V.feriados(no_habiles, fecha_cierre.date()),
             "filas": filas, "curvas": curvas, "spreads": spreads, "tramos": trs, "faltan": faltan, "cruces": cruces}
 
 
@@ -455,6 +459,27 @@ window.addEventListener('load', function () {
     root.querySelectorAll('.bu-sel button').forEach(b => b.classList.toggle('on', b.dataset.mon === mon)); }
   root.querySelectorAll('.bu-sel button').forEach(b => b.addEventListener('click', () => { mon = b.dataset.mon; todo(); }));
   todo();
+  // En rueda (vivo.py): precios de data912 y MEP de DolarApi; TIR, MD, convexidad, curvas, spreads y tramos, recalculados.
+  Vivo.iniciar({raiz:root, urls:[Vivo.DATA912 + 'arg_bonds', Vivo.DOLARAPI], feriados:P.feriados || [], cierre:P.fecha, aplicar:ds => {
+    const vv = {}; (ds[0] || []).forEach(x => { if (x && x.c) vv[x.symbol] = x; });
+    const b = (ds[1] || []).find(x => x.casa === 'bolsa'), mep = b && b.venta ? b.venta : P.mep;
+    const liq = Vivo.liquidacion(P.feriados || []); let k = 0;
+    P.filas.forEach(f => [['mep', vv[f.simbolo + 'D']], ['ccl', vv[f.simbolo + 'C']], ['ars', vv[f.ticker]]].forEach(([m, x]) => {
+      if (!x || !f.flujos) return;
+      const r = Vivo.metricas(m === 'ars' ? (mep ? x.c / mep : null) : x.c, liq, f.flujos);
+      if (!r) return;
+      f.precio[m] = x.c; f.var[m] = x.pct_change; f[m] = r; k++; }));
+    if (!k) return false;
+    ['mep', 'ccl', 'ars'].forEach(m => {
+      ['Bonares', 'Globales'].forEach(fa => { const pts = P.filas.filter(f => f.familia === fa && f[m]);
+        P.curvas[m] = P.curvas[m] || {}; P.curvas[m][fa] = Vivo.ns(pts.map(f => f[m].md), pts.map(f => f[m].tir)); });
+      const por = {}; P.filas.forEach(f => { por[f.ticker] = f; });
+      (P.spreads[m] || []).forEach(s => { const a = por[s.bonar][m], g = por[s.global][m]; if (a && g) s.pb = (a.tir - g.tir) * 100; });
+      (P.tramos[m] || []).forEach(t => { const ms = P.filas.filter(f => f.familia === t.familia && f[m]).map(f => f[m]);
+        t.n = ms.length; t.mediana = Vivo.mediana(ms.map(x => x.tir));
+        t.corto = Vivo.mediana(ms.filter(x => x.md < t.corte).map(x => x.tir)); t.largo = Vivo.mediana(ms.filter(x => x.md >= t.corte).map(x => x.tir)); });
+    });
+    P.mep = mep; todo(); }});
 });
 </script>"""
 
@@ -494,7 +519,7 @@ def _encabezado(panel: dict) -> str:
         es, en = f"Precios del {f}, {panel['hora']} (rueda en curso)", f"Prices of {f}, {panel['hora']} (market open)"
     else:
         es, en = f"Cierre del {f}", f"Close of {f}"
-    return f'<h3 class="sub"{i18n.attr_en(en)}>{escape(es)}</h3>'
+    return f'<h3 class="sub">{V.html_sello(panel["fecha"], es, en)}</h3>'
 
 
 def html(panel: dict | None) -> str:
@@ -520,5 +545,5 @@ def html(panel: dict | None) -> str:
             '<div class="bu-graf"><div><h3 class="sub">TIR y duración</h3><div class="bu-box"><canvas id="bu-scatter"></canvas></div></div>'
             '<div><h3 class="sub">Spread de ley (Bonar − Global)</h3><div class="bu-box"><canvas id="bu-spread"></canvas></div></div></div>'
             '<div class="tabla-scroll"><table class="tabla bu-t"></table></div>'
-            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p></div>'
-            + JS.replace("__PANEL__", datos))
+            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p>{V.html_nota()}</div>'
+            + V.incluir() + JS.replace("__PANEL__", datos))

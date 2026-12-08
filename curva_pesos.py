@@ -41,6 +41,7 @@ import yaml
 
 import calendario_indec as C
 import i18n
+import vivo as V
 
 RAIZ = Path(__file__).resolve().parent
 CACHE_FICHAS = RAIZ / "data" / "fichas_byma.json"
@@ -407,6 +408,7 @@ def armar(vivo: dict, cache: dict, fecha_cierre: date, no_habiles: set, cer: pd.
         if m is None:
             continue
         fila.update({k: round(v, 4) for k, v in m.items()})
+        fila.update(vf=round(vf, 6), pago=pago.isoformat())     # para recalcular en rueda (vivo.py)
         filas.append(fila)
     s_t = tamar.dropna().sort_index()
     rem_fecha = None
@@ -416,7 +418,7 @@ def armar(vivo: dict, cache: dict, fecha_cierre: date, no_habiles: set, cer: pd.
             "faltan": faltan, "cer_ref": ref_cer, "a3500": a3500,
             "tamar_ultimo": None if s_t.empty else float(s_t.iloc[-1]),
             "tamar_fecha": None if s_t.empty else s_t.index[-1].strftime("%Y-%m-%d"), "rem_encuesta": rem_fecha,
-            "min_ops": MIN_OPERACIONES}
+            "min_ops": MIN_OPERACIONES, "feriados": V.feriados(no_habiles, fecha_cierre)}
 
 
 def _condicion(tabla: dict, b: dict, cache: dict) -> dict | None:
@@ -483,6 +485,7 @@ def _armar_tamar(b, fila, emi, vto, pago, liq, no_habiles, cer, tamar, ipc_real,
         return None
     fila["pago_final"] = round(vf, 4)
     fila.update({k: round(v, 4) for k, v in m.items()})
+    fila.update(vf=round(vf, 6), pago=pago.isoformat())         # para recalcular en rueda (vivo.py)
     return fila
 
 
@@ -507,7 +510,8 @@ def _armar_cupon(b, fila, emi, liq, no_habiles, cer, ref_cer, cond):
     residual = sum(x["amortizacion"] for _, x in fut)
     fila.update(tasa_cupon=float(cond["tasa"]), residual=round(residual, 2), capital_ajustado=round(residual * k, 4),
                 dias=(fut[-1][0] - liq).days, tir=round(tir, 4), tem=round(((1 + r) ** (30 / 365) - 1) * 100, 4),
-                tna=None, md=round(mac / (1 + r), 2))
+                tna=None, md=round(mac / (1 + r), 2),
+                flujos=[[d.isoformat(), round(m, 6)] for d, m in flujos])   # para recalcular en rueda (vivo.py)
     return fila
 
 
@@ -644,6 +648,27 @@ window.addEventListener('load', function () {
   function todo() { grafico(); tabla(); root.querySelectorAll('.cp-sel button').forEach(b => b.classList.toggle('on', b.dataset.cl === cl)); }
   root.querySelectorAll('.cp-sel button').forEach(b => b.addEventListener('click', () => { cl = b.dataset.cl; todo(); }));
   tasas(); todo();
+  // En rueda (vivo.py): precio de data912 y TIR, TEM y TNA recalculadas con la liquidación del día y el mismo pago final
+  // del cierre (CER, A3500 y TAMAR del cierre); los CER con cupón, con sus flujos.
+  Vivo.iniciar({raiz:root, urls:[Vivo.DATA912 + 'arg_notes', Vivo.DATA912 + 'arg_bonds'], feriados:P.feriados || [], cierre:P.fecha, aplicar:ds => {
+    const vv = {}; ds.forEach(l => (l || []).forEach(x => { if (x && x.c) vv[x.symbol] = x; }));
+    const liq = Vivo.liquidacion(P.feriados || []); let k = 0;
+    P.filas.forEach(x => {
+      const v = vv[x.ticker]; if (!v) return;
+      if (x.flujos) {
+        const r = Vivo.tirFlujos(v.c, liq, x.flujos); if (r == null) return;
+        const y = r / 100, fut = x.flujos.filter(([f]) => f > liq);
+        const mac = fut.reduce((s, [f, m]) => { const tt = Vivo.dias(liq, f) / 365; return s + tt * m / Math.pow(1 + y, tt); }, 0) / v.c;
+        Object.assign(x, {tir:r, tem:(Math.pow(1 + y, 30 / 365) - 1) * 100, md:mac / (1 + y), dias:Vivo.dias(liq, fut[fut.length - 1][0])});
+      } else if (x.vf && x.pago) {
+        const m = Vivo.simple(x.vf, v.c, liq, x.pago); if (!m) return;
+        Object.assign(x, m);
+        if (x.pago_tamar != null && x.tir_tamar != null) { const t = Vivo.simple(x.pago_tamar, v.c, liq, x.pago); x.tir_tamar = t ? t.tir : null; }
+      } else return;
+      x.precio = v.c; x.var = v.pct_change; x.ops = v.q_op; k++;
+    });
+    if (!k) return false;
+    P.hora = Vivo.ahora().hhmm; P.liquidacion = liq; todo(); }});
 });
 </script>"""
 
@@ -737,15 +762,15 @@ def html(panel: dict | None) -> str:
                       for k, c in enumerate(hay))
     datos = json.dumps(panel, ensure_ascii=False, default=float)
     return (CSS + '<div id="curva-pesos">'
-            f'<h3 class="sub"{i18n.attr_en(enc_en)}>{escape(enc_es)}</h3>'
+            f'<h3 class="sub">{V.html_sello(panel["fecha"], enc_es, enc_en)}</h3>'
             f'<div class="cp-sel"><span{i18n.attr_en("Segment:")}>Segmento:</span>{botones}</div>'
             '<p class="cp-bajada"></p>'
             '<div class="cp-box"><canvas id="cp-curva"></canvas></div>'
             '<div class="tabla-scroll"><table class="tabla cp-t"></table></div>'
             f'<h3 class="sub"{i18n.attr_en("Reference rates")}>Tasas de referencia</h3>'
             '<div class="tabla-scroll"><table class="tabla cp-t cp-tasas"></table></div>'
-            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p></div>'
-            + JS.replace("__PANEL__", datos))
+            f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p>{V.html_nota()}</div>'
+            + V.incluir() + JS.replace("__PANEL__", datos))
 
 
 def _on(k: int) -> str:

@@ -605,6 +605,19 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     Chile y FMI (anti-bot) y Secretaría de Comercio (sin calendario) siguen en `sin_calendario_externo:`. Tests:
     `tests/test_cal_publicados.py` (fixtures reales `tests/fixtures/cal_bcra_com_*`, `cal_bls_*`).
 
+- **Datos de mercado en rueda** (ronda post-Twitter, Bloque 5, plan aprobado por Pedro el 08/12/2026): `vivo.py` (`JS` =
+  librería `window.Vivo`, una vez por página; `html_sello`, `html_nota`, `feriados`). En el navegador, días hábiles de 11:00
+  a 17:10 AR, pestaña visible, una consulta por fuente cada 60 s (`Vivo.json` comparte la respuesta 30 s entre paneles):
+  data912 `/live/arg_bonds`, `/live/arg_notes`, `/live/arg_stocks` (CORS para el sitio; API "educativa", sin tiempo real) y
+  DolarApi `/v1/dolares` (CORS abierto). Sin CORS, quedan con el cierre: A3 (futuros), MAE (caución), BYMA; también riesgo
+  país, S&P Merval y el A3500 (el "mayorista" de DolarApi no es el A3500). Paneles: bonos en dólares (`flujos` por fila;
+  TIR/MD/convexidad, Nelson-Siegel, spreads de ley y tramos recalculados; pesos / MEP de DolarApi), bonos en pesos (`vf` +
+  `pago` o `flujos` de los CER con cupón: el pago final, el CER, el A3500 y la TAMAR del cierre), panel líder (`bases` por
+  período para la rueda de `vivo_fecha`; otro día, queda el cierre) y los tiles con `vivo: [casas]` de `mercado_hoy:` del yaml
+  (sólo si DolarApi actualizó la casa ese día). Sello "En rueda · consultado hace X s" (decisión de Pedro: no "en vivo") /
+  texto del cierre; si falla, el dato de la corrida. Nada de la rueda se guarda. Liquidación T+1 con `feriados` del panel.
+  `tests/test_vivo.py`: el JS da los mismos números que Python (Playwright).
+
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,
   fiscal, empleo, comercio exterior). Es el backbone. **Fallback al CSV de distribución**
