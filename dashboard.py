@@ -1134,8 +1134,9 @@ def _extender_hasta_hoy(sj, hoy):
         nuevas = pd.date_range(ult, hoy, freq="YS" if ult.day == 1 else "YE")[1:]
     if not len(nuevas):
         return
-    fmt = "%d/%m/%y" if paso <= 7 else "%m/%y"
-    etiquetas = [d.strftime(fmt) for d in nuevas]
+    freq = ("diaria" if paso <= 7 else "mensual" if paso <= 45 else "trimestral" if paso <= 120
+            else "semestral" if paso <= 250 else "anual")
+    etiquetas = [_etiqueta_mini(d, freq) for d in nuevas] if sj.get("eje_periodo") else         [d.strftime("%d/%m/%y" if paso <= 7 else "%m/%y") for d in nuevas]
     sj["full_x"] = list(sj["full_x"]) + etiquetas
     sj["full_y"] = list(sj["full_y"]) + [None] * len(nuevas)
     sj["full_dates"] = list(sj["full_dates"]) + [d.isoformat() for d in nuevas]
@@ -1298,14 +1299,17 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
                 vieja = vieja.iloc[::paso]
             full = pd.concat([vieja, reciente]).sort_values("fecha")
             full = _con_huecos_explicitos(full)
-            full_x = [d.strftime("%d/%m/%y") for d in full["fecha"]]
+            # Eje con el rótulo del período (1T-26, mar-26, 2023), el mismo del mini y de la tabla; diarias, dd/mm/aa.
+            freq_x = titulares.frecuencia(serie.set_index("fecha")["valor"].index)
+            rot = lambda d: _etiqueta_mini(d, freq_x)   # noqa: E731
+            full_x = [rot(d) for d in full["fecha"]]
             full_y = [round(float(v), 2) if pd.notna(v) else None for v in full["valor"]]
             full_dates = [d.isoformat() for d in full["fecha"]]  # ISO para comparación
             # Datos filtrados (para vista por defecto)
             s_gap = _con_huecos_explicitos(s)
-            s_x = [d.strftime("%d/%m/%y") for d in s_gap["fecha"]]
+            s_x = [rot(d) for d in s_gap["fecha"]]
             s_y = [round(float(v), 2) if pd.notna(v) else None for v in s_gap["valor"]]
-            series_js.append(dict(i=idx, unidad=unidad,
+            series_js.append(dict(i=idx, unidad=unidad, eje_periodo=freq_x != "diaria",
                 kind="bar" if ind.get("barras") else "line",
                 x=s_x, y=s_y,  # Datos filtrados (default)
                 full_x=full_x, full_y=full_y, full_dates=full_dates,  # Todos los datos
