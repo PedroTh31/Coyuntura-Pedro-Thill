@@ -575,6 +575,12 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     07 y mar 08 por feriado"). Una sola línea de dólar, sólo líneas que se movieron, ordenadas por movimiento / desvío
     de sus variaciones, a lo sumo 2 por categoría; nunca series con `aviso`/`ocultar_variacion`. Tests con fechas fijas:
     `tests/test_dia5.py`.
+    **Diseño (Bloque 3, alternativa C elegida por Pedro):** filas numeradas (la 1.ª más grande) con rótulo corto
+    (`etiqueta:`/`etiqueta_en:` en `dia_en_5:` del yaml; datos del INDEC: `nombre_corto`), chip "● Nuevo · INDEC" o "↕ Se
+    movió", titular en serif, tendencia (22 ruedas; INDEC: 12 períodos, de `apertura.series`), valor y variación (▲
+    `principal_1`, ▼ `negativo`). Cada ítem trae `etiqueta`, `valor_txt`, `var_txt` (ES/EN), `dir` y `spark`. Mismo
+    diseño en la home (SVG), el PNG 1200 × 675 (canvas, `JS_DIA5`) y el mail (tablas; tendencia con caracteres de
+    bloque, `mail_agenda.spark_texto`: Gmail no muestra SVG; serif con comillas simples dentro de `style`).
   - **Menú** (`sitio.nav_sitio`, aprobado por Pedro): Pulso + desplegables Macro · Mercados · Agenda · Datos (`<details>`,
     `sitio.JS_MENU` cierra los otros, Esc y clic afuera). Tema -> menú en `sitio.MENU_DE` (un tema nuevo se agrega ahí:
     `tests/test_sitio_menu.py` lo exige), orden en `ORDEN_MACRO`/`ORDEN_MERCADOS`, rótulos en `ROTULO_MENU`. Datos:

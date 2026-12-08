@@ -260,8 +260,47 @@ class HomeYMail(unittest.TestCase):
         self.assertIn('data-en="The official dollar rises to $1,452 on 01/12"', h)
         self.assertIn('data-en="Tue 01/12 close"', h)
         self.assertIn('href="serie/dolar-oficial/"', h)
-        self.assertIn("Dato nuevo", h)
+        self.assertIn("● Nuevo · INDEC", h)                 # chip, no texto entre corchetes
         self.assertEqual(pagina_home.html_dia5(None), "")
+
+    COMPLETO = {"fecha": "2026-12-08", "cierre": "2026-12-04", "titulo": "La semana en 5 datos", "sub": "al cierre del vie 04/12",
+                "tuit": "t", "tuit_en": "t", "items": [
+                    {"tipo": "fijo", "texto": "La brecha cambiaria baja 2,4 pp en la semana a 6,4%", "texto_en": "x",
+                     "href": "serie/brecha-cambiaria/", "etiqueta": "Brecha cambiaria", "etiqueta_en": "FX gap",
+                     "valor_txt": "6,4%", "valor_txt_en": "6.4%", "var_txt": "−2,4 pp", "var_txt_en": "−2.4 pp", "dir": -1,
+                     "spark": [8.1, 8.7, 9.0, 7.2, 6.4]},
+                    {"tipo": "movimiento", "texto": "La caución sube", "texto_en": "y", "href": None, "etiqueta": "Caución 1 día",
+                     "etiqueta_en": "1-day repo", "valor_txt": "25,5%", "valor_txt_en": "25.5%", "var_txt": "+4,1 pp",
+                     "var_txt_en": "+4.1 pp", "dir": 1, "spark": [21.0, 23.8, 25.5]}]}
+
+    def test_home_alternativa_c(self):
+        h = pagina_home.html_dia5(self.COMPLETO)
+        self.assertEqual(h.count('class="d5-f'), 2)
+        self.assertIn('class="d5-f lead"', h)                       # el 1.º, destacado
+        self.assertIn('<span class="d5-var baja" data-en="▼ −2.4 pp"><span class="fl">▼</span> −2,4 pp</span>', h)
+        self.assertIn('<span class="d5-var sube"', h)
+        self.assertIn('class="d5-chip mov"', h)
+        self.assertEqual(h.count("<svg class=\"d5-sp\""), 2)      # tendencia
+        self.assertIn('data-en="FX gap"', h)
+
+    def test_mail_alternativa_c(self):
+        uc = {"fecha": "2026-12-08", "agenda": {"calendario": {"estado": "ok"}, "publicaciones": {}}, "dia5": self.COMPLETO}
+        vista, _ = mail_agenda.seleccionar(uc, "2026-12-08", {})
+        h = mail_agenda.html_dia5(vista, URL)
+        self.assertIn("▼ −2,4 pp", h)
+        self.assertIn("6,4%", h)
+        self.assertIn("↕ Se movió", h)
+        self.assertNotIn("<svg", h)                                  # los clientes de mail no muestran SVG
+        self.assertIn(mail_agenda.spark_texto([8.1, 8.7, 9.0, 7.2, 6.4]), h)
+
+    def test_var_txt(self):
+        self.assertEqual(dia5.var_txt(-37, "pb", "puntos básicos"), ("−37 pb", "−37 bp"))
+        self.assertEqual(dia5.var_txt(4.1, "pp", "%"), ("+4,1 pp", "+4.1 pp"))
+
+    def test_spark_texto(self):
+        self.assertEqual(mail_agenda.spark_texto([1, 2, 3]), "▁▅█")
+        self.assertEqual(len(mail_agenda.spark_texto(list(range(30)))), 12)
+        self.assertEqual(mail_agenda.spark_texto([5]), "")
 
     def test_mail_solo_el_de_hoy(self):
         uc = {"fecha": "2026-12-02", "agenda": {"calendario": {"estado": "ok"}, "publicaciones": {}}, "dia5": self.DIA}

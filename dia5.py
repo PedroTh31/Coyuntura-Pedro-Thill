@@ -25,7 +25,6 @@ rueda de referencia), con las fuentes que publican el cierre más tarde ya compl
 """
 from __future__ import annotations
 
-import re
 from datetime import date, time, timedelta
 
 import pandas as pd
@@ -185,6 +184,46 @@ def texto_linea(sujeto: str, cfg: dict, unidad: str, valor: float, var: float, k
 
 
 # ------------------------------------------------------------------------------------------------
+# Presentación (ronda post-Twitter, Bloque 3, alternativa C elegida por Pedro): rótulo, valor, variación con signo
+# y la tendencia (últimas SPARK_RUEDAS ruedas; datos del INDEC, últimos SPARK_PERIODOS períodos)
+# ------------------------------------------------------------------------------------------------
+SPARK_RUEDAS, SPARK_PERIODOS = 22, 12
+
+
+def etiquetas(texto: str, texto_en: str | None = None) -> tuple[str, str]:
+    return texto, texto_en or i18n.traducir(texto) or texto
+
+
+def var_txt(var: float, kind: str, unidad: str) -> tuple[str, str]:
+    """("−2,4 pp", "−2.4 pp"): con signo (− tipográfico), en la unidad del cambio."""
+    dec = _dec_cambio(kind, unidad)
+    signo = "+" if var > 0 else "−"
+    suf, suf_en = {"pct": ("%", "%"), "pp": (" pp", " pp"), "pb": (" pb", " bp")}[kind]
+    return signo + T.fmt(abs(var), dec) + suf, signo + T.fmt_en(abs(var), dec) + suf_en
+
+
+def valor_txt(v: float, kind: str, unidad: str, fmt_cfg: dict) -> tuple[str, str]:
+    if kind == "pb":
+        return T.fmt(v, 0), T.fmt_en(v, 0)
+    return T._nivel(fmt_cfg, v, unidad), T._nivel_en(fmt_cfg, v, unidad)
+
+
+def _spark(valores) -> list[float]:
+    return [round(float(x), 4) for x in valores]
+
+
+def _desde_fila(fila: dict) -> tuple[str, str, int]:
+    """Variación de una fila de apertura ("▲ 0,3 pp") -> ("+0,3 pp", "+0.3 pp", 1)."""
+    v = (fila.get("var") or "").strip()
+    if not v or v[0] not in "▲▼":
+        return "", "", 0
+    d = 1 if v[0] == "▲" else -1
+    resto = v[1:].strip()
+    es = ("+" if d > 0 else "−") + resto
+    return es, es.replace(".", "@").replace(",", ".").replace("@", ","), d
+
+
+# ------------------------------------------------------------------------------------------------
 # Candidatas
 # ------------------------------------------------------------------------------------------------
 def _contenedora(serie: str, indicadores: list[dict]) -> dict | None:
@@ -227,13 +266,18 @@ def linea_serie(entrada: dict, por_nombre: dict, indicadores: list[dict], histor
     paso = max(1, len([d for d in s.index if comp < d <= ref]))
     p = puntaje_movimiento(s[s.index <= ref].values, kind, paso)
     href = f"serie/{sitio.slug(card['nombre'], card)}/" if card else None
+    et, et_en = etiquetas(entrada.get("etiqueta") or serie, entrada.get("etiqueta_en"))
+    vt, vt_en = valor_txt(v, kind, unidad, fmt_cfg)
+    ct, ct_en = var_txt(var, kind, unidad)
     return {"tipo": "movimiento", "serie": serie, "texto": es, "texto_en": en, "href": href,
-            "valor": round(v, 4), "variacion": round(var, 4), "kind": kind, "puntaje": round(p, 2) if p else 0.0}
+            "valor": round(v, 4), "variacion": round(var, 4), "kind": kind, "puntaje": round(p, 2) if p else 0.0,
+            "etiqueta": et, "etiqueta_en": et_en, "valor_txt": vt, "valor_txt_en": vt_en, "var_txt": ct,
+            "var_txt_en": ct_en, "dir": 1 if var > 0 else -1, "spark": _spark(s[s.index <= ref].tail(SPARK_RUEDAS).values)}
 
 
-def nuevos(publicaciones: dict | None, desde: date, hasta: date) -> list[dict]:
+def nuevos(publicaciones: dict | None, desde: date, hasta: date, historico: pd.DataFrame | None = None) -> list[dict]:
     """Publicaciones del INDEC incorporadas al monitor y publicadas en (desde, hasta], de la más reciente a la más
-    vieja. Sólo las que tienen titular de apertura."""
+    vieja. Sólo las que tienen titular de apertura. Valor, variación y tendencia: la primera fila de la apertura."""
     out = []
     for p in (publicaciones or {}).values():
         iso, ap = p.get("publicado_iso"), p.get("apertura") or {}
@@ -243,9 +287,23 @@ def nuevos(publicaciones: dict | None, desde: date, hasta: date) -> list[dict]:
         if desde < d <= hasta:
             out.append((d, p))
     out.sort(key=lambda x: x[0], reverse=True)
-    return [{"tipo": "nuevo", "texto": p["apertura"]["titular"],
-             "texto_en": p["apertura"].get("titular_en") or p["apertura"]["titular"],
-             "href": p.get("url"), "publicado": d.isoformat()} for d, p in out]
+    items = []
+    for d, p in out:
+        fila = (p["apertura"].get("filas") or [{}])[0]
+        serie_fila = (p["apertura"].get("series") or [None])[0]
+        ct, ct_en, dr = _desde_fila(fila)
+        spark = []
+        if historico is not None and serie_fila:
+            g = historico[historico["indicador"] == serie_fila].sort_values("fecha")
+            spark = _spark(g["valor"].dropna().tail(SPARK_PERIODOS).values)
+        et, et_en = etiquetas(p.get("nombre_corto") or "INDEC")
+        vt = fila.get("valor") or ""
+        items.append({"tipo": "nuevo", "texto": p["apertura"]["titular"],
+                      "texto_en": p["apertura"].get("titular_en") or p["apertura"]["titular"],
+                      "href": p.get("url"), "publicado": d.isoformat(), "etiqueta": et, "etiqueta_en": et_en,
+                      "valor_txt": vt, "valor_txt_en": vt.replace(".", "@").replace(",", ".").replace("@", ","),
+                      "var_txt": ct, "var_txt_en": ct_en, "dir": dr, "spark": spark})
+    return items
 
 
 def seleccionar(por_cat: dict[str, list[dict]], fijos: list[str], nuevos_: list[dict], maximo: int,
@@ -314,7 +372,7 @@ def armar(cfg: dict, indicadores: list[dict], historico: pd.DataFrame, publicaci
         lineas = [linea_serie(e, por_nombre, indicadores, historico, ref, comp, semana, no_habiles) for e in ls]
         por_cat[c] = [x for x in lineas if x]
     maximo = int(cfg.get("maximo", 5))
-    items = seleccionar(por_cat, list(cfg.get("fijos", [])), nuevos(publicaciones, comp, max(ref, hoy)), maximo,
+    items = seleccionar(por_cat, list(cfg.get("fijos", [])), nuevos(publicaciones, comp, max(ref, hoy), historico), maximo,
                         set(cfg.get("una_sola", ["dolar"])), int(cfg.get("max_por_categoria", 2)))
     if not items:
         return None
@@ -339,8 +397,3 @@ def armar(cfg: dict, indicadores: list[dict], historico: pd.DataFrame, publicaci
     }
 
 
-def _num_en(t: str) -> str:   # compatibilidad (pagina_home lo usaba para valores sueltos)
-    return t.replace(".", "@").replace(",", ".").replace("@", ",")
-
-
-_ = re  # el patrón de fechas del tuit ya no hace falta: las líneas no llevan fecha

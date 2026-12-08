@@ -318,23 +318,23 @@ home:
     una_sola: [dolar]
     categorias:
       dolar:
-        - {serie: "Dólar oficial"}
-        - {serie: "Dólar MEP"}
-        - {serie: "Dólar CCL"}
-        - {serie: "Dólar blue"}
-        - {serie: "Brecha cambiaria (CCL/oficial)"}
+        - {serie: "Dólar oficial", etiqueta: "Dólar oficial"}
+        - {serie: "Dólar MEP", etiqueta: "Dólar MEP"}
+        - {serie: "Dólar CCL", etiqueta: "Dólar CCL", etiqueta_en: "CCL dollar"}
+        - {serie: "Dólar blue", etiqueta: "Dólar blue", etiqueta_en: "Blue dollar"}
+        - {serie: "Brecha cambiaria (CCL/oficial)", etiqueta: "Brecha cambiaria"}
       riesgo:
-        - {serie: "Riesgo país (EMBI)"}
+        - {serie: "Riesgo país (EMBI)", etiqueta: "Riesgo país"}
       bonos:
-        - {serie: "TIR GD30 (USD)", sujeto: "La TIR del GD30"}
-        - {serie: "TIR AL30 (USD)", sujeto: "La TIR del AL30"}
-        - {serie: "TIR GD35 (USD)", sujeto: "La TIR del GD35"}
+        - {serie: "TIR GD30 (USD)", sujeto: "La TIR del GD30", etiqueta: "TIR GD30"}
+        - {serie: "TIR AL30 (USD)", sujeto: "La TIR del AL30", etiqueta: "TIR AL30"}
+        - {serie: "TIR GD35 (USD)", sujeto: "La TIR del GD35", etiqueta: "TIR GD35"}
       tasas:
-        - {serie: "Caución en pesos (1 día)", sujeto: "La caución en pesos a 1 día"}
-        - {serie: "Tasa TAMAR (total bancos)"}
-        - {serie: "Tasa BADLAR (bancos privados)", sujeto: "La BADLAR"}
+        - {serie: "Caución en pesos (1 día)", sujeto: "La caución en pesos a 1 día", etiqueta: "Caución 1 día"}
+        - {serie: "Tasa TAMAR (total bancos)", etiqueta: "TAMAR"}
+        - {serie: "Tasa BADLAR (bancos privados)", sujeto: "La BADLAR", etiqueta: "BADLAR"}
       acciones:
-        - {serie: "S&P MERVAL", sujeto: "El S&P Merval"}
+        - {serie: "S&P MERVAL", sujeto: "El S&P Merval", etiqueta: "S&P Merval"}
   datos_clave:
     - {card: "Inflación mensual (IPC)", etiqueta: "Inflación mensual"}
     - {card: "Inflación interanual (IPC)", etiqueta: "Inflación interanual"}

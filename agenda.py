@@ -383,7 +383,7 @@ def armar_apertura(historico: pd.DataFrame, pub: dict, per: pd.Period, anio_ref:
         var = None
         if r is not None:
             var = (v - r) if tipo in ("pp", "dif") else ((v / r - 1) * 100 if r else None)
-        filas.append({"etiqueta": fila["etiqueta"], "valor": fmt_valor(v, unidad),
+        filas.append({"etiqueta": fila["etiqueta"], "_serie": fila["serie"], "valor": fmt_valor(v, unidad),
                       "ref": f"{_etiqueta_ref(ref, compara, p)} {fmt_valor(r, unidad)}" if r is not None else None,
                       "var": fmt_variacion(var, tipo, unidad) if var is not None else None,
                       "_var_signo": _con_signo(var, tipo, unidad) if var is not None else None,
@@ -409,7 +409,8 @@ def armar_apertura(historico: pd.DataFrame, pub: dict, per: pd.Period, anio_ref:
     return {"titular": titular, "detalle": ap["detalle"].format(**campos) if ap.get("detalle") else None,
             "titular_en": titular_en,
             "detalle_en": ap["detalle_en"].format(**campos_en) if ap.get("detalle_en") else None,
-            "filas": [{k: v for k, v in f.items() if not k.startswith("_")} for f in filas]}
+            "filas": [{k: v for k, v in f.items() if not k.startswith("_")} for f in filas],
+            "series": [f["_serie"] for f in filas]}   # Bloque 3 post-Twitter: la tendencia del día en 5 datos
 
 
 def url_serie(serie: str, ctx: F.Contexto, ind_por_nombre: dict) -> str | None:

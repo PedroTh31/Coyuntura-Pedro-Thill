@@ -228,7 +228,16 @@
   "normativa": "Regulations",
   "cal_indec_no_disp": "INDEC calendar not available today.",
   "sin_eventos_proxima": "No events next week.",
-  "sin_eventos_dos": "No events for the rest of this week or next week."
+  "sin_eventos_dos": "No events for the rest of this week or next week.",
+  "d5_brecha": "FX gap",
+  "d5_tir_gd30": "GD30 yield",
+  "d5_tir_al30": "AL30 yield",
+  "d5_tir_gd35": "GD35 yield",
+  "d5_badlar": "BADLAR",
+  "d5_merval": "S&P Merval",
+  "d5_se_movio": "Moved",
+  "d5_nuevo_indec": "New · INDEC",
+  "d5_tendencia": "Trend: last 22 trading days; INDEC data, last 12 periods."
  },
  "meses": {
   "ene": "Jan",

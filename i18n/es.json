@@ -228,7 +228,16 @@
   "normativa": "Normativa",
   "cal_indec_no_disp": "Calendario del INDEC no disponible hoy.",
   "sin_eventos_proxima": "Sin eventos la semana próxima.",
-  "sin_eventos_dos": "Sin eventos en lo que queda de la semana ni en la próxima."
+  "sin_eventos_dos": "Sin eventos en lo que queda de la semana ni en la próxima.",
+  "d5_brecha": "Brecha cambiaria",
+  "d5_tir_gd30": "TIR GD30",
+  "d5_tir_al30": "TIR AL30",
+  "d5_tir_gd35": "TIR GD35",
+  "d5_badlar": "BADLAR",
+  "d5_merval": "S&P Merval",
+  "d5_se_movio": "Se movió",
+  "d5_nuevo_indec": "Nuevo · INDEC",
+  "d5_tendencia": "Tendencia: últimas 22 ruedas; los datos del INDEC, últimos 12 períodos."
  },
  "meses": {
   "ene": "ene",

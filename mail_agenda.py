@@ -104,25 +104,63 @@ def _bloque_dato_nuevo(p: dict, dashboard_url: str) -> str:
     return _tabla(filas, f'margin-top:12px;border-left:4px solid {T["principal_1"]}')
 
 
+BLOQUES = "▁▂▃▄▅▆▇█"
+
+
+def spark_texto(valores: list, n: int = 12) -> str:
+    """Tendencia con caracteres de bloque (los clientes de mail no muestran SVG): hasta `n` puntos, tomados parejos de
+    la serie, el último siempre incluido."""
+    v = [x for x in (valores or []) if x is not None]
+    if len(v) < 2:
+        return ""
+    if len(v) > n:
+        paso = (len(v) - 1) / (n - 1)
+        v = [v[round(k * paso)] for k in range(n)]
+    lo, hi = min(v), max(v)
+    rng = (hi - lo) or 1
+    return "".join(BLOQUES[round((x - lo) / rng * (len(BLOQUES) - 1))] for x in v)
+
+
+FS = T["fuente_titulares"].replace('"', "'")   # serif dentro de style="..." (las comillas dobles lo cortarían)
+
+
 def html_dia5(vista: dict, dashboard_url: str) -> str:
-    """El día en 5 datos (las mismas líneas de la home), arriba de todo. "" si no es de hoy."""
+    """El día en 5 datos (las mismas filas de la home, Bloque 3 post-Twitter, alternativa C), arriba de todo. "" si no
+    es de hoy."""
     d5 = vista.get("dia5")
     if not d5:
         return ""
-    etiqueta = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
+    chips = {"nuevo": (f'background:{T["principal_1"]};color:#FFFFFF', "● Nuevo · INDEC"),
+             "movimiento": (f'border:1px solid {T["principal_3"]};color:{T["principal_2"]}', "↕ Se movió")}
     sub = d5.get("sub") or (d5["cabecera"].split(" · ", 1)[1] if " · " in d5["cabecera"] else "")
     filas = _titulo_seccion(d5.get("titulo", "El día en 5 datos"), sub)
     for k, it in enumerate(d5["items"], 1):
-        tag = (f'<div style="font-size:10px;color:{T["texto_3"]};letter-spacing:.06em;text-transform:uppercase">'
-               f'{etiqueta[it["tipo"]]}</div>') if it["tipo"] in etiqueta else ""
+        lead = k == 1
+        chip = ""
+        if it["tipo"] in chips:
+            estilo, txt = chips[it["tipo"]]
+            chip = (f' <span style="{estilo};font-size:9px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;'
+                    f'border-radius:8px;padding:0 6px;white-space:nowrap">{txt}</span>')
+        lbl = (f'<div style="font-size:10px;font-weight:700;color:{T["texto_3"]};letter-spacing:.06em;text-transform:uppercase">'
+               f'{escape(it.get("etiqueta") or "")}{chip}</div>')
         texto = escape(it["texto"])
         if it.get("href"):
             texto = (f'<a href="{escape(dashboard_url + it["href"])}" style="color:{T["texto"]};text-decoration:none">'
                      f'{texto}</a>')
-        filas += (f'<tr><td style="padding:7px 10px 7px 0;width:22px;vertical-align:top;font-size:17px;font-weight:700;'
-                  f'color:{T["principal_1"]}">{k}</td>'
-                  f'<td colspan="2" style="padding:7px 0;border-top:1px solid {T["principal_contexto"]};font-size:15px;'
-                  f'font-weight:700;color:{T["texto"]}">{tag}{texto}</td></tr>')
+        var = ""
+        if it.get("var_txt"):
+            sube = it.get("dir", 0) > 0
+            var = (f'<span style="color:{T["principal_1"] if sube else T["negativo"]}">{"▲" if sube else "▼"} '
+                   f'{escape(it["var_txt"])}</span>')
+        borde = f'border-bottom:1px solid {T["texto"] if lead else T["principal_contexto"]}'
+        filas += (f'<tr><td style="padding:8px 8px 8px 0;width:20px;{borde};font-family:{FS};'
+                  f'font-size:{20 if lead else 17}px;font-weight:700;color:{T["principal_1"] if lead else T["principal_3"]}">{k}</td>'
+                  f'<td style="padding:8px 10px 8px 0;{borde}">{lbl}<div style="font-family:{FS};'
+                  f'font-size:{17 if lead else 15}px;line-height:1.3;color:{T["texto"]}">{texto}</div></td>'
+                  f'<td style="padding:8px 0;{borde};text-align:right;white-space:nowrap">'
+                  f'<div style="font-size:{22 if lead else 17}px;font-weight:700;color:{T["principal_1"]}">{escape(it.get("valor_txt") or "")}</div>'
+                  f'<div style="font-size:{14 if lead else 12}px;font-weight:700">{var}</div>'
+                  f'<div style="font-size:10px;line-height:1;color:{T["principal_3"]};letter-spacing:-1px">{spark_texto(it.get("spark"))}</div></td></tr>')
     return _tabla(filas, "margin-top:14px")
 
 

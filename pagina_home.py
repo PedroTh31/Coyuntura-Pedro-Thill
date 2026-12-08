@@ -72,24 +72,39 @@ CSS = """
   .avisos { list-style:none; padding:0; margin:8px 0; font-size:13px; color:var(--atrasado); }
   .avisos li { border-top:1px solid var(--linea); padding:6px 0; }
   .h-nada { font-size:13px; color:var(--texto-2); margin:8px 0; }
+  /* El día en 5 datos (ronda post-Twitter, Bloque 3, alternativa C elegida por Pedro): filas numeradas con rótulo y
+     chip, titular en serif, tendencia, valor y variación (▲ azul, ▼ bordó); el 1.º más grande. */
   .d5 { margin-top:22px; }
-  ol.d5-l { list-style:none; counter-reset:d5; padding:0; margin:6px 0 0; }
-  ol.d5-l li { counter-increment:d5; border-top:1px solid var(--linea); }
-  ol.d5-l li:first-child { border-top:0; }
-  ol.d5-l a { display:grid; grid-template-columns:34px minmax(0, 1fr); align-items:baseline; color:inherit; padding:10px 0; }
-  ol.d5-l a:hover { text-decoration:none; } ol.d5-l a:hover .d5-t { color:var(--principal-2); }
-  ol.d5-l a::before { content:counter(d5); font-size:22px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; }
-  .d5-t { font-family:var(--fuente-titulares, Georgia, serif); font-size:20px; line-height:1.3; font-weight:700; }
-  .d5-t, .d5-tag { grid-column:2; }
-  ol.d5-l a:has(.d5-tag)::before { grid-row:2; }   /* el número va a la altura del titular, no del rótulo */
-  .d5-tag { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); margin-bottom:2px; }
+  .d5-l { margin-top:10px; }
+  a.d5-f { display:grid; grid-template-columns:26px minmax(0,1fr) 100px 92px 96px; gap:0 14px; align-items:center;
+    padding:10px 0; border-bottom:1px solid var(--linea); color:inherit; }
+  a.d5-f:hover { text-decoration:none; } a.d5-f:hover .d5-t { color:var(--principal-2); }
+  .d5-n { font-family:var(--fuente-titulares, Georgia, serif); font-size:22px; color:var(--principal-3); font-weight:700; }
+  .d5-lbl { font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--texto-3); }
+  .d5-chip { display:inline-block; font-size:10.5px; font-weight:700; letter-spacing:.04em; text-transform:uppercase;
+    border-radius:10px; padding:1px 8px; margin-left:6px; white-space:nowrap; vertical-align:1px; }
+  .d5-chip.nuevo { background:var(--principal-1); color:#fff; }
+  .d5-chip.mov { border:1px solid var(--principal-3); color:var(--principal-2); }
+  .d5-t { font-family:var(--fuente-titulares, Georgia, serif); font-size:17px; line-height:1.3; display:block; }
+  .d5-v { font-size:22px; font-weight:700; color:var(--principal-1); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .d5-var { text-align:right; font-weight:700; font-size:14px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .d5-var.sube { color:var(--principal-1); } .d5-var.baja { color:var(--negativo); }
+  .d5-var .fl { font-size:.8em; }
+  a.d5-f.lead { padding:14px 0; border-bottom:1px solid var(--texto); }
+  a.d5-f.lead .d5-t { font-size:22px; } a.d5-f.lead .d5-v { font-size:30px; } a.d5-f.lead .d5-n { color:var(--principal-1); }
+  a.d5-f.lead .d5-var { font-size:20px; }
+  .d5-pie { font-size:11px; color:var(--texto-3); margin-top:6px; }
   .d5-acc { display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin-top:10px; }
   .d5-btn { font:inherit; font-size:13px; font-weight:600; color:var(--principal-1); background:#FFFFFF; border:1px solid var(--principal-1);
     border-radius:3px; padding:6px 12px; cursor:pointer; }
   .d5-btn:hover { background:var(--principal-1); color:#FFFFFF; }
   .d5-ok { font-size:12px; color:var(--texto-2); }
   .d5-como { font-size:12px; color:var(--texto-3); margin:8px 0 0; max-width:760px; }
-  @media (max-width:760px) { .d5-t { font-size:17px; } }
+  @media (max-width:760px) {
+    a.d5-f { grid-template-columns:22px minmax(0,1fr) auto; } .d5-sp { display:none; }
+    .d5-tx { grid-column:2 / 4; } .d5-v { grid-column:2; text-align:left; font-size:18px; } .d5-var { grid-column:3; }
+    a.d5-f.lead .d5-t { font-size:19px; } a.d5-f.lead .d5-v { font-size:24px; } a.d5-f.lead .d5-var { font-size:16px; }
+  }
   @media (max-width:980px) { .tmgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
   @media (max-width:760px) {
     .dkgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:18px; }
@@ -141,44 +156,72 @@ JS_DIA5 = """
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(() => aviso('ok'), viejo);
     else viejo();
   });
-  // Imagen 1200 x 675 (proporción de X): título, cierre, las líneas y la marca del sitio. Si no entran, achica la letra.
+  // Imagen 1200 x 675 (proporción de X), mismo diseño que la home (Bloque 3, alternativa C): filas numeradas con
+  // rótulo y chip, titular en serif, tendencia, valor y variación; el 1.º más grande; banda con la marca abajo.
   sec.querySelector('[data-d5=png]').addEventListener('click', () => {
-    const W = 1200, H = 675, P = 64, sans = T.fuente, serif = T.fuente_titulares || sans;
-    const lineas = D.items.map(i => ({ t: en() ? i.texto_en : i.texto, tag: i.tipo === 'nuevo' ? (en() ? 'NEW DATA' : 'DATO NUEVO')
-      : i.tipo === 'movimiento' ? (en() ? 'BIGGEST MOVE' : 'LO QUE MÁS SE MOVIÓ') : '' }));
+    const W = 1200, H = 675, P = 56, sans = T.fuente, serif = T.fuente_titulares || sans, E = en();
     const out = document.createElement('canvas'); out.width = W; out.height = H;
     const c = out.getContext('2d');
     const partir = (txt, ancho) => { const r = []; let l = '';
       txt.split(' ').forEach(p => { const x = l ? l + ' ' + p : p; if (c.measureText(x).width > ancho && l) { r.push(l); l = p; } else l = x; });
       if (l) r.push(l); return r; };
-    const arriba = 178, abajo = H - 74, ancho = W - 2 * P - 52;
-    let tam = 30, bloques;
-    for (; tam >= 18; tam -= 1) {
-      c.font = `700 ${tam}px ${serif}`;
-      bloques = lineas.map(l => ({ ...l, ls: partir(l.t, ancho) }));
-      const alto = bloques.reduce((a, b) => a + (b.tag ? 18 : 0) + b.ls.length * tam * 1.25 + 16, 0);
-      if (alto <= abajo - arriba) break;
-    }
     c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, H);
-    c.fillStyle = T.principal_1; c.fillRect(0, 0, W, 10); c.fillRect(0, H - 10, W, 10);
-    c.textBaseline = 'top';
-    c.font = `600 15px ${sans}`; c.fillStyle = T.texto_3;
-    c.fillText(en() ? 'ARGENTINA ECONOMIC MONITOR' : 'MONITOR DE COYUNTURA · ARGENTINA', P, 44);
-    c.font = `700 46px ${serif}`; c.fillStyle = T.texto;
-    c.fillText(en() ? D.titulo_en : D.titulo, P, 70);
-    c.font = `20px ${sans}`; c.fillStyle = T.texto_2;
-    c.fillText(en() ? D.sub_en : D.sub, P, 128);
-    let y = arriba;
-    bloques.forEach((b, k) => {
-      c.font = `700 ${tam}px ${sans}`; c.fillStyle = T.principal_1;
-      c.fillText(String(k + 1), P, y + (b.tag ? 18 : 0));
-      if (b.tag) { c.font = `600 12px ${sans}`; c.fillStyle = T.texto_3; c.fillText(b.tag, P + 52, y); y += 18; }
-      c.font = `700 ${tam}px ${serif}`; c.fillStyle = T.texto;
-      b.ls.forEach(l => { c.fillText(l, P + 52, y); y += tam * 1.25; });
-      y += 16;
+    c.fillStyle = T.principal_1; c.fillRect(P, 26, W - 2 * P, 2); c.fillRect(P, 31, W - 2 * P, 1);
+    c.textBaseline = 'alphabetic';
+    c.font = `700 40px ${serif}`; c.fillStyle = T.texto;
+    const tit = E ? D.titulo_en : D.titulo; c.fillText(tit, P, 78);
+    const wt = c.measureText(tit).width;
+    c.font = `18px ${sans}`; c.fillStyle = T.texto_2; c.fillText(E ? D.sub_en : D.sub, P + wt + 14, 78);
+    const items = D.items, n = items.length, arriba = 100, abajo = H - 44 - 10, rh = (abajo - arriba) / n;
+    const xT = P + 44, xS = 742, wS = 128, xV = 1010, xVar = W - P, anchoT = xS - 24 - xT;
+    items.forEach((it, k) => {
+      const lead = k === 0, y0 = arriba + k * rh, mid = y0 + rh / 2;
+      // titular: hasta 2 renglones, achicando la letra si no entra
+      let tam = lead ? 28 : 22, ls;
+      for (; tam >= 15; tam--) { c.font = `${tam}px ${serif}`; ls = partir(E ? it.texto_en : it.texto, anchoT); if (ls.length <= 2) break; }
+      const altoT = ls.length * tam * 1.2, bloque = 16 + altoT, yb = mid - bloque / 2;
+      c.font = `700 ${lead ? 32 : 26}px ${serif}`; c.fillStyle = lead ? T.principal_1 : T.principal_3; c.fillText(String(k + 1), P, mid + 10);
+      c.font = `700 12px ${sans}`; c.fillStyle = T.texto_3;
+      const lbl = ((E ? it.etiqueta_en : it.etiqueta) || '').toUpperCase(); c.fillText(lbl, xT, yb + 11);
+      const chip = it.tipo === 'nuevo' ? (E ? '● NEW · INDEC' : '● NUEVO · INDEC') : it.tipo === 'movimiento' ? (E ? '↕ MOVED' : '↕ SE MOVIÓ') : '';
+      if (chip) {
+        const x0 = xT + c.measureText(lbl).width + 8; c.font = `700 11px ${sans}`; const cw = c.measureText(chip).width + 16;
+        c.beginPath(); if (c.roundRect) c.roundRect(x0, yb - 1, cw, 16, 8); else c.rect(x0, yb - 1, cw, 16);
+        if (it.tipo === 'nuevo') { c.fillStyle = T.principal_1; c.fill(); c.fillStyle = '#FFFFFF'; }
+        else { c.strokeStyle = T.principal_3; c.lineWidth = 1; c.stroke(); c.fillStyle = T.principal_2; }
+        c.fillText(chip, x0 + 8, yb + 11);
+      }
+      c.font = `${tam}px ${serif}`; c.fillStyle = T.texto;
+      ls.forEach((l, j) => c.fillText(l, xT, yb + 16 + (j + 1) * tam * 1.2 - tam * 0.2));
+      const v = (it.spark || []).filter(x => x !== null);
+      if (v.length > 1) {
+        const lo = Math.min(...v), hi = Math.max(...v), rg = (hi - lo) || 1, hS = 34, top = mid - hS / 2;
+        const px = i => xS + i * (wS - 4) / (v.length - 1) + 2, py = x => top + hS - 3 - (x - lo) / rg * (hS - 6);
+        c.beginPath(); v.forEach((x, i) => i ? c.lineTo(px(i), py(x)) : c.moveTo(px(i), py(x)));
+        c.strokeStyle = T.principal_2; c.lineWidth = 2; c.stroke();
+        c.beginPath(); c.arc(px(v.length - 1), py(v[v.length - 1]), 3.5, 0, 2 * Math.PI); c.fillStyle = T.principal_1; c.fill();
+      }
+      c.textAlign = 'right';
+      c.font = `700 ${lead ? 38 : 28}px ${sans}`; c.fillStyle = T.principal_1;
+      c.fillText((E ? it.valor_txt_en : it.valor_txt) || '', xV, mid + (lead ? 13 : 10));
+      if (it.var_txt) {
+        const sube = it.dir > 0; c.font = `700 ${lead ? 24 : 19}px ${sans}`; c.fillStyle = sube ? T.principal_1 : T.negativo;
+        c.fillText((sube ? '▲ ' : '▼ ') + (E ? it.var_txt_en : it.var_txt), xVar, mid + 7);
+      }
+      c.textAlign = 'left';
+      c.fillStyle = lead ? T.texto : '#E3E8ED'; c.fillRect(P, y0 + rh - 1, W - 2 * P, 1);
     });
-    c.font = `15px ${sans}`; c.fillStyle = T.texto_3;
-    c.fillText((en() ? 'by Pedro Thill · ' : 'por Pedro Thill · ') + location.host + location.pathname.replace(/index[.]html$/, ''), P, H - 50);
+    c.fillStyle = T.principal_1; c.fillRect(0, H - 44, W, 44);
+    c.fillStyle = '#FFFFFF'; c.font = `700 18px ${serif}`;
+    c.fillText(E ? 'Argentina Economic Monitor' : 'Monitor de coyuntura · Argentina', P, H - 16);
+    const marca = c.measureText(E ? 'Argentina Economic Monitor' : 'Monitor de coyuntura · Argentina').width;
+    c.font = `15px ${sans}`; c.textAlign = 'right';
+    const dir = location.host + location.pathname.replace(/index[.]html$/, '');
+    let firma = (E ? 'by Pedro Thill · ' : 'por Pedro Thill · ') + dir;   // si no entra junto a la marca, sólo la dirección
+    if (c.measureText(firma).width > W - 2 * P - marca - 30) firma = dir;
+    if (c.measureText(firma).width > W - 2 * P - marca - 30) firma = E ? 'by Pedro Thill' : 'por Pedro Thill';
+    c.fillText(firma, W - P, H - 17);
+    c.textAlign = 'left';
     out.toBlob(b => { if (!b) return; const a = document.createElement('a');
       a.href = URL.createObjectURL(b); a.download = (D.semana ? (en() ? 'the-week-in-5-figures-' : 'la-semana-en-5-datos-')
         : (en() ? 'the-day-in-5-figures-' : 'el-dia-en-5-datos-')) + (D.cierre || D.fecha) + '.png';
@@ -186,9 +229,6 @@ JS_DIA5 = """
   });
 })();
 """
-
-ETIQUETA_D5 = {"nuevo": "Dato nuevo", "movimiento": "Lo que más se movió"}
-
 
 def _sub_dia5(dia: dict) -> tuple[str, str]:
     """"cierre del lun 30/11" / "Mon 30/11 close": lo que sigue al título en la cabecera de dia5."""
@@ -198,21 +238,57 @@ def _sub_dia5(dia: dict) -> tuple[str, str]:
     return (cab.split(" · ", 1)[1] if " · " in cab else ""), (cab_en.split(" · ", 1)[1] if " · " in cab_en else "")
 
 
+def svg_spark(valores: list, w: int = 96, h: int = 26) -> str:
+    """Minigráfico de la tendencia (línea principal_2, último punto principal_1). "" con menos de 2 valores."""
+    v = [x for x in (valores or []) if x is not None]
+    if len(v) < 2:
+        return ""
+    lo, hi = min(v), max(v)
+    rng = (hi - lo) or 1
+    pts = [(i * (w - 4) / (len(v) - 1) + 2, h - 3 - (x - lo) / rng * (h - 6)) for i, x in enumerate(v)]
+    linea = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    cx, cy = pts[-1]
+    return (f'<svg class="d5-sp" width="{w}" height="{h}" viewBox="0 0 {w} {h}" aria-hidden="true">'
+            f'<polyline points="{linea}" fill="none" stroke="{TEMA["principal_2"]}" stroke-width="1.5"/>'
+            f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="2.6" fill="{TEMA["principal_1"]}"/></svg>')
+
+
+CHIP_D5 = {"nuevo": ("nuevo", "● Nuevo · INDEC", "● New · INDEC", "Dato del INDEC publicado en el período"),
+           "movimiento": ("mov", "↕ Se movió", "↕ Moved", "Entre lo que más se movió")}
+
+
+def _var_d5(it: dict) -> str:
+    if not it.get("var_txt"):
+        return '<span class="d5-var"></span>'
+    sube = it.get("dir", 0) > 0
+    fl = "▲" if sube else "▼"
+    return (f'<span class="d5-var {"sube" if sube else "baja"}"{i18n.attr_en(fl + " " + it.get("var_txt_en", it["var_txt"]))}>'
+            f'<span class="fl">{fl}</span> {escape(it["var_txt"])}</span>')
+
+
 def html_dia5(dia: dict | None) -> str:
-    """Sección "El día en 5 datos" (dia5.armar), arriba de todo en la home. "" si no hay."""
+    """Sección "El día en 5 datos" (dia5.armar), arriba de todo en la home (alternativa C del Bloque 3). "" si no hay."""
     if not dia or not dia.get("items"):
         return ""
-    lis = ""
-    for it in dia["items"]:
-        tag = f'<span class="d5-tag">{ETIQUETA_D5[it["tipo"]]}</span>' if it["tipo"] in ETIQUETA_D5 else ""
-        cont = f'{tag}<span class="d5-t"{i18n.attr_en(it.get("texto_en"))}>{escape(it["texto"])}</span>'
+    filas = ""
+    for k, it in enumerate(dia["items"]):
+        chip = ""
+        if it["tipo"] in CHIP_D5:
+            cl, es, en, tt = CHIP_D5[it["tipo"]]
+            chip = f'<span class="d5-chip {cl}" title="{escape(tt)}"{i18n.attr_en(en)}>{escape(es)}</span>'
+        et = it.get("etiqueta") or ""
+        lbl = f'<span class="d5-lbl"{i18n.attr_en(it.get("etiqueta_en"))}>{escape(et)}</span>{chip}' if et or chip else ""
         href = f' href="{escape(it["href"])}"' if it.get("href") else ""
-        lis += f"<li><a{href}>{cont}</a></li>"
+        filas += (f'<a class="d5-f{" lead" if k == 0 else ""}"{href}><span class="d5-n">{k + 1}</span>'
+                  f'<span class="d5-tx">{lbl}<span class="d5-t"{i18n.attr_en(it.get("texto_en"))}>{escape(it["texto"])}</span></span>'
+                  f'<span class="d5-spw">{svg_spark(it.get("spark"))}</span>'
+                  f'<span class="d5-v"{i18n.attr_en(it.get("valor_txt_en"))}>{escape(it.get("valor_txt") or "")}</span>{_var_d5(it)}</a>')
     sub, sub_en = _sub_dia5(dia)
     titulo = dia.get("titulo", "El día en 5 datos")
+    pie = "Tendencia: últimas 22 ruedas; los datos del INDEC, últimos 12 períodos."
     return (f'<section class="h-sec d5" id="el-dia"><div class="h-tit"><h2{i18n.attr_en(dia.get("titulo_en"))}>{escape(titulo)}</h2>'
             f'<span class="h-sub"{i18n.attr_en(sub_en)}>{escape(sub)}</span></div>'
-            f'<ol class="d5-l">{lis}</ol>'
+            f'<div class="d5-l">{filas}</div><p class="d5-pie">{pie}</p>'
             '<div class="d5-acc"><button type="button" class="d5-btn" data-d5="copiar">Copiar para X</button>'
             '<button type="button" class="d5-btn" data-d5="png">Descargar imagen</button>'
             '<span class="d5-ok" aria-live="polite" data-ok="Copiado: pegalo en X." data-ok-en="Copied: paste it on X."'
