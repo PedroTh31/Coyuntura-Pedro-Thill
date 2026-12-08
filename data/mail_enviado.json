@@ -5,11 +5,22 @@
     "emae": "2026-09",
     "ica": "2026-10",
     "mercado_trabajo": "2026Q2",
-    "informe_avance": "2026Q2"
+    "informe_avance": "2026Q2",
+    "canastas": "2026-10",
+    "pobreza": "2026-S1",
+    "ipi_manufacturero": "2026-09",
+    "ipi_minero": "2026-09",
+    "isac": "2026-09",
+    "supermercados": "2026-09",
+    "autoservicios_mayoristas": "2026-09",
+    "centros_compras": "2026-09",
+    "sipm": "2026-10",
+    "precios_cantidades_comex": "2026Q2",
+    "icc": "2026-10"
   },
-  "fecha": "2026-12-04",
-  "hora_envio": "07:10:37",
+  "fecha": "2026-12-07",
+  "hora_envio": "21:49:34",
   "zona": "America/Argentina/Buenos_Aires",
-  "disparo": "workflow_dispatch",
+  "disparo": "schedule",
   "datos_al_momento_del_envio": false
 }
