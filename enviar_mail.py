@@ -42,17 +42,28 @@ ZONA_AR = ZoneInfo("America/Argentina/Buenos_Aires")
 # contra el dato anterior (la rueda anterior en las diarias, el mes anterior en la inflación). (serie del histórico,
 # rótulo, sentido: +1 = subir mejora (verde), -1 = subir empeora (bordó), variación: pct | pp | pb). Una serie con
 # `aviso`/`ocultar_variacion` en el yaml va "en revisión", sin variación.
-INDICADORES_MAIL = [
-    ("Dólar oficial", "Dólar oficial", -1, "pct"),
-    ("Dólar blue", "Dólar blue", -1, "pct"),
-    ("Dólar CCL", "Dólar CCL", -1, "pct"),
-    ("Brecha cambiaria (CCL/oficial)", "Brecha CCL/oficial", -1, "pp"),
-    ("Riesgo país (EMBI)", "Riesgo país", -1, "pb"),
-    ("Reservas internacionales (BCRA)", "Reservas BCRA", 1, "pct"),
-    ("S&P MERVAL", "S&P Merval", 1, "pct"),
-    ("Inflación mensual (IPC)", "Inflación mensual", -1, "pp"),
+# Bloque 10d.3 post-Twitter: filas agrupadas. (serie, rótulo, sentido, tipo de variación, contra qué compara):
+# sentido 1 = subir mejora, -1 = subir empeora, 0 = sin juicio (gris); "anterior" = el dato anterior, "ia" = el mismo
+# mes del año anterior (EMAE: la serie original no se compara contra el mes previo, es estacional).
+GRUPOS_MAIL = [
+    ("Dólar", [
+        ("Dólar oficial", "Dólar oficial", -1, "pct", "anterior"),
+        ("Dólar blue", "Dólar blue", -1, "pct", "anterior"),
+        ("Dólar CCL", "Dólar CCL", -1, "pct", "anterior"),
+        ("Brecha cambiaria (CCL/oficial)", "Brecha CCL/oficial", -1, "pp", "anterior"),
+        ("Reservas internacionales (BCRA)", "Reservas BCRA", 1, "pct", "anterior")]),
+    ("Tasas y riesgo", [
+        ("Tasa TAMAR (total bancos)", "TAMAR", 0, "pp", "anterior"),
+        ("Riesgo país (EMBI)", "Riesgo país", -1, "pb", "anterior"),
+        ("S&P MERVAL", "S&P Merval", 1, "pct", "anterior")]),
+    ("Actividad y precios", [
+        ("Inflación mensual (IPC)", "Inflación mensual", -1, "pp", "anterior"),
+        ("EMAE (actividad económica)", "Actividad (EMAE)", 1, "pct", "ia")]),
 ]
-MENSUALES_MAIL = {"Inflación mensual (IPC)"}
+INDICADORES_MAIL = [(n, r, s, t) for _, filas in GRUPOS_MAIL for n, r, s, t, _c in filas]
+COMPARAR_MAIL = {n: c for _, filas in GRUPOS_MAIL for n, _r, _s, _t, c in filas}
+GRUPO_DE = {n: g for g, filas in GRUPOS_MAIL for n, *_ in filas}
+MENSUALES_MAIL = {"Inflación mensual (IPC)", "EMAE (actividad económica)"}
 VERDE = "#2F7A5C"   # sólo el mail: "mejora" en Indicadores clave (el sitio no juzga, D3)
 URL_AGENDA = "calendario/"
 
@@ -514,18 +525,26 @@ def resumen_indicadores(df):
         unidad = str(ult.get("unidad", "") or "")
         valor, unidad_txt = _fmt_valor(ult["valor"], nombre, unidad)
         fila = dict(nombre=nombre, rotulo=rotulo, valor=valor, unidad=unidad_txt, fecha=ult["fecha"],
-                    mensual=nombre in MENSUALES_MAIL, var="", color=TEMA["texto_3"])
-        if nombre in revision:
-            fila["var"] = "en revisión"
+                    mensual=nombre in MENSUALES_MAIL, var="", color=TEMA["texto_3"], grupo=GRUPO_DE.get(nombre, ""))
+        ant = None
+        if COMPARAR_MAIL.get(nombre) == "ia":
+            f12 = pd.Timestamp(ult["fecha"]) - pd.DateOffset(years=1)
+            prev = s[pd.to_datetime(s["fecha"]).dt.to_period("M") == f12.to_period("M")]
+            ant = prev.iloc[-1]["valor"] if len(prev) else None
         elif len(s) >= 2:
             ant = s.iloc[-2]["valor"]
+        if nombre in revision:
+            fila["var"] = "en revisión"
+        elif ant is not None:
             if tipo == "pct":
                 d = (ult["valor"] / ant - 1) * 100 if ant else None
             else:
                 d = ult["valor"] - ant
             if d is not None:
                 flecha, fila["var"] = _fmt_var(d, tipo)
-                if flecha != "=":
+                if COMPARAR_MAIL.get(nombre) == "ia":
+                    fila["var"] += " i.a."
+                if flecha != "=" and sentido:
                     fila["color"] = VERDE if (flecha == "▲") == (sentido > 0) else TEMA["negativo"]
         filas.append(fila)
     return filas
@@ -542,19 +561,23 @@ def _html_indicadores(indicadores):
         return ""
     ref = _referencia(indicadores)
     b = f"border-top:1px solid {TEMA['principal_contexto']}"
-    filas = ""
+    filas, grupo = "", None
     for f in indicadores:
+        if f.get("grupo") and f["grupo"] != grupo:   # Bloque 10d.3: subtítulo de grupo
+            grupo = f["grupo"]
+            filas += (f'<tr><td colspan="3" style="padding:12px 0 3px;font-size:11px;font-weight:700;letter-spacing:.05em;'
+                      f'text-transform:uppercase;color:{TEMA["texto_3"]}">{escape(grupo)}</td></tr>')
         fecha = pd.Timestamp(f["fecha"])
         nota = (MESES[fecha.month - 1] if f.get("mensual") else
                 (fecha.strftime("%d/%m") if ref is not None and fecha != ref else ""))
         nota = f'<span style="color:{TEMA["texto_3"]};font-size:11px"> · {nota}</span>' if nota else ""
         unidad = (f'<span style="font-weight:400;color:{TEMA["texto_3"]};font-size:11px"> {escape(f["unidad"])}</span>'
                   if f["unidad"] else "")
-        filas += (f'<tr><td style="padding:7px 0;{b};font-size:14px">{escape(f["rotulo"])}{nota}</td>'
-                  f'<td style="padding:7px 8px;{b};text-align:right;font-size:15px;font-weight:700;white-space:nowrap">'
-                  f'{escape(f["valor"])}{unidad}</td>'
-                  f'<td style="padding:7px 0;{b};text-align:right;font-size:13px;color:{f["color"]};white-space:nowrap;'
-                  f'width:86px">{escape(f["var"]) or "—"}</td></tr>')
+        filas += (f'<tr><td style="padding:6px 0;{b};font-size:14px">{escape(f["rotulo"])}{nota}</td>'
+                  f'<td style="padding:6px 10px;{b};text-align:right;font-size:15px;font-weight:700;white-space:nowrap;'
+                  f'font-variant-numeric:tabular-nums">{escape(f["valor"])}{unidad}</td>'
+                  f'<td style="padding:6px 0;{b};text-align:right;font-size:13px;font-weight:600;color:{f["color"]};'
+                  f'white-space:nowrap;width:104px;font-variant-numeric:tabular-nums">{escape(f["var"]) or "—"}</td></tr>')
     rueda = f" del {ref:%d/%m}" if ref is not None else ""
     return (_h3("Indicadores clave", "contra el dato anterior") + _tabla_mail(filas) +
             f'<div style="font-size:11px;color:{TEMA["texto_3"]};margin-top:5px">Verde: mejora · bordó: empeora · '

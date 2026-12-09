@@ -215,7 +215,21 @@ class TestIndicadores(unittest.TestCase):
         self.assertEqual(f["S&P MERVAL"]["var"], "en revisión")                    # aviso en el yaml
         self.assertEqual(f["Inflación mensual (IPC)"]["var"], "▲ 0,3 pp")
         self.assertNotIn("Dólar CCL", f)                                           # sin datos: no hay fila
-        self.assertLessEqual(len(M.INDICADORES_MAIL), 8)
+        self.assertLessEqual(len(M.INDICADORES_MAIL), 10)
+        self.assertEqual(f["Dólar oficial"]["grupo"], "Dólar")
+
+    def test_emae_contra_un_anio_antes_y_tamar_sin_juicio(self):
+        import pandas as pd
+        df = pd.DataFrame([{"fecha": pd.Timestamp(f), "indicador": "EMAE (actividad económica)", "valor": v, "unidad": "índice"}
+                           for f, v in [("2025-09-01", 150.0), ("2026-08-01", 170.0), ("2026-09-01", 153.0)]] +
+                          [{"fecha": pd.Timestamp(f), "indicador": "Tasa TAMAR (total bancos)", "valor": v, "unidad": "%"}
+                           for f, v in [("2026-12-02", 24.0), ("2026-12-03", 24.56)]])
+        f = {x["nombre"]: x for x in M.resumen_indicadores(df)}
+        self.assertEqual(f["EMAE (actividad económica)"]["var"], "▲ 2,0% i.a.")
+        self.assertEqual(f["EMAE (actividad económica)"]["color"], M.VERDE)
+        self.assertEqual(f["Tasa TAMAR (total bancos)"]["var"], "▲ 0,6 pp")
+        self.assertEqual(f["Tasa TAMAR (total bancos)"]["color"], M.TEMA["texto_3"])   # sin juicio
+        self.assertIn(">Tasas y riesgo</td>", M.armar_html(list(f.values()), [], []))
 
     def test_html_fecha_si_no_es_la_rueda(self):
         h = M.armar_html(M.resumen_indicadores(self.df()), [], [])
