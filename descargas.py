@@ -298,14 +298,14 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
                 'source, calculation and methodology note); the <a href="../datos/catalogo.csv" download>catalog</a> '
                 '(CSV) has all of it in one file. The original data belong to '
                 'each agency; the series calculated by the monitor carry their methodology in the note. To cite: Argentina '
-                f'Economic Monitor, by {escape(sitio.AUTOR)}, with data from the series\' source agency and the period of '
+                f'{sitio.NOMBRE_SITIO}, by {escape(sitio.AUTOR)}, with data from the series\' source agency and the period of '
                 'the figure.')
     intro = (f'<h2>Datos</h2><p class="bajada"{i18n.attr_en_html(intro_en)}>{len(filas)} series en CSV: fecha ISO, '
              'punto decimal, UTF-8 (en las mensuales y trimestrales, la fecha es el primer día del período). Cada serie '
              'tiene su ficha en el diccionario (descripción, código en la fuente, cálculo y nota metodológica); el '
              '<a href="../datos/catalogo.csv" download>catálogo</a> (CSV) la trae completa en un solo archivo. '
              'Los datos originales son de cada organismo; las series calculadas por el monitor llevan su metodología '
-             f'en la nota. Para citar: Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos del '
+             f'en la nota. Para citar: {sitio.NOMBRE_SITIO}, de {escape(sitio.AUTOR)}, con datos del '
              'organismo de la serie y el período del dato.</p>')
     css = (".tabla-scroll { overflow-x:auto; margin-top:16px; } .tabla td:nth-child(5) { white-space:nowrap; }"
            " main h2 { font-family:var(--fuente-titulares, inherit); font-size:24px; margin:22px 0 4px; }"
@@ -316,7 +316,7 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
            " details.dic dl { margin:6px 0 4px; font-size:12px; max-width:560px; }"
            " details.dic dt { font-weight:600; margin-top:4px; } details.dic dd { margin:0; }"
            " details.dic code { font-size:11px; word-break:break-all; }")
-    return sitio.pagina("Datos · Monitor de coyuntura", "Monitor de coyuntura · Argentina",
+    return sitio.pagina(f"Datos · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO,
                         f"Actualizado el {escape(ahora)}", sitio.nav_sitio("../", sitio.NAV_DATOS, temas_nav),
                         intro + filtros + tabla, css=css, js=JS_FILTRO, pie=sitio.pie_sitio("../"), inicio="../",
                         ruta="descargas/",

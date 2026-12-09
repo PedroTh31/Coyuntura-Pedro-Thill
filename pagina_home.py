@@ -29,7 +29,7 @@ from tema import NOMBRE_COLOR, TEMA
 
 DOCS = Path(__file__).resolve().parent / "docs"
 CHART_JS = "https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"
-TITULO_SITIO = "Monitor de coyuntura · Argentina"
+TITULO_SITIO = sitio.NOMBRE_SITIO
 
 CSS = """
   /* Agenda de la home (ronda post-Twitter, Bloque 0.4, alternativa B elegida por Pedro): cada día con la fecha
@@ -121,7 +121,7 @@ ACERCA_FUENTES_EN = (
 ACERCA_CITAR_EN = (
     'All series can be <a href="../descargas/">downloaded in CSV</a>, with a catalog that lists the unit, frequency, source '
     "and methodology note of each one. Each chart can be downloaded as an image (“PNG” button on the series page). To cite: "
-    "<i>Argentina Economic Monitor, by {autor}, with data from</i> the series' source agency, and the period of the figure. "
+    "<i>Radar AR, by {autor}, with data from</i> the series' source agency, and the period of the figure. "
     "The original data belong to each agency; the monitor's own calculations carry their method in the note.")
 
 def js_redireccion() -> str:
@@ -315,7 +315,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 {demorados}</section>"""
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
-    pagina = sitio.pagina(TITULO_SITIO, TITULO_SITIO,
+    pagina = sitio.pagina(sitio.TITULO_HOME, TITULO_SITIO,
                           f"Actualizado {escape(ahora_txt)} · datos públicos · macro: cada día hábil a las 17:30 · mercado: en rueda, cada 30 s",
                           sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
@@ -349,7 +349,7 @@ CSS_ACERCA = """
 
 def html_acerca(ahora_txt: str, temas_nav=None) -> str:
     cuerpo = f"""<article class="acerca">
-<div class="autor"><div class="autor-k">Monitor de coyuntura · hecho por</div><div class="autor-n">{escape(sitio.AUTOR)}</div>
+<div class="autor"><div class="autor-k">Radar AR · hecho por</div><div class="autor-n">{escape(sitio.AUTOR)}</div>
 <div class="autor-d">Proyecto personal, gratuito y automatizado</div></div>
 <h2 style="border:0;font-size:26px">Acerca del monitor</h2>
 <p>Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30.
@@ -383,7 +383,7 @@ los días. Son días no hábiles aquellos en que no operan el INDEC, el BCRA y B
 <h2 id="citar">Descargas y cómo citar</h2>
 <p{i18n.attr_en_html(ACERCA_CITAR_EN.format(autor=escape(sitio.AUTOR)))}>Todas las series se pueden <a href="../descargas/">descargar en CSV</a>, con un catálogo que trae la unidad, la
 frecuencia, la fuente y la nota metodológica de cada una. Cada gráfico se puede bajar como imagen (botón “PNG” en la
-página de la serie). Para citar: <i>Monitor de coyuntura · Argentina, de {escape(sitio.AUTOR)}, con datos de</i> el
+página de la serie). Para citar: <i>Radar AR, de {escape(sitio.AUTOR)}, con datos de</i> el
 organismo de la serie, y el período del dato. Los datos originales son de cada organismo; los cálculos propios llevan
 su método en la nota.</p>
 <h2>Quién lo hace</h2>

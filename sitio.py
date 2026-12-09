@@ -80,6 +80,7 @@ CSS_IDENTIDAD = """
   /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
   header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:6px; }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
   /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
   header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
@@ -183,7 +184,9 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
 
 
 URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
-NOMBRE_SITIO = "Monitor de coyuntura · Argentina"
+NOMBRE_SITIO = "Radar AR"   # ronda post-Twitter, Bloque 11 (nombre elegido por Pedro el 09/12/2026); antes "Monitor de coyuntura · Argentina"
+BAJADA_SITIO = "Datos de la economía argentina, actualizados todos los días"
+TITULO_HOME = f"{NOMBRE_SITIO} · Datos de la economía argentina"
 IMAGEN_COMPARTIR = "img/compartir.png"   # 1200 × 630, versionada en docs/ (og_imagen.py)
 
 
@@ -323,7 +326,7 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     """Pie común: fecha de inicio del proyecto (sin link: el código es privado desde el Bloque 9 post-Twitter),
     contacto (mail ofuscado y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
     return (f'{extra}{"<br>" if extra else ""}'
-            f'Monitor de coyuntura · Argentina. Proyecto iniciado el '
+            f'{NOMBRE_SITIO}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
             f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
             f'<a href="#" class="mail">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>'
@@ -347,7 +350,14 @@ def firma(inicio: str) -> str:
     """Firma de la cabecera (C1 del bloque de identidad visual, decisión de Pedro): "por Pedro Thill", en serif,
     bajo el título de todas las páginas, con link a Acerca. `inicio`: ruta a la home desde la página ("./", "../")."""
     return (f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a>'
-            f' {i18n.BOTON}</div>')
+            f' {i18n.BOTON}</div><div class="bajada-sitio">{escape(BAJADA_SITIO)}</div>')
+
+
+def head_icono(raiz: str) -> str:
+    """Favicon (Bloque 11): SVG + PNG de 32 y 180 px (los arma og_imagen.py, versionados en docs/img/)."""
+    return (f'<link rel="icon" type="image/svg+xml" href="{raiz}img/favicon.svg">'
+            f'<link rel="icon" type="image/png" sizes="32x32" href="{raiz}img/favicon-32.png">'
+            f'<link rel="apple-touch-icon" href="{raiz}img/apple-touch-icon.png">')
 
 
 def nav(items: list[tuple[str, str]], activo: str) -> str:
@@ -365,7 +375,7 @@ def pagina(titulo: str, titulo_sitio: str, sub: str, nav_html: str, cuerpo: str,
     fuente_css = '"Helvetica Neue", ' + TEMA["fuente"]
     return f"""<!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{escape(titulo)}</title>{head_i18n("" if inicio == "./" else inicio)}{head}
+<title>{escape(titulo)}</title>{head_icono("" if inicio == "./" else inicio)}{head_i18n("" if inicio == "./" else inicio)}{head}
 <style>
   :root {{
 {css_variables()}

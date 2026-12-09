@@ -207,7 +207,7 @@ JS = r"""
     const ymd = s => s.replace(/-/g, '');
     const utc = (f, h) => { const d = new Date(`${f}T${h}:00-03:00`); return d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     const sello = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Monitor de coyuntura//Agenda//ES', 'CALSCALE:GREGORIAN'];
+    const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar AR//Agenda//ES', 'CALSCALE:GREGORIAN'];
     E.filter(e => !ocultos.has(e.g)).forEach((e, i) => {
       const fin = new Date(e.f + 'T12:00:00Z'); fin.setUTCDate(fin.getUTCDate() + 1);
       lin.push('BEGIN:VEVENT', `UID:${ymd(e.f)}-${e.g}-${i}@monitor-coyuntura`, `DTSTAMP:${sello}`,
@@ -482,7 +482,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     if agenda is None:
         cuerpo = ('<h2 class="cal-h2">Calendario de publicaciones</h2>'
                   '<p class="aviso">Calendario del INDEC no disponible hoy: no se muestran fechas de publicación.</p>')
-        return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
+        return sitio.pagina(f"Calendario · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO, sub,
                             sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, pie=sitio.pie_sitio("../"),
                             ruta="calendario/", descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
     cal, publicaciones = agenda["calendario"], agenda["publicaciones"]
@@ -543,7 +543,7 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
               + '. Non-business days: days on which INDEC, the BCRA and BYMA do not operate (national holidays and the '
               'special ones that cover those agencies).')
     pie = f'<span{i18n.attr_en_html(pie_en)}>{pie}</span>'
-    return sitio.pagina("Calendario · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
+    return sitio.pagina(f"Calendario · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO, sub,
                         sitio.nav_sitio("../", sitio.NAV_AGENDA), cuerpo, css=CSS, js=JS, pie=sitio.pie_sitio("../", pie),
                         ruta="calendario/", head=sitio.js_anclas(ANCLAS_ESTADO),
                         descripcion="Calendario de publicaciones del INDEC y de otros organismos que siguen la economía argentina: hoy, esta semana y el mes.")
@@ -582,7 +582,7 @@ def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Cont
 {f'<section id="sin-calendario-oficial"><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
 {_sin_calendario_externo(cfg)}
 """
-    return sitio.pagina("Estado de las series · Monitor de coyuntura", "Monitor de coyuntura · Argentina", sub,
+    return sitio.pagina(f"Estado de las series · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO, sub,
                         sitio.nav_sitio("../", sitio.NAV_DATOS), cuerpo, css=CSS, pie=sitio.pie_sitio("../"),
                         ruta="estado/", descripcion="Estado de las series del monitor: período de cada publicación del INDEC, datos demorados y series sin calendario oficial.")
 
@@ -612,8 +612,8 @@ def ics(eventos: list[dict], ahora: datetime) -> str:
     """Calendario .ics (RFC 5545) con todos los eventos de la página, para suscribirse (docs/calendario/agenda.ics).
     Con hora: en UTC (la hora AR + 3, sin horario de verano), 30 minutos; sin hora: evento de día completo."""
     sello = (ahora + timedelta(hours=3)).strftime("%Y%m%dT%H%M%SZ")
-    lin = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Monitor de coyuntura//Agenda//ES", "CALSCALE:GREGORIAN",
-           "X-WR-CALNAME:Agenda · Monitor de coyuntura", "X-WR-TIMEZONE:America/Argentina/Buenos_Aires"]
+    lin = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar AR//Agenda//ES", "CALSCALE:GREGORIAN",
+           "X-WR-CALNAME:Agenda · Radar AR", "X-WR-TIMEZONE:America/Argentina/Buenos_Aires"]
     for i, e in enumerate(eventos):
         f = date.fromisoformat(e["f"])
         lin += ["BEGIN:VEVENT", f"UID:{f:%Y%m%d}-{e['g']}-{i}@monitor-coyuntura", f"DTSTAMP:{sello}"]

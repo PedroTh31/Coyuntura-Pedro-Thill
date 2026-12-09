@@ -198,7 +198,7 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
            '<button class="filtro" data-medida="t3">3m/3m desest.</button></div>')
     leyenda = leyenda.replace('<p class="hm-ley">', f'<p class="hm-ley"{i18n.attr_en_html(leyenda_en)}>', 1)
     cuerpo = intro + sel + tabla(filas, cols, "mm") + tabla(filas, cols, "t3") + leyenda
-    return sitio.pagina("Coyuntura · Monitor de coyuntura", "Monitor de coyuntura · Argentina",
+    return sitio.pagina(f"Coyuntura · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO,
                         f"Actualizado el {escape(ahora)}", sitio.nav_sitio("../", sitio.NAV_COYUNTURA, temas_nav), cuerpo,
                         css=CSS, js=JS, pie=sitio.pie_sitio("../"), inicio="../", ruta="coyuntura/",
                         descripcion="Mapa de calor de los indicadores tempranos de la actividad argentina, "

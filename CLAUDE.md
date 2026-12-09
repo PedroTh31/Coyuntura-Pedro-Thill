@@ -1,4 +1,4 @@
-# CLAUDE.md — Monitor de Coyuntura Argentina
+# CLAUDE.md — Radar AR (antes "Monitor de coyuntura · Argentina")
 
 Contexto para trabajar este proyecto. Leelo antes de tocar nada.
 
@@ -44,7 +44,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   nuevo" en una línea sólo si hay; Agenda de hoy y esta semana, máx. 5 eventos por relevancia del organismo
   (`mail_agenda.PRIORIDAD`/`seleccion_agenda`) + "Ver agenda completa →"; noticias 3 argentinas + 2 internacionales,
   éstas SÓLO de feeds en español y económicas (`evaluar_intl` exige `KW_ECONOMICO_INTL`); botón al sitio y pie con la
-  baja (mailto a GMAIL_USER, asunto "Baja", hasta Kit). "El día en 5 datos" se eliminó (dia5.py borrado). "Para" = GMAIL_USER; la
+  baja (mailto a GMAIL_USER, asunto "Baja", hasta Kit). Remitente "Radar AR", asunto "Radar AR · dd/mm", botón "Ver el Radar completo →". "El día en 5 datos" se eliminó (dia5.py borrado). "Para" = GMAIL_USER; la
   lista de MAIL_TO va en copia oculta, sólo en el sobre SMTP (`armar_mensaje`, Bloque 2 post-Twitter; sin header Cc/Bcc
   y sin direcciones en el log; `tests/test_mail_bcc.py`).
   El filtro de noticias decide en `evaluar_ar`/`evaluar_intl` (devuelven entra + regla que
@@ -655,6 +655,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   0 a 5" (con "puntos" la card saldría sin decimales). Tests: `tests/test_utdt.py`.
 
 - **PBI real** (ronda post-Twitter, Bloque 10b, 08/12/2026): sección PBI de Actividad. La API del INDEC no publica cuentas nacionales: todo de datos.gob.ar (datasets 2, 3, 4 y 9, ids del catálogo oficial). PBI a precios de 2004 original y desestacionalizado OFICIAL del INDEC, variación interanual y trimestral desest., componentes de la demanda desest. (rebasados al dibujar), contribución al crecimiento interanual (`calculo: contribucion_ia` + `componentes: [{id, signo}]` + `pbi_id`, `resto: true` = PBI menos la suma: las barras suman el crecimiento; `run.contribucion_ia`), per cápita anual (9.1) e historia larga desde 1993 (`calculo: empalme` + `nueva_id`/`vieja_id` + `anio_enlace`: la vieja × cociente de promedios del año de enlace, `run.empalmar`; el INDEC no publica empalme oficial, va en la nota). Entra en la publicación `informe_avance` del calendario (Dato nuevo con la variación interanual). "Acumulando historia" sólo aplica a series diarias (una anual con 22 datos tiene toda su historia). Tests: `tests/test_pbi_real.py`.
+
+- **Nombre: Radar AR** (ronda post-Twitter, Bloque 11, decisión de Pedro del 09/12/2026): `sitio.NOMBRE_SITIO`, `BAJADA_SITIO` ("Datos de la economía argentina, actualizados todos los días", va bajo la firma en la cabecera) y `TITULO_HOME`; las pestañas son "Página · Radar AR". Nunca escribir el nombre a mano: usar `sitio.NOMBRE_SITIO` (`TestNombreRadar` en tests/test_identidad_visual.py busca el viejo). Favicon (`sitio.head_icono`, en `sitio.pagina` y en la plantilla de dashboard.py): R en serif con arcos de radar (un círculo entero parecía el ®), y la tarjeta para compartir con un radar: las arma `og_imagen.py` (Pillow, a mano) en docs/img/ (favicon.svg, favicon-32.png, apple-touch-icon.png, compartir.png). La URL (pedroth31.github.io/Coyuntura-Pedro-Thill/) y el nombre del repo NO cambian.
 
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,

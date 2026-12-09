@@ -109,7 +109,7 @@ class TestHtml(unittest.TestCase):
         u = uc(fecha="2026-11-13", pubs={"ipc": _pub("2026-10", url="serie/inflacion-mensual/")})
         h = self.html(u, "2026-11-13", {"periodos_anunciados": {"ipc": "2026-09"}})
         pos = [h.index(x) for x in ("Dato nuevo", "Agenda", "Noticias de Argentina", "Noticias internacionales",
-                                     "Ver el monitor completo")]
+                                     "Ver el Radar completo")]
         self.assertEqual(pos, sorted(pos))
         self.assertIn("Inflación de septiembre: 1,9% mensual", h)
         self.assertIn(f'{M.DASHBOARD_URL}serie/inflacion-mensual/', h)
@@ -156,7 +156,7 @@ class TestHtml(unittest.TestCase):
     def test_sin_agenda(self):
         h = M.armar_html([], [], [])
         self.assertNotIn("Agenda", h)
-        self.assertIn("Ver el monitor completo →", h)
+        self.assertIn("Ver el Radar completo →", h)
 
     def test_baja(self):
         h = self.html(uc(), baja="remitente@ejemplo.com")
