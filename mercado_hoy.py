@@ -250,8 +250,27 @@ def cierre(ts: list[dict], fams: dict) -> list[dict]:
     return lineas
 
 
+HORA_CIERRE = (17, 10)   # desde esta hora (AR) la rueda del día cuenta como cerrada (Vivo deja de consultar a las 17:10)
+
+
+def ultima_rueda(ahora: pd.Timestamp, no_habiles: set) -> pd.Timestamp:
+    """Última rueda CERRADA a la hora `ahora` (AR, naive): hoy si es hábil y ya pasó HORA_CIERRE; si no, el hábil
+    anterior. Días no hábiles = fines de semana + `no_habiles` (fechas)."""
+    d = ahora.normalize()
+    habil = lambda x: x.weekday() < 5 and x.date() not in no_habiles
+    if habil(d) and (ahora.hour, ahora.minute) >= HORA_CIERRE:
+        return d
+    d -= pd.Timedelta(days=1)
+    while not habil(d):
+        d -= pd.Timedelta(days=1)
+    return d
+
+
 def armar(cfg: dict, historico: pd.DataFrame, indicadores: list[dict], hoy: pd.Timestamp, bonos: list[dict],
-          no_habiles: set) -> dict | None:
+          no_habiles: set, ahora: pd.Timestamp | None = None) -> dict | None:
+    """`ahora` (AR, con hora; por defecto `hoy` a las 00:00): fija la fecha de referencia del panel = la última rueda
+    cerrada con datos (Bloque 10d.2 post-Twitter). Cada dato lleva su fecha; los anteriores a la referencia van
+    marcados "dato del dd/mm" y los posteriores (la rueda en curso) "en rueda"."""
     ts = tiles(cfg.get("tiles", []), historico, indicadores, hoy)
     if not ts:
         return None
@@ -260,13 +279,20 @@ def armar(cfg: dict, historico: pd.DataFrame, indicadores: list[dict], hoy: pd.T
         fams["fecha"] = max(b["tir"].index[-1] for b in bonos if not b["tir"].empty)
     lineas = cierre(ts, fams)
     fechas = [pd.Timestamp(t["puntos"][-1][0]) for t in ts if t["puntos"]]
-    fecha = max(set(fechas), key=fechas.count) if fechas else hoy   # la fecha más repetida entre los últimos datos
+    tope = ultima_rueda(ahora if ahora is not None else hoy, no_habiles)
+    previas = [x for x in fechas if x <= tope]
+    fecha = max(previas) if previas else (min(fechas) if fechas else tope)   # la última rueda cerrada con datos
     for ln in lineas:
-        if ln["fecha"] is not None and ln["fecha"] != fecha:
+        if ln["fecha"] is not None and ln["fecha"] != fecha and ln["fecha"] != hoy.normalize():
             ln["es"] += f" (dato del {ln['fecha']:%d/%m})"
             ln["en"] += f" (data as of {ln['fecha']:%d/%m})"
+        elif ln["fecha"] is not None and ln["fecha"] > fecha:
+            ln["es"] += f" (en rueda, {ln['fecha']:%d/%m})"
+            ln["en"] += f" (intraday, {ln['fecha']:%d/%m})"
         ln["fecha"] = None
-    return {"fecha": fecha.strftime("%Y-%m-%d"), "tiles": ts, "familias": fams, "cierre": lineas,
+    if fams.get("fecha") is not None:
+        fams["fecha"] = pd.Timestamp(fams["fecha"]).strftime("%Y-%m-%d")
+    return {"fecha": fecha.strftime("%Y-%m-%d"), "hoy": hoy.strftime("%Y-%m-%d"), "tiles": ts, "familias": fams, "cierre": lineas,
             "feriados": V.feriados(no_habiles, fecha.date())}
 
 
@@ -285,6 +311,10 @@ CSS = """
   .mh-v { display:block; font-size:22px; font-weight:700; color:var(--principal-1); margin:3px 0 2px; white-space:nowrap; }
   .mh-d { font-size:12px; color:var(--texto-2); } .mh-d.neg { color:var(--negativo); }
   .mh-f { display:block; font-size:11px; color:var(--texto-3); margin-top:2px; }
+  /* Bloque 10d.2: el dato que no es de la rueda de referencia, marcado (gris = anterior; en rueda = posterior). */
+  .mh-f .mh-otro { display:inline-block; background:var(--franja-fondo); color:var(--texto-2); padding:0 5px; border-radius:2px; }
+  .mh-f .mh-rueda { display:inline-block; border:1px solid var(--principal-2); color:var(--principal-2); padding:0 4px; border-radius:2px; }
+  .mh-ffam { font-size:12px; color:var(--texto-3); margin:-4px 0 6px; }
   .mh-cierre { margin:14px 0 6px; padding:0; list-style:none; }
   .mh-cierre li { padding:7px 0; border-top:1px solid var(--linea); font-size:14px; line-height:1.45; }
   .mh-fam td, .mh-fam th { white-space:nowrap; }
@@ -311,6 +341,10 @@ window.addEventListener('load', function () {
     return null;
   }
   const fecha = s => s.slice(8, 10) + '/' + s.slice(5, 7);
+  // Bloque 10d.2: misma fecha visible en todos; marcado si no es la rueda de referencia (P.fecha).
+  const marca = s => s === P.fecha ? `${L('al', 'as of')} ${fecha(s)}`
+    : s > P.fecha && s === (window.Vivo ? Vivo.hoy() : P.hoy) ? `<span class="mh-rueda">${L('en rueda', 'intraday')} · ${fecha(s)}</span>`
+    : `<span class="mh-otro">${L('dato del', 'data as of')} ${fecha(s)}</span>`;
   function tiles() {
     root.querySelector('.mh-tiles').innerHTML = P.tiles.map(t => {
       const pts = t.puntos, u = pts[pts.length - 1], r = ref(pts, per);
@@ -328,11 +362,12 @@ window.addEventListener('load', function () {
       const extra = t.tipo === 'banda' ? `<span class="mh-f">${L('Piso', 'Floor')} ${pre}${n(t.extra.piso, 2)} · ${L('Techo', 'Ceiling')} ${pre}${n(t.extra.techo, 2)}</span>` : '';
       const nom = en() ? t.etiqueta_en : t.etiqueta;
       return `<a class="mh-t" href="${P.raiz}${t.href}"><span class="mh-n">${nom}</span><span class="mh-v">${val}</span>
-        <span class="mh-d${cls}">${d}</span>${extra}<span class="mh-f">${L('al', 'as of')} ${fecha(u[0])}</span></a>`; }).join('');
+        <span class="mh-d${cls}">${d}</span>${extra}<span class="mh-f">${marca(u[0])}</span></a>`; }).join('');
   }
   function fam() {
     const f = P.familias[per] || [], nom = {Bonares:['Bonares (ley argentina)', 'Bonares (Argentine law)'], Globales:['Globales (ley Nueva York)', 'Globales (New York law)']};
-    const tb = root.querySelector('.mh-fam');
+    const tb = root.querySelector('.mh-fam'), ff = root.querySelector('.mh-ffam');
+    if (ff) ff.innerHTML = P.ffam ? marca(P.ffam) : '';
     if (!f.length) { tb.innerHTML = ''; return; }
     tb.innerHTML = `<thead><tr><th>${L('Familia', 'Family')}</th><th class="num">${L('Bonos', 'Bonds')}</th><th class="num">${L('Precio (mediana)', 'Price (median)')}</th>
       <th class="num">${L('TIR (mediana)', 'Yield (median)')}</th><th class="num">${L('Cambio de TIR', 'Yield change')}</th></tr></thead><tbody>` +
@@ -383,13 +418,14 @@ def html(panel: dict | None, raiz: str = "../") -> str:
                       for k, es, en in PERIODOS)
     cierre_li = "".join(f'<li{i18n.attr_en(x["en"])}>{escape(x["es"])}</li>' for x in panel["cierre"])
     fams = {k: v for k, v in panel["familias"].items() if k != "fecha"}
-    datos = json.dumps(dict(panel, familias=fams, raiz=raiz), ensure_ascii=False, default=float)
+    datos = json.dumps(dict(panel, familias=fams, raiz=raiz, ffam=panel["familias"].get("fecha")), ensure_ascii=False,
+                       default=float)
     return (CSS + '<div id="mercado-hoy">'
             f'<h3 class="sub"{i18n.attr_en("The close · " + f)}>El cierre · {f}</h3>'
             f'<ul class="mh-cierre">{cierre_li}</ul>'
             f'<div class="mh-sel"><span{i18n.attr_en("Change over:")}>Variación en:</span>{botones}</div>'
             f'{V.html_sello(panel["fecha"])}<div class="mh-tiles"></div>'
             f'<h3 class="sub"{i18n.attr_en("Dollar bonds by family")}>Bonos en dólares por familia</h3>'
-            '<div class="tabla-scroll"><table class="tabla mh-fam"></table></div>'
+            '<p class="mh-ffam"></p><div class="tabla-scroll"><table class="tabla mh-fam"></table></div>'
             f'<p class="nota"{i18n.attr_en(NOTA_EN)}>{escape(NOTA_ES)}</p>{V.html_nota()}</div>'
             + V.incluir() + JS.replace("__DATOS__", datos))

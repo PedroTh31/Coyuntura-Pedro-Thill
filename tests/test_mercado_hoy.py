@@ -89,6 +89,26 @@ class TestTilesYCierre(unittest.TestCase):
         self.assertTrue(es[-1].startswith("Acciones: el S&P MERVAL está en revisión"))
         self.assertEqual(self.p["fecha"], "2026-12-01")
 
+    def test_ultima_rueda(self):
+        import datetime as dt
+        fer = {dt.date(2026, 12, 7), dt.date(2026, 12, 8)}
+        self.assertEqual(M.ultima_rueda(T("2026-12-09 13:34"), fer), T("2026-12-04"))   # rueda en curso: no cuenta
+        self.assertEqual(M.ultima_rueda(T("2026-12-09 17:30"), fer), T("2026-12-09"))
+        self.assertEqual(M.ultima_rueda(T("2026-12-06 06:30"), fer), T("2026-12-04"))   # domingo
+
+    def test_referencia_y_marcas(self):
+        """Bloque 10d.2: con datos de la rueda en curso, la referencia es la última rueda cerrada y la línea del dato
+        nuevo dice "en rueda"; la del dato viejo, "dato del"."""
+        h = pd.concat([self.h, _hist("Dólar MEP", ["2026-12-02"], [1670.0]), _hist("Dólar CCL", ["2026-12-02"], [1755.0]),
+                       _hist("Brecha cambiaria (CCL/oficial)", ["2026-12-02"], [7.6])])
+        p = M.armar(CFG["mercado_hoy"], h, self.ind, T("2026-12-02"), [], set(), ahora=T("2026-12-02 13:00"))
+        self.assertEqual(p["fecha"], "2026-12-01")
+        es = [x["es"] for x in p["cierre"]]
+        self.assertTrue(es[0].endswith("(en rueda, 02/12)"), es[0])
+        self.assertEqual(es[2], "Riesgo país: sube 35 pb a 985 pb. (dato del 30/11)")
+        p = M.armar(CFG["mercado_hoy"], h, self.ind, T("2026-12-02"), [], set(), ahora=T("2026-12-02 17:30"))
+        self.assertEqual(p["fecha"], "2026-12-02")
+
     def test_plural_y_sin_cambios(self):
         self.assertEqual(M._verbo(0.65, "pct", False, plural=True), "suben 0,65%")
         self.assertEqual(M._verbo(-21, "pb", True), "falls 21 bp")

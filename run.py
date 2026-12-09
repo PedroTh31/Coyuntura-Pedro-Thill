@@ -1389,7 +1389,8 @@ def _panel_mercado(cfg, historico, indicadores):
             return None
         no_habiles = calendario_indec.feriados(calendario_indec.cargar_config())
         bonos = bonos_usd.bonos_para_familias(cfg.get("bonos_usd") or [])
-        panel = mercado_hoy.armar(conf, historico, indicadores, pd.Timestamp(hoy_ar()), bonos, no_habiles)
+        ahora = pd.Timestamp.now(tz=fetchers.ZONA_AR).tz_localize(None)
+        panel = mercado_hoy.armar(conf, historico, indicadores, pd.Timestamp(hoy_ar()), bonos, no_habiles, ahora=ahora)
         if panel is None:
             print("::warning title=Hoy en el mercado::sin datos para las tiles")
             return None
