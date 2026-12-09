@@ -1166,6 +1166,14 @@ def _extender_hasta_hoy(sj, hoy):
     sj["frenada"] = True
 
 
+def gobiernos_en(ind: dict, tema: dict | None) -> bool:
+    """Botón "Gobiernos" (Bloque 6.1): `gobiernos: true|false` del yaml manda; sin el campo, lo llevan todas las cards
+    de los temas del menú Macro (pedido de Pedro del 09/12/2026) y ninguna de Mercados."""
+    if "gobiernos" in ind:
+        return bool(ind["gobiernos"])
+    return tema is not None and sitio.MENU_DE.get(tema.get("slug"), "macro") == "macro"
+
+
 def generar(historico, config_indicadores, archivo_salida="index.html", extra_html=None,
             extra_charts=None, nav_extra="", titulo_pagina=sitio.NOMBRE_SITIO,
             fuentes_indec=None, fuentes_pagina=None, frescura_ctx=None, con_titulares=False,
@@ -1361,7 +1369,7 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
     por_i = {sj["i"]: sj for sj in series_js if "i" in sj}
     for c in charts:   # escala de 5A/Máx (ver escala_larga)
         ind_c, sj = indicadores_por_nombre.get(c["nombre"]), por_i.get(c.get("i"))
-        if ind_c is not None and ind_c.get("gobiernos") and sj is not None and sj.get("full_dates"):
+        if ind_c is not None and gobiernos_en(ind_c, tema) and sj is not None and sj.get("full_dates")                 and sj.get("kind") != "bar_sectores":
             c["gobiernos"] = True   # Bloque 6.1: botón "Gobiernos" en la página de la serie
         if ind_c is not None and sj is not None:
             esc = escala_larga(ind_c, sj)
@@ -2265,7 +2273,7 @@ __VARS__
   .tabla.s-ult { max-width:760px; }
   .s-otras { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:30px; margin:8px 0 0; padding-left:18px; font-size:14px; }
   .s-otras li { margin:3px 0; }
-  .grid.una .cbox { height:420px; }
+  .grid.una .cbox { height:360px; }   /* 09/12/2026: a 100% de zoom se veía enorme (pedido de Pedro) */
   a.cc { display:flex; flex-direction:column; color:inherit; border-top:1px solid var(--linea); padding:14px 0 18px; min-width:0; }
   a.cc:hover { text-decoration:none; } a.cc:hover .ct { color:var(--principal-2); }
   a.cc .ct { font-size:16px; margin-top:4px; padding-right:0; }
@@ -2288,11 +2296,11 @@ __VARS__
   .notas-list strong { color:var(--texto); }
   .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:44px; }
   .cell { position:relative; border-top:1px solid var(--linea); padding:16px 0 22px; min-width:0; background:var(--fondo); }
-  .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:24px; height:24px; padding:0; border:0;
-    background:none; color:var(--texto-3); font-size:13px; line-height:1; cursor:pointer; opacity:.7; }
+  .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:28px; height:28px; padding:0; border:0;
+    background:none; color:var(--texto-3); font-size:16px; line-height:1; cursor:pointer; opacity:.7; }
   .fs-btn:hover { opacity:1; color:var(--texto); }
-  .png-btn { position:absolute; top:12px; right:30px; z-index:5; height:24px; padding:0 4px; border:0; background:none;
-    color:var(--texto-3); font-size:11px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
+  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none;
+    color:var(--texto-3); font-size:13px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
   .png-btn:hover { opacity:1; color:var(--texto); }
   .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
   .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
@@ -2334,12 +2342,12 @@ __VARS__
   .escala-log[hidden] { display:none; }
   /* Pedro quiere TODAS las tarjetas del mismo tamaño por ahora (flags grande/sin_filtros siguen en el yaml):
      .cbox-grande { height:400px; } .cell-ancha { grid-column: span 2; } */
-  .filtros, .rezago-btns { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px; font-size:12px; color:var(--texto-3); margin-top:6px; }
+  .filtros, .rezago-btns { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 4px; font-size:14px; color:var(--texto-3); margin-top:8px; }
   .vista { margin-right:6px; }
-  .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
+  .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:4px 7px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
   .filtro:hover, .rezago-btn:hover { color:var(--texto); }
-  .trans-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
-  .gob-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .trans-nota { font-size:13px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .gob-nota { font-size:13px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
   .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
   .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
   .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
