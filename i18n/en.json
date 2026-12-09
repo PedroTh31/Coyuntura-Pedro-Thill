@@ -376,7 +376,10 @@
   "b4_cabezas": "head",
   "b4b_miles_de_millones_de_de_oct_2026": "billion $ of Oct-2026",
   "b5_ipc_base": "index Dec-2016 = 100",
-  "b10_032": "0-to-5 scale"
+  "b10_032": "0-to-5 scale",
+  "b10b_027": "millions of 2004 pesos",
+  "b10b_028": "index, first quarter of the chart = 100",
+  "b10b_029": "pp"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -919,7 +922,35 @@
   "b10_028": "Durables and real estate",
   "b10_029": "National",
   "b10_030": "City of BA",
-  "b10_031": "Rest of the country"
+  "b10_031": "Rest of the country",
+  "b10b_001": "Real GDP (original series)",
+  "b10b_002": "Real GDP (seasonally adjusted)",
+  "b10b_003": "Real GDP (constant prices)",
+  "b10b_004": "Real GDP: year-on-year change",
+  "b10b_005": "Real GDP: seasonally adjusted quarterly change",
+  "b10b_006": "Real GDP: year-on-year and seasonally adjusted quarterly change",
+  "b10b_007": "Demand: imports (s.a.)",
+  "b10b_008": "Demand: exports (s.a.)",
+  "b10b_009": "Demand: public consumption (s.a.)",
+  "b10b_010": "Demand: investment (s.a.)",
+  "b10b_011": "Demand: private consumption (s.a.)",
+  "b10b_012": "Demand components (seasonally adjusted)",
+  "b10b_013": "Contribution to growth: private consumption",
+  "b10b_014": "Contribution to growth: public consumption",
+  "b10b_015": "Contribution to growth: investment",
+  "b10b_016": "Contribution to growth: exports",
+  "b10b_017": "Contribution to growth: imports",
+  "b10b_018": "Contribution to growth: other",
+  "b10b_019": "Contribution to GDP growth (year-on-year)",
+  "b10b_020": "Real GDP per capita",
+  "b10b_021": "Real GDP, long history (1993 and 2004 bases spliced)",
+  "b10b_022": "Seasonally adjusted",
+  "b10b_023": "Quarterly s.a.",
+  "b10b_024": "Public consumption",
+  "b10b_025": "Investment",
+  "b10b_026": "Private consumption",
+  "b10b_030": "Millions of 2004 pesos",
+  "b10b_031": "Seasonally adjusted, vs. the previous quarter"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",
@@ -1179,7 +1210,8 @@
   "b8_078": "Consolidated public spending",
   "b8_093": "Pension spending",
   "b8_095": "The tax burden",
-  "b8_103": "The call rate"
+  "b8_103": "The call rate",
+  "b10b_032": "GDP"
  },
  "calendario": {
   "c00": "✓ already in the monitor",

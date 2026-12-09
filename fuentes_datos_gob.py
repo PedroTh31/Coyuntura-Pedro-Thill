@@ -111,7 +111,7 @@ def motivo_alerta(motivo: str) -> bool:
 # Claves del yaml que nombran un id de datos.gob.ar (directo o componente de un `calculo:`) y claves que
 # referencian otros indicadores por nombre (vistas compuestas), para armar los grupos de coherencia.
 CLAVES_ID = ("id", "minuendo_id", "sustraendo_id", "numerador_id", "denominador_id", "base_id", "nominal_id",
-             "deflactor_id", "pbi_id", "ipc_base_id")
+             "deflactor_id", "pbi_id", "ipc_base_id", "nueva_id", "vieja_id")
 CLAVES_REFERENCIA = ("series", "sectores", "barras", "linea", "linea_izq", "linea_der", "barra", "evento")
 
 

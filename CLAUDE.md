@@ -667,6 +667,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   un tema ahora suma las fuentes de las series que dibuja cada `vista:` (`dashboard._series_de_vista`). Unidad "escala de
   0 a 5" (con "puntos" la card saldría sin decimales). Tests: `tests/test_utdt.py`.
 
+- **PBI real** (ronda post-Twitter, Bloque 10b, 08/12/2026): sección PBI de Actividad. La API del INDEC no publica cuentas nacionales: todo de datos.gob.ar (datasets 2, 3, 4 y 9, ids del catálogo oficial). PBI a precios de 2004 original y desestacionalizado OFICIAL del INDEC, variación interanual y trimestral desest., componentes de la demanda desest. (rebasados al dibujar), contribución al crecimiento interanual (`calculo: contribucion_ia` + `componentes: [{id, signo}]` + `pbi_id`, `resto: true` = PBI menos la suma: las barras suman el crecimiento; `run.contribucion_ia`), per cápita anual (9.1) e historia larga desde 1993 (`calculo: empalme` + `nueva_id`/`vieja_id` + `anio_enlace`: la vieja × cociente de promedios del año de enlace, `run.empalmar`; el INDEC no publica empalme oficial, va en la nota). Entra en la publicación `informe_avance` del calendario (Dato nuevo con la variación interanual). "Acumulando historia" sólo aplica a series diarias (una anual con 22 datos tiene toda su historia). Tests: `tests/test_pbi_real.py`.
+
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,
   fiscal, empleo, comercio exterior). Es el backbone. **Fallback al CSV de distribución**

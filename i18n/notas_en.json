@@ -530,5 +530,29 @@
  "f7c9f7d44955": {
   "serie": "Confianza del Consumidor por región (UTDT)",
   "en": "Consumer Confidence Index of Universidad Torcuato Di Tella by region (City of Buenos Aires, Greater Buenos Aires and the rest of the country) and national, monthly, via datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 and 380.3_ICC_NACIONNAL_0_T_12), since 2001. The card summarizes with the national index."
+ },
+ "817e42c60f8c": {
+  "serie": "PBI real (precios constantes)",
+  "en": "GDP at constant 2004 prices, original and seasonally adjusted by INDEC (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar: 4.2_OGP_2004_T_17 and 3.2_OGP_D_2004_T_17), quarterly, in millions of 2004 pesos. INDEC publishes quarters as annualized values (each quarter at a yearly pace). The seasonally adjusted series is INDEC's official one, not a calculation by the monitor. The change compares against the same quarter of the previous year (original series)."
+ },
+ "8dc9419b8949": {
+  "serie": "PBI real: variación interanual y trimestral desestacionalizada",
+  "en": "Change in GDP at constant 2004 prices: year-on-year (original series, against the same quarter of the previous year, 4.2_OGP_2004_T_17) and seasonally adjusted quarter-on-quarter (against the previous quarter, on INDEC's official seasonally adjusted series, 3.2_OGP_D_2004_T_17), in %, computed by the monitor (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar)."
+ },
+ "d5a8281d474d": {
+  "serie": "Componentes de la demanda (desestacionalizados)",
+  "en": "Private consumption, public consumption, gross fixed capital formation, exports and imports at constant 2004 prices, seasonally adjusted by INDEC (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar: 3.2_DGCP_D_2004_T_27, 3.2_DGCP_D_2004_T_30, 3.2_DGI_D_2004_T_19, 3.2_DGE_D_2004_T_26 and 3.2_OGI_D_2004_T_25), quarterly, rebased by the monitor to 100 in the first quarter of the chart to compare their paths. The card summarizes with private consumption."
+ },
+ "db5ffdcbe9a6": {
+  "serie": "Contribución al crecimiento del PBI (interanual)",
+  "en": "Contribution of each demand component to year-on-year growth of GDP at constant 2004 prices, in percentage points, computed by the monitor: (component in the quarter − component in the same quarter of the previous year) / GDP in the same quarter of the previous year × 100, with imports subtracting (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar, original series: 4.2_MGCP_2004_T_25, 4.2_DGCP_2004_T_30, 4.2_DGIT_2004_T_25, 4.2_DGE_2004_T_26, 4.2_OGI_2004_T_25 and 4.2_OGP_2004_T_17). \"Other\" = change in inventories, statistical discrepancy and valuables (GDP minus the other components), so the bars add up exactly to GDP growth, which is the value of the card."
+ },
+ "6d1ac1c7c5de": {
+  "serie": "PBI real per cápita",
+  "en": "GDP at constant 2004 prices divided by population, in 2004 pesos per inhabitant, annual (INDEC via datos.gob.ar, dataset 9: 9.1_PP2_2004_A_16 and 9.1_POB_2004_A_9), since 2004. For the long-run history, see ARKLEMS GDP per capita in Structural."
+ },
+ "fb9ebaf4b9ea": {
+  "serie": "PBI real, historia larga (bases 1993 y 2004 empalmadas)",
+  "en": "GDP at constant prices, quarterly, original series, since 1993: from 2004 on, INDEC's base 2004 (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar, 4.2_OGP_2004_T_17); before that, INDEC's base 1993 (2.2_OGP_1993_T_17) spliced backwards by the monitor: each quarter of 1993-2003 is the base-1993 value multiplied by the ratio between the 2004 averages of the two bases (1.46 to 1.85 depending on the quarter, 1.64 on average in 2004-2013). It keeps the base-1993 changes and has no jump at the link. INDEC does not publish an official splice of the two bases; the level before 2004 is an approximation, in millions of 2004 pesos (annualized values)."
  }
 }

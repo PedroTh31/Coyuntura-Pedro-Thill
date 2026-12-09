@@ -895,7 +895,7 @@ FUENTES_CALCULO = {"brecha": ["ArgentinaDatos"], "reservas_ajustadas": ["BCRA"],
                    "tasa_real_expost": ["BCRA"], "tasa_real_fisher": ["BCRA"], "spread_bono_ust": ["data912", "MAE", "BYMA", "Tesoro de EE.UU."],
                    "deuda_pbi": ["Secretaría de Finanzas", "ArgentinaDatos"]}
 CAMPOS_ID_DG = ("id", "base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id",
-                "minuendo_id", "sustraendo_id", "pbi_id", "ipc_base_id")
+                "minuendo_id", "sustraendo_id", "pbi_id", "ipc_base_id", "nueva_id", "vieja_id")
 
 
 def _fuentes_de_indicador(ind, fuentes_indec):
@@ -1288,7 +1288,9 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
         # cuanto la serie cruza el umbral, el gráfico completo vuelve a aparecer sin tocar código.
         acumulando = (f"Acumulando historia — disponible en unas semanas "
                       f"({len(serie)}/{UMBRAL_HISTORIA_MINIMA} observaciones)"
-                      if len(serie) < UMBRAL_HISTORIA_MINIMA else None)
+                      if len(serie) < UMBRAL_HISTORIA_MINIMA
+                      # Bloque 10b: sólo las que acumulan día a día; una anual con 22 años tiene toda su historia
+                      and frescura.frecuencia_de(ind, serie["fecha"]) in (None, "diaria") else None)
         charts.append(dict(i=idx, nombre=nombre, bloque=bloque, grupo=grupo,
             unidad=unidad, valor=titulares.fmt_valor(ult, unidad), pct=pct, marca_fecha=marca_fecha,
             maxv=titulares.fmt_valor(s["valor"].max(), unidad), minv=titulares.fmt_valor(s["valor"].min(), unidad),

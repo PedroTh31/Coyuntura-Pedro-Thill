@@ -191,9 +191,45 @@ def _pct_pbi(num, pbi, flujo):
     return r.rename_axis("fecha").reset_index(name="valor")
 
 
+def empalmar(nueva: pd.DataFrame, vieja: pd.DataFrame, anio_enlace: int) -> pd.DataFrame:
+    """Bloque 10b post-Twitter: empalme hacia atrás. Desde el año de enlace, la serie nueva tal cual; antes, la vieja
+    multiplicada por (promedio de la nueva en el año de enlace / promedio de la vieja en ese año): conserva las
+    variaciones de la vieja y no tiene salto en el enlace. Promedio del año entero para no mezclar estacionalidad."""
+    n = nueva.assign(fecha=pd.to_datetime(nueva["fecha"])).set_index("fecha")["valor"].sort_index()
+    v = vieja.assign(fecha=pd.to_datetime(vieja["fecha"])).set_index("fecha")["valor"].sort_index()
+    an, av = n[n.index.year == anio_enlace], v[v.index.year == anio_enlace]
+    if len(an) == 0 or len(an) != len(av):
+        raise ValueError(f"empalme: el año {anio_enlace} no está completo en las dos series")
+    previa = v[v.index.year < anio_enlace] * (an.mean() / av.mean())
+    return pd.concat([previa, n[n.index.year >= anio_enlace]]).rename_axis("fecha").reset_index(name="valor")
+
+
+def contribucion_ia(partes: list[tuple[pd.DataFrame, int]], pbi: pd.DataFrame, resto: bool = False) -> pd.DataFrame:
+    """Bloque 10b post-Twitter: contribución al crecimiento interanual del PBI real, en puntos porcentuales:
+    (X_t − X_{t−1 año}) / PBI_{t−1 año} × 100, con X = suma de las partes con su signo (importaciones: −1). Con
+    `resto`, X = PBI − esa suma (variación de existencias, discrepancia estadística y objetos valiosos): así las
+    contribuciones suman exactamente el crecimiento del PBI."""
+    p = pbi.assign(fecha=pd.to_datetime(pbi["fecha"])).set_index("fecha")["valor"].sort_index()
+    x = None
+    for df, signo in partes:
+        s = df.assign(fecha=pd.to_datetime(df["fecha"])).set_index("fecha")["valor"].sort_index() * signo
+        x = s if x is None else x.add(s, fill_value=None)
+    x = (p - x) if resto else x
+    x, p = x.dropna(), p.reindex(x.dropna().index)
+    prev = lambda s: s.rename(index=lambda f: f + pd.DateOffset(years=1))
+    r = ((x - prev(x).reindex(x.index)) / prev(p).reindex(x.index) * 100).dropna()
+    return r.rename_axis("fecha").reset_index(name="valor")
+
+
 def _calcular(ind, start):
     """Series derivadas: 'suma' (ej. M1) o 'real' (ej. salario real deflactado por IPC)."""
     tipo = ind["calculo"]
+    if tipo == "empalme":   # `nueva` y `vieja` (lados de _lado: `<lado>_id` o `<lado>: {...}`) + `anio_enlace`
+        desde = ind.get("desde_historia") or start
+        return empalmar(_lado(ind, "nueva", desde), _lado(ind, "vieja", desde), int(ind["anio_enlace"]))
+    if tipo == "contribucion_ia":   # `componentes: [{id, signo}]` + `pbi_id` (+ `resto: true`)
+        partes = [(_dg(c["id"], start), int(c.get("signo", 1))) for c in ind["componentes"]]
+        return contribucion_ia(partes, _dg(ind["pbi_id"], start), bool(ind.get("resto")))
     if tipo == "promedio_historico":
         # Bloque 10 post-Twitter: línea de referencia = promedio de TODA la historia de `base` (repetido en cada fecha;
         # cambia un poco con cada dato nuevo y el merge pisa las fechas repetidas).

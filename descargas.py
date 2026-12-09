@@ -36,10 +36,12 @@ CALCULOS = {
     "reservas_ajustadas": "reservas brutas menos swap con China y organismos internacionales",
     "combinado": "promedio ponderado de índices", "spread_bono_ust": "TIR del bono menos el Treasury de igual duración",
     "pct_pbi": "porcentaje del PBI nominal anual (últimos 4 trimestres)",
+    "empalme": "empalme hacia atrás de una serie vieja con la nueva (variaciones de la vieja antes del año de enlace)",
+    "contribucion_ia": "contribución al crecimiento interanual del PBI (puntos porcentuales)",
     "promedio_historico": "promedio de toda la historia de la serie (línea de referencia)",
 }
 _IDS_COMPONENTES = ("base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id", "minuendo_id",
-                    "sustraendo_id", "pbi_id", "ipc_base_id")
+                    "sustraendo_id", "pbi_id", "ipc_base_id", "nueva_id", "vieja_id")
 
 
 def slug_serie(nombre: str) -> str:

@@ -240,15 +240,18 @@ publicaciones:
     frecuencia: trimestral
     meses_siguientes_alerta: 3
     apertura:
-      # Sin variación: el PBI nominal contra el trimestre anterior no dice nada con esta inflación
-      # (decisión D3 de Pedro).
-      titular: "Informe de avance del {periodo}: se incorporó al dashboard"
-      titular_en: "Advance report for the {periodo}: now in the monitor"
-      serie_periodo: "PBI nominal (precios corrientes)"
-      detalle: "PBI nominal y deuda pública bruta / PBI, actualizados al {periodo_corto}."
-      detalle_en: "Nominal GDP and gross public debt / GDP, updated to {periodo_corto}."
-      filas: []
-    indicadores:   # oferta y demanda globales a precios corrientes (4.4_OGP_2004_T_17)
+      # Bloque 10b post-Twitter: el PBI real (precios constantes de 2004), interanual y desestacionalizado. El nominal
+      # sigue sin variación (decisión D3 de Pedro: contra el trimestre anterior no dice nada con esta inflación).
+      titular: "PBI del {periodo}: {var} interanual"
+      titular_en: "GDP in the {periodo}: {var} year-on-year"
+      detalle: "También el PBI nominal y la deuda pública bruta / PBI, actualizados al {periodo_corto}."
+      detalle_en: "Nominal GDP and gross public debt / GDP are also updated to {periodo_corto}."
+      filas:
+        - {serie: "PBI real (serie original)", etiqueta: "Millones de $ de 2004", unidad: "", compara: interanual, variacion: pct}
+        - {serie: "PBI real (desestacionalizado)", etiqueta: "Desestacionalizado, contra el trimestre anterior", unidad: "", compara: anterior, variacion: pct}
+    indicadores:   # oferta y demanda globales a precios constantes (4.2, 3.2) y corrientes (4.4_OGP_2004_T_17)
+      - "PBI real (serie original)"
+      - "PBI real (desestacionalizado)"
       - "PBI nominal (precios corrientes)"
       - "Deuda pública bruta / PBI"   # la deuda es mensual: el PBI trimestral fija el período
 

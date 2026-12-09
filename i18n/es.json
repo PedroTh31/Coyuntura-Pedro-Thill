@@ -376,7 +376,10 @@
   "b4_cabezas": "cabezas",
   "b4b_miles_de_millones_de_de_oct_2026": "miles de millones de $ de oct-2026",
   "b5_ipc_base": "índice dic-2016 = 100",
-  "b10_032": "escala de 0 a 5"
+  "b10_032": "escala de 0 a 5",
+  "b10b_027": "millones de $ de 2004",
+  "b10b_028": "índice, 1.er trimestre del gráfico = 100",
+  "b10b_029": "pp"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -919,7 +922,35 @@
   "b10_028": "Durables e inmuebles",
   "b10_029": "Nacional",
   "b10_030": "Capital",
-  "b10_031": "Interior"
+  "b10_031": "Interior",
+  "b10b_001": "PBI real (serie original)",
+  "b10b_002": "PBI real (desestacionalizado)",
+  "b10b_003": "PBI real (precios constantes)",
+  "b10b_004": "PBI real: variación interanual",
+  "b10b_005": "PBI real: variación trimestral desestacionalizada",
+  "b10b_006": "PBI real: variación interanual y trimestral desestacionalizada",
+  "b10b_007": "Demanda: importaciones (desest.)",
+  "b10b_008": "Demanda: exportaciones (desest.)",
+  "b10b_009": "Demanda: consumo público (desest.)",
+  "b10b_010": "Demanda: inversión (desest.)",
+  "b10b_011": "Demanda: consumo privado (desest.)",
+  "b10b_012": "Componentes de la demanda (desestacionalizados)",
+  "b10b_013": "Contribución al crecimiento: consumo privado",
+  "b10b_014": "Contribución al crecimiento: consumo público",
+  "b10b_015": "Contribución al crecimiento: inversión",
+  "b10b_016": "Contribución al crecimiento: exportaciones",
+  "b10b_017": "Contribución al crecimiento: importaciones",
+  "b10b_018": "Contribución al crecimiento: resto",
+  "b10b_019": "Contribución al crecimiento del PBI (interanual)",
+  "b10b_020": "PBI real per cápita",
+  "b10b_021": "PBI real, historia larga (bases 1993 y 2004 empalmadas)",
+  "b10b_022": "Desestacionalizado",
+  "b10b_023": "Trimestral desest.",
+  "b10b_024": "Consumo público",
+  "b10b_025": "Inversión",
+  "b10b_026": "Consumo privado",
+  "b10b_030": "Millones de $ de 2004",
+  "b10b_031": "Desestacionalizado, contra el trimestre anterior"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
@@ -1179,7 +1210,8 @@
   "b8_078": "El gasto público consolidado",
   "b8_093": "El gasto en jubilaciones",
   "b8_095": "La presión tributaria",
-  "b8_103": "La tasa call"
+  "b8_103": "La tasa call",
+  "b10b_032": "El PBI"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",
