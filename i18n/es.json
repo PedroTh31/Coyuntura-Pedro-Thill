@@ -245,7 +245,9 @@
   "b11_05": "Acerca · Radar AR",
   "b4n_01": "Suscribite al mail diario",
   "b4n_02": "Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias.",
-  "b4n_03": "Suscribite →"
+  "b4n_03": "Suscribite →",
+  "b10d_01": "Stock (saldo) de préstamos, en millones de $ corrientes; no es la cantidad de préstamos",
+  "b10d_02": "Stock (saldo) de préstamos, en billones de pesos de oct-2026"
  },
  "meses": {
   "ene": "ene",
@@ -387,7 +389,9 @@
   "b10_032": "escala de 0 a 5",
   "b10b_027": "millones de $ de 2004",
   "b10b_028": "índice, 1.er trimestre del gráfico = 100",
-  "b10b_029": "pp"
+  "b10b_029": "pp",
+  "millones_corrientes": "millones de $ corrientes",
+  "billones_oct26": "billones de $ de oct-2026"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -958,7 +962,8 @@
   "b10b_025": "Inversión",
   "b10b_026": "Consumo privado",
   "b10b_030": "Millones de $ de 2004",
-  "b10b_031": "Desestacionalizado, contra el trimestre anterior"
+  "b10b_031": "Desestacionalizado, contra el trimestre anterior",
+  "stock_prestamos_real": "Stock de préstamos al sector privado en pesos constantes"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
@@ -1219,7 +1224,9 @@
   "b8_093": "El gasto en jubilaciones",
   "b8_095": "La presión tributaria",
   "b8_103": "La tasa call",
-  "b10b_032": "El PBI"
+  "b10b_032": "El PBI",
+  "stock_prestamos": "El stock de préstamos al sector privado",
+  "stock_prestamos_real": "El stock real de préstamos al sector privado"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

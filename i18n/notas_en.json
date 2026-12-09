@@ -395,10 +395,6 @@
   "serie": "Recaudación por impuesto (pesos constantes)",
   "en": "Revenue from ARCA's main taxes, via datos.gob.ar (dataset 142: VAT 142.3_IVA_2001_M_3, income tax 142.3_GANAN_2001_M_9, social security 142.3_SISTE_2001_M_24, bank debits and credits tax 142.3_CREDI_2001_M_24 and export duties 142.3_DEREC_2001_M_20; million current $), deflated by the national CPI (INDEC, 148.3_INIVELNAL_DICI_M_26) and expressed in pesos of Oct-2026. The card summarizes with VAT."
  },
- "c20f21874197": {
-  "serie": "Préstamos al sector privado",
-  "en": "Peso and dollar loans to the private sector (dollars valued in pesos), from the BCRA (monetary statistics API v4.0, idVariable 127), monthly average of daily balances (calendar days: weekends and holidays repeat the last business day), excluding the current month, since Jan-2004. Until 07/12/2026 it came from datos.gob.ar (91.1_PEFPC_0_0_35), which since Aug-2025 alternates months with the monthly average and months with the balance of the 1st (checked against the BCRA): the whole history since 2004 was replaced with the BCRA's, which matches datos.gob.ar in the months with averages."
- },
  "274d6a3ec40c": {
   "serie": "Préstamos al sector privado, variación % real mensual",
   "en": "Peso and dollar loans to the private sector (BCRA, idVariable 127, monthly average of daily balances) deflated by the national CPI, general level (INDEC, 148.3_INIVELNAL_DICI_M_26), month-on-month change, 3-month moving average. Until 07/12/2026 the nominal series came from datos.gob.ar (91.1_PEFPC_0_0_35), which since Aug-2025 alternates monthly averages and balances of the 1st."
@@ -554,5 +550,13 @@
  "fb9ebaf4b9ea": {
   "serie": "PBI real, historia larga (bases 1993 y 2004 empalmadas)",
   "en": "GDP at constant prices, quarterly, original series, since 1993: from 2004 on, INDEC's base 2004 (INDEC, Global Supply and Demand, base 2004, via datos.gob.ar, 4.2_OGP_2004_T_17); before that, INDEC's base 1993 (2.2_OGP_1993_T_17) spliced backwards by the monitor: each quarter of 1993-2003 is the base-1993 value multiplied by the ratio between the 2004 averages of the two bases (1.46 to 1.85 depending on the quarter, 1.64 on average in 2004-2013). It keeps the base-1993 changes and has no jump at the link. INDEC does not publish an official splice of the two bases; the level before 2004 is an approximation, in millions of 2004 pesos (annualized values)."
+ },
+ "1d9bc7a25079": {
+  "serie": "Stock de préstamos al sector privado en pesos constantes",
+  "en": "BCRA stock of loans to the private sector (idVariable 127, the same as the current-pesos card: monthly average of daily balances) deflated by the headline CPI (148.3_INIVELNAL_DICI_M_26), in trillions of constant pesos of Oct-2026: nominal × CPI(Oct-2026) / CPI(t). Starts in Dec-2016, when that CPI begins. Same coverage as the nominal series: only loans from financial institutions; no wallets or fintechs (Mercado Pago), corporate bonds or loans sold to trusts."
+ },
+ "16bda4edddbf": {
+  "serie": "Préstamos al sector privado",
+  "en": "Peso and dollar loans to the private sector (dollars valued in pesos), from the BCRA (monetary statistics API v4.0, idVariable 127), monthly average of daily balances (calendar days: weekends and holidays repeat the last business day), excluding the current month, since Jan-2004. Until 07/12/2026 it came from datos.gob.ar (91.1_PEFPC_0_0_35), which since Aug-2025 alternates months with the monthly average and months with the balance of the 1st (checked against the BCRA): the whole history since 2004 was replaced with the BCRA's, which matches datos.gob.ar in the months with averages. It is the STOCK (outstanding balance) of loans in current pesos, not the number of loans nor what was lent during the month. It covers only loans held on the balance sheet of financial institutions (banks and finance companies), across the main lines: overdrafts, notes, mortgages, car loans, personal loans, credit cards and others. It does NOT include credit from non-financial lenders (wallets and fintechs such as Mercado Pago, retail chains, mutual societies), corporate debt in the capital market (corporate bonds, deferred-payment checks traded on the exchange) or loans a bank sold to a trust."
  }
 }

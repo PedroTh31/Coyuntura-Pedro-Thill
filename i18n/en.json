@@ -245,7 +245,9 @@
   "b11_05": "About · Radar AR",
   "b4n_01": "Subscribe to the daily email",
   "b4n_02": "Get the morning summary by email: indicators, calendar and news.",
-  "b4n_03": "Subscribe →"
+  "b4n_03": "Subscribe →",
+  "b10d_01": "Stock (outstanding balance) of loans, in millions of current pesos; not the number of loans",
+  "b10d_02": "Stock (outstanding balance) of loans, in trillions of Oct-2026 pesos"
  },
  "meses": {
   "ene": "Jan",
@@ -387,7 +389,9 @@
   "b10_032": "0-to-5 scale",
   "b10b_027": "millions of 2004 pesos",
   "b10b_028": "index, first quarter of the chart = 100",
-  "b10b_029": "pp"
+  "b10b_029": "pp",
+  "millones_corrientes": "millions of current $",
+  "billones_oct26": "trillions of Oct-2026 $"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -958,7 +962,8 @@
   "b10b_025": "Investment",
   "b10b_026": "Private consumption",
   "b10b_030": "Millions of 2004 pesos",
-  "b10b_031": "Seasonally adjusted, vs. the previous quarter"
+  "b10b_031": "Seasonally adjusted, vs. the previous quarter",
+  "stock_prestamos_real": "Stock of loans to the private sector in constant pesos"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",
@@ -1219,7 +1224,9 @@
   "b8_093": "Pension spending",
   "b8_095": "The tax burden",
   "b8_103": "The call rate",
-  "b10b_032": "GDP"
+  "b10b_032": "GDP",
+  "stock_prestamos": "The stock of loans to the private sector",
+  "stock_prestamos_real": "The real stock of loans to the private sector"
  },
  "calendario": {
   "c00": "✓ already in the monitor",
