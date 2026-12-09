@@ -324,7 +324,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   (titular de su card, todos los días) + `variables` (2): publicaciones del INDEC de la agenda salidas hace <=
   `ventana_habiles` días hábiles (`publicado_iso` + titular de apertura) o, si no alcanzan, las diarias con titular de la
   lista macro que más se movieron en el cierre (|Δ| / desvío de los últimos 250 Δ; nunca las con `aviso`/`ocultar_variacion`
-  ni con dato más viejo que el cierre). Va arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
+  ni con dato más viejo que el cierre). **Desde el 08/12/2026 (decisión de Pedro) ya no va en la home** (ni el PNG ni
+  "Copiar para X"); queda sólo en el mail hasta el Bloque 10c post-Twitter, que lo saca. Antes iba arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
   texto <= 280 caracteres con el link contado como 23, y "Descargar imagen": PNG 1200 × 675 dibujado en el navegador), en
   la clave `dia5` de `ultima_corrida.json` y al principio del mail (`mail_agenda.html_dia5`, sólo si es de hoy).
 - **Hoy en el mercado** (ronda Twitter, Bloque 2.1, 02/12/2026): arriba de `/mercados/` (`temas.MERCADO_HOY`, ítem especial;

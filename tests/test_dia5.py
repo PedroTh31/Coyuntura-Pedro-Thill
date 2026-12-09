@@ -254,15 +254,6 @@ class HomeYMail(unittest.TestCase):
                      {"tipo": "nuevo", "texto": "Inflación de noviembre: 2,0% mensual",
                       "texto_en": "Inflation in November: 2.0% m/m", "href": None}]}
 
-    def test_home(self):
-        h = pagina_home.html_dia5(self.DIA)
-        self.assertIn('id="el-dia"', h)
-        self.assertIn('data-en="The official dollar rises to $1,452 on 01/12"', h)
-        self.assertIn('data-en="Tue 01/12 close"', h)
-        self.assertIn('href="serie/dolar-oficial/"', h)
-        self.assertIn("● Nuevo · INDEC", h)                 # chip, no texto entre corchetes
-        self.assertEqual(pagina_home.html_dia5(None), "")
-
     COMPLETO = {"fecha": "2026-12-08", "cierre": "2026-12-04", "titulo": "La semana en 5 datos", "sub": "al cierre del vie 04/12",
                 "tuit": "t", "tuit_en": "t", "items": [
                     {"tipo": "fijo", "texto": "La brecha cambiaria baja 2,4 pp en la semana a 6,4%", "texto_en": "x",
@@ -273,15 +264,10 @@ class HomeYMail(unittest.TestCase):
                      "etiqueta_en": "1-day repo", "valor_txt": "25,5%", "valor_txt_en": "25.5%", "var_txt": "+4,1 pp",
                      "var_txt_en": "+4.1 pp", "dir": 1, "spark": [21.0, 23.8, 25.5]}]}
 
-    def test_home_alternativa_c(self):
-        h = pagina_home.html_dia5(self.COMPLETO)
-        self.assertEqual(h.count('class="d5-f'), 2)
-        self.assertIn('class="d5-f lead"', h)                       # el 1.º, destacado
-        self.assertIn('<span class="d5-var baja" data-en="▼ −2.4 pp"><span class="fl">▼</span> −2,4 pp</span>', h)
-        self.assertIn('<span class="d5-var sube"', h)
-        self.assertIn('class="d5-chip mov"', h)
-        self.assertEqual(h.count("<svg class=\"d5-sp\""), 2)      # tendencia
-        self.assertIn('data-en="FX gap"', h)
+    def test_home_sin_dia5(self):
+        # Decisión de Pedro (08/12/2026): "El día en 5 datos" sale de la home (y del PNG y "Copiar para X").
+        self.assertFalse(hasattr(pagina_home, "html_dia5"))
+        self.assertNotIn('id="el-dia"', pagina_home.html([], [], None, "hoy"))
 
     def test_mail_alternativa_c(self):
         uc = {"fecha": "2026-12-08", "agenda": {"calendario": {"estado": "ok"}, "publicaciones": {}}, "dia5": self.COMPLETO}

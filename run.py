@@ -927,7 +927,8 @@ def main(modo: str = "completa"):
         _generar_calendario(agenda_mail, ctx_mail)
     except Exception as e:
         print(f"::warning title=Calendario::no se pudo generar la página: {type(e).__name__}: {e}")
-    # Ronda Twitter, Bloque 1: El día en 5 datos (home, mail y para compartir). Sin él, la home sale sin la sección.
+    # El día en 5 datos: desde el 08/12/2026 (decisión de Pedro) sólo para el mail, hasta el rediseño del Bloque 10c
+    # post-Twitter, que lo reemplaza por "Indicadores clave". Ya no va en la home.
     dia_en_5 = None
     if modo == "liviana" and previa and previa.get("dia5"):
         # Bloque 7: a la mañana no se regenera (ya tiene el cierre de la rueda de la corrida principal).
@@ -945,8 +946,7 @@ def main(modo: str = "completa"):
         datos = pagina_home.armar_datos_clave((cfg.get("home") or {}).get("datos_clave", []), cards_sitio,
                                               temas.tema_de_item(temas_cfg), historico,
                                               indicadores + financiera_propios, frescura_ctx)
-        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav,
-                            dia=dia_en_5)
+        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav)
         pagina_home.generar_acerca(ahora_txt, temas_nav)
     except Exception as e:
         print(f"::warning title=Home::no se pudo generar: {type(e).__name__}: {e}")
