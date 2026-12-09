@@ -543,7 +543,7 @@ def html_acerca(ahora_txt: str, temas_nav=None) -> str:
 <div class="autor-d">Proyecto personal, gratuito y automatizado</div></div>
 <h2 style="border:0;font-size:26px">Acerca del monitor</h2>
 <p>Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30.
-Proyecto iniciado el <a href="{sitio.URL_REPO}/commit/{sitio.PRIMER_COMMIT}">9 de julio de 2026</a>.</p>
+Proyecto iniciado el <span>9 de julio de 2026</span>.</p>
 <h2>Qué es</h2>
 <p>Reúne en un solo lugar los indicadores que se publican por separado: precios, actividad, empleo y salarios, dólar y
 reservas, dinero y crédito, sector externo, fiscal y deuda, y mercados. Cada gráfico lleva su nota metodológica y el link a la fuente.</p>
@@ -578,7 +578,7 @@ organismo de la serie, y el período del dato. Los datos originales son de cada 
 su método en la nota.</p>
 <h2>Quién lo hace</h2>
 <p>Lo hace Pedro Thill. Es un proyecto personal, gratuito y automatizado. No es asesoramiento financiero ni una publicación
-oficial. El <a href="{sitio.URL_REPO}">código es público en GitHub</a>.</p>
+oficial.</p>
 <p><b>Contacto:</b> <a href="#" class="mail">por mail</a> · <a href="{sitio.LINKEDIN}" rel="noopener">LinkedIn</a></p>
 </article>"""
     return sitio.pagina(f"Acerca · {TITULO_SITIO}", TITULO_SITIO, f"Actualizado {escape(ahora_txt)}",

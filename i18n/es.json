@@ -110,7 +110,6 @@
   "el_proximo_dia_habil_estimado": "el próximo día hábil (estimado)",
   "sin_datos_nuevos": "⏸ sin datos nuevos",
   "descargar_en_csv": "descargar en CSV",
-  "codigo_es_publico_en_github": "código es público en GitHub",
   "serie_principal": "serie principal",
   "valor_negativo": "valor negativo",
   "compras_netas_millones_de_ars": "compras netas, millones de $",
@@ -926,7 +925,7 @@
   "monitor_de_coyuntura_argentina_de_pedro_thill_con_datos_de": "Monitor de coyuntura · Argentina, de Pedro Thill, con datos de",
   "el_organismo_de_la_serie_y_el_periodo_del_dato_los_datos_originales_so": "el organismo de la serie, y el período del dato. Los datos originales son de cada organismo; los cálculos propios llevan su método en la nota.",
   "quien_lo_hace": "Quién lo hace",
-  "lo_hace_pedro_thill_es_un_proyecto_personal_gratuito_y_automatizado_no": "Lo hace Pedro Thill. Es un proyecto personal, gratuito y automatizado. No es asesoramiento financiero ni una publicación oficial. El",
+  "lo_hace_pedro_thill_es_un_proyecto_personal_gratuito_y_automatizado_no": "Lo hace Pedro Thill. Es un proyecto personal, gratuito y automatizado. No es asesoramiento financiero ni una publicación oficial.",
   "que_es_el_monitor_de_donde_salen_los_datos_y_quien_lo_hace": "Qué es el monitor, de dónde salen los datos y quién lo hace.",
   "ejemplo_titular": "“La inflación mensual sube a 1,9% en septiembre”"
  },

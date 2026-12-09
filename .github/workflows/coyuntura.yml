@@ -92,3 +92,35 @@ jobs:
             sleep 10
           done
           exit 1
+      - name: Publicar el sitio en el repo público
+        # Bloque 9 post-Twitter: el código vive en este repo (privado) y el sitio se publica en un repo público aparte
+        # (variable SITIO_REPO, ej. PedroTh31/Coyuntura-Pedro-Thill), sólo con docs/ y como UN commit que reemplaza al
+        # anterior (sin historial ni código). Clave de despliegue SSH con escritura sólo en ese repo (secret
+        # SITIO_DEPLOY_KEY). publicar_sitio.py frena la subida si docs/ trae algo que no es del sitio, un token o una
+        # dirección de mail. Sin el secret o la variable, no hace nada (el sitio sigue saliendo de docs/ de este repo).
+        if: steps.modo.outputs.modo != 'nada'
+        env:
+          SITIO_DEPLOY_KEY: ${{ secrets.SITIO_DEPLOY_KEY }}
+          SITIO_REPO: ${{ vars.SITIO_REPO }}
+          INDEC_API_TOKEN: ${{ secrets.INDEC_API_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+        run: |
+          if [ -z "$SITIO_DEPLOY_KEY" ] || [ -z "$SITIO_REPO" ]; then
+            echo "Sin SITIO_DEPLOY_KEY o SITIO_REPO: el sitio sigue publicándose desde docs/ de este repo."
+            exit 0
+          fi
+          python publicar_sitio.py docs
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SITIO_DEPLOY_KEY" > ~/.ssh/sitio && chmod 600 ~/.ssh/sitio
+          ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null
+          rm -rf "$RUNNER_TEMP/sitio" && cp -r docs "$RUNNER_TEMP/sitio" && touch "$RUNNER_TEMP/sitio/.nojekyll"
+          cd "$RUNNER_TEMP/sitio"
+          git init -q -b main
+          git add -A
+          git -c user.name="sitio" -c user.email="sitio@users.noreply.github.com" \
+            commit -q -m "Sitio $(TZ=America/Argentina/Buenos_Aires date +'%Y-%m-%d %H:%M')"
+          GIT_SSH_COMMAND="ssh -i ~/.ssh/sitio -o IdentitiesOnly=yes" git push -q -f "git@github.com:${SITIO_REPO}.git" main
+          rm -f ~/.ssh/sitio
+          echo "Sitio publicado en ${SITIO_REPO}."

@@ -27,7 +27,7 @@ eso ahora los dos workflows se disparan desde afuera, a la hora exacta, con la A
 3. **Expiration:** elegí una fecha concreta (por ejemplo, 1 año). Anotala abajo, en
    [Vencimiento](#vencimiento-del-token).
 4. **Resource owner:** `PedroTh31`.
-5. **Repository access:** *Only select repositories* → `Coyuntura-Pedro-Thill`. Ningún otro.
+5. **Repository access:** *Only select repositories* → `radar-ar-codigo` (el repo privado del código; hasta el Bloque 9 post-Twitter se llamaba `Coyuntura-Pedro-Thill`, que ahora es el repo público del sitio). Ningún otro.
 6. **Permissions** → *Repository permissions* → **Actions: Read and write**. Nada más
    (*Metadata: Read-only* se agrega sola y es obligatoria).
 7. **Generate token** y copialo en ese momento: GitHub no lo vuelve a mostrar.
@@ -41,7 +41,7 @@ curl -i -X POST \
   -H "Authorization: Bearer <PAT>" \
   -H "Accept: application/vnd.github+json" \
   -H "X-GitHub-Api-Version: 2022-11-28" \
-  https://api.github.com/repos/PedroTh31/Coyuntura-Pedro-Thill/actions/workflows/email_diario.yml/dispatches \
+  https://api.github.com/repos/PedroTh31/radar-ar-codigo/actions/workflows/email_diario.yml/dispatches \
   -d '{"ref":"main"}'
 ```
 
@@ -62,7 +62,7 @@ curl -i -X POST \
 
 **Job 1: Datos 06:30**
 - **URL:**
-  `https://api.github.com/repos/PedroTh31/Coyuntura-Pedro-Thill/actions/workflows/coyuntura.yml/dispatches`
+  `https://api.github.com/repos/PedroTh31/radar-ar-codigo/actions/workflows/coyuntura.yml/dispatches`
 - **Horario:** todos los días, 06:30.
 - **Método:** `POST`.
 - **Headers:**
@@ -77,7 +77,7 @@ curl -i -X POST \
 
 **Job 2: Mail 07:00**
 - **URL:**
-  `https://api.github.com/repos/PedroTh31/Coyuntura-Pedro-Thill/actions/workflows/email_diario.yml/dispatches`
+  `https://api.github.com/repos/PedroTh31/radar-ar-codigo/actions/workflows/email_diario.yml/dispatches`
 - **Horario:** lunes a viernes, 07:00.
 - **Método, headers y body:** iguales al Job 1.
 

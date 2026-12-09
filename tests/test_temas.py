@@ -93,7 +93,7 @@ class TestSitio(unittest.TestCase):
         self.assertNotIn("pedrothill31", pie)
         self.assertNotIn("@gmail", pie)
         self.assertIn("linkedin.com/in/pedro-thill-286076218", pie)
-        self.assertIn("/commit/730dd39", pie)
+        self.assertNotIn("github.com", pie)   # Bloque 9 post-Twitter: el código es privado
         self.assertIn("9 de julio de 2026", pie)
 
     def test_nav(self):

@@ -254,7 +254,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     checkbox (D6). Sin agenda: "Calendario del INDEC no disponible hoy". Nada estimado.
   - `sitio.py`: armazón común de las páginas nuevas (cabecera, nav, pie, CSS base desde tema.py), `slug()` de
     las cards (D7, `slug:` opcional en el yaml), `nav_sitio()` (Pulso · Agenda · temas · Descargas), `pie_sitio()`
-    (inicio del proyecto + link al commit 730dd39, Acerca, LinkedIn y el mail OFUSCADO: va invertido en dos
+    (inicio del proyecto, sin link desde el Bloque 9 post-Twitter: el código es privado, Acerca, LinkedIn y el mail OFUSCADO: va invertido en dos
     partes y lo arma el JS al hacer click; nunca escribir la dirección completa en un HTML).
   - E2: `temas.py` + bloque `temas:` de indicadores.yaml (cada ítem = nombre de card, `tabla:`, "Semáforo
     del EMAE" o los extras de run.py; cada card en UN solo tema, sin las `solo_referencia`). run.py
@@ -295,7 +295,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     Mercados, PBI nominal en Actividad; URLs `/serie/<slug>/`; mapeo de temas en un bloque `temas:` de
     indicadores.yaml; financiera.html pasa a redirigir a `/mercados/`; anclas viejas (`#precios`, ...)
     redirigidas desde la home. Pie y Acerca: "Proyecto iniciado el 9 de julio de 2026"
-    con link al primer commit (730dd39); contacto por mail (ofuscado, nunca completo en el HTML) y LinkedIn.
+    (sin link al repo desde el Bloque 9 post-Twitter); contacto por mail (ofuscado, nunca completo en el HTML) y LinkedIn.
   - E5 (identidad A+B+C, elegida por Pedro): A = cabecera, títulos de página y titulares en serif del sistema
     (`fuente_titulares` de tema.py, Georgia/Times; kickers, valores y datos siguen en sans); B = rampa
     protagonista ciruela (`principal_1..3`, `principal_contexto`; antes `azul_*`, renombrado en tema.py, las
@@ -638,6 +638,16 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   un stock mensual entra como promedio del trimestre, un flujo mensual como suma de 12 meses, una serie trimestral del mismo
   dataset como promedio de 4. Cualquier lado de `ratio`/`real`/`pct_pbi` puede ser `<lado>_id`, `<lado>_ids: [...]` (suma) o
   `<lado>: {fuente...}` (también `fuente_primaria: indec_api`), vía `run._lado`. Tests: `tests/test_series_b8.py`.
+
+- **Código privado** (ronda post-Twitter, Bloque 9, plan aprobado por Pedro el 08/12/2026; guía paso a paso en
+  `docs_internos/CODIGO_PRIVADO.md`): el código vive en el repo PRIVADO `PedroTh31/radar-ar-codigo` (el de siempre,
+  renombrado) y el sitio se publica en el repo PÚBLICO `PedroTh31/Coyuntura-Pedro-Thill` (la URL de Pages no cambia):
+  el último paso de `coyuntura.yml` copia `docs/` y lo sube como un único commit forzado (sin historial ni código) con
+  una clave de despliegue SSH (secret `SITIO_DEPLOY_KEY`, variable `SITIO_REPO`; sin ellos el paso no hace nada).
+  `publicar_sitio.py` frena la subida si `docs/` trae archivos que no son del sitio, ocultos, tokens, JWT, claves
+  privadas, direcciones de mail o el valor de un secret de la corrida (`tests/test_publicar_sitio.py`). El sitio no
+  linkea al repo (`sitio.URL_REPO` y `PRIMER_COMMIT` se sacaron). Nada nuevo en `docs/` puede tener una dirección de
+  mail completa (lo chequea la publicación).
 
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,

@@ -182,7 +182,6 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
             f'<span class="tile-m">{escape(mes)}</span></span>')
 
 
-URL_REPO = "https://github.com/PedroTh31/Coyuntura-Pedro-Thill"
 URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
 NOMBRE_SITIO = "Monitor de coyuntura · Argentina"
 IMAGEN_COMPARTIR = "img/compartir.png"   # 1200 × 630, versionada en docs/ (og_imagen.py)
@@ -207,7 +206,6 @@ def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
     return ("".join(f'{salto}<meta {a}="{k}" content="{escape(v, quote=True)}">' for a, k, v in tags if v)
             + f'{salto}<link rel="canonical" href="{escape(url, quote=True)}">')
 AUTOR = "Pedro Thill"
-PRIMER_COMMIT = "730dd39"           # 9 de julio de 2026 (git log --reverse)
 LINKEDIN = "https://www.linkedin.com/in/pedro-thill-286076218/"
 # Mail de contacto OFUSCADO (pedido de Pedro: nunca completo en el HTML). Va en dos partes invertidas;
 # el JS lo arma recién al hacer click. Ver JS_MAIL.
@@ -322,11 +320,11 @@ JS_MAIL = (f"document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('
 
 
 def pie_sitio(raiz: str, extra: str = "") -> str:
-    """Pie común: fecha de inicio del proyecto con link al primer commit, contacto (mail ofuscado y
-    LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
+    """Pie común: fecha de inicio del proyecto (sin link: el código es privado desde el Bloque 9 post-Twitter),
+    contacto (mail ofuscado y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
     return (f'{extra}{"<br>" if extra else ""}'
             f'Monitor de coyuntura · Argentina. Proyecto iniciado el '
-            f'<a href="{URL_REPO}/commit/{PRIMER_COMMIT}">9 de julio de 2026</a>. '
+            '<span>9 de julio de 2026</span>. '
             f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
             f'<a href="#" class="mail">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>'
             f'<script>{JS_MAIL}</script>')
