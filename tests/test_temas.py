@@ -143,7 +143,8 @@ class TestHome(unittest.TestCase):
         out = H.html(datos, tr, ag, "07/11/2026 18:40")
         self.assertIn('href="precios/#inflacion-mensual"', out)
         self.assertIn("IPC de octubre", out)
-        self.assertLess(out.index("<h2>Datos clave</h2>"), out.index('id="agenda"'))   # datos clave antes de la agenda
+        self.assertLess(out.index("<h2>Datos clave</h2>"), out.index("<h2>Temas</h2>"))   # datos clave, temas, agenda
+        self.assertLess(out.index("<h2>Temas</h2>"), out.index('id="agenda"'))
         self.assertIn("2 series sin datos nuevos", out)
         self.assertIn('href="estado/#demorados"', out)
         self.assertIn("▲", out)

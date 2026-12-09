@@ -311,12 +311,12 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
     suscribite = (f'<p class="h-suscribite">Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias. '
                   f'<a href="{escape(sitio.URL_SUSCRIBIRSE)}" rel="noopener">Suscribite →</a></p>'
                   if sitio.URL_SUSCRIBIRSE else "")
-    # Datos clave primero y después la agenda (sugerencia aprobada por Pedro el 09/12/2026: es lo más visual al abrir).
+    # Orden (decisiones de Pedro del 09/12/2026): datos clave (lo más visual al abrir), temas y después la agenda.
     cuerpo = suscribite + f"""
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
-""" + html_agenda(agenda) + f"""
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>
+""" + html_agenda(agenda) + f"""
 <section class="h-sec"><div class="h-tit"><h2>Datos demorados</h2><span class="h-sub">los mismos avisos que la agenda</span></div>
 {demorados}</section>"""
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
