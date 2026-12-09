@@ -1040,6 +1040,10 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
     for it in temas.repetidos(temas_cfg):
         print(f"::warning title=Temas::'{it}' está en más de un tema")
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
+    # Card mudada de tema (ej. los depósitos, de Crédito a Dinero, Bloque 8): `<tema viejo>/#<slug>` sigue andando
+    # porque cada página de tema manda el ancla de una card de otro tema a la página donde está ahora.
+    por_nombre = {i["nombre"]: i for i in lista}
+    donde = {sitio.slug(it, por_nombre.get(it)): t["slug"] for t in temas_cfg for it in temas.items(t)}
     macro = {i["nombre"] for i in indicadores}   # titulares por reglas: sólo las cards macro (D1 del Bloque C)
     try:   # próxima publicación (bajada del tema, "Próximo dato" de la serie): de la caché, nunca estimada
         cal_cfg = calendario_indec.cargar_config()
@@ -1076,7 +1080,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                     extra=(["MAE"] if ecs or temas.BONOS in eh else [])
                           + [f for k in eh for f in FUENTES_PANEL.get(k, ["data912"])]),
                 frescura_ctx=frescura_ctx, con_titulares=macro,
-                tema=dict(t, miga=f'<a href="../">{sitio.NAV_HOME}</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg),
+                tema=dict(t, miga=f'<a href="../">{sitio.NAV_HOME}</a> › ' + t["titulo"], proximas=proximas, cal_cfg=cal_cfg,
+                          anclas_fuera={s: f"../{d}/#{s}" for s, d in donde.items() if d != t["slug"]}),
                 temas_nav=temas_nav, raiz="../")
         except Exception as e:
             print(f"::warning title=Tema {t['slug']}::no se pudo generar la página: {type(e).__name__}: {e}")

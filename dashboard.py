@@ -495,6 +495,9 @@ def _serie_overlay(idx, ind, historico):
     if not partes:
         return None
     fechas_full = sorted(fechas_todas)
+    # Eje: rótulo del período (1T-26, mar-26, 2023) salvo en las diarias, que siguen con mm/aa.
+    freq_x = titulares.frecuencia(fechas_full)
+    rot = (lambda d: d.strftime("%m/%y")) if freq_x == "diaria" else (lambda d: _etiqueta_mini(d, freq_x))
 
     desde = ind.get("desde", DESDE_GENERAL)
     fechas_default = [d for d in fechas_full if d >= pd.to_datetime(desde)]
@@ -529,7 +532,7 @@ def _serie_overlay(idx, ind, historico):
             while j > 0 and lideres[j - 1] == lider_final:
                 j -= 1
             if j > 0:
-                cruce = dict(fecha=fechas_full[j].strftime("%m/%y"),
+                cruce = dict(fecha=rot(fechas_full[j]),
                              texto=f"'{lider_final}' pasa a ser la serie más alta de acá en adelante")
 
     nombre_resumen, g_resumen = partes[-1]
@@ -542,8 +545,8 @@ def _serie_overlay(idx, ind, historico):
         sube_es_bueno=ind.get("sube_es_bueno", False), neutral=ind.get("neutral", False))
 
     serie_js = dict(i=idx, kind="overlay", unidad=ind.get("unidad", ""),
-        x=[d.strftime("%m/%y") for d in fechas_default],
-        full_x=[d.strftime("%m/%y") for d in fechas_full],
+        x=[rot(d) for d in fechas_default],
+        full_x=[rot(d) for d in fechas_full],
         full_dates=[d.isoformat() for d in fechas_full],
         datasets=datasets, radio_punto=ind.get("radio_punto", 0), cruce=cruce,
         escala_log=ind.get("escala_log", False), barras=ind.get("barras", False))
@@ -1808,14 +1811,22 @@ def _tabla_ultimos(ind, historico, por_nombre, n=13):
     if len(nombres) > 4:
         nombres = [resumen]
     nombres = [resumen] + [x for x in nombres if x != resumen]
-    base = _serie_hist(historico, resumen)
+
+    def _hist(nom):   # `fechas_mes: true`: como en el gráfico, todas al primer día del mes (si no, no se alinean)
+        s = _serie_hist(historico, nom)
+        if ind.get("fechas_mes") and not s.empty:
+            s = s.copy()
+            s.index = s.index.to_period("M").to_timestamp()
+            s = s[~s.index.duplicated(keep="last")]
+        return s
+    base = _hist(resumen)
     if base.empty:
         return ""
     _, freq = _ventana_mini(base)
     fechas = list(base.index[-n:])[::-1]
     cols = []
     for nom in nombres:
-        sr = _serie_hist(historico, nom)
+        sr = _hist(nom)
         if nom != resumen and (sr.empty or _ventana_mini(sr)[1] != freq):
             continue   # otra frecuencia (ej. compras netas mensuales en una card diaria): saldría toda "s/d"
         u = por_nombre.get(nom, ind).get("unidad", ind.get("unidad", ""))
@@ -2102,6 +2113,7 @@ def _seccion_tema(tema, charts, grupo_tabla, semaforo, fecha_sem, semaforo_fuent
     # Anclas de cards renombradas (`slug_anterior:`): mercados/#<slug viejo> -> la card nueva, mismo criterio que
     # las anclas viejas de la home (sitio.js_anclas).
     anclas = {c["slug_anterior"]: "#" + c["slug"] for c in charts if c.get("slug_anterior") and c.get("slug")}
+    anclas = {**(tema.get("anclas_fuera") or {}), **anclas}   # cards que hoy están en otro tema (run._generar_temas)
     return (f'<section class="bloque" id="{tema["slug"]}">{miga}<h2>{tema["titulo"]}</h2>{bajada}{cuerpo}</section>'
             f'<script>{_JS_MINIS.replace("__MINIS__", json.dumps(minis, ensure_ascii=False))}</script>'
             + sitio.js_anclas(anclas))
@@ -2360,7 +2372,14 @@ __IDENTIDAD__
 const SERIES = (window.i18nDatos || (x => x))(__DATA__);   // inglés: unidades y nombres traducidos (i18n.py)
 const TEMA = __TEMA__;
 const COLOR_NEG = __COLOR_NEG__;   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
-const ETIQUETAS = __ETIQUETAS__;
+// Etiquetas directas por nombre de serie. En inglés los nombres de SERIES ya vienen traducidos: se suma la misma
+// tabla con nombre y etiqueta en inglés (sin perder las claves en español).
+const ETIQUETAS = (function (e) {
+  if (!window.i18nDatos) return e;
+  const o = Object.assign({}, e);
+  window.i18nDatos(Object.entries(e)).forEach(([k, v]) => { o[k] = v; });
+  return o;
+})(__ETIQUETAS__);
 const GOBIERNOS = __GOBIERNOS__;   // Bloque 6.1: [{fecha, es, en}] de gobiernos.yaml
 const charts = {};
 // Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando

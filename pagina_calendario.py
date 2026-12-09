@@ -269,7 +269,10 @@ def _hoy(cal: dict, ctx: F.Contexto) -> str:
     if cal.get("hoy"):
         return "".join(_hoy_item(i) for i in cal["hoy"])
     if cal.get("feriado_hoy"):
-        return (f'<p class="c-vacio">Hoy es feriado ({escape(cal["feriado_hoy"])}): no publica el INDEC ni operan '
+        fer = cal["feriado_hoy"]
+        en = i18n.attr_en(f"Today is a holiday ({i18n.traducir(fer) or fer}): INDEC does not publish and the BCRA and "
+                          "BYMA are closed.")
+        return (f'<p class="c-vacio"{en}>Hoy es feriado ({escape(fer)}): no publica el INDEC ni operan '
                 'el BCRA y BYMA.</p>')
     if not ctx.hoy.weekday() < 5:
         return '<p class="c-vacio">No hay publicaciones: hoy no es día hábil.</p>'
@@ -303,7 +306,8 @@ def _semana(cal: dict, ctx: F.Contexto, dias: dict, publicaciones: dict, proxima
                      + (_linea_html(linea, "hoy el monitor muestra ") if linea else "") + "</div>")
         for p in externos:
             hora = f' · {escape(p["hora"])}' if p["hora"] else ""
-            cont += f'<div class="c-ext"><span class="org">{escape(p["organismo"])}</span><b>{_link(p["titulo"], p.get("url"))}</b>{hora}</div>'
+            tit, en = _titulo_ext(p)
+            cont += f'<div class="c-ext"><span class="org">{escape(p["organismo"])}</span><b{en}>{tit}</b>{hora}</div>'
         salida += f'<div class="c-dia{" c-dia-fer" if feriado else ""}">{_tile(d)}<div class="c-cont">{cont}</div></div>'
         d += timedelta(days=1)
     if proxima:
@@ -367,13 +371,17 @@ def _attrs(p: dict) -> str:
     return f' data-g="{escape(g)}" data-k="{TIPO_DE.get(g, "otros")}"'
 
 
+def _titulo_ext(p: dict) -> tuple[str, str]:
+    """Título de un evento externo con su inglés (`titulo_en`): (html del título, atributo data-en del contenedor)."""
+    en = i18n.attr_en(p["titulo_en"]) if p.get("titulo_en") else ""
+    if en and p.get("url"):   # data-en reemplaza el texto del elemento: va en el <a> para no perder el link
+        return f'<a href="{escape(p["url"])}"{en}>{escape(p["titulo"])}</a>', ""
+    return _link(p["titulo"], p.get("url")), en
+
+
 def _item_mes(p: dict) -> str:
     if p.get("externo"):   # Bloque F1
-        en = i18n.attr_en(p["titulo_en"]) if p.get("titulo_en") else ""
-        if en and p.get("url"):   # data-en reemplaza el texto del elemento: va en el <a> para no perder el link
-            tit, en = f'<a href="{escape(p["url"])}"{en}>{escape(p["titulo"])}</a>', ""
-        else:
-            tit = _link(p["titulo"], p.get("url"))
+        tit, en = _titulo_ext(p)
         hora = f' <span class="hx">· {escape(p["hora"])}</span>' if p["hora"] else ""
         an = ' <span class="an" data-en="· announced">· anunciado</span>' if p["estado_ext"] == "anunciado" else ""
         return (f'<div class="m-ext e-{p["estado_ext"]}"{_attrs(p)}><span class="org">{escape(p["organismo"])}</span>'
@@ -392,7 +400,7 @@ def _celda(d: dict) -> str:
           (" m-pasado" if d["pasado"] else "")
     items = "".join(_item_mes(p) for p in d["publicaciones"])
     fer = f'<div class="m-fer-l">Feriado · sin rueda</div>' if d["feriado"] else ""
-    hoy = '<span class="m-hoy-l">hoy</span>' if d["hoy"] else ""
+    hoy = '<span class="m-hoy-l" data-en="today">hoy</span>' if d["hoy"] else ""
     return f'<div class="{cls}"><div class="m-n">{d["numero"]}{hoy}</div>{fer}{items}</div>'
 
 

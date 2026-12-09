@@ -1160,7 +1160,10 @@
   "c_estado": "Status",
   "c_sin_rueda": "no trading",
   "c_bce": "ECB",
-  "c_fed": "Fed"
+  "c_fed": "Fed",
+  "hoy_el_monitor_muestra": "the monitor now shows",
+  "no_hay_publicaciones_hoy_no_es_dia_habil": "No releases: today is not a business day.",
+  "hoy_no_se_publica_nada_de_lo_que_usa": "Nothing the monitor uses is released today."
  },
  "feriados": {
   "fer_ano_nuevo": "New Year's Day",

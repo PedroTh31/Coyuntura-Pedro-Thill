@@ -1160,7 +1160,10 @@
   "c_estado": "Estado",
   "c_sin_rueda": "sin rueda",
   "c_bce": "BCE",
-  "c_fed": "FED"
+  "c_fed": "FED",
+  "hoy_el_monitor_muestra": "hoy el monitor muestra",
+  "no_hay_publicaciones_hoy_no_es_dia_habil": "No hay publicaciones: hoy no es día hábil.",
+  "hoy_no_se_publica_nada_de_lo_que_usa": "Hoy no se publica nada de lo que usa el monitor."
  },
  "feriados": {
   "fer_ano_nuevo": "Año Nuevo",
