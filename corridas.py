@@ -106,7 +106,9 @@ def datos_frescos(ahora: datetime, no_habiles, uc: dict | None) -> tuple[bool, s
 
 def reintentar(indicadores, uc: dict | None, historico, no_habiles, hoy: date, es_diaria) -> set[str]:
     """Nombres que la corrida LIVIANA vuelve a bajar: los que fallaron en la última corrida y las series diarias
-    (`es_diaria(ind)`) sin dato de la última rueda anterior a hoy (el cierre no estaba publicado a las 17:30)."""
+    (`es_diaria(ind)`) sin dato de la última rueda anterior a hoy (el cierre no estaba publicado a las 17:30). También
+    las series NUEVAS (con `fuente:` o `calculo:` y ninguna fila en el histórico), de cualquier frecuencia: una serie
+    agregada después de la corrida principal no espera a la próxima completa (pasó con la UTDT el 09/12/2026)."""
     nombres = {p["indicador"] for p in (uc or {}).get("problemas") or [] if isinstance(p, dict)}
     ultima_rueda = habil_anterior(hoy, no_habiles)
     if historico is not None and len(historico):
@@ -114,9 +116,14 @@ def reintentar(indicadores, uc: dict | None, historico, no_habiles, hoy: date, e
     else:
         ult = {}
     for ind in indicadores:
-        if ind.get("solo_referencia") or not es_diaria(ind):
+        if ind.get("solo_referencia"):
             continue
         f = ult.get(ind["nombre"]) if hasattr(ult, "get") else None
+        if f is None and ("fuente" in ind or "calculo" in ind):
+            nombres.add(ind["nombre"])
+            continue
+        if not es_diaria(ind):
+            continue
         if f is None or f.date() < ultima_rueda:
             nombres.add(ind["nombre"])
     return nombres

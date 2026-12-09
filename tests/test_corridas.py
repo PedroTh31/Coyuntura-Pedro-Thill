@@ -107,6 +107,14 @@ class TestReintentar(unittest.TestCase):
         r = corridas.reintentar(inds, previa, hist, FER, date(2026, 12, 11), lambda i: i["nombre"] in ("MEP", "CCL", "Ref"))
         self.assertEqual(r, {"IPC", "CCL"})   # MEP ya tiene el cierre del jueves; la referencia no se baja
 
+    def test_series_nuevas_de_cualquier_frecuencia(self):
+        # 09/12/2026: el ICG de la UTDT (mensual) se agregó después de la corrida principal y la liviana no lo bajaba.
+        inds = [{"nombre": "ICG", "fuente": "utdt_icg"}, {"nombre": "Card", "vista": "overlay", "series": ["ICG"]},
+                {"nombre": "IPC", "fuente": "datos_gob"}]
+        hist = pd.DataFrame({"indicador": ["IPC"], "fecha": pd.to_datetime(["2026-10-01"]), "valor": [2.3]})
+        r = corridas.reintentar(inds, {}, hist, FER, date(2026, 12, 11), lambda i: False)
+        self.assertEqual(r, {"ICG"})   # la card (sin fuente) no se baja; el IPC ya tiene historia
+
 
 if __name__ == "__main__":
     unittest.main()
