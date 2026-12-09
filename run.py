@@ -32,6 +32,7 @@ import curva_pesos
 import futuros
 import pagos
 import deuda_pesos
+import comex_resumen
 import cal_tesoro
 import calendario_externo
 import fetchers
@@ -931,6 +932,7 @@ def main(modo: str = "completa"):
     panel_pagos = _panel_pagos(cfg) if indicadores_financiera else None
     panel_cruces = _panel_cruces(cfg, historico) if indicadores_financiera else None
     panel_deuda = _panel_deuda() if indicadores_financiera else None
+    panel_comex = _panel_comex(cfg, historico)
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -944,7 +946,7 @@ def main(modo: str = "completa"):
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
-                                            panel_futuros, panel_lider, panel_pagos, panel_cruces, panel_deuda)
+                                            panel_futuros, panel_lider, panel_pagos, panel_cruces, panel_deuda, panel_comex)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -1053,7 +1055,7 @@ def _ctx_solo(ctx, indicadores):
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
                    panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None,
-                   panel_deuda=None):
+                   panel_deuda=None, panel_comex=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -1062,7 +1064,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
                  + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
                  + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else [])
-                 + ([temas.CRUCES] if panel_cruces else []) + ([temas.DEUDA_PESOS] if panel_deuda else []))
+                 + ([temas.CRUCES] if panel_cruces else []) + ([temas.DEUDA_PESOS] if panel_deuda else [])
+                 + ([temas.COMEX] if panel_comex else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -1104,6 +1107,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.CRUCES] = panel_cruces
         if panel_deuda and temas.DEUDA_PESOS in its:
             eh[temas.DEUDA_PESOS] = panel_deuda
+        if panel_comex and temas.COMEX in its:
+            eh[temas.COMEX] = panel_comex
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1185,7 +1190,7 @@ FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912"
                  temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"],
                  temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],
                  temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"],
-                 temas.DEUDA_PESOS: ["Secretaría de Finanzas"]}
+                 temas.DEUDA_PESOS: ["Secretaría de Finanzas"], temas.COMEX: ["INDEC"]}
 # Paneles ya armados en esta corrida que usa otro panel (el calendario de pagos usa los títulos del de bonos en pesos).
 _PANELES: dict = {}
 
@@ -1218,6 +1223,25 @@ def _panel_cruces(cfg, historico):
         return cruces.html(panel, link)
     except Exception as e:
         print(f"::warning title=Cruces::no se pudo armar: {type(e).__name__}: {e}")
+        return None
+
+
+def _panel_comex(cfg, historico):
+    """Bloque 10d.6 post-Twitter: resumen del comercio exterior del mes (comex_resumen.py), arriba de Comercio exterior.
+    Sale del histórico (series del ICA ya guardadas). Nunca corta el pipeline."""
+    try:
+        panel = comex_resumen.armar(historico)
+        if panel is None:
+            print("::warning title=Comercio exterior::sin un mes común a totales, rubros y usos")
+            return None
+        links = {}
+        for ind in cfg.get("indicadores", []):
+            if ind["nombre"] in comex_resumen.TOTALES:
+                links[ind["nombre"]] = f"../serie/{sitio.slug(ind['nombre'], ind)}/"
+        print(f"Comercio exterior: resumen de {panel['periodo']}")
+        return comex_resumen.html(panel, links)
+    except Exception as e:
+        print(f"::warning title=Comercio exterior::no se pudo armar el resumen: {type(e).__name__}: {e}")
         return None
 
 

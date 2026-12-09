@@ -71,8 +71,7 @@ class TestMapeoTemas(unittest.TestCase):
     def test_semaforo_y_tablas(self):
         de = T.tema_de_item(CFG["temas"])
         self.assertEqual(de[T.SEMAFORO], "actividad")
-        self.assertEqual(de["Exportaciones por gran rubro"], "sector-externo")
-        self.assertEqual(de["Importaciones por uso económico"], "sector-externo")
+        self.assertEqual(de[T.COMEX], "sector-externo")   # 10d.6: el resumen reemplaza las tablas por rubro y uso
 
 
 class TestSlugs(unittest.TestCase):

@@ -248,7 +248,8 @@
   "b4n_03": "Subscribe →",
   "b10d_01": "Stock (outstanding balance) of loans, in millions of current pesos; not the number of loans",
   "b10d_02": "Stock (outstanding balance) of loans, in trillions of Oct-2026 pesos",
-  "colocaciones_del_tesoro_en_pesos": "Treasury peso placements"
+  "colocaciones_del_tesoro_en_pesos": "Treasury peso placements",
+  "resumen_del_comercio_exterior": "Foreign trade summary"
  },
  "meses": {
   "ene": "Jan",
@@ -350,7 +351,8 @@
   "b10_033": "Expectations and confidence",
   "b10_034": "Trust in Government",
   "b10_035": "Consumer Confidence",
-  "colocaciones_del_tesoro": "Treasury placements"
+  "colocaciones_del_tesoro": "Treasury placements",
+  "resumen_del_mes": "Month summary"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
