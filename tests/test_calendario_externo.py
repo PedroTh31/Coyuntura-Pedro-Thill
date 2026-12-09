@@ -227,7 +227,7 @@ class TestActualizar(unittest.TestCase):
                    "boe": FalsoOk(futuro), "bcra": FalsoOk([]), "tesoro": FalsoOk(futuro, pubs=[]),
                    "hacienda": FalsoOk(futuro), "deuda": FalsoOk(futuro), "bea": FalsoOk(futuro), "census": FalsoOk(futuro),
                    "copom": FalsoOk(futuro), "banxico": FalsoOk(futuro),
-                   "bcra_com": FalsoOk([], pubs=[]), "bcra_com_c": FalsoOk([], pubs=[]), "bls": FalsoOk([], pubs=[])}
+                   "bcra_com": FalsoOk([], pubs=[]), "bcra_com_c": FalsoOk([], pubs=[]), "bls": FalsoOk([], pubs=[]), "utdt": FalsoOk([], pubs=[])}
         diarios, semanales, estado = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)
         self.assertEqual(cache["anunciados"]["bce"]["eventos"], futuro)
         self.assertEqual(estado["bce"]["anunciados"]["fuente"], "cache")
@@ -238,7 +238,7 @@ class TestActualizar(unittest.TestCase):
         ev = [{"tipo": "decision", "fecha": "2026-12-09", "hora": None}]
         modulos = {k: FalsoOk(ev) for k in ("fed", "bce", "boj", "boe", "bcra", "hacienda", "deuda", "bea", "census", "copom", "banxico")}
         modulos["tesoro"] = FalsoOk(ev, pubs=[])
-        modulos.update({k: FalsoOk([], pubs=[]) for k in ("bcra_com", "bcra_com_c", "bls")})   # Bloque 0.8
+        modulos.update({k: FalsoOk([], pubs=[]) for k in ("bcra_com", "bcra_com_c", "bls", "utdt")})   # Bloque 0.8
         cache = {"anunciados": {}, "publicados": {}}
         diarios, _, _ = X.actualizar(cache, CFG, date(2026, 11, 9), modulos)
         self.assertEqual([k for k, _ in diarios], ["externo:fed:publicados"])

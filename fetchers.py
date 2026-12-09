@@ -1434,6 +1434,9 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
     if fuente == "trabajo_ripte":   # Secretaría de Trabajo: PDF + tabla de la página, con controles
         import fuentes_trabajo
         return fuentes_trabajo.serie(start_date)
+    if fuente == "utdt_icg":   # Índice de Confianza en el Gobierno, directo de la UTDT (fuentes_utdt.py, Bloque 10)
+        import fuentes_utdt
+        return fuentes_utdt.serie(indicador.get("campo", "icg"))
     if fuente in ("arklems", "pwt"):   # estructurales, anuales: toda la historia (fuentes_estructural.py)
         import fuentes_estructural
         return fuentes_estructural.serie(fuente, indicador["campo"])

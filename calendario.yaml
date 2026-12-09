@@ -675,6 +675,22 @@ externos:
       tipos:
         - {tipo: cpi, titulo: "CPI de EE.UU."}
         - {tipo: empleo, titulo: "Empleo de EE.UU."}
+  # UTDT (Bloque 10 post-Twitter): Índice de Confianza en el Gobierno. Sin fechas anunciadas: el informe mensual entra
+  # como publicado cuando aparece en la página del ICG (cal_publicados.bajar_utdt), con la fecha en que lo detectó el
+  # monitor. `desde` = último informe ya publicado al implementarlo (nov-2026, salió el 23/11/2026).
+  - id: utdt
+    en_mail: false
+    solo_publicados: true
+    organismo: "UTDT"
+    zona: "America/Argentina/Buenos_Aires"
+    meses_alerta: 1
+    url: "https://www.utdt.edu/ver_contenido.php?id_contenido=1439&id_item_menu=2964"
+    eventos: []
+    publicados:
+      url: "https://www.utdt.edu/ver_contenido.php?id_contenido=1439&id_item_menu=2964"
+      desde: "2026-11"
+      tipos:
+        - {tipo: icg, titulo: "Confianza en el Gobierno (UTDT)"}
 
 # Organismos SIN calendario verificable (Bloque 3, decisiones de Pedro del 04/12 y 06/12/2026): no se bajan ni se
 # les estima fecha; /calendario/ los lista con el motivo y el link a su página oficial.

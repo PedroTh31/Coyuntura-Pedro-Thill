@@ -877,14 +877,15 @@ def _usos_indec(ind, fuentes_indec):
 FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos · BCRA"
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
                  "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912",
-                 "ARKLEMS", "Penn World Table"]
+                 "ARKLEMS", "Penn World Table", "UTDT"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
                    "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA", "rem_12m": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
                    "byma": "BYMA", "mae_bono": "MAE", "mae_resumen": "MAE", "mae_caucion": "MAE",
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
                    "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
-                   "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table"}
+                   "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table",
+                   "utdt_icg": "UTDT"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
@@ -915,7 +916,7 @@ def _fuentes_de_indicador(ind, fuentes_indec):
     calculo = ind.get("calculo")
     if calculo:
         etiquetas.update(FUENTES_CALCULO.get(calculo, []))
-        for c in ("numerador", "denominador", "nominal"):   # lado de un `ratio` con fuente propia (ej. el RIPTE)
+        for c in ("numerador", "denominador", "nominal", "base"):   # lado de un `ratio` con fuente propia (ej. el RIPTE)
             if isinstance(ind.get(c), dict) and ind[c].get("fuente") in ETIQUETA_FUENTE:
                 etiquetas.add(ETIQUETA_FUENTE[ind[c]["fuente"]])
         ids = [ind[c] for c in CAMPOS_ID_DG if isinstance(ind.get(c), str)]
@@ -923,6 +924,19 @@ def _fuentes_de_indicador(ind, fuentes_indec):
         if any(i and i not in cubiertos for i in ids):
             etiquetas.add("apis.datos.gob.ar")
     return etiquetas
+
+
+def _series_de_vista(ind) -> list[str]:
+    """Nombres de los indicadores que dibuja una card con `vista:` (overlay, combos, espejo, incidencia, sectores)."""
+    if not ind.get("vista"):
+        return []
+    out = list(ind.get("series") or [])
+    barras = ind.get("barras") if isinstance(ind.get("barras"), list) else []   # `barras: true` = estilo, no series
+    out += [b["serie"] if isinstance(b, dict) else b for b in barras if b]
+    out += [ind[k] for k in ("linea", "linea_izq", "linea_der") if isinstance(ind.get(k), str)]
+    for s in ind.get("sectores") or []:
+        out += [v for v in s.values() if isinstance(v, str)]
+    return out
 
 
 def fuentes_de_pagina(config_pagina, fuentes_indec=None, todos_los_indicadores=None, extra=()):
@@ -936,6 +950,9 @@ def fuentes_de_pagina(config_pagina, fuentes_indec=None, todos_los_indicadores=N
         if ind.get("solo_referencia"):
             ind = por_nombre.get(ind["nombre"], ind)
         etiquetas |= _fuentes_de_indicador(ind, fuentes_indec)
+        for ref in _series_de_vista(ind):   # una `vista:` cuenta las fuentes de las series que dibuja (Bloque 10)
+            if ref in por_nombre and ref != ind["nombre"]:
+                etiquetas |= _fuentes_de_indicador(por_nombre[ref], fuentes_indec)
     orden = [e for e in ORDEN_FUENTES if e in etiquetas] + sorted(etiquetas - set(ORDEN_FUENTES))
     return " · ".join(orden)
 

@@ -16,6 +16,10 @@ pero su API pública de datos (https://api.bls.gov/publicAPI/v2/, sin clave: 25 
 corrida) informa el último mes de cada serie. Cuando aparece un mes posterior al último conocido, se registra como
 publicado con la fecha en que lo detectó el monitor: la BLS no la informa en la API y el monitor no la estima, así
 que el título lo dice ("ya publicado, detectado el DD/MM").
+
+UTDT, Índice de Confianza en el Gobierno (Bloque 10 post-Twitter): la UTDT no anuncia fechas. La página del ICG lista
+los informes mensuales en PDF ("Noviembre 2026"); cuando aparece un mes posterior al último conocido se registra
+como publicado, con la fecha en que lo detectó el monitor y el link al informe.
 """
 from __future__ import annotations
 
@@ -133,6 +137,30 @@ def bajar_bls(org: dict, previos=(), hoy: date | None = None, post=None) -> list
     return salida
 
 
+def bajar_utdt(org: dict, previos=(), hoy: date | None = None, get=None) -> list[dict]:
+    """El último informe mensual del ICG, si es posterior al último conocido (caché o `desde:` del yaml)."""
+    import fuentes_utdt
+    from fetchers import hoy_ar
+    hoy = hoy or hoy_ar().date()
+    get = get or (lambda url: requests.get(url, headers=HEADERS, timeout=40))
+    r = get(fuentes_utdt.PAGINA_ICG)
+    r.raise_for_status()
+    lista = fuentes_utdt.informes(fuentes_utdt._texto(r.content))
+    if not lista:
+        raise X.ExternoFormatoError("UTDT: la página del ICG no lista informes mensuales (\"<Mes> <Año>\")")
+    periodo, url = max(lista)
+    pub = org["publicados"]
+    conocidos = [pub.get("desde", "")] + [p.get("periodo_iso", "") for p in previos if p.get("tipo") == "icg"]
+    if periodo <= max(conocidos):
+        return []
+    anio, mes = int(periodo[:4]), int(periodo[5:])
+    per, per_en = f"{MESES[mes - 1]} de {anio}", f"{MESES_EN[mes - 1]} {anio}"
+    return [{"tipo": "icg", "fecha": hoy.isoformat(), "hora": None, "url": url, "periodo_iso": periodo,
+             "titulo_fuente": f"ICG {periodo}",
+             "titulo": f"Confianza en el Gobierno (UTDT) de {per}: ya publicado (detectado el {hoy:%d/%m})",
+             "titulo_en": f"Trust in Government (UTDT), {per_en}: already out (detected on {hoy:%m/%d})"}]
+
+
 class _SoloPublicados:
     USA_PREVIOS = True
 
@@ -148,3 +176,4 @@ class _SoloPublicados:
 
 BCRA_COM = _SoloPublicados(bajar_bcra)
 BLS = _SoloPublicados(bajar_bls)
+UTDT = _SoloPublicados(bajar_utdt)

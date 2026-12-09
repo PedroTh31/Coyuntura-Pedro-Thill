@@ -105,7 +105,7 @@ def _modulos() -> dict:
     import cal_latam
     import cal_publicados
     import cal_tesoro
-    return {"bcra_com": cal_publicados.BCRA_COM, "bcra_com_c": cal_publicados.BCRA_COM, "bls": cal_publicados.BLS, "fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro,
+    return {"bcra_com": cal_publicados.BCRA_COM, "bcra_com_c": cal_publicados.BCRA_COM, "bls": cal_publicados.BLS, "utdt": cal_publicados.UTDT, "fed": cal_fed, "bce": cal_bce, "boj": cal_boj, "boe": cal_boe, "bcra": cal_bcra, "tesoro": cal_tesoro,
             "hacienda": cal_hacienda, "deuda": cal_deuda, "bea": cal_eeuu.BEA, "census": cal_eeuu.CENSUS,
             "copom": cal_latam.COPOM, "banxico": cal_latam.BANXICO}
 

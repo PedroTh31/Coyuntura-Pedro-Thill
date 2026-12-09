@@ -335,7 +335,10 @@
   "b4b_credito_por_linea": "Crédito por línea",
   "b4b_por_pais": "Por país",
   "b4b_precios_del_comercio_exterior": "Precios del comercio exterior",
-  "b4b_tasas_activas": "Tasas activas"
+  "b4b_tasas_activas": "Tasas activas",
+  "b10_033": "Expectativas y confianza",
+  "b10_034": "Confianza en el Gobierno",
+  "b10_035": "Confianza del Consumidor"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",
@@ -372,7 +375,8 @@
   "b4_indice_2017_100": "índice 2017=100",
   "b4_cabezas": "cabezas",
   "b4b_miles_de_millones_de_de_oct_2026": "miles de millones de $ de oct-2026",
-  "b5_ipc_base": "índice dic-2016 = 100"
+  "b5_ipc_base": "índice dic-2016 = 100",
+  "b10_032": "escala de 0 a 5"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -884,14 +888,46 @@
   "b8_105": "Depósitos",
   "b8_106": "Gasto",
   "b8_107": "Inversión y Estado",
-  "b8_108": "En cero desde ago-2025, cuando terminaron las LEFI"
+  "b8_108": "En cero desde ago-2025, cuando terminaron las LEFI",
+  "b10_001": "Confianza en el Gobierno (UTDT)",
+  "b10_002": "Promedio histórico del ICG",
+  "b10_003": "Índice de Confianza en el Gobierno (UTDT)",
+  "b10_004": "ICG: interés general",
+  "b10_005": "ICG: eficiencia",
+  "b10_006": "ICG: honestidad",
+  "b10_007": "ICG: capacidad para resolver problemas",
+  "b10_008": "ICG: evaluación general del gobierno",
+  "b10_009": "Componentes del Índice de Confianza en el Gobierno",
+  "b10_010": "ICC: situación personal",
+  "b10_011": "ICC: situación macroeconómica",
+  "b10_012": "ICC: bienes durables e inmuebles",
+  "b10_013": "ICC: nacional",
+  "b10_014": "Índice de Confianza del Consumidor (UTDT)",
+  "b10_015": "ICC: Capital Federal",
+  "b10_016": "ICC: Gran Buenos Aires",
+  "b10_017": "ICC: interior",
+  "b10_018": "Confianza del Consumidor por región (UTDT)",
+  "b10_019": "ICG",
+  "b10_020": "Promedio histórico",
+  "b10_021": "Interés general",
+  "b10_022": "Eficiencia",
+  "b10_023": "Honestidad",
+  "b10_024": "Capacidad",
+  "b10_025": "Evaluación general",
+  "b10_026": "Situación personal",
+  "b10_027": "Situación macro",
+  "b10_028": "Durables e inmuebles",
+  "b10_029": "Nacional",
+  "b10_030": "Capital",
+  "b10_031": "Interior"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
   "secretaria_de_finanzas": "Secretaría de Finanzas",
   "secretaria_de_trabajo": "Secretaría de Trabajo",
   "tesoro_de_ee_uu": "Tesoro de EE.UU.",
-  "ministerio_de_economia": "Ministerio de Economía"
+  "ministerio_de_economia": "Ministerio de Economía",
+  "b10_036": "UTDT"
  },
  "acerca": {
   "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30. Proyecto iniciado el",

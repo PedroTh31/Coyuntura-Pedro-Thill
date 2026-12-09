@@ -650,6 +650,23 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   linkea al repo (`sitio.URL_REPO` y `PRIMER_COMMIT` se sacaron). Nada nuevo en `docs/` puede tener una dirección de
   mail completa (lo chequea la publicación).
 
+- **Expectativas y confianza** (ronda post-Twitter, Bloque 10, decisiones de Pedro del 08/12/2026): tema `/expectativas/` (menú
+  Macro, antes de Estructural). Índice de Confianza en el Gobierno DIRECTO de la UTDT (`fuentes_utdt.py`, `fuente: utdt_icg` +
+  `campo: icg|evaluacion|interes|eficiencia|honestidad|capacidad`): el índice general del Excel "Evolución Mensual del ICG"
+  y los 5 componentes calculados por el monitor desde los microdatos oficiales (Stata, ~25 MB: promedio ponderado por ola
+  con `ponderacion_UTDT`; la k-ésima ola es el k-ésimo mes del Excel). Verificado el 08/12/2026: los componentes de
+  nov-2026 dan exacto los del informe y el índice de los microdatos coincide con el Excel en 291 de 301 meses (hasta 0,05).
+  Los dos links cambian de nombre en cada publicación: se toman de la página de descarga; el Excel y los microdatos se
+  bajan sólo si cambió un link (caché `data/_cache_utdt_icg.csv` + `_meta.json`). La copia de datos.gob.ar (dataset 370)
+  está al día pero sólo se usó para validar. Confianza del Consumidor de la UTDT vía datos.gob.ar (dataset 380, ids del
+  catálogo oficial). Sin titulares (`titular:` = nombre), variación contra el mes anterior, líneas de gobierno y
+  `calculo: promedio_historico` + `base: {fuente...}` (línea de referencia = promedio de toda la serie).
+  `transformaciones: [mm, ia, mm3]` en una card = sólo esos botones "Ver:" (un índice de opinión no tiene "acumulado").
+  Agenda: la UTDT no anuncia fechas; el informe mensual entra como publicado (`cal_publicados.bajar_utdt`, organismo
+  `utdt`, sólo en /calendario/) con la fecha en que lo detectó el monitor y el link al PDF. El encabezado "fuentes:" de
+  un tema ahora suma las fuentes de las series que dibuja cada `vista:` (`dashboard._series_de_vista`). Unidad "escala de
+  0 a 5" (con "puntos" la card saldría sin decimales). Tests: `tests/test_utdt.py`.
+
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,
   fiscal, empleo, comercio exterior). Es el backbone. **Fallback al CSV de distribución**

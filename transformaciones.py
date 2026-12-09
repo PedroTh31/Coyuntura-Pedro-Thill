@@ -138,6 +138,8 @@ def opciones(cfg: dict, unidad: str, freq: str, series: list[pd.Series], hay_ipc
         out.append("anual")
     if cfg.get("nominal_pesos") and hay_ipc and freq in ("mensual", "trimestral"):
         out.append("real")
+    if cfg.get("transformaciones") is not None:   # lista del yaml: sólo esas (ej. un índice de opinión, sin "acumulado")
+        out = [k for k in out if k in cfg["transformaciones"]]
     return out
 
 

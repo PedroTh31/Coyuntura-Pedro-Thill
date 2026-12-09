@@ -514,5 +514,21 @@
  "f935e6b1ea96": {
   "serie": "Tasas del mercado de dinero",
   "en": "Rates on very short-term peso loans, in % nominal annual: call rate among private banks (BAIBAR, variable 146 of the BCRA Monetary Statistics API v4.0), overnight third-party repos (150), TM20 of public and private banks (141, time deposits of 20 million pesos or more at 30-35 days) and the peso stock-exchange repo (caución) at the shortest term of the day (MAE, see the caución card). Daily."
+ },
+ "87066f823a83": {
+  "serie": "Índice de Confianza en el Gobierno (UTDT)",
+  "en": "Trust in Government Index (TGI, Índice de Confianza en el Gobierno) of the School of Government of Universidad Torcuato Di Tella, on a 0-to-5 scale, monthly since Nov-2001, from the Excel file \"Evolución Mensual del ICG, 2001 - Presente\" on its <a href=\"https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756\" target=\"_blank\" rel=\"noopener\">data download page</a> (<a href=\"https://www.utdt.edu/icg\" target=\"_blank\" rel=\"noopener\">utdt.edu/icg</a>). It comes from a nationwide public-opinion survey and averages five components (own card). The dotted line is the average of the whole series, computed by the monitor. The change compares against the previous month, as UTDT reports it. UTDT does not announce release dates: the report enters the Agenda when it comes out. The datos.gob.ar copy (dataset 370) was only used for validation: it matches the Excel file in every month."
+ },
+ "da571527193c": {
+  "serie": "Componentes del Índice de Confianza en el Gobierno",
+  "en": "The five components of the UTDT Trust in Government Index (0-to-5 scale): overall assessment of the government, concern for the general interest, efficiency in managing public spending, honesty and capacity to solve the country's problems. UTDT does not publish them as a series: the monitor computes them as the weighted average (UTDT weight, ponderacion_UTDT) of each survey wave of the official microdata (\"Microdatos Encuestas Mensuales ICG, 2001 - Presente\", on the <a href=\"https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756\" target=\"_blank\" rel=\"noopener\">data download page</a>). Verified on 12/08/2026: it reproduces exactly the five components of the November 2026 report, and the overall index from the microdata matches UTDT's Excel file in 291 of 301 months (in the rest, by up to 0.05 points). The card summarizes with the overall assessment."
+ },
+ "8bfc3e094cb4": {
+  "serie": "Índice de Confianza del Consumidor (UTDT)",
+  "en": "Consumer Confidence Index (CCI) of Universidad Torcuato Di Tella, national and its three sub-indices (personal situation, macroeconomic situation and purchase of durable goods and real estate), monthly, via datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 and 380.3_DESAGREGACLES_0_T_50), since 2001. The card summarizes with the national index."
+ },
+ "f7c9f7d44955": {
+  "serie": "Confianza del Consumidor por región (UTDT)",
+  "en": "Consumer Confidence Index of Universidad Torcuato Di Tella by region (City of Buenos Aires, Greater Buenos Aires and the rest of the country) and national, monthly, via datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 and 380.3_ICC_NACIONNAL_0_T_12), since 2001. The card summarizes with the national index."
  }
 }

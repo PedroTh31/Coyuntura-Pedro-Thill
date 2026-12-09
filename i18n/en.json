@@ -335,7 +335,10 @@
   "b4b_credito_por_linea": "Credit by type",
   "b4b_por_pais": "By country",
   "b4b_precios_del_comercio_exterior": "Trade prices",
-  "b4b_tasas_activas": "Lending rates"
+  "b4b_tasas_activas": "Lending rates",
+  "b10_033": "Expectations and confidence",
+  "b10_034": "Trust in Government",
+  "b10_035": "Consumer Confidence"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
@@ -372,7 +375,8 @@
   "b4_indice_2017_100": "index 2017=100",
   "b4_cabezas": "head",
   "b4b_miles_de_millones_de_de_oct_2026": "billion $ of Oct-2026",
-  "b5_ipc_base": "index Dec-2016 = 100"
+  "b5_ipc_base": "index Dec-2016 = 100",
+  "b10_032": "0-to-5 scale"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -884,14 +888,46 @@
   "b8_105": "Deposits",
   "b8_106": "Spending",
   "b8_107": "Investment and the State",
-  "b8_108": "At zero since Aug-2025, when the LEFI ended"
+  "b8_108": "At zero since Aug-2025, when the LEFI ended",
+  "b10_001": "Trust in Government (UTDT)",
+  "b10_002": "Historical average of the TGI",
+  "b10_003": "Trust in Government Index (UTDT)",
+  "b10_004": "TGI: concern for the general interest",
+  "b10_005": "TGI: efficiency",
+  "b10_006": "TGI: honesty",
+  "b10_007": "TGI: capacity to solve problems",
+  "b10_008": "TGI: overall assessment of the government",
+  "b10_009": "Components of the Trust in Government Index",
+  "b10_010": "CCI: personal situation",
+  "b10_011": "CCI: macroeconomic situation",
+  "b10_012": "CCI: durable goods and real estate",
+  "b10_013": "CCI: national",
+  "b10_014": "Consumer Confidence Index (UTDT)",
+  "b10_015": "CCI: City of Buenos Aires",
+  "b10_016": "CCI: Greater Buenos Aires",
+  "b10_017": "CCI: rest of the country",
+  "b10_018": "Consumer Confidence by region (UTDT)",
+  "b10_019": "TGI",
+  "b10_020": "Historical average",
+  "b10_021": "General interest",
+  "b10_022": "Efficiency",
+  "b10_023": "Honesty",
+  "b10_024": "Capacity",
+  "b10_025": "Overall assessment",
+  "b10_026": "Personal situation",
+  "b10_027": "Macro situation",
+  "b10_028": "Durables and real estate",
+  "b10_029": "National",
+  "b10_030": "City of BA",
+  "b10_031": "Rest of the country"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",
   "secretaria_de_finanzas": "Finance Secretariat",
   "secretaria_de_trabajo": "Labor Secretariat",
   "tesoro_de_ee_uu": "US Treasury",
-  "ministerio_de_economia": "Ministry of Economy"
+  "ministerio_de_economia": "Ministry of Economy",
+  "b10_036": "UTDT"
  },
  "acerca": {
   "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "A monitor of Argentina's economy built with public data. It updates itself: macro data every business day at 5:30 pm (after INDEC's 4 pm releases); market data every 30 seconds during trading hours (11 am to 5 pm), with the close at 5:30 pm. Project started on",

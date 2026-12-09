@@ -217,7 +217,7 @@ _MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
 TEMAS_NAV = [("Actividad", "actividad"), ("Precios", "precios"), ("Dólar y reservas", "dolar-y-reservas"),
              ("Comercio exterior", "sector-externo"), ("Tasas", "tasas"), ("Dinero", "dinero"), ("Crédito", "credito"),
              ("Fiscal y deuda", "fiscal-y-deuda"), ("Empleo y salarios", "empleo-y-salarios"),
-             ("Pobreza", "pobreza"), ("Estructural", "estructural"),
+             ("Pobreza", "pobreza"), ("Estructural", "estructural"), ("Expectativas y confianza", "expectativas"),
              ("Mercado", "mercados"),
              ("Bonos en dólares", "bonos-en-dolares"), ("Bonos en pesos", "bonos-en-pesos"),
              ("Futuros", "futuros"), ("Pagos", "pagos"),
@@ -260,9 +260,9 @@ MENU_DE = {"mercados": "mercados", "dolar-y-reservas": "mercados", "tasas": "mer
            "bonos-en-pesos": "mercados", "futuros": "mercados", "cruces": "mercados", "pagos": "agenda",
            "actividad": "macro", "precios": "macro", "empleo-y-salarios": "macro", "pobreza": "macro",
            "sector-externo": "macro", "fiscal-y-deuda": "macro", "dinero": "macro", "credito": "macro",
-           "estructural": "macro"}
+           "estructural": "macro", "expectativas": "macro"}
 ORDEN_MACRO = ["actividad", "precios", "empleo-y-salarios", "pobreza", "sector-externo", "fiscal-y-deuda", "dinero",
-               "credito", "estructural"]
+               "credito", "expectativas", "estructural"]
 ORDEN_MERCADOS = ["mercados", "dolar-y-reservas", "tasas", "bonos-en-dolares", "bonos-en-pesos", "futuros", "cruces"]
 ROTULO_MENU = {"mercados": "Hoy en el mercado", "cruces": "Cruces macro-finanzas", "pagos": "Calendario de pagos de deuda"}
 NAV_MACRO, NAV_MERCADOS = "Macro", "Mercados"

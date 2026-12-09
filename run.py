@@ -194,6 +194,11 @@ def _pct_pbi(num, pbi, flujo):
 def _calcular(ind, start):
     """Series derivadas: 'suma' (ej. M1) o 'real' (ej. salario real deflactado por IPC)."""
     tipo = ind["calculo"]
+    if tipo == "promedio_historico":
+        # Bloque 10 post-Twitter: línea de referencia = promedio de TODA la historia de `base` (repetido en cada fecha;
+        # cambia un poco con cada dato nuevo y el merge pisa las fechas repetidas).
+        b = _lado(ind, "base", start)
+        return b.assign(valor=float(b["valor"].mean()))[["fecha", "valor"]]
     if tipo == "pct_pbi":
         # `numerador` (como en `ratio`) sobre el PBI nominal anual (`pbi_id`, trimestral); `flujo: true` = suma.
         return _pct_pbi(_lado(ind, "numerador", start), _dg(ind["pbi_id"], start), bool(ind.get("flujo")))

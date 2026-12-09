@@ -348,7 +348,7 @@ GRUPOS = [("indec", "INDEC", "INDEC"), ("indec_otras", "INDEC: otras publicacion
           ("tesoro", "Finanzas", "Finance Secretariat"), ("deuda", "Finanzas: deuda", "Finance: debt"), ("pagos", "Deuda", "Debt"),
           ("fed", "FED", "Fed"), ("bce", "BCE", "ECB"), ("boj", "BoJ", "BoJ"), ("boe", "BoE", "BoE"),
           ("copom", "Copom (Brasil)", "Copom (Brazil)"), ("banxico", "Banxico (México)", "Banxico (Mexico)"),
-          ("bea", "BEA (EE.UU.)", "BEA (US)"), ("census", "Census (EE.UU.)", "Census (US)"), ("bls", "BLS (EE.UU.)", "BLS (US)"),
+          ("bea", "BEA (EE.UU.)", "BEA (US)"), ("census", "Census (EE.UU.)", "Census (US)"), ("bls", "BLS (EE.UU.)", "BLS (US)"), ("utdt", "UTDT", "UTDT"),
           ("bcra_com", "BCRA: comunicaciones A y B", "BCRA: communications A and B"),
           ("bcra_com_c", "BCRA: comunicaciones C", "BCRA: communications C")]
 TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary policy"), ("informes", "Informes", "Reports"),
@@ -356,7 +356,7 @@ TIPOS = [("datos", "Datos", "Data"), ("tasas", "Política monetaria", "Monetary 
          ("normas", "Normativa", "Regulations")]
 TIPO_DE = {"indec": "datos", "indec_otras": "datos", "fed": "tasas", "bce": "tasas", "boj": "tasas", "boe": "tasas",
            "bcra": "informes", "tesoro": "licitaciones", "pagos": "pagos", "hacienda": "datos", "deuda": "datos",
-           "bea": "datos", "census": "datos", "copom": "tasas", "banxico": "tasas", "bls": "datos", "bcra_com": "normas",
+           "bea": "datos", "census": "datos", "copom": "tasas", "banxico": "tasas", "bls": "datos", "utdt": "datos", "bcra_com": "normas",
            "bcra_com_c": "normas"}
 
 

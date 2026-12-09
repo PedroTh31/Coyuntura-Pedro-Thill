@@ -36,6 +36,7 @@ CALCULOS = {
     "reservas_ajustadas": "reservas brutas menos swap con China y organismos internacionales",
     "combinado": "promedio ponderado de índices", "spread_bono_ust": "TIR del bono menos el Treasury de igual duración",
     "pct_pbi": "porcentaje del PBI nominal anual (últimos 4 trimestres)",
+    "promedio_historico": "promedio de toda la historia de la serie (línea de referencia)",
 }
 _IDS_COMPONENTES = ("base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id", "minuendo_id",
                     "sustraendo_id", "pbi_id", "ipc_base_id")
@@ -125,7 +126,7 @@ def codigo(ind: dict, equivalencias: dict | None = None) -> str:
     ids += [c["id"] if isinstance(c, dict) else c for c in ind.get("componentes") or []]
     for k in ("numerador_ids", "denominador_ids", "nominal_ids"):
         ids += list(ind.get(k) or [])
-    for k in ("numerador", "denominador", "nominal"):   # sub-indicador (`numerador: {fuente: ...}`)
+    for k in ("numerador", "denominador", "nominal", "base"):   # sub-indicador (`numerador: {fuente: ...}`)
         sub = ind.get(k)
         if isinstance(sub, dict):
             if sub.get("id_variable") or sub.get("id_variables"):
@@ -135,6 +136,8 @@ def codigo(ind: dict, equivalencias: dict | None = None) -> str:
                 partes.append(f"API INDEC {sub['indec']['tabla']}")
             if sub.get("id"):
                 ids.append(sub["id"])
+            if sub.get("campo"):
+                partes.append(f"{sub.get('fuente', '')} campo: {sub['campo']}".strip())
     if ind.get("tasa_id_variable"):
         partes.append(f"BCRA idVariable {ind['tasa_id_variable']}")
     if ids:
