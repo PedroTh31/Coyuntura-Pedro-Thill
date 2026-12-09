@@ -461,7 +461,7 @@ def estado_publicaciones(historico: pd.DataFrame, ind_por_nombre: dict, cfg: dic
                                  if ultimo else None),
             "publicado": (f"{date.fromisoformat(del_periodo['fecha']):%d/%m}, {F._hora(del_periodo['hora'])}"
                           if del_periodo else None),
-            "publicado_iso": del_periodo["fecha"] if del_periodo else None,   # El día en 5 datos (dia5.nuevos)
+            "publicado_iso": del_periodo["fecha"] if del_periodo else None,
             "fuente": pub.get("fuente", "INDEC"),
             "ancla": bloque,
             "url": url,

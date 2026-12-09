@@ -37,7 +37,14 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   cual); `generar()` les asigna el índice `i` y registra la `nota` con el mismo sistema de
   asterisco numerado que cualquier indicador normal. `nav_extra` es el link cruzado entre
   páginas ("Financiera →" / "← Macro").
-- `enviar_mail.py` — resumen diario (lun-vie, indicadores + noticias arg/intl) por Gmail SMTP. "Para" = GMAIL_USER; la
+- `enviar_mail.py` — resumen diario (lun-vie) por Gmail SMTP. **Rediseño del Bloque 10c post-Twitter** (aprobado por Pedro el
+  08/12/2026, se lee en 1 minuto): cabecera con fecha y rueda de referencia (feriado si aplica); "Indicadores clave"
+  (`INDICADORES_MAIL`: 8 filas, variación contra el dato anterior, verde = mejora / bordó = empeora según el sentido de
+  cada fila; una serie con `aviso`/`ocultar_variacion` va "en revisión"; la fecha al lado si no es la rueda); "Dato
+  nuevo" en una línea sólo si hay; Agenda de hoy y esta semana, máx. 5 eventos por relevancia del organismo
+  (`mail_agenda.PRIORIDAD`/`seleccion_agenda`) + "Ver agenda completa →"; noticias 3 argentinas + 2 internacionales,
+  éstas SÓLO de feeds en español y económicas (`evaluar_intl` exige `KW_ECONOMICO_INTL`); botón al sitio y pie con la
+  baja (mailto a GMAIL_USER, asunto "Baja", hasta Kit). "El día en 5 datos" se eliminó (dia5.py borrado). "Para" = GMAIL_USER; la
   lista de MAIL_TO va en copia oculta, sólo en el sobre SMTP (`armar_mensaje`, Bloque 2 post-Twitter; sin header Cc/Bcc
   y sin direcciones en el log; `tests/test_mail_bcc.py`).
   El filtro de noticias decide en `evaluar_ar`/`evaluar_intl` (devuelven entra + regla que
@@ -47,7 +54,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - `indicadores.yaml` — **el único archivo que se edita normalmente**. Define cada serie, en
   dos listas top-level: `indicadores` (macro, `docs/index.html`) e `indicadores_financiera`
   (`docs/financiera.html`).
-- `.github/workflows/` — `coyuntura.yml` corre el pipeline (Bloque 7 post-Twitter, plan aprobado por Pedro el 08/12/2026: 17:30 AR de lunes a viernes = corrida principal COMPLETA; 06:30 AR todos los días = LIVIANA en días hábiles (`run.py --modo liviana`: reintenta sólo las series que fallaron y las diarias sin el cierre de la última rueda, rearma paneles y páginas, conserva el día en 5 datos) y COMPLETA en fines de semana y feriados; un disparo repetido = nada. Lo decide `corridas.py` (`decidir`, tests con fechas fijas en `tests/test_corridas.py`); `ultima_corrida.json` guarda `modo` y `ultima_completa`; `python run.py` a secas = completa; respaldos de GitHub 20:53 y 09:53 UTC) y
+- `.github/workflows/` — `coyuntura.yml` corre el pipeline (Bloque 7 post-Twitter, plan aprobado por Pedro el 08/12/2026: 17:30 AR de lunes a viernes = corrida principal COMPLETA; 06:30 AR todos los días = LIVIANA en días hábiles (`run.py --modo liviana`: reintenta sólo las series que fallaron y las diarias sin el cierre de la última rueda, rearma paneles y páginas, conservaba el día en 5 datos, ya eliminado) y COMPLETA en fines de semana y feriados; un disparo repetido = nada. Lo decide `corridas.py` (`decidir`, tests con fechas fijas en `tests/test_corridas.py`); `ultima_corrida.json` guarda `modo` y `ultima_completa`; `python run.py` a secas = completa; respaldos de GitHub 20:53 y 09:53 UTC) y
   `email_diario.yml` manda el mail de lunes a viernes (07:00 AR). **El disparo principal de
   los dos es externo** (cron-job.org → API `workflow_dispatch`, configurado por Pedro el
   05/11/2026; paso a paso en `docs_internos/DISPARO_EXTERNO.md`; el PAT nunca va al repo): el
@@ -319,15 +326,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `tests/test_descargas.py`. Imagen para compartir: `docs/img/compartir.png` (1200 × 630, sin datos, opción (a) de
   Pedro), la arma `og_imagen.py` a mano (Pillow, fuera de requirements; volver a correrlo si cambia el nombre o la
   paleta); tarjeta `summary_large_image`.
-- **El día en 5 datos** (ronda Twitter, Bloque 1, criterio híbrido de Pedro del 02/12/2026): `dia5.py` (funciones puras,
-  `tests/test_dia5.py`) arma en run.py, después de la agenda, cinco líneas ES/EN: los `fijos` de `home: dia_en_5:` del yaml
-  (titular de su card, todos los días) + `variables` (2): publicaciones del INDEC de la agenda salidas hace <=
-  `ventana_habiles` días hábiles (`publicado_iso` + titular de apertura) o, si no alcanzan, las diarias con titular de la
-  lista macro que más se movieron en el cierre (|Δ| / desvío de los últimos 250 Δ; nunca las con `aviso`/`ocultar_variacion`
-  ni con dato más viejo que el cierre). **Desde el 08/12/2026 (decisión de Pedro) ya no va en la home** (ni el PNG ni
-  "Copiar para X"); queda sólo en el mail hasta el Bloque 10c post-Twitter, que lo saca. Antes iba arriba de todo en la home (`pagina_home.html_dia5`, botones "Copiar para X":
-  texto <= 280 caracteres con el link contado como 23, y "Descargar imagen": PNG 1200 × 675 dibujado en el navegador), en
-  la clave `dia5` de `ultima_corrida.json` y al principio del mail (`mail_agenda.html_dia5`, sólo si es de hoy).
+- **El día en 5 datos**: ELIMINADO (decisión de Pedro del 08/12/2026, Bloque 10c post-Twitter): ni home, ni mail, ni PNG, ni "Copiar para X". En el mail lo reemplaza "Indicadores clave".
 - **Hoy en el mercado** (ronda Twitter, Bloque 2.1, 02/12/2026): arriba de `/mercados/` (`temas.MERCADO_HOY`, ítem especial;
   `mercado_hoy.py`, funciones puras, desde `run._panel_mercado`). Tiles del bloque `mercado_hoy:` del yaml (último dato de
   cada serie del histórico, nunca con fecha futura; `var: pct|pp|pb`; una serie con `aviso`/`ocultar_variacion` va "en
@@ -569,19 +568,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     usa su respaldo. Los bucles de reintento cortan con `red.abierto(e)`. Hosts cortados: `servidores_caidos` de
     `ultima_corrida.json`. Motivo: las corridas del 05-07/12/2026 se cancelaron por tiempo con apis.datos.gob.ar caída
     (`timeout-minutes` de coyuntura.yml: 50). Tests: `tests/test_red.py`.
-  - **El día / La semana en 5 datos** (`dia5.py`, reescrito; `home: dia_en_5:` del yaml = `categorias`, `fijos`,
-    `una_sola`, `max_por_categoria`): la rueda de referencia es la última con datos (antes de las 17 h, la de ayer o
-    anterior); variación contra la rueda anterior; "La semana en 5 datos" (contra la rueda <= referencia − 7 días) si
-    entre la referencia y hoy hay un fin de semana o 2+ días sin rueda; el subtítulo nombra los feriados ("sin rueda lun
-    07 y mar 08 por feriado"). Una sola línea de dólar, sólo líneas que se movieron, ordenadas por movimiento / desvío
-    de sus variaciones, a lo sumo 2 por categoría; nunca series con `aviso`/`ocultar_variacion`. Tests con fechas fijas:
-    `tests/test_dia5.py`.
-    **Diseño (Bloque 3, alternativa C elegida por Pedro):** filas numeradas (la 1.ª más grande) con rótulo corto
-    (`etiqueta:`/`etiqueta_en:` en `dia_en_5:` del yaml; datos del INDEC: `nombre_corto`), chip "● Nuevo · INDEC" o "↕ Se
-    movió", titular en serif, tendencia (22 ruedas; INDEC: 12 períodos, de `apertura.series`), valor y variación (▲
-    `principal_1`, ▼ `negativo`). Cada ítem trae `etiqueta`, `valor_txt`, `var_txt` (ES/EN), `dir` y `spark`. Mismo
-    diseño en la home (SVG), el PNG 1200 × 675 (canvas, `JS_DIA5`) y el mail (tablas; tendencia con caracteres de
-    bloque, `mail_agenda.spark_texto`: Gmail no muestra SVG; serif con comillas simples dentro de `style`).
+  - **El día / La semana en 5 datos**: eliminado en el Bloque 10c (ver arriba).
   - **Menú** (`sitio.nav_sitio`, aprobado por Pedro): Pulso + desplegables Macro · Mercados · Agenda · Datos (`<details>`,
     `sitio.JS_MENU` cierra los otros, Esc y clic afuera). Tema -> menú en `sitio.MENU_DE` (un tema nuevo se agrega ahí:
     `tests/test_sitio_menu.py` lo exige), orden en `ORDEN_MACRO`/`ORDEN_MERCADOS`, rótulos en `ROTULO_MENU`. Datos:

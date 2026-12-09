@@ -61,8 +61,21 @@ AR_LEGITIMAS = [
 INTL_OTRO_PAIS = [
     ('Telefónica Brasil negocia la compra del operador de fibra Vero en medio de la consolidación del sector',
      'Vivo busca ampliar su red fija en el país, aunque la compañía brasileña arrastra un fuerte endeudamiento'),
+]
+
+# Bloque 10c post-Twitter (decisión de Pedro del 08/12/2026): internacionales SÓLO de economía y mercados.
+# No entran: la nota de los restos de indígenas salió en el mail del 07/12 (BBC Mundo; título textual, la bajada no
+# quedó en el log); la de Bobby Pulido (05/11) es política, antes entraba por "Estados Unidos".
+INTL_NO_ECONOMICAS = [
+    ('Los restos de 6 indígenas devueltos por Francia a Sudamérica que rememoran la infame historia de los zoológicos humanos', ''),
     ('Quién es Bobby Pulido, la estrella de la música tejana que devolvió a los demócratas un condado de Texas fronterizo con México',
      'Su triunfo se suma a la ola que este martes llevó a los demócratas a hacerse con el control de ambas cámaras del Congreso de Estados Unidos y dejó victorias clave en Texas, incluidas la de Gina Hinojosa como gobernadora…'),
+    ('Europa debate el envío de tropas a Ucrania', ''),   # "euro" es palabra entera: Europa no es economía
+]
+# Sí entran: las económicas del mail del 08/12 (El País, título textual).
+INTL_ECONOMICAS = [
+    ('La Reserva Federal se dispone a subir los tipos mientras Trump vuelve a la carga para que los baje', ''),
+    ('La vieja economía de Wall Street recupera el brillo gracias a las dudas tecnológicas', ''),
 ]
 
 
@@ -99,6 +112,23 @@ class TestFiltroInternacional(unittest.TestCase):
             with self.subTest(titulo=titulo):
                 entra, regla, detalle = em.evaluar_intl(titulo, bajada)
                 self.assertTrue(entra, f"quedó afuera por {regla}: {detalle}")
+
+    def test_economicas_entran(self):
+        for titulo, bajada in INTL_ECONOMICAS:
+            with self.subTest(titulo=titulo):
+                entra, regla, detalle = em.evaluar_intl(titulo, bajada)
+                self.assertTrue(entra, f"quedó afuera por {regla}: {detalle}")
+
+    def test_no_economicas_no_entran(self):
+        for titulo, bajada in INTL_NO_ECONOMICAS:
+            with self.subTest(titulo=titulo):
+                entra, regla, _ = em.evaluar_intl(titulo, bajada)
+                self.assertFalse(entra)
+                self.assertIn(regla, ("sin_KW_ECONOMICO_INTL", "sin_KW_INTERNACIONAL"))
+
+    def test_feeds_en_espanol(self):
+        for u in em.FEEDS_INTERNACIONAL:
+            self.assertNotRegex(u, r"economist|ft\.com|foreignpolicy|foreignaffairs|project-syndicate|news/business")
 
 
 class TestLogNoticias(unittest.TestCase):

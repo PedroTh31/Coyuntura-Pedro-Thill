@@ -16,6 +16,7 @@ import json
 import smtplib
 import unicodedata
 from difflib import SequenceMatcher
+from html import escape
 from email.mime.text import MIMEText
 from email.mime.multipart import MIMEMultipart
 from datetime import datetime, timedelta
@@ -35,13 +36,23 @@ CONFIG = RAIZ / "indicadores.yaml"
 DASHBOARD_URL = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # editable
 ZONA_AR = ZoneInfo("America/Argentina/Buenos_Aires")
 
-# indicadores que van en el mail (deben coincidir con los nombres del config)
+# Indicadores clave del mail (ronda post-Twitter, Bloque 10c, decisión de Pedro del 08/12/2026): máx. 8 filas, variación
+# contra el dato anterior (la rueda anterior en las diarias, el mes anterior en la inflación). (serie del histórico,
+# rótulo, sentido: +1 = subir mejora (verde), -1 = subir empeora (bordó), variación: pct | pp | pb). Una serie con
+# `aviso`/`ocultar_variacion` en el yaml va "en revisión", sin variación.
 INDICADORES_MAIL = [
-    "Dólar oficial", "Dólar blue", "Brecha cambiaria (CCL/oficial)",
-    "Riesgo país (EMBI)", "Reservas internacionales (BCRA)",
-    "Inflación mensual (IPC)", "Base monetaria", "Tasa TAMAR (total bancos)",
-    "EMAE (actividad económica)", "Saldo comercial",
+    ("Dólar oficial", "Dólar oficial", -1, "pct"),
+    ("Dólar blue", "Dólar blue", -1, "pct"),
+    ("Dólar CCL", "Dólar CCL", -1, "pct"),
+    ("Brecha cambiaria (CCL/oficial)", "Brecha CCL/oficial", -1, "pp"),
+    ("Riesgo país (EMBI)", "Riesgo país", -1, "pb"),
+    ("Reservas internacionales (BCRA)", "Reservas BCRA", 1, "pct"),
+    ("S&P MERVAL", "S&P Merval", 1, "pct"),
+    ("Inflación mensual (IPC)", "Inflación mensual", -1, "pp"),
 ]
+MENSUALES_MAIL = {"Inflación mensual (IPC)"}
+VERDE = "#2F7A5C"   # sólo el mail: "mejora" en Indicadores clave (el sitio no juzga, D3)
+URL_AGENDA = "calendario/"
 
 # feeds de medios argentinos que SÍ traen bajada (verificados con feedparser antes de sumarlos;
 # si alguno cambia su URL más adelante, se ignora sin romper -- ver _recolectar)
@@ -60,18 +71,26 @@ FEEDS_MEDIOS = [
 # feeds internacionales: la sección editorial NO alcanza como filtro por sí sola (verificado
 # con el primer mail real: hasta BBC Business/The Economist traen notas de consumo/lifestyle
 # sin relación con macro/geopolítica, ej. "Ironing board seats to be replaced on Thameslink") --
-# todas, sin excepción, pasan por el filtro KW_INTERNACIONAL de más abajo (ver obtener_noticias)
+# todas, sin excepción, pasan por el filtro de evaluar_intl (internacional Y económica).
+# Bloque 10c post-Twitter (decisión de Pedro del 08/12/2026): SÓLO feeds en español (sin traducir nada ni mandar texto
+# a un servicio externo). Verificados el 08/12/2026 (responden y traen economía); los de inglés (FT, Economist, BBC
+# Business, Foreign Policy, Foreign Affairs, Project Syndicate) se sacaron.
 FEEDS_INTERNACIONAL = [
-    "https://feeds.bbci.co.uk/news/business/rss.xml",
-    "https://www.economist.com/finance-and-economics/rss.xml",
-    "https://foreignpolicy.com/feed/",
-    "https://www.foreignaffairs.com/rss.xml",
-    "https://www.ft.com/global-economy?format=rss",
-    "https://www.project-syndicate.org/rss",
-    "https://www.france24.com/es/econom%C3%ADa/rss",
-    "http://feeds.bbci.co.uk/mundo/rss.xml",
     "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/section/economia/portada",
+    "https://rss.dw.com/xml/rss-sp-eco",
+    "https://www.france24.com/es/econom%C3%ADa/rss",
+    "https://e00-expansion.uecdn.es/rss/mercados.xml",
+    "https://es.investing.com/rss/news_14.rss",
+    "http://feeds.bbci.co.uk/mundo/rss.xml",
 ]
+# Nombre del medio en el mail (la mayoría de los feeds no trae `source`).
+NOMBRE_MEDIO = {
+    "www.pagina12.com.ar": "Página/12", "www.ambito.com": "Ámbito", "www.cronista.com": "El Cronista",
+    "www.iprofesional.com": "iProfesional", "www.perfil.com": "Perfil", "www.infobae.com": "Infobae",
+    "www.lanacion.com.ar": "La Nación", "www.clarin.com": "Clarín", "www.bloomberglinea.com": "Bloomberg Línea",
+    "feeds.elpais.com": "El País", "rss.dw.com": "DW", "www.france24.com": "France 24",
+    "e00-expansion.uecdn.es": "Expansión", "es.investing.com": "Investing.com", "feeds.bbci.co.uk": "BBC Mundo",
+}
 
 # si el título/copete contiene alguna de estas, se considera internacional/geopolítico:
 # (a) saca una nota Argentina del bloque argentino si igual menciona esto, y
@@ -150,13 +169,22 @@ _RE_EXCLUIR_ACRONIMOS = re.compile(r"\b(cia|amia|espionaje|inteligencia)\b", re.
 # Ronda 2 del mail: priorizar (no excluir del todo) noticias internacionales con
 # contenido económico/de mercados por sobre las puramente geopolíticas (guerra,
 # elecciones, diplomacia) que no tengan ningún término de esta lista.
+# Bloque 10c post-Twitter (decisión de Pedro): pasó de priorizar a ser OBLIGATORIO (sólo economía y mercados; el mail
+# del 07/12 traía "Los restos de 6 indígenas devueltos por Francia..."). Se suman términos económicos generales, con
+# los ejemplos reales en tests/test_noticias.py. Las de 4 letras o menos van como palabra entera ("euro" no es
+# "Europa", "fed" no es "federal").
 KW_ECONOMICO_INTL = [
-    "fed", "reserva federal", "fomc", "tasa de interés", "tasas de interés",
+    "fed", "reserva federal", "fomc", "tasa de interés", "tasas de interés", "tipos de interés",
     "banco central", "bce", "banco de inglaterra", "banco de japón", "pboc",
     "futuros", "bonos", "rendimientos", "wall street", "nasdaq", "s&p 500",
     "nikkei", "yuan", "yen", "euro",
     "inflación", "pib", "desempleo", "manufactura", "exportaciones",
+    "econom", "mercado", "bolsa", "acciones", "deuda", "endeudamiento", "comercio", "arancel", "petróleo",
+    "crecimiento", "recesión", "salario", "empresa", "compañía", "fusión", "compra", "inversi", "préstamo", "dólar",
+    "precio", "fiscal", "presupuesto", "impuesto", "subir los tipos", "bajar los tipos", "bitcoin",
 ]
+_RE_ECONOMICO_INTL = re.compile("|".join(rf"\b{re.escape(k)}\b" if len(k) <= 4 else re.escape(k)
+                                         for k in KW_ECONOMICO_INTL), re.I)
 
 
 def _limpiar(texto):
@@ -237,14 +265,14 @@ def evaluar_intl(titulo, bajada):
     intl = _coincidencias(KW_INTERNACIONAL, titulo + " " + bajada)
     if not intl:
         return False, "sin_KW_INTERNACIONAL", None
+    if not _es_economico_intl(titulo + " " + bajada):
+        return False, "sin_KW_ECONOMICO_INTL", {"internacional": intl}
     return True, "entra", {"internacional": intl}
 
 
 def _es_economico_intl(texto):
-    """Para priorizar (no excluir) noticias internacionales con contenido económico/
-    de mercados por sobre las puramente geopolíticas (Ronda 2)."""
-    t = " " + texto.lower() + " "
-    return any(k in t for k in KW_ECONOMICO_INTL)
+    """¿Tiene contenido económico o de mercados? Obligatorio para entrar (Bloque 10c post-Twitter)."""
+    return bool(_RE_ECONOMICO_INTL.search(texto))
 
 
 def _normalizar_titulo(texto):
@@ -342,8 +370,8 @@ def _recolectar(feeds, es_argentina):
     return items
 
 
-def obtener_noticias(n=6, registro=None):
-    """Devuelve (argentinas, internacionales), n de cada una. 'registro' (lista opcional):
+def obtener_noticias(n_ar=3, n_intl=2, registro=None):
+    """Devuelve (argentinas, internacionales): n_ar y n_intl (Bloque 10c post-Twitter: 3 + 2). 'registro' (lista opcional):
     se le agrega una entrada por CADA nota evaluada con la regla que decidió (ver
     escribir_log_noticias) -- sale de las mismas decisiones que arman el mail, no de un
     cálculo paralelo."""
@@ -369,6 +397,7 @@ def obtener_noticias(n=6, registro=None):
     arg_crudo = _deduplicar(arg_crudo, descartes=descartes)
     for x, ganador in descartes:
         _reg(x, "ar", False, "dedup", {"duplicado_de": ganador["titulo"]})
+    n = n_ar
     arg = arg_crudo[:n]
     for k, x in enumerate(arg_crudo):
         _reg(x, "ar", k < n, "entra" if k < n else f"corte_top_{n}", x.pop("_detalle", None))
@@ -389,10 +418,7 @@ def obtener_noticias(n=6, registro=None):
     intl_crudo = _deduplicar(intl_crudo, descartes=descartes)
     for x, ganador in descartes:
         _reg(x, "intl", False, "dedup", {"duplicado_de": ganador["titulo"]})
-    # Prioriza (no excluye) notas con contenido económico/de mercados por sobre las
-    # puramente geopolíticas -- sort estable, mantiene el orden bajada/recencia dentro
-    # de cada grupo de prioridad (ver _recolectar).
-    intl_crudo.sort(key=lambda x: 0 if _es_economico_intl(x["titulo"] + " " + x["bajada"]) else 1)
+    n = n_intl
     intl = intl_crudo[:n]
     for k, x in enumerate(intl_crudo):
         _reg(x, "intl", k < n, "entra" if k < n else f"corte_top_{n}", x.pop("_detalle", None))
@@ -434,109 +460,180 @@ def _fmt(v):
     return s.replace(",", "@").replace(".", ",").replace("@", ".")
 
 
-def _cargar_flags_color():
-    """Mismo criterio que dashboard.py: por defecto subir = malo (rojo), salvo que el
-    indicador declare 'sube_es_bueno' (ej. EMAE) o 'neutral' (sin juicio de valor, ej.
-    agregados monetarios) en indicadores.yaml. Se lee del yaml (única fuente de verdad)
-    para que dashboard y mail nunca queden desincronizados."""
+MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+MESES_LARGO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+               "noviembre", "diciembre"]
+DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+
+
+def _en_revision():
+    """Series con `aviso` u `ocultar_variacion` en el yaml: dato en revisión, sin variación (regla dura #4)."""
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
-    sube_es_bueno = {i["nombre"]: bool(i.get("sube_es_bueno")) for i in cfg["indicadores"]}
-    neutral = {i["nombre"]: bool(i.get("neutral")) for i in cfg["indicadores"]}
-    return sube_es_bueno, neutral
+    todos = (cfg.get("indicadores") or []) + (cfg.get("indicadores_financiera") or [])
+    return {i["nombre"] for i in todos if i.get("aviso") or i.get("ocultar_variacion")}
+
+
+def _fmt_var(v, tipo):
+    """Variación con flecha: ▲/▼ y '=' si no se movió (menos de lo que se muestra)."""
+    if tipo == "pb":
+        n = round(v)
+        txt = f"{abs(n):,.0f} pb".replace(",", ".")
+    else:
+        n = round(v, 1)
+        txt = f"{abs(n):.1f}".replace(".", ",") + ("%" if tipo == "pct" else " pp")
+    if n == 0:
+        return "=", "= " + txt.replace("-", "")
+    return ("▲" if n > 0 else "▼"), ("▲ " if n > 0 else "▼ ") + txt
+
+
+def _fmt_valor(v, nombre, unidad):
+    s = _fmt(v)
+    if unidad.startswith("$"):
+        return f"$ {s}", ""
+    if "%" in unidad:
+        return f"{v:.1f}".replace(".", ",") + "%", ""
+    if "básicos" in unidad:
+        return f"{v:,.0f}".replace(",", "."), "pb"
+    if "millones de USD" in unidad:
+        return s, "USD M"
+    return s, ""
 
 
 def resumen_indicadores(df):
-    sube_es_bueno, neutral = _cargar_flags_color()
+    """Filas de "Indicadores clave" (Bloque 10c post-Twitter): último dato, variación contra el dato anterior y color
+    según el sentido de INDICADORES_MAIL (verde mejora, bordó empeora, gris sin cambio o en revisión)."""
+    revision = _en_revision()
     filas = []
-    for n in INDICADORES_MAIL:
-        s = df[df["indicador"] == n].sort_values("fecha")
+    for nombre, rotulo, sentido, tipo in INDICADORES_MAIL:
+        s = df[df["indicador"] == nombre].dropna(subset=["valor"]).sort_values("fecha")
         if s.empty:
             continue
         ult = s.iloc[-1]
-        unidad = ult.get("unidad", "")
-        prev = s[s["fecha"] <= ult["fecha"] - pd.Timedelta(days=7)]
-        chg = None
-        # Ronda 2: para indicadores que ya son tasas/porcentajes (TAMAR, inflación,
-        # brecha cambiaria...), la variación a 7 días se muestra como diferencia
-        # simple en puntos porcentuales (ej. "de 3,0% a 3,5% = +0,5 p.p."), no como
-        # variación % del valor (que para una tasa da un número confuso, ej. "+16,7%"
-        # para ese mismo movimiento). El resto (dólar, reservas, montos en pesos)
-        # sigue en % de variación como siempre -- "%" en la unidad ya declarada en
-        # indicadores.yaml decide cuál criterio aplica, sin lista hardcodeada aparte.
-        es_pp = "%" in str(unidad)
-        if not prev.empty and prev.iloc[-1]["valor"] is not None:
-            valor_prev = prev.iloc[-1]["valor"]
-            if es_pp:
-                chg = ult["valor"] - valor_prev
-            elif valor_prev:
-                chg = (ult["valor"] / valor_prev - 1) * 100
-        filas.append(dict(nombre=n, valor=_fmt(ult["valor"]), unidad=unidad,
-                          chg=chg, es_pp=es_pp, fecha=ult["fecha"].strftime("%d/%m/%Y"),
-                          sube_es_bueno=sube_es_bueno.get(n, False), neutral=neutral.get(n, False)))
+        unidad = str(ult.get("unidad", "") or "")
+        valor, unidad_txt = _fmt_valor(ult["valor"], nombre, unidad)
+        fila = dict(nombre=nombre, rotulo=rotulo, valor=valor, unidad=unidad_txt, fecha=ult["fecha"],
+                    mensual=nombre in MENSUALES_MAIL, var="", color=TEMA["texto_3"])
+        if nombre in revision:
+            fila["var"] = "en revisión"
+        elif len(s) >= 2:
+            ant = s.iloc[-2]["valor"]
+            if tipo == "pct":
+                d = (ult["valor"] / ant - 1) * 100 if ant else None
+            else:
+                d = ult["valor"] - ant
+            if d is not None:
+                flecha, fila["var"] = _fmt_var(d, tipo)
+                if flecha != "=":
+                    fila["color"] = VERDE if (flecha == "▲") == (sentido > 0) else TEMA["negativo"]
+        filas.append(fila)
     return filas
+
+
+def _referencia(indicadores):
+    """Rueda de referencia del mail: el dato diario más reciente de la tabla."""
+    fechas = [pd.Timestamp(f["fecha"]) for f in indicadores if not f.get("mensual")]
+    return max(fechas) if fechas else None
+
+
+def _html_indicadores(indicadores):
+    if not indicadores:
+        return ""
+    ref = _referencia(indicadores)
+    b = f"border-top:1px solid {TEMA['principal_contexto']}"
+    filas = ""
+    for f in indicadores:
+        fecha = pd.Timestamp(f["fecha"])
+        nota = (MESES[fecha.month - 1] if f.get("mensual") else
+                (fecha.strftime("%d/%m") if ref is not None and fecha != ref else ""))
+        nota = f'<span style="color:{TEMA["texto_3"]};font-size:11px"> · {nota}</span>' if nota else ""
+        unidad = (f'<span style="font-weight:400;color:{TEMA["texto_3"]};font-size:11px"> {escape(f["unidad"])}</span>'
+                  if f["unidad"] else "")
+        filas += (f'<tr><td style="padding:7px 0;{b};font-size:14px">{escape(f["rotulo"])}{nota}</td>'
+                  f'<td style="padding:7px 8px;{b};text-align:right;font-size:15px;font-weight:700;white-space:nowrap">'
+                  f'{escape(f["valor"])}{unidad}</td>'
+                  f'<td style="padding:7px 0;{b};text-align:right;font-size:13px;color:{f["color"]};white-space:nowrap;'
+                  f'width:86px">{escape(f["var"]) or "—"}</td></tr>')
+    rueda = f" del {ref:%d/%m}" if ref is not None else ""
+    return (_h3("Indicadores clave", "contra el dato anterior") + _tabla_mail(filas) +
+            f'<div style="font-size:11px;color:{TEMA["texto_3"]};margin-top:5px">Verde: mejora · bordó: empeora · '
+            f'gris: sin cambio o en revisión. Al lado, la fecha del dato si no es la rueda{rueda}.</div>')
+
+
+def _h3(texto, sub=""):
+    sub = (f'<span style="font-weight:400;color:{TEMA["texto_3"]};font-size:12px;text-transform:none;'
+           f'letter-spacing:0"> · {escape(sub)}</span>') if sub else ""
+    return (f'<div style="margin:26px 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;'
+            f'text-transform:uppercase;color:{TEMA["principal_1"]}">{escape(texto)}{sub}</div>')
+
+
+def _tabla_mail(filas):
+    return (f'<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;'
+            f'font-family:{TEMA["fuente"]};color:{TEMA["texto"]}">{filas}</table>')
 
 
 def _render_noticias(lista):
     if not lista:
-        return '<p style="color:#999">Sin novedades hoy.</p>'
-    bloques = []
+        return f'<p style="color:{TEMA["texto_3"]};font-size:13px;margin:4px 0">Sin novedades hoy.</p>'
+    filas = ""
     for x in lista:
-        bajada = f'<div style="color:#444;font-size:13px;margin:2px 0 3px">{x["bajada"]}</div>' if x.get("bajada") else ""
-        fuente = f'<span style="color:#999;font-size:11px">{x["fuente"]}</span> · ' if x.get("fuente") else ""
-        bloques.append(
-            f'<div style="margin-bottom:14px">'
-            f'<div style="font-weight:600;font-size:14px">{x["titulo"]}</div>'
-            f'{bajada}'
-            f'<div>{fuente}<a href="{x["link"]}" style="color:{TEMA["principal_2"]};text-decoration:none;font-size:13px">Leer nota →</a></div>'
-            f'</div>')
-    return "".join(bloques)
+        medio = x.get("fuente") or NOMBRE_MEDIO.get(x.get("feed", ""), x.get("feed", ""))
+        medio = f'<span style="color:{TEMA["texto_3"]};font-size:12px"> · {escape(medio)}</span>' if medio else ""
+        filas += (f'<tr><td style="padding:7px 0;border-top:1px solid {TEMA["principal_contexto"]};font-size:14px;'
+                  f'line-height:1.35"><a href="{escape(x["link"])}" style="color:{TEMA["texto"]};text-decoration:none">'
+                  f'{escape(x["titulo"])}</a>{medio}</td></tr>')
+    return _tabla_mail(filas)
 
 
-def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, agenda=None):
-    hoy = datetime.now(ZONA_AR).strftime("%d/%m/%Y")
-    # Bloque 1.2: si el pipeline de las 7 no dejó datos de hoy y el mail tuvo que correr
-    # run.py por su cuenta, se avisa con una línea chica (no es un error para el lector).
-    aviso = ('<p style="color:#999;font-size:12px;margin:4px 0 0">Datos actualizados al momento del envío.</p>'
-             if datos_al_envio else "")
-    filas_ind = ""
-    for f in indicadores:
-        if f["chg"] is None or abs(f["chg"]) <= 0.05:
-            flecha, color = "•", TEMA["texto_3"]
-        else:
-            sube = f["chg"] > 0.05
-            flecha = "▲" if sube else "▼"
-            if f.get("neutral"):
-                color = TEMA["texto_3"]
-            else:
-                bueno = sube if f.get("sube_es_bueno") else not sube
-                color = "#256D5B" if bueno else "#B4341F"
-        unidad_chg = " p.p." if f.get("es_pp") else "%"
-        chg = f'{flecha} {abs(f["chg"]):.1f}{unidad_chg}' if f["chg"] is not None else "—"
-        filas_ind += (f'<tr><td style="padding:6px 10px;border-bottom:1px solid #eee">{f["nombre"]}</td>'
-                      f'<td style="padding:6px 10px;border-bottom:1px solid #eee;font-family:monospace;text-align:right"><b>{f["valor"]}</b> <span style="color:#999;font-size:11px">{f["unidad"]}</span></td>'
-                      f'<td style="padding:6px 10px;border-bottom:1px solid #eee;text-align:right;color:{color};font-family:monospace">{chg}</td></tr>')
+def _fecha_larga(d):
+    return f"{DIAS[d.weekday()].capitalize()} {d.day} de {MESES_LARGO[d.month - 1]} de {d.year}"
 
-    # Bloque B3 (mail_agenda.py): Dato nuevo, Hoy se publica y Esta semana arriba. Sin agenda (None) el mail
-    # queda como antes. "Datos demorados" NO va en el mail (decisión de Pedro del 11/11/2026).
+
+def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, agenda=None, baja=None):
+    """Mail diario, rediseño del Bloque 10c post-Twitter (aprobado por Pedro el 08/12/2026): cabecera con la fecha y el
+    contexto (rueda de referencia, feriado), Indicadores clave, Dato nuevo (una línea, sólo si hay), Agenda (hoy y esta
+    semana, máx. 5), noticias (3 + 2), botón al sitio y pie con la baja (`baja` = dirección a la que se responde)."""
+    hoy = datetime.now(ZONA_AR)
+    ref = _referencia(indicadores)
+    contexto = [_fecha_larga(hoy)]
+    if ref is not None:
+        contexto.append(f"cierre del {DIAS[ref.weekday()]} {ref:%d/%m}")
+    lineas = ""
+    if agenda is not None:
+        lineas += mail_agenda.html_feriado(agenda)
+    # Bloque 1.2: si el pipeline no dejó datos frescos y el mail corrió run.py por su cuenta, se avisa con una línea.
+    if datos_al_envio:
+        lineas += (f'<p style="color:{TEMA["texto_3"]};font-size:12px;margin:8px 0 0">Datos actualizados al momento '
+                   'del envío.</p>')
     if agenda is None:
-        feriado = apertura = calendario = ""
+        dato_nuevo = calendario = ""
     else:
-        feriado = mail_agenda.html_feriado(agenda)
-        # Ronda Twitter: El día en 5 datos arriba de todo, antes de "Dato nuevo" (pedido de Pedro, 02/12/2026).
-        apertura = mail_agenda.html_dia5(agenda, DASHBOARD_URL) + mail_agenda.html_apertura(agenda, DASHBOARD_URL)
-        calendario = mail_agenda.html_calendario(agenda)
-    return f"""<div style="font-family:system-ui,Arial,sans-serif;max-width:640px;margin:0 auto;color:{TEMA['texto']}">
-      <h2 style="border-bottom:2px solid {TEMA['texto']};padding-bottom:8px">Coyuntura Argentina · {hoy}</h2>{aviso}{feriado}
-      {apertura}{calendario}
-      <h3 style="margin-top:22px">Indicadores clave <span style="color:#999;font-weight:400;font-size:13px">(variación vs. 7 días atrás)</span></h3>
-      <table style="width:100%;border-collapse:collapse;font-size:14px">{filas_ind}</table>
-      <h3 style="margin-top:26px">🇦🇷 Noticias argentinas</h3>
-      {_render_noticias(argentinas)}
-      <h3 style="margin-top:26px">🌎 Noticias internacionales</h3>
-      {_render_noticias(internacionales)}
-      <p style="margin-top:26px"><a href="{DASHBOARD_URL}" style="background:{TEMA['principal_1']};color:#fff;padding:10px 16px;border-radius:6px;text-decoration:none">Ver el dashboard completo →</a></p>
-      <p style="color:#999;font-size:12px;margin-top:20px">Generado automáticamente. Fuentes: apis.datos.gob.ar · ArgentinaDatos · BCRA · medios citados en cada nota.</p>
-    </div>"""
+        dato_nuevo = mail_agenda.html_apertura(agenda, DASHBOARD_URL)
+        calendario = mail_agenda.html_calendario(agenda, DASHBOARD_URL + URL_AGENDA)
+    if baja:
+        pie_baja = (f'Recibís este mail porque te suscribiste al monitor. <a href="mailto:{escape(baja)}?subject=Baja" '
+                    f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
+    else:
+        pie_baja = "Recibís este mail porque te suscribiste al monitor. Para darte de baja, respondé este mail con la palabra BAJA."
+    serif = "Georgia,'Times New Roman',serif"
+    return f"""<div style="background:#F3F5F8;padding:0"><div style="max-width:600px;margin:0 auto;background:#fff;font-family:{TEMA['fuente']};color:{TEMA['texto']}">
+ <div style="background:{TEMA['principal_1']};color:#fff;padding:18px 24px 16px">
+  <div style="font-family:{serif};font-size:24px;font-weight:700">Monitor de coyuntura</div>
+  <div style="font-size:13px;color:{TEMA['principal_contexto']};margin-top:3px">{escape(" · ".join(contexto))}</div>
+ </div>
+ <div style="padding:2px 24px 22px">{lineas}
+  {_html_indicadores(indicadores)}
+  {dato_nuevo}
+  {calendario}
+  {_h3("Noticias de Argentina")}
+  {_render_noticias(argentinas)}
+  {_h3("Noticias internacionales")}
+  {_render_noticias(internacionales)}
+  <div style="margin-top:26px;text-align:center"><a href="{DASHBOARD_URL}" style="display:inline-block;background:{TEMA['principal_1']};color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;font-size:14px">Ver el monitor completo →</a></div>
+ </div>
+ <div style="background:{TEMA['franja_fondo']};padding:14px 24px;font-size:11px;color:{TEMA['texto_3']};line-height:1.5">
+  Fuentes: INDEC, BCRA, BYMA, ArgentinaDatos y los medios citados. Generado automáticamente.<br>{pie_baja}
+ </div>
+</div></div>"""
 
 
 def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipart, list[str]]:
@@ -655,7 +752,9 @@ def main(dry_run=False):
     registro = []
     argentinas, internacionales = obtener_noticias(registro=registro)
     vista, estado_agenda = mail_agenda.seleccionar(_leer_json(ULTIMA_CORRIDA), _hoy_ar(), _leer_json(MAIL_ENVIADO))
-    html = armar_html(indicadores, argentinas, internacionales, datos_al_envio=datos_al_envio, agenda=vista)
+    # la baja se pide respondiendo a la cuenta que manda (hasta Kit, Bloque 4); la dirección nunca va al log
+    html = armar_html(indicadores, argentinas, internacionales, datos_al_envio=datos_al_envio, agenda=vista,
+                      baja=os.environ.get("GMAIL_USER"))
     if dry_run:
         destino = Path(os.environ.get("MAIL_DRY_RUN_HTML", RAIZ / "_mail_preview.html"))
         destino.write_text(html, encoding="utf-8")

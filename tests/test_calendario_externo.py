@@ -310,12 +310,11 @@ class TestRender(unittest.TestCase):
     def test_mail(self):
         cal = A.armar_calendario(ctx(), CFG)
         h = M.html_calendario({"calendario": cal})
-        self.assertIn("Relevamiento de Expectativas de Mercado (REM)</b> · BCRA</td>", h)
+        self.assertIn("Relevamiento de Expectativas de Mercado (REM)<span", h)
+        self.assertIn("> · BCRA</span>", h)
         self.assertNotIn("el dato llega en el próximo mail", h)
-        self.assertIn(">16:00 AR (14:00 ET)</td>", h)
-        self.assertIn(">Decisión de tasa (FOMC)</td>", h)
-        self.assertNotIn("Del INDEC", h)
-        self.assertIn("publicaciones del INDEC y de otros organismos</span>", h)
+        self.assertIn("Decisión de tasa (FOMC)<span", h)
+        self.assertIn(" · FED · 16:00 AR (14:00 ET)</span>", h)
 
 
 if __name__ == "__main__":

@@ -44,16 +44,18 @@ class TestUrlSerie(unittest.TestCase):
 class TestMailLinks(unittest.TestCase):
     P = {"fuente": "INDEC", "publicado": None, "apertura": {"titular": "T", "detalle": None, "filas": []}}
 
+    # Bloque 10c post-Twitter: "Dato nuevo" es una línea; el titular lleva el link.
+    def h(self, **kw):
+        return M.html_apertura({"nuevos": [dict(self.P, **kw)], "pendientes": []}, "https://x/")
+
     def test_dato_nuevo_va_a_la_serie(self):
-        h = M._bloque_dato_nuevo(dict(self.P, url="serie/inflacion-mensual/", ancla="precios"), "https://x/")
-        self.assertIn('href="https://x/serie/inflacion-mensual/"', h)
+        self.assertIn('href="https://x/serie/inflacion-mensual/"', self.h(url="serie/inflacion-mensual/", ancla="precios"))
 
     def test_sin_url_cae_al_ancla(self):
-        h = M._bloque_dato_nuevo(dict(self.P, ancla="precios"), "https://x/")
-        self.assertIn('href="https://x/#precios"', h)
+        self.assertIn('href="https://x/#precios"', self.h(ancla="precios"))
 
     def test_sin_url_ni_ancla_sin_link(self):
-        self.assertNotIn("ver gráfico", M._bloque_dato_nuevo(dict(self.P), "https://x/"))
+        self.assertNotIn("href", self.h())
 
 
 class TestPaginaSerie(unittest.TestCase):

@@ -34,7 +34,6 @@ import pagos
 import fetchers
 import requests
 import dashboard
-import dia5
 import frescura
 import agenda
 import calendario_indec
@@ -87,7 +86,7 @@ def _fuente_de(ind: dict) -> str:
 
 def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuentes_indec_usadas=None,
                             agenda_mail=None, datos_gob_csv=None, datos_gob_descartados=None, trabajo_ripte=None,
-                            mercados=None, dia_en_5=None, modo="completa", previa=None, reintentados=None):
+                            mercados=None, modo="completa", previa=None, reintentados=None):
     ahora = datetime.now(ZONA_AR)
     # Bloque 7 (post-Twitter): una corrida liviana conserva los datos de la última completa (la que decide si la
     # próxima puede ser liviana y si el mail tiene datos frescos).
@@ -122,8 +121,6 @@ def escribir_ultima_corrida(por_fuente: dict, problemas: list, estado: str, fuen
         # Bloque B3: calendario, estado de cada publicación y avisos de frescura para el mail diario
         # (agenda.py). El mail no recalcula nada: si falta (o la corrida no es de hoy), no muestra fechas.
         "agenda": agenda_mail,
-        # El día en 5 datos (dia5.py): las mismas líneas de la home, para el mail (sólo si es de hoy).
-        "dia5": dia_en_5,
         # Servidores que fallaron red.UMBRAL veces seguidas: el resto de la corrida no les pidió (red.py).
         "servidores_caidos": red.caidos(),
     }
@@ -968,19 +965,7 @@ def main(modo: str = "completa"):
         _generar_calendario(agenda_mail, ctx_mail)
     except Exception as e:
         print(f"::warning title=Calendario::no se pudo generar la página: {type(e).__name__}: {e}")
-    # El día en 5 datos: desde el 08/12/2026 (decisión de Pedro) sólo para el mail, hasta el rediseño del Bloque 10c
-    # post-Twitter, que lo reemplaza por "Indicadores clave". Ya no va en la home.
-    dia_en_5 = None
-    if modo == "liviana" and previa and previa.get("dia5"):
-        # Bloque 7: a la mañana no se regenera (ya tiene el cierre de la rueda de la corrida principal).
-        dia_en_5 = previa["dia5"]
-    try:
-        dia_en_5 = dia_en_5 or dia5.armar((cfg.get("home") or {}).get("dia_en_5"), indicadores + financiera_propios, historico,
-                              (agenda_mail or {}).get("publicaciones"), hoy_ar().date(),
-                              ctx_mail.no_habiles if ctx_mail is not None else set(), sitio.URL_SITIO,
-                              hora=datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).time())
-    except Exception as e:
-        print(f"::warning title=El día en 5 datos::no se pudo armar: {type(e).__name__}: {e}")
+    # "El día en 5 datos" se eliminó del sitio y del mail (ronda post-Twitter, Bloque 10c, decisión de Pedro).
     # Bloque E2: home (docs/index.html) y Acerca. Si falla, queda la home de la corrida anterior.
     try:
         ahora_txt = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%d/%m/%Y %H:%M")
@@ -1048,7 +1033,7 @@ def main(modo: str = "completa"):
     escribir_ultima_corrida(por_fuente, problemas, "parcial" if problemas else "ok", _RESOLVER.por_indicador,
                             agenda_mail=agenda_mail, datos_gob_csv=datos_gob_csv,
                             datos_gob_descartados=datos_gob_descartados, trabajo_ripte=trabajo_ripte,
-                            mercados=mercados, dia_en_5=dia_en_5, modo=modo, previa=previa,
+                            mercados=mercados, modo=modo, previa=previa,
                             reintentados=reintentar)
 
 

@@ -411,11 +411,8 @@ class TestSemanasHabiles(unittest.TestCase):
 
     def test_mail(self):
         import mail_agenda as MA
+        # Bloque 10c post-Twitter: el mail lleva sólo hoy y esta semana (la próxima queda en el sitio).
         h = MA.html_calendario({"calendario": cal(datetime(2026, 11, 12, 8, 0))})
-        self.assertIn("Esta semana", h)
-        self.assertIn("Próxima semana", h)
-        self.assertLess(h.index("Índice de salarios de septiembre"), h.index("Próxima semana"))
-        self.assertGreater(h.index("Comercio exterior (ICA) de octubre"), h.index("Próxima semana"))
-        h = MA.html_calendario({"calendario": cal(datetime(2026, 12, 11, 8, 0))})   # viernes
-        self.assertNotIn("Esta semana", h)
-        self.assertIn("Próxima semana", h)
+        self.assertIn("Índice de salarios de septiembre", h)
+        self.assertNotIn("Comercio exterior (ICA) de octubre", h)
+        self.assertNotIn("Próxima semana", h)
