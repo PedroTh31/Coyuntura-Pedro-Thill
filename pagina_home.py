@@ -307,7 +307,11 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                       f'3 meses. <a href="estado/#demorados">Ver {"cuál" if n == 1 else "cuáles"} →</a></p>')
     if not demorados:
         demorados = '<p class="h-nada">No hay datos demorados.</p>'
-    cuerpo = html_agenda(agenda) + f"""
+    # Bloque 4 post-Twitter: invitación al mail diario (sólo si está el link del Google Form).
+    suscribite = (f'<p class="h-suscribite">Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias. '
+                  f'<a href="{escape(sitio.URL_SUSCRIBIRSE)}" rel="noopener">Suscribite →</a></p>'
+                  if sitio.URL_SUSCRIBIRSE else "")
+    cuerpo = suscribite + html_agenda(agenda) + f"""
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>

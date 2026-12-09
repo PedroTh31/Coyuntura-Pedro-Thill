@@ -92,7 +92,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   `fetch_indec_tabla`/`fetch_indec_api` en fetchers.py (paginación de a 1000 filas ordenando
   por la clave completa de la tabla, valida filas == `Content-Range`, reintenta 429/5xx).
   `cerrar_corrida()` actualiza `data/indec_estado.json` (rachas de fallback, última fuente por
-  indicador, últimas 30 corridas) y manda alertas SOLO a pedrothill31@gmail.com (máx. 1 mail
+  indicador, últimas 30 corridas) y manda alertas SOLO a Pedro, a la cuenta que envía (GMAIL_USER; o ALERTA_MAIL_TO si está definido; ninguna dirección en el código, el repo es público) (máx. 1 mail
   por corrida, desde coyuntura.yml): falla de autenticación (1/día), token a ≤30 días de
   vencer (semanal), fallback > 3 corridas seguidas (semanal por serie), una serie de fallback
   de datos.gob con 0 filas (semanal). El dashboard agrega a la nota "Fuente: INDEC (API…)" o
@@ -627,15 +627,14 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   dataset como promedio de 4. Cualquier lado de `ratio`/`real`/`pct_pbi` puede ser `<lado>_id`, `<lado>_ids: [...]` (suma) o
   `<lado>: {fuente...}` (también `fuente_primaria: indec_api`), vía `run._lado`. Tests: `tests/test_series_b8.py`.
 
-- **Código privado** (ronda post-Twitter, Bloque 9, plan aprobado por Pedro el 08/12/2026; guía paso a paso en
-  `docs_internos/CODIGO_PRIVADO.md`): el código vive en el repo PRIVADO `PedroTh31/radar-ar-codigo` (el de siempre,
-  renombrado) y el sitio se publica en el repo PÚBLICO `PedroTh31/Coyuntura-Pedro-Thill` (la URL de Pages no cambia):
-  el último paso de `coyuntura.yml` copia `docs/` y lo sube como un único commit forzado (sin historial ni código) con
-  una clave de despliegue SSH (secret `SITIO_DEPLOY_KEY`, variable `SITIO_REPO`; sin ellos el paso no hace nada).
-  `publicar_sitio.py` frena la subida si `docs/` trae archivos que no son del sitio, ocultos, tokens, JWT, claves
-  privadas, direcciones de mail o el valor de un secret de la corrida (`tests/test_publicar_sitio.py`). El sitio no
-  linkea al repo (`sitio.URL_REPO` y `PRIMER_COMMIT` se sacaron). Nada nuevo en `docs/` puede tener una dirección de
-  mail completa (lo chequea la publicación).
+- **Código público, sin link desde el sitio** (ronda post-Twitter, Bloque 9; decisión FINAL de Pedro del 09/12/2026: NO se
+  hace el repo privado, "no quiero tanto lío"). El repo `PedroTh31/Coyuntura-Pedro-Thill` sigue público con código y sitio.
+  El sitio no linkea al repo (`sitio.URL_REPO` y `PRIMER_COMMIT` se sacaron), pero el pie y Acerca dicen "Proyecto
+  iniciado el 9 de julio de 2026" a propósito: la prueba de autoría es el historial público del repo (primer commit
+  730dd39, 09/07/2026); NO sacar esa fecha. Ninguna dirección de mail escrita en archivos versionados (las alertas van a
+  GMAIL_USER o a ALERTA_MAIL_TO). Quedan sin usar, por si algún día se hace: el paso "Publicar el sitio en el repo
+  público" de `coyuntura.yml` (no hace nada sin el secret `SITIO_DEPLOY_KEY` y la variable `SITIO_REPO`),
+  `publicar_sitio.py` y la guía `docs_internos/CODIGO_PRIVADO.md`.
 
 - **Expectativas y confianza** (ronda post-Twitter, Bloque 10, decisiones de Pedro del 08/12/2026): tema `/expectativas/` (menú
   Macro, antes de Estructural). Índice de Confianza en el Gobierno DIRECTO de la UTDT (`fuentes_utdt.py`, `fuente: utdt_icg` +
@@ -657,6 +656,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - **PBI real** (ronda post-Twitter, Bloque 10b, 08/12/2026): sección PBI de Actividad. La API del INDEC no publica cuentas nacionales: todo de datos.gob.ar (datasets 2, 3, 4 y 9, ids del catálogo oficial). PBI a precios de 2004 original y desestacionalizado OFICIAL del INDEC, variación interanual y trimestral desest., componentes de la demanda desest. (rebasados al dibujar), contribución al crecimiento interanual (`calculo: contribucion_ia` + `componentes: [{id, signo}]` + `pbi_id`, `resto: true` = PBI menos la suma: las barras suman el crecimiento; `run.contribucion_ia`), per cápita anual (9.1) e historia larga desde 1993 (`calculo: empalme` + `nueva_id`/`vieja_id` + `anio_enlace`: la vieja × cociente de promedios del año de enlace, `run.empalmar`; el INDEC no publica empalme oficial, va en la nota). Entra en la publicación `informe_avance` del calendario (Dato nuevo con la variación interanual). "Acumulando historia" sólo aplica a series diarias (una anual con 22 datos tiene toda su historia). Tests: `tests/test_pbi_real.py`.
 
 - **Nombre: Radar AR** (ronda post-Twitter, Bloque 11, decisión de Pedro del 09/12/2026): `sitio.NOMBRE_SITIO`, `BAJADA_SITIO` ("Datos de la economía argentina, actualizados todos los días", va bajo la firma en la cabecera) y `TITULO_HOME`; las pestañas son "Página · Radar AR". Nunca escribir el nombre a mano: usar `sitio.NOMBRE_SITIO` (`TestNombreRadar` en tests/test_identidad_visual.py busca el viejo). Favicon (`sitio.head_icono`, en `sitio.pagina` y en la plantilla de dashboard.py): R en serif con arcos de radar (un círculo entero parecía el ®), y la tarjeta para compartir con un radar: las arma `og_imagen.py` (Pillow, a mano) en docs/img/ (favicon.svg, favicon-32.png, apple-touch-icon.png, compartir.png). La URL (pedroth31.github.io/Coyuntura-Pedro-Thill/) y el nombre del repo NO cambian.
+
+- **Newsletter con Google Forms** (ronda post-Twitter, Bloque 4, decisión de Pedro del 09/12/2026: nada pago; Kit descartado). Formulario de alta y de baja (direcciones verificadas por Google) en una hoja de Pedro (pestañas `Altas` y `Bajas`); el script `docs_internos/suscriptores.gs`, publicado como aplicación web, devuelve la lista vigente con `?token=`. `enviar_mail.suscriptores()` la pide con los secrets `SUSCRIPTORES_URL`/`SUSCRIPTORES_TOKEN` y la suma a `MAIL_TO` (copia oculta); si falla, sale sólo a `MAIL_TO` con warning; nunca imprime direcciones, la URL ni el token. Links públicos de los formularios en `sitio.URL_SUSCRIBIRSE` / `URL_BAJA` (vacíos = sin "Suscribite" en la home y el pie, y la baja del mail va por mailto). Paso a paso: `docs_internos/NEWSLETTER.md`. Tests: `tests/test_newsletter.py`.
 
 ## Fuentes de datos y cómo se declaran en indicadores.yaml
 - `fuente: datos_gob` + `id: "..."` → apis.datos.gob.ar/series (IPC, EMAE, monetarias,

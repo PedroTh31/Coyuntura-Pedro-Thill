@@ -58,6 +58,9 @@ jobs:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          # Bloque 4 post-Twitter: lista de suscriptores del Google Form (docs_internos/NEWSLETTER.md). Sin ellos, sólo MAIL_TO.
+          SUSCRIPTORES_URL: ${{ secrets.SUSCRIPTORES_URL }}
+          SUSCRIPTORES_TOKEN: ${{ secrets.SUSCRIPTORES_TOKEN }}
           DATOS_AL_ENVIO: ${{ steps.estado.outputs.datos_frescos == 'false' && '1' || '0' }}
         run: python enviar_mail.py
       - name: Registrar envío (commit de data/mail_enviado.json + log de noticias)

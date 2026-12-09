@@ -34,7 +34,9 @@ ESTADO = RAIZ / "data" / "indec_estado.json"
 ZONA_AR = ZoneInfo("America/Argentina/Buenos_Aires")
 
 # Alertas: SÓLO a Pedro, no al MAIL_TO general del resumen diario (PROMPT_ronda_macro_indec.md, A5).
-ALERTA_DESTINO = "pedrothill31@gmail.com"
+# Destino de las alertas: ALERTA_MAIL_TO si está definido; si no, la misma cuenta que envía (GMAIL_USER). Ninguna
+# dirección escrita en el código: el repo es público (decisión de Pedro del 09/12/2026).
+ALERTA_DESTINO = None
 DIAS_AVISO_VENCIMIENTO = 30   # aviso cuando faltan 30 días o menos para el `exp` del token
 DIAS_REPETICION = 7           # los avisos persistentes se repiten una vez por semana
 RACHA_FALLBACK_AVISO = 3      # aviso cuando el fallback se usa MÁS de 3 corridas seguidas
@@ -215,7 +217,7 @@ def enviar_alerta(asunto: str, cuerpo: str, titulo: str = "Alerta INDEC") -> boo
     no se envía: queda en el log y como anotación de Actions."""
     print(f"::warning title={titulo}::{asunto}")
     user, pw = os.environ.get("GMAIL_USER"), os.environ.get("GMAIL_APP_PASSWORD")
-    destino = os.environ.get("ALERTA_MAIL_TO") or ALERTA_DESTINO
+    destino = os.environ.get("ALERTA_MAIL_TO") or ALERTA_DESTINO or user
     if not user or not pw:
         print(f"  [alerta NO enviada: sin credenciales de Gmail en este entorno]\n{cuerpo}")
         return False

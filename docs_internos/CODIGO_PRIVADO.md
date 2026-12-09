@@ -1,5 +1,7 @@
 # Código privado y sitio público (ronda post-Twitter, Bloque 9)
 
+> **NO SE HIZO** (decisión de Pedro del 09/12/2026: el repo sigue público). Esta guía queda por si algún día se hace.
+
 Desde el Bloque 9 hay dos repos:
 
 | Repo | Visibilidad | Qué tiene |

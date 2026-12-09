@@ -29,6 +29,7 @@ import requests
 import yaml
 
 import mail_agenda
+import sitio
 from tema import TEMA
 
 RAIZ = Path(__file__).resolve().parent
@@ -610,7 +611,10 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
     else:
         dato_nuevo = mail_agenda.html_apertura(agenda, DASHBOARD_URL)
         calendario = mail_agenda.html_calendario(agenda, DASHBOARD_URL + URL_AGENDA)
-    if baja:
+    if sitio.URL_BAJA:   # Bloque 4: el formulario de baja de Google
+        pie_baja = (f'Recibís este mail porque te suscribiste a Radar AR. <a href="{escape(sitio.URL_BAJA)}" '
+                    f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
+    elif baja:
         pie_baja = (f'Recibís este mail porque te suscribiste a Radar AR. <a href="mailto:{escape(baja)}?subject=Baja" '
                     f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
     else:
@@ -637,6 +641,31 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
 </div></div>"""
 
 
+_RE_MAIL = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
+
+
+def suscriptores(get=requests.get) -> list[str]:
+    """Suscriptores del Google Form (Bloque 4 post-Twitter): la aplicación web de la hoja (docs_internos/suscriptores.gs)
+    con SUSCRIPTORES_URL y SUSCRIPTORES_TOKEN. Sin los secrets, o si falla, [] con un warning (el mail sale igual a
+    MAIL_TO). Nunca imprime direcciones ni la URL (lleva el token)."""
+    url, token = os.environ.get("SUSCRIPTORES_URL"), os.environ.get("SUSCRIPTORES_TOKEN")
+    if not url or not token:
+        return []
+    try:
+        r = get(url, params={"token": token}, timeout=30)
+        r.raise_for_status()
+        datos = r.json()
+        if "emails" not in datos:
+            raise ValueError(datos.get("error", "respuesta sin 'emails'"))
+        lista = [m.strip().lower() for m in datos["emails"] if isinstance(m, str) and _RE_MAIL.match(m.strip())]
+    except Exception as e:   # noqa: BLE001
+        print(f"::warning title=Suscriptores::no se pudo leer la lista de la hoja ({type(e).__name__}); "
+              "se manda sólo a MAIL_TO")
+        return []
+    print(f"Suscriptores de la hoja: {len(lista)}")
+    return lista
+
+
 def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipart, list[str]]:
     """(mensaje, destinatarios del sobre). Ronda post-Twitter, Bloque 2: "Para" = la propia cuenta (GMAIL_USER) y la
     lista de MAIL_TO va en copia oculta: sólo en el sobre SMTP, sin header Cc ni Bcc, así nadie ve a quién más le
@@ -655,7 +684,8 @@ def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipa
 def enviar(html):
     user = os.environ["GMAIL_USER"]
     pw = os.environ["GMAIL_APP_PASSWORD"]
-    msg, sobre = armar_mensaje(html, user, os.environ.get("MAIL_TO"))
+    to_raw = ",".join([os.environ.get("MAIL_TO") or ""] + suscriptores())
+    msg, sobre = armar_mensaje(html, user, to_raw)
     ctx = ssl.create_default_context()
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ctx, timeout=60) as srv:
         srv.login(user, pw)

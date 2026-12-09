@@ -80,6 +80,8 @@ CSS_IDENTIDAD = """
   /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
   header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:14px; }
+  .h-suscribite a { font-weight:700; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:6px; }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
   /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
@@ -187,7 +189,11 @@ URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Page
 NOMBRE_SITIO = "Radar AR"   # ronda post-Twitter, Bloque 11 (nombre elegido por Pedro el 09/12/2026); antes "Monitor de coyuntura · Argentina"
 BAJADA_SITIO = "Datos de la economía argentina, actualizados todos los días"
 TITULO_HOME = f"{NOMBRE_SITIO} · Datos de la economía argentina"
-IMAGEN_COMPARTIR = "img/compartir.png"   # 1200 × 630, versionada en docs/ (og_imagen.py)
+IMAGEN_COMPARTIR = "img/compartir.png"
+# Newsletter (ronda post-Twitter, Bloque 4, Google Forms: decisión de Pedro del 09/12/2026). Links PÚBLICOS de los dos
+# formularios; vacíos = el sitio no muestra "Suscribite" y el mail usa la baja por respuesta. Ver docs_internos/NEWSLETTER.md.
+URL_SUSCRIBIRSE = ""
+URL_BAJA = ""   # 1200 × 630, versionada en docs/ (og_imagen.py)
 
 
 def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
@@ -328,7 +334,8 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     return (f'{extra}{"<br>" if extra else ""}'
             f'{NOMBRE_SITIO}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
-            f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
+            + (f'<a href="{escape(URL_SUSCRIBIRSE)}" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")
+            + f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
             f'<a href="#" class="mail">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>'
             f'<script>{JS_MAIL}</script>')
 
