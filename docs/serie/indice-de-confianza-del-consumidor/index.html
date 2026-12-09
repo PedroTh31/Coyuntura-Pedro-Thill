@@ -1,0 +1,1357 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Índice de Confianza del Consumidor (UTDT) · Radar AR</title>
+<meta name="description" content="Índice de Confianza del Consumidor (UTDT). Último dato: 41,0 índice. Período: nov-26. Fuente: apis.datos.gob.ar.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Radar AR">
+<meta property="og:title" content="Índice de Confianza del Consumidor (UTDT) · Radar AR">
+<meta property="og:description" content="Índice de Confianza del Consumidor (UTDT). Último dato: 41,0 índice. Período: nov-26. Fuente: apis.datos.gob.ar.">
+<meta property="og:url" content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/indice-de-confianza-del-consumidor/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Radar AR, por Pedro Thill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Índice de Confianza del Consumidor (UTDT) · Radar AR">
+<meta name="twitter:description" content="Índice de Confianza del Consumidor (UTDT). Último dato: 41,0 índice. Período: nov-26. Fuente: apis.datos.gob.ar.">
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/indice-de-confianza-del-consumidor/"><link rel="icon" type="image/svg+xml" href="../../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../../i18n/en.js?v=9dfa322795"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
+  :root {
+    --principal-1: #1F3A5F;
+    --principal-2: #4A6FA5;
+    --principal-3: #7696C2;
+    --principal-contexto: #DCE5F0;
+    --texto: #111111;
+    --texto-2: #4A5A68;
+    --texto-3: #677987;
+    --negativo: #A3505C;
+    --atrasado: #2E3A45;
+    --franja-fondo: #EEF1F4;
+    --franja-borde: #4A5A68;
+    --fondo: #FFFFFF;
+    --fuente-titulares: Georgia, "Times New Roman", Times, serif;
+    --linea:#E3E8ED; --grilla:#EEEEEE;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  a { color:var(--principal-2); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+  main.wrap { padding-bottom:60px; }
+  header.masthead { border-top:4px solid var(--principal-1); padding:26px 0 16px; }
+  header h1 { font-size:30px; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.01em; }
+  nav.secciones { position:sticky; top:0; z-index:20; background:var(--fondo); border-bottom:1px solid var(--linea); }
+  nav.secciones .wrap { display:flex; align-items:center; gap:22px; overflow-x:auto; scrollbar-width:none; }
+  nav.secciones .wrap::-webkit-scrollbar { display:none; }
+  nav.secciones a { flex:none; font-size:14px; color:var(--texto-2); padding:12px 0 10px; border-bottom:3px solid transparent; }
+  nav.secciones a.activo { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones a:hover { color:var(--texto); text-decoration:none; }
+  nav.secciones a.nav-pagina { margin-left:auto; color:var(--principal-2); font-weight:600; }
+  nav.secciones a.nav-pagina + a.nav-pagina { margin-left:0; }
+  header h1 a.h1-link { color:inherit; } header h1 a.h1-link:hover { text-decoration:none; }
+  /* Bloque E3: página de tema (cards compactas) y de serie (card completa a todo el ancho). */
+  .miga { font-size:12px; color:var(--texto-3); padding-top:10px; }
+  .miga a { color:var(--texto-2); }
+  section.bloque .miga + h2 { margin-top:6px; }
+  section.bloque.serie { border:0; }
+  .tema-bajada { font-size:14px; color:var(--texto-2); margin:8px 0 0; max-width:820px; }
+  .grid.ccgrid { grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:34px; }
+  .grid.una { grid-template-columns:minmax(0, 1fr); }
+  .s-cab { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); column-gap:40px; padding:10px 0 4px; }
+  .s-tit { font-size:26px; line-height:1.2; margin:6px 0 0; }
+  .s-desc { font-size:14px; color:var(--texto-2); margin:8px 0 0; }
+  .s-val .cv { font-size:34px; }
+  .s-der .chg { margin-top:2px; } .s-der .cf { margin-top:6px; font-size:12px; }
+  .s-prox { margin-top:10px; padding:8px 10px; border-left:3px solid var(--principal-1); background:var(--franja-fondo); font-size:13px; color:var(--texto-2); }
+  .s-prox-l { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); margin-bottom:2px; }
+  .s-prox b { color:var(--texto); }
+  .grid.una .cell { border-top:0; padding-top:0; }
+  .s-ctx-tit { font-size:16px; font-weight:700; margin:8px 0 2px; }
+  .tabla.s-ctx td, .tabla.s-ult td { font-weight:400; }
+  .tabla.s-ult { max-width:760px; }
+  .s-otras { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:30px; margin:8px 0 0; padding-left:18px; font-size:14px; }
+  .s-otras li { margin:3px 0; }
+  .grid.una .cbox { height:420px; }
+  a.cc { display:flex; flex-direction:column; color:inherit; border-top:1px solid var(--linea); padding:14px 0 18px; min-width:0; }
+  a.cc:hover { text-decoration:none; } a.cc:hover .ct { color:var(--principal-2); }
+  a.cc .ct { font-size:16px; margin-top:4px; padding-right:0; }
+  a.cc .cn { padding-right:0; }
+  a.cc .cv { font-size:22px; }
+  .mbox { position:relative; height:84px; margin:10px 0 6px; }
+  .mtexto { font-size:12px; color:var(--texto-3); background:var(--franja-fondo); padding:12px 10px; margin:10px 0 6px; }
+  a.cc .cf { margin-top:2px; }
+  .cc-pie { display:flex; justify-content:space-between; gap:10px; font-size:11px; color:var(--texto-3); margin-top:auto; padding-top:8px; }
+  .cc-ver { color:var(--principal-2); font-weight:600; white-space:nowrap; }   /* Calendario + Financiera/Macro, juntos a la derecha */
+  section.bloque { padding-top:34px; scroll-margin-top:44px; }
+  section.bloque > h2 { font-size:24px; margin:0; padding-top:10px; border-top:1px solid var(--texto); font-weight:700; }
+  h3.grupo { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; margin:26px 0 0; }
+  .sub { font-size:14px; font-weight:700; margin:26px 0 8px; color:var(--texto); }
+  .ref { color:var(--texto-3); font-weight:400; font-size:13px; }
+  header .sub { font-size:14px; color:var(--texto-2); margin:6px 0 0; font-weight:400; }   /* después de .sub (notas) */
+  .nota { color:var(--texto-2); font-size:12px; margin:4px 0 12px; }
+  .notas-list { margin:10px 0 14px 20px; padding:0; font-size:12px; color:var(--texto-2); }
+  .notas-list li { margin:6px 0; scroll-margin-top:50px; }
+  .notas-list strong { color:var(--texto); }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:44px; }
+  .cell { position:relative; border-top:1px solid var(--linea); padding:16px 0 22px; min-width:0; background:var(--fondo); }
+  .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:24px; height:24px; padding:0; border:0;
+    background:none; color:var(--texto-3); font-size:13px; line-height:1; cursor:pointer; opacity:.7; }
+  .fs-btn:hover { opacity:1; color:var(--texto); }
+  .png-btn { position:absolute; top:12px; right:30px; z-index:5; height:24px; padding:0 4px; border:0; background:none;
+    color:var(--texto-3); font-size:11px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
+  .png-btn:hover { opacity:1; color:var(--texto); }
+  .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
+  .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
+  .cell.fs-fallback { position:fixed; inset:12px; z-index:1000; overflow:auto; display:flex; flex-direction:column;
+    padding:16px; box-shadow:0 4px 24px rgba(0,0,0,.25); }
+  .cell.fs-fallback .cbox { flex:1 1 auto; height:auto !important; }
+  .cn { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; padding-right:30px; }
+  .ct { font-size:18px; line-height:1.28; font-weight:700; margin:5px 0 0; color:var(--texto); padding-right:30px; }
+  .csub { font-size:13px; color:var(--texto-2); margin-top:3px; line-height:1.35; }
+  .cm { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:8px; }
+  .cv { font-size:26px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .uni { font-size:13px; color:var(--texto-2); }
+  /* D3: variación en gris azulado, sin juicio (el color `negativo` queda reservado a los valores negativos). */
+  .chg { font-size:13px; color:var(--texto-2); font-variant-numeric:tabular-nums; }
+  .chg .tri { font-size:11px; margin-right:3px; }
+  /* Línea de frescura (Bloque B2, frescura.py). Grises de la paleta del Bloque C + principal_2 para
+     "al día". NUNCA el color `negativo` de tema.py (en el Bloque C es el de los valores negativos) ni rojo.
+     El estado nunca va sólo en color: lleva ícono y texto. */
+  .cf { font-size:11px; color:var(--texto-3); margin-top:5px; line-height:1.35; }
+  .cf .per { color:var(--texto-2); font-weight:600; }
+  .cf .ok { color:var(--principal-2); font-weight:600; }
+  .cf .atr { color:var(--atrasado); font-weight:700; }
+  .cf.grave { color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde); padding:4px 8px; border-radius:0 4px 4px 0; }
+  .cf.grave .per { color:var(--atrasado); }
+  .aviso-card { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .marca-fecha { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .cdesc { font-size:13px; line-height:1.4; color:var(--texto-2); margin:10px 0 4px; }
+  .cdesc:empty { display:none; }
+  .ley { display:inline-block; max-width:100%; margin-right:12px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:5px; vertical-align:-1px; }
+  .sw.sw-l { width:18px; height:0; vertical-align:middle; margin-bottom:2px; }
+  .ley-x { display:inline-block; }
+  .acumulando { color:var(--texto-2); font-size:12px; text-align:center; padding:20px 14px; background:var(--franja-fondo); margin-top:10px; }
+  .cbox { position:relative; height:250px; margin-top:4px; }
+  .escala-log { position:absolute; top:0; left:0; z-index:1; font-size:11px; line-height:1; color:var(--texto-2);
+    background:var(--franja-fondo); padding:2px 6px; letter-spacing:.02em; }
+  .escala-log[hidden] { display:none; }
+  /* Pedro quiere TODAS las tarjetas del mismo tamaño por ahora (flags grande/sin_filtros siguen en el yaml):
+     .cbox-grande { height:400px; } .cell-ancha { grid-column: span 2; } */
+  .filtros, .rezago-btns { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px; font-size:12px; color:var(--texto-3); margin-top:6px; }
+  .vista { margin-right:6px; }
+  .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:2px 5px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
+  .filtro:hover, .rezago-btn:hover { color:var(--texto); }
+  .trans-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .gob-nota { font-size:12px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
+  .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
+  .rango-aplicar { font:inherit; font-size:12px; background:var(--principal-1); color:#fff; border:0; padding:3px 10px; cursor:pointer; }
+  .fuente-pie { font-size:11px; color:var(--texto-3); line-height:1.45; margin-top:6px; }
+  .fuente-pie a { color:var(--texto-3); text-decoration:underline; text-decoration-color:#C9D3DC; }
+  .fuente-tabla { margin:4px 0 14px; }
+  .tabla { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+  .tabla th { text-align:right; color:var(--texto-3); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:6px 10px; border-bottom:1px solid var(--texto); }
+  .tabla th:first-child { text-align:left; }
+  .tabla td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--linea); font-weight:600; }
+  .tabla td.sec { text-align:left; font-weight:400; }
+  .tabla td.num { color:var(--texto); font-weight:400; }
+  footer { margin:40px 0 0; padding-top:12px; border-top:1px solid var(--texto); font-size:11px; color:var(--texto-3); }
+  @media (max-width:980px) and (min-width:761px) { .grid.ccgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:760px) {
+    .wrap { padding:0 16px; }
+    header.masthead { padding:18px 0 12px; }
+    header h1 { font-size:23px; }
+    header .sub { font-size:13px; }
+    .grid, .grid.ccgrid { grid-template-columns:minmax(0, 1fr); }
+    .grid.una .cbox { height:300px; }
+    .s-cab { grid-template-columns:minmax(0, 1fr); row-gap:10px; }
+    .s-tit { font-size:21px; } .s-val .cv { font-size:28px; }
+    .s-otras { grid-template-columns:minmax(0, 1fr); }
+    section.bloque { padding-top:24px; }
+    section.bloque > h2 { font-size:21px; }
+    .ct { font-size:17px; }
+    .cv { font-size:24px; }
+    .cbox { height:220px; }
+    nav.secciones a { font-size:13px; }
+    .tabla { font-size:12px; } .tabla td, .tabla th { padding:6px 5px; }
+  }
+
+  /* --- E5 · A+B: cabecera en principal-1 con título en serif y filete doble --- */
+  header.masthead { background:var(--principal-1); color:#fff; border-top:0; padding:22px 0 14px; text-align:center; }
+  header.masthead .wrap { padding-bottom:12px; border-bottom:3px double rgba(255,255,255,.65); }
+  header.masthead h1 { font-family:var(--fuente-titulares); font-size:38px; letter-spacing:-.005em; color:#fff; }
+  header.masthead h1 a { color:#fff; } header.masthead h1 a:hover { text-decoration:none; }
+  header.masthead .sub { color:rgba(255,255,255,.82); }
+  header.masthead .sub a { color:#fff; }
+  /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
+  header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
+  header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:6px; }
+  header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
+  header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
+    letter-spacing:.06em; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.6); border-radius:3px;
+    padding:2px 7px; margin-left:10px; vertical-align:3px; cursor:pointer; }
+  header.masthead .firma .idioma:hover { background:rgba(255,255,255,.15); border-color:#fff; }
+  /* C3: el nombre como encabezado de Acerca. */
+  .autor { border-top:3px double var(--principal-1); border-bottom:1px solid var(--linea); padding:18px 0 16px; margin:8px 0 22px; }
+  .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
+  .autor-n { font-family:var(--fuente-titulares); font-size:40px; font-weight:700; color:var(--principal-1); line-height:1.1; margin:4px 0; }
+  .autor-d { font-size:15px; color:var(--texto-2); }
+  /* Centrado seguro: con justify-content:center, si los ítems no entran se cortan a los dos lados y el primero
+     (Pulso) queda inalcanzable; con márgenes automáticos se centra si entra y si no arranca en el borde. */
+  nav.secciones .wrap > a:first-child { margin-left:auto; } nav.secciones .wrap > a:last-child { margin-right:auto; }
+  @media (min-width:1100px) {
+    nav.secciones .wrap { gap:0 15px; flex-wrap:wrap; justify-content:center; overflow-x:visible; }
+    nav.secciones a { font-size:13px; }
+    nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  }
+  /* Menú (ronda post-Twitter, Bloque 0.3): Pulso + 4 desplegables en un renglón, también en el celular. */
+  nav.secciones .wrap { overflow:visible; justify-content:center; gap:0 26px; flex-wrap:nowrap; }
+  nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  nav.secciones details.menu { position:relative; flex:none; }
+  nav.secciones details.menu > summary { list-style:none; cursor:pointer; font-size:14px; color:var(--texto-2);
+    padding:12px 0 10px; border-bottom:3px solid transparent; user-select:none; }
+  nav.secciones details.menu > summary::-webkit-details-marker { display:none; }
+  nav.secciones details.menu > summary::after { content:"▾"; font-size:10px; margin-left:4px; vertical-align:1px; }
+  nav.secciones details.menu[open] > summary::after { content:"▴"; }
+  nav.secciones details.menu > summary:hover, nav.secciones details.menu[open] > summary { color:var(--texto); }
+  nav.secciones details.menu.activo > summary { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones .menu-l { position:absolute; top:100%; left:-14px; z-index:30; min-width:230px; background:var(--fondo);
+    border:1px solid var(--linea); border-top:3px solid var(--principal-1); box-shadow:0 8px 22px rgba(0,0,0,.12);
+    padding:6px 0; display:flex; flex-direction:column; }
+  nav.secciones .menu-l a { padding:8px 16px; border:0; font-size:14px; white-space:nowrap; color:var(--texto-2); }
+  nav.secciones .menu-l a:hover { background:var(--principal-contexto); color:var(--texto); }
+  nav.secciones .menu-l a.activo { color:var(--texto); font-weight:700; border:0; box-shadow:inset 3px 0 0 var(--principal-1); }
+  @media (max-width:760px) {
+    nav.secciones .wrap { position:relative; justify-content:space-between; gap:0 8px; }
+    nav.secciones details.menu { position:static; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:13px; }
+    nav.secciones .menu-l { left:0; right:0; min-width:0; max-height:70vh; overflow-y:auto; }
+    nav.secciones .menu-l a { white-space:normal; padding:11px 16px; }
+  }
+  @media (min-width:1100px) { nav.secciones .wrap { flex-wrap:nowrap; } }
+  /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
+     notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
+  [id] { scroll-margin-top:60px; }
+  /* --- E5 · A: titulares y títulos de página en serif; kickers, valores y datos siguen en sans --- */
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3 {
+    font-family:var(--fuente-titulares); letter-spacing:0; }
+  .ct { font-weight:700; }
+  /* --- E5 · B: pie en principal-1 a todo el ancho (sin scroll horizontal: box-shadow + clip-path) --- */
+  main.wrap { padding-bottom:0; }
+  footer, footer.pie { background:var(--principal-1); color:rgba(255,255,255,.85); border-top:0; margin-top:48px;
+    padding:18px 0 22px; box-shadow:0 0 0 100vmax var(--principal-1); clip-path:inset(0 -100vmax); font-size:12px; }
+  footer a, footer.pie a { color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* --- E5 · C: estampillas de fecha (franja Hoy/Esta semana de la home y calendario) --- */
+  .tile { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:40px; flex:none;
+    border:1px solid var(--principal-1); background:var(--fondo); color:var(--principal-1); line-height:1; padding:3px 0 4px; }
+  .tile-d { font-size:9px; text-transform:uppercase; letter-spacing:.06em; }
+  .tile-n { font-size:16px; font-weight:700; margin:2px 0 1px; }
+  .tile-m { font-size:9px; text-transform:uppercase; color:var(--texto-3); }
+  /* --- E5 · C: sello de frescura en la card del tema (mismo código que la línea del B2: borde lleno = al
+     día, punteado = atrasado, gris con fondo = sin datos nuevos, gris claro = sin calendario) --- */
+  .cc-cab { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .cc-tx { min-width:0; }
+  a.cc.con-sello > .cf:not(.grave) { display:none; }   /* la línea completa sigue en la página de la serie */
+  .sello { flex:none; display:flex; flex-direction:column; align-items:flex-end; width:max-content; max-width:118px;
+    border:1px solid var(--principal-1); background:var(--fondo); padding:3px 6px 4px; font-size:10px; line-height:1.25; text-align:right; }
+  .sello .se-per { font-size:13px; font-weight:700; color:var(--principal-1); letter-spacing:.02em; }
+  .sello .se-est { color:var(--principal-2); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:9px; }
+  .sello .se-det { color:var(--texto-3); }
+  .sello-atr { border-style:dashed; border-color:var(--atrasado); } .sello-atr .se-est { color:var(--atrasado); }
+  .sello-grave { border-color:var(--franja-borde); background:var(--franja-fondo); }
+  .sello-grave .se-per, .sello-grave .se-est { color:var(--atrasado); }
+  .sello-neutro { border-color:var(--linea); } .sello-neutro .se-per { color:var(--texto-2); }
+  .s-prox { background:var(--fondo); border:1px solid var(--principal-1); }
+  /* Revisión en celular (ronda Twitter, Bloque 1, 02/12/2026): en la página de serie los botones PNG y pantalla
+     completa flotan a la derecha y la leyenda los rodea (en posición absoluta la tapaban); tablas con scroll propio. */
+  .cell:has(> .png-btn) > .fs-btn, .cell > .png-btn { position:static; float:right; margin-left:2px; }
+  .cell > .png-btn ~ .cbox { clear:both; }
+  .tabla-scroll { overflow-x:auto; }
+  @media (max-width:760px) {
+    header.masthead { padding:16px 0 10px; }
+    header.masthead h1 { font-size:27px; }
+    header.masthead .firma { font-size:16px; }
+    .autor-n { font-size:30px; }
+    /* botones de al menos ~32 px de alto para el dedo; nada de letra de 9 px */
+    header.masthead .firma .idioma { padding:6px 10px; }
+    .filtro, .rezago-btn { padding:7px 7px; }
+    .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
+  }
+
+</style></head>
+<body>
+<header class="masthead"><div class="wrap">
+  <h1><a href="../../" class="h1-link">Radar AR</a></h1>
+  <div class="firma">por <a href="../../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div><div class="bajada-sitio">Datos de la economía argentina, actualizados todos los días</div>
+  <div class="sub">Actualizado 09/12/2026 13:34 · fuentes: apis.datos.gob.ar</div>
+</div></header>
+<nav class="secciones"><div class="wrap"><a href="../../">Pulso</a><details class="menu activo"><summary>Macro</summary><div class="menu-l"><a href="../../coyuntura/">Coyuntura</a><a href="../../actividad/">Actividad</a><a href="../../precios/">Precios</a><a href="../../empleo-y-salarios/">Empleo y salarios</a><a href="../../pobreza/">Pobreza</a><a href="../../sector-externo/">Comercio exterior</a><a href="../../fiscal-y-deuda/">Fiscal y deuda</a><a href="../../dinero/">Dinero</a><a href="../../credito/">Crédito</a><a href="../../expectativas/" class="activo">Expectativas y confianza</a><a href="../../estructural/">Estructural</a></div></details><details class="menu"><summary>Mercados</summary><div class="menu-l"><a href="../../mercados/">Hoy en el mercado</a><a href="../../dolar-y-reservas/">Dólar y reservas</a><a href="../../tasas/">Tasas</a><a href="../../bonos-en-dolares/">Bonos en dólares</a><a href="../../bonos-en-pesos/">Bonos en pesos</a><a href="../../futuros/">Futuros</a><a href="../../cruces/">Cruces macro-finanzas</a></div></details><details class="menu"><summary>Agenda</summary><div class="menu-l"><a href="../../calendario/?vista=semana">Esta semana</a><a href="../../calendario/?vista=mes">Mes</a><a href="../../pagos/">Calendario de pagos de deuda</a><a href="../../calendario/agenda.ics">Suscribirse al calendario (.ics)</a></div></details><details class="menu"><summary>Datos</summary><div class="menu-l"><a href="../../descargas/">Descargas (CSV)</a><a href="../../descargas/#diccionario">Diccionario de series</a><a href="../../estado/">Estado de las series</a><a href="../../acerca/">Acerca y metodología</a></div></details><script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});})();</script></div></nav>
+<main class="wrap">
+  <section class="bloque serie" id="serie"><div class="miga"><a href="../../">Pulso</a> › <a href="../../expectativas/">Expectativas y confianza</a> › Índice de Confianza del Consumidor (UTDT)</div><div class="s-cab"><div class="s-izq"><h2 class="s-tit">Índice de Confianza del Consumidor (UTDT)</h2></div><div class="s-der"><div class="s-val"><span class="cv">41,0</span> <span class="uni">índice</span></div><div class="chg"><span class="tri">▼</span>−1,3% vs. oct-26</div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="s-prox"><span class="s-prox-l">Próximo dato</span>sin calendario oficial (la fuente no anuncia fechas; el monitor no las estima)</div></div></div><div class="grid una"><div class="cell" id="grafico"><button class="fs-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button><button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button><div class="cdesc" data-idx="0"></div><div class="cbox"><canvas id="ch0"></canvas></div><div class="filtros" data-idx="0"><span class="vista">Vista:</span><button class="filtro active" data-rango="default">desde mar-01</button><button class="filtro" data-rango="6m">6M</button><button class="filtro" data-rango="1a">1A</button><button class="filtro" data-rango="5a">5A</button><button class="filtro" data-rango="todo">Máx</button><button class="filtro" data-rango="personalizado">Rango…</button></div><div class="rango-custom" data-idx="0"><input type="date" class="rango-desde"><span>a</span><input type="date" class="rango-hasta"><button class="rango-aplicar">Aplicar</button></div><div class="filtros trans-sel" data-idx="0"><span class="vista">Ver:</span><button class="filtro active" data-trans="nivel">Nivel</button><button class="filtro" data-trans="mm">m/m</button><button class="filtro" data-trans="ia">i.a.</button><button class="filtro" data-trans="mm3">Media móvil 3m</button></div><p class="trans-nota" data-idx="0" hidden></p><div class="filtros gob-sel" data-idx="0"><button class="filtro" data-gob aria-pressed="false">Gobiernos</button></div><p class="gob-nota" data-idx="0" data-en="Government lines: each president&#x27;s inauguration date according to their official page at Casa Rosada; for de facto governments, the date the previous president was overthrown, listing all de facto presidents of the period. No line of their own: re-elections (Perón in 1952, Menem in 1995, Fernández de Kirchner in 2011) and interim presidents in constitutional periods (Lastiri, 13/07 to 12/10/1973; Puerta, Rodríguez Saá and Camaño, 21/12/2001 to 01/01/2002)." hidden>Líneas de gobierno: fecha de asunción de cada presidente según su página oficial en Casa Rosada; en los gobiernos de facto, la fecha del derrocamiento del presidente anterior, con todos los presidentes de facto del período. Sin línea propia: las reelecciones (Perón en 1952, Menem en 1995, Fernández de Kirchner en 2011) y los interinos de períodos constitucionales (Lastiri, del 13/07 al 12/10/1973; Puerta, Rodríguez Saá y Camaño, del 21/12/2001 al 01/01/2002).</p><div class="fuente-pie"><span class="mxmn" data-idx="0">máx. 61,0 · mín. 28,4</span> · <a href="#nota-1">*1</a></div></div></div><h3 class="grupo">Últimos 13 datos</h3><div class="tabla-scroll"><table class="tabla s-ult"><thead><tr><th>Período</th><th>Nacional</th><th>Durables e inmuebles</th><th>Situación macro</th><th>Situación personal</th></tr></thead><tbody><tr><td class="sec">nov-26</td><td class="num">41,0</td><td class="num">34,9</td><td class="num">48,4</td><td class="num">39,7</td></tr><tr><td class="sec">oct-26</td><td class="num">41,5</td><td class="num">35,6</td><td class="num">47,0</td><td class="num">41,9</td></tr><tr><td class="sec">sep-26</td><td class="num">41,2</td><td class="num">32,7</td><td class="num">47,8</td><td class="num">43,0</td></tr><tr><td class="sec">ago-26</td><td class="num">40,2</td><td class="num">33,9</td><td class="num">48,1</td><td class="num">38,7</td></tr><tr><td class="sec">jul-26</td><td class="num">40,7</td><td class="num">35,3</td><td class="num">46,7</td><td class="num">40,0</td></tr><tr><td class="sec">jun-26</td><td class="num">42,7</td><td class="num">35,5</td><td class="num">51,0</td><td class="num">41,6</td></tr><tr><td class="sec">may-26</td><td class="num">40,1</td><td class="num">32,9</td><td class="num">48,9</td><td class="num">38,6</td></tr><tr><td class="sec">abr-26</td><td class="num">39,6</td><td class="num">32,7</td><td class="num">46,8</td><td class="num">39,5</td></tr><tr><td class="sec">mar-26</td><td class="num">42,0</td><td class="num">36,1</td><td class="num">48,9</td><td class="num">41,1</td></tr><tr><td class="sec">feb-26</td><td class="num">44,4</td><td class="num">37,8</td><td class="num">50,6</td><td class="num">44,8</td></tr><tr><td class="sec">ene-26</td><td class="num">46,6</td><td class="num">37,8</td><td class="num">53,4</td><td class="num">48,5</td></tr><tr><td class="sec">dic-25</td><td class="num">45,5</td><td class="num">34,4</td><td class="num">54,6</td><td class="num">47,6</td></tr><tr><td class="sec">nov-25</td><td class="num">46,0</td><td class="num">35,6</td><td class="num">54,9</td><td class="num">47,6</td></tr></tbody></table></div><p class="nota">índice</p><h3 class="grupo">Descargar datos</h3><ul class="s-desc-csv"><li><a href="../../datos/icc-bienes-durables-e-inmuebles.csv" download>ICC: bienes durables e inmuebles</a> (CSV)</li><li><a href="../../datos/icc-situacion-macroeconomica.csv" download>ICC: situación macroeconómica</a> (CSV)</li><li><a href="../../datos/icc-situacion-personal.csv" download>ICC: situación personal</a> (CSV)</li><li><a href="../../datos/icc-nacional.csv" download>ICC: nacional</a> (CSV)</li></ul><p class="bajada">Fecha ISO (primer día del período en mensuales y trimestrales), punto decimal, UTF-8. <a href="../../descargas/">Todas las series</a></p><h3 class="grupo">También en Expectativas y confianza</h3><ul class="s-otras"><li><a href="../indice-de-confianza-en-el-gobierno/">Índice de Confianza en el Gobierno (UTDT)</a></li><li><a href="../componentes-del-indice-de-confianza-en-el-gobierno/">Componentes del Índice de Confianza en el Gobierno</a></li><li><a href="../confianza-del-consumidor-por-region/">Confianza del Consumidor por región (UTDT)</a></li></ul></section>
+  <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="Consumer Confidence Index (CCI) of Universidad Torcuato Di Tella, national and its three sub-indices (personal situation, macroeconomic situation and purchase of durable goods and real estate), monthly, via datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 and 380.3_DESAGREGACLES_0_T_50), since 2001. The card summarizes with the national index. Data via the datos.gob.ar distribution CSV (in this run the series API did not return them complete or matching): 380.3_DESAGREGACCRO_0_T_40, 380.3_DESAGREGACLES_0_T_50, 380.3_DESAGREGACNAL_0_T_43, 380.3_ICC_NACIONNAL_0_T_12.">Índice de Confianza del Consumidor (ICC) de la Universidad Torcuato Di Tella, nacional y sus tres subíndices (situación personal, situación macroeconómica y compra de bienes durables e inmuebles), mensual, vía datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 y 380.3_DESAGREGACLES_0_T_50), desde 2001. La card resume con el índice nacional. Datos vía CSV de distribución de datos.gob.ar (en esta corrida la API de series no los devolvió completos o coincidentes): 380.3_DESAGREGACCRO_0_T_40, 380.3_DESAGREGACLES_0_T_50, 380.3_DESAGREGACNAL_0_T_43, 380.3_ICC_NACIONNAL_0_T_12.</span></li></ul>
+  <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br>Radar AR. Proyecto iniciado el <span>9 de julio de 2026</span>. <a href="../../acerca/">Acerca del monitor</a> · <a href="../../descargas/">Descargas (CSV)</a> · Contacto: <a href="#" class="mail">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a><script>document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const r=x=>x.split('').reverse().join('');location.href='mailto:'+r('13llihtordep')+'@'+r('moc.liamg');}));</script></footer>
+</main>
+<script>
+const SERIES = (window.i18nDatos || (x => x))([{"i": 0, "kind": "overlay", "unidad": "índice", "x": ["mar-01", "abr-01", "may-01", "jun-01", "jul-01", "ago-01", "sep-01", "oct-01", "nov-01", "dic-01", "ene-02", "feb-02", "mar-02", "abr-02", "may-02", "jun-02", "jul-02", "ago-02", "sep-02", "oct-02", "nov-02", "dic-02", "ene-03", "feb-03", "mar-03", "abr-03", "may-03", "jun-03", "jul-03", "ago-03", "sep-03", "oct-03", "nov-03", "dic-03", "ene-04", "feb-04", "mar-04", "abr-04", "may-04", "jun-04", "jul-04", "ago-04", "sep-04", "oct-04", "nov-04", "dic-04", "ene-05", "feb-05", "mar-05", "abr-05", "may-05", "jun-05", "jul-05", "ago-05", "sep-05", "oct-05", "nov-05", "dic-05", "ene-06", "feb-06", "mar-06", "abr-06", "may-06", "jun-06", "jul-06", "ago-06", "sep-06", "oct-06", "nov-06", "dic-06", "ene-07", "feb-07", "mar-07", "abr-07", "may-07", "jun-07", "jul-07", "ago-07", "sep-07", "oct-07", "nov-07", "dic-07", "ene-08", "feb-08", "mar-08", "abr-08", "may-08", "jun-08", "jul-08", "ago-08", "sep-08", "oct-08", "nov-08", "dic-08", "ene-09", "feb-09", "mar-09", "abr-09", "may-09", "jun-09", "jul-09", "ago-09", "sep-09", "oct-09", "nov-09", "dic-09", "ene-10", "feb-10", "mar-10", "abr-10", "may-10", "jun-10", "jul-10", "ago-10", "sep-10", "oct-10", "nov-10", "dic-10", "ene-11", "feb-11", "mar-11", "abr-11", "may-11", "jun-11", "jul-11", "ago-11", "sep-11", "oct-11", "nov-11", "dic-11", "ene-12", "feb-12", "mar-12", "abr-12", "may-12", "jun-12", "jul-12", "ago-12", "sep-12", "oct-12", "nov-12", "dic-12", "ene-13", "feb-13", "mar-13", "abr-13", "may-13", "jun-13", "jul-13", "ago-13", "sep-13", "oct-13", "nov-13", "dic-13", "ene-14", "feb-14", "mar-14", "abr-14", "may-14", "jun-14", "jul-14", "ago-14", "sep-14", "oct-14", "nov-14", "dic-14", "ene-15", "feb-15", "mar-15", "abr-15", "may-15", "jun-15", "jul-15", "ago-15", "sep-15", "oct-15", "nov-15", "dic-15", "ene-16", "feb-16", "mar-16", "abr-16", "may-16", "jun-16", "jul-16", "ago-16", "sep-16", "oct-16", "nov-16", "dic-16", "ene-17", "feb-17", "mar-17", "abr-17", "may-17", "jun-17", "jul-17", "ago-17", "sep-17", "oct-17", "nov-17", "dic-17", "ene-18", "feb-18", "mar-18", "abr-18", "may-18", "jun-18", "jul-18", "ago-18", "sep-18", "oct-18", "nov-18", "dic-18", "ene-19", "feb-19", "mar-19", "abr-19", "may-19", "jun-19", "jul-19", "ago-19", "sep-19", "oct-19", "nov-19", "dic-19", "ene-20", "feb-20", "mar-20", "abr-20", "may-20", "jun-20", "jul-20", "ago-20", "sep-20", "oct-20", "nov-20", "dic-20", "ene-21", "feb-21", "mar-21", "abr-21", "may-21", "jun-21", "jul-21", "ago-21", "sep-21", "oct-21", "nov-21", "dic-21", "ene-22", "feb-22", "mar-22", "abr-22", "may-22", "jun-22", "jul-22", "ago-22", "sep-22", "oct-22", "nov-22", "dic-22", "ene-23", "feb-23", "mar-23", "abr-23", "may-23", "jun-23", "jul-23", "ago-23", "sep-23", "oct-23", "nov-23", "dic-23", "ene-24", "feb-24", "mar-24", "abr-24", "may-24", "jun-24", "jul-24", "ago-24", "sep-24", "oct-24", "nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "full_x": ["mar-01", "abr-01", "may-01", "jun-01", "jul-01", "ago-01", "sep-01", "oct-01", "nov-01", "dic-01", "ene-02", "feb-02", "mar-02", "abr-02", "may-02", "jun-02", "jul-02", "ago-02", "sep-02", "oct-02", "nov-02", "dic-02", "ene-03", "feb-03", "mar-03", "abr-03", "may-03", "jun-03", "jul-03", "ago-03", "sep-03", "oct-03", "nov-03", "dic-03", "ene-04", "feb-04", "mar-04", "abr-04", "may-04", "jun-04", "jul-04", "ago-04", "sep-04", "oct-04", "nov-04", "dic-04", "ene-05", "feb-05", "mar-05", "abr-05", "may-05", "jun-05", "jul-05", "ago-05", "sep-05", "oct-05", "nov-05", "dic-05", "ene-06", "feb-06", "mar-06", "abr-06", "may-06", "jun-06", "jul-06", "ago-06", "sep-06", "oct-06", "nov-06", "dic-06", "ene-07", "feb-07", "mar-07", "abr-07", "may-07", "jun-07", "jul-07", "ago-07", "sep-07", "oct-07", "nov-07", "dic-07", "ene-08", "feb-08", "mar-08", "abr-08", "may-08", "jun-08", "jul-08", "ago-08", "sep-08", "oct-08", "nov-08", "dic-08", "ene-09", "feb-09", "mar-09", "abr-09", "may-09", "jun-09", "jul-09", "ago-09", "sep-09", "oct-09", "nov-09", "dic-09", "ene-10", "feb-10", "mar-10", "abr-10", "may-10", "jun-10", "jul-10", "ago-10", "sep-10", "oct-10", "nov-10", "dic-10", "ene-11", "feb-11", "mar-11", "abr-11", "may-11", "jun-11", "jul-11", "ago-11", "sep-11", "oct-11", "nov-11", "dic-11", "ene-12", "feb-12", "mar-12", "abr-12", "may-12", "jun-12", "jul-12", "ago-12", "sep-12", "oct-12", "nov-12", "dic-12", "ene-13", "feb-13", "mar-13", "abr-13", "may-13", "jun-13", "jul-13", "ago-13", "sep-13", "oct-13", "nov-13", "dic-13", "ene-14", "feb-14", "mar-14", "abr-14", "may-14", "jun-14", "jul-14", "ago-14", "sep-14", "oct-14", "nov-14", "dic-14", "ene-15", "feb-15", "mar-15", "abr-15", "may-15", "jun-15", "jul-15", "ago-15", "sep-15", "oct-15", "nov-15", "dic-15", "ene-16", "feb-16", "mar-16", "abr-16", "may-16", "jun-16", "jul-16", "ago-16", "sep-16", "oct-16", "nov-16", "dic-16", "ene-17", "feb-17", "mar-17", "abr-17", "may-17", "jun-17", "jul-17", "ago-17", "sep-17", "oct-17", "nov-17", "dic-17", "ene-18", "feb-18", "mar-18", "abr-18", "may-18", "jun-18", "jul-18", "ago-18", "sep-18", "oct-18", "nov-18", "dic-18", "ene-19", "feb-19", "mar-19", "abr-19", "may-19", "jun-19", "jul-19", "ago-19", "sep-19", "oct-19", "nov-19", "dic-19", "ene-20", "feb-20", "mar-20", "abr-20", "may-20", "jun-20", "jul-20", "ago-20", "sep-20", "oct-20", "nov-20", "dic-20", "ene-21", "feb-21", "mar-21", "abr-21", "may-21", "jun-21", "jul-21", "ago-21", "sep-21", "oct-21", "nov-21", "dic-21", "ene-22", "feb-22", "mar-22", "abr-22", "may-22", "jun-22", "jul-22", "ago-22", "sep-22", "oct-22", "nov-22", "dic-22", "ene-23", "feb-23", "mar-23", "abr-23", "may-23", "jun-23", "jul-23", "ago-23", "sep-23", "oct-23", "nov-23", "dic-23", "ene-24", "feb-24", "mar-24", "abr-24", "may-24", "jun-24", "jul-24", "ago-24", "sep-24", "oct-24", "nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "full_dates": ["2001-03-01T00:00:00", "2001-04-01T00:00:00", "2001-05-01T00:00:00", "2001-06-01T00:00:00", "2001-07-01T00:00:00", "2001-08-01T00:00:00", "2001-09-01T00:00:00", "2001-10-01T00:00:00", "2001-11-01T00:00:00", "2001-12-01T00:00:00", "2002-01-01T00:00:00", "2002-02-01T00:00:00", "2002-03-01T00:00:00", "2002-04-01T00:00:00", "2002-05-01T00:00:00", "2002-06-01T00:00:00", "2002-07-01T00:00:00", "2002-08-01T00:00:00", "2002-09-01T00:00:00", "2002-10-01T00:00:00", "2002-11-01T00:00:00", "2002-12-01T00:00:00", "2003-01-01T00:00:00", "2003-02-01T00:00:00", "2003-03-01T00:00:00", "2003-04-01T00:00:00", "2003-05-01T00:00:00", "2003-06-01T00:00:00", "2003-07-01T00:00:00", "2003-08-01T00:00:00", "2003-09-01T00:00:00", "2003-10-01T00:00:00", "2003-11-01T00:00:00", "2003-12-01T00:00:00", "2004-01-01T00:00:00", "2004-02-01T00:00:00", "2004-03-01T00:00:00", "2004-04-01T00:00:00", "2004-05-01T00:00:00", "2004-06-01T00:00:00", "2004-07-01T00:00:00", "2004-08-01T00:00:00", "2004-09-01T00:00:00", "2004-10-01T00:00:00", "2004-11-01T00:00:00", "2004-12-01T00:00:00", "2005-01-01T00:00:00", "2005-02-01T00:00:00", "2005-03-01T00:00:00", "2005-04-01T00:00:00", "2005-05-01T00:00:00", "2005-06-01T00:00:00", "2005-07-01T00:00:00", "2005-08-01T00:00:00", "2005-09-01T00:00:00", "2005-10-01T00:00:00", "2005-11-01T00:00:00", "2005-12-01T00:00:00", "2006-01-01T00:00:00", "2006-02-01T00:00:00", "2006-03-01T00:00:00", "2006-04-01T00:00:00", "2006-05-01T00:00:00", "2006-06-01T00:00:00", "2006-07-01T00:00:00", "2006-08-01T00:00:00", "2006-09-01T00:00:00", "2006-10-01T00:00:00", "2006-11-01T00:00:00", "2006-12-01T00:00:00", "2007-01-01T00:00:00", "2007-02-01T00:00:00", "2007-03-01T00:00:00", "2007-04-01T00:00:00", "2007-05-01T00:00:00", "2007-06-01T00:00:00", "2007-07-01T00:00:00", "2007-08-01T00:00:00", "2007-09-01T00:00:00", "2007-10-01T00:00:00", "2007-11-01T00:00:00", "2007-12-01T00:00:00", "2008-01-01T00:00:00", "2008-02-01T00:00:00", "2008-03-01T00:00:00", "2008-04-01T00:00:00", "2008-05-01T00:00:00", "2008-06-01T00:00:00", "2008-07-01T00:00:00", "2008-08-01T00:00:00", "2008-09-01T00:00:00", "2008-10-01T00:00:00", "2008-11-01T00:00:00", "2008-12-01T00:00:00", "2009-01-01T00:00:00", "2009-02-01T00:00:00", "2009-03-01T00:00:00", "2009-04-01T00:00:00", "2009-05-01T00:00:00", "2009-06-01T00:00:00", "2009-07-01T00:00:00", "2009-08-01T00:00:00", "2009-09-01T00:00:00", "2009-10-01T00:00:00", "2009-11-01T00:00:00", "2009-12-01T00:00:00", "2010-01-01T00:00:00", "2010-02-01T00:00:00", "2010-03-01T00:00:00", "2010-04-01T00:00:00", "2010-05-01T00:00:00", "2010-06-01T00:00:00", "2010-07-01T00:00:00", "2010-08-01T00:00:00", "2010-09-01T00:00:00", "2010-10-01T00:00:00", "2010-11-01T00:00:00", "2010-12-01T00:00:00", "2011-01-01T00:00:00", "2011-02-01T00:00:00", "2011-03-01T00:00:00", "2011-04-01T00:00:00", "2011-05-01T00:00:00", "2011-06-01T00:00:00", "2011-07-01T00:00:00", "2011-08-01T00:00:00", "2011-09-01T00:00:00", "2011-10-01T00:00:00", "2011-11-01T00:00:00", "2011-12-01T00:00:00", "2012-01-01T00:00:00", "2012-02-01T00:00:00", "2012-03-01T00:00:00", "2012-04-01T00:00:00", "2012-05-01T00:00:00", "2012-06-01T00:00:00", "2012-07-01T00:00:00", "2012-08-01T00:00:00", "2012-09-01T00:00:00", "2012-10-01T00:00:00", "2012-11-01T00:00:00", "2012-12-01T00:00:00", "2013-01-01T00:00:00", "2013-02-01T00:00:00", "2013-03-01T00:00:00", "2013-04-01T00:00:00", "2013-05-01T00:00:00", "2013-06-01T00:00:00", "2013-07-01T00:00:00", "2013-08-01T00:00:00", "2013-09-01T00:00:00", "2013-10-01T00:00:00", "2013-11-01T00:00:00", "2013-12-01T00:00:00", "2014-01-01T00:00:00", "2014-02-01T00:00:00", "2014-03-01T00:00:00", "2014-04-01T00:00:00", "2014-05-01T00:00:00", "2014-06-01T00:00:00", "2014-07-01T00:00:00", "2014-08-01T00:00:00", "2014-09-01T00:00:00", "2014-10-01T00:00:00", "2014-11-01T00:00:00", "2014-12-01T00:00:00", "2015-01-01T00:00:00", "2015-02-01T00:00:00", "2015-03-01T00:00:00", "2015-04-01T00:00:00", "2015-05-01T00:00:00", "2015-06-01T00:00:00", "2015-07-01T00:00:00", "2015-08-01T00:00:00", "2015-09-01T00:00:00", "2015-10-01T00:00:00", "2015-11-01T00:00:00", "2015-12-01T00:00:00", "2016-01-01T00:00:00", "2016-02-01T00:00:00", "2016-03-01T00:00:00", "2016-04-01T00:00:00", "2016-05-01T00:00:00", "2016-06-01T00:00:00", "2016-07-01T00:00:00", "2016-08-01T00:00:00", "2016-09-01T00:00:00", "2016-10-01T00:00:00", "2016-11-01T00:00:00", "2016-12-01T00:00:00", "2017-01-01T00:00:00", "2017-02-01T00:00:00", "2017-03-01T00:00:00", "2017-04-01T00:00:00", "2017-05-01T00:00:00", "2017-06-01T00:00:00", "2017-07-01T00:00:00", "2017-08-01T00:00:00", "2017-09-01T00:00:00", "2017-10-01T00:00:00", "2017-11-01T00:00:00", "2017-12-01T00:00:00", "2018-01-01T00:00:00", "2018-02-01T00:00:00", "2018-03-01T00:00:00", "2018-04-01T00:00:00", "2018-05-01T00:00:00", "2018-06-01T00:00:00", "2018-07-01T00:00:00", "2018-08-01T00:00:00", "2018-09-01T00:00:00", "2018-10-01T00:00:00", "2018-11-01T00:00:00", "2018-12-01T00:00:00", "2019-01-01T00:00:00", "2019-02-01T00:00:00", "2019-03-01T00:00:00", "2019-04-01T00:00:00", "2019-05-01T00:00:00", "2019-06-01T00:00:00", "2019-07-01T00:00:00", "2019-08-01T00:00:00", "2019-09-01T00:00:00", "2019-10-01T00:00:00", "2019-11-01T00:00:00", "2019-12-01T00:00:00", "2020-01-01T00:00:00", "2020-02-01T00:00:00", "2020-03-01T00:00:00", "2020-04-01T00:00:00", "2020-05-01T00:00:00", "2020-06-01T00:00:00", "2020-07-01T00:00:00", "2020-08-01T00:00:00", "2020-09-01T00:00:00", "2020-10-01T00:00:00", "2020-11-01T00:00:00", "2020-12-01T00:00:00", "2021-01-01T00:00:00", "2021-02-01T00:00:00", "2021-03-01T00:00:00", "2021-04-01T00:00:00", "2021-05-01T00:00:00", "2021-06-01T00:00:00", "2021-07-01T00:00:00", "2021-08-01T00:00:00", "2021-09-01T00:00:00", "2021-10-01T00:00:00", "2021-11-01T00:00:00", "2021-12-01T00:00:00", "2022-01-01T00:00:00", "2022-02-01T00:00:00", "2022-03-01T00:00:00", "2022-04-01T00:00:00", "2022-05-01T00:00:00", "2022-06-01T00:00:00", "2022-07-01T00:00:00", "2022-08-01T00:00:00", "2022-09-01T00:00:00", "2022-10-01T00:00:00", "2022-11-01T00:00:00", "2022-12-01T00:00:00", "2023-01-01T00:00:00", "2023-02-01T00:00:00", "2023-03-01T00:00:00", "2023-04-01T00:00:00", "2023-05-01T00:00:00", "2023-06-01T00:00:00", "2023-07-01T00:00:00", "2023-08-01T00:00:00", "2023-09-01T00:00:00", "2023-10-01T00:00:00", "2023-11-01T00:00:00", "2023-12-01T00:00:00", "2024-01-01T00:00:00", "2024-02-01T00:00:00", "2024-03-01T00:00:00", "2024-04-01T00:00:00", "2024-05-01T00:00:00", "2024-06-01T00:00:00", "2024-07-01T00:00:00", "2024-08-01T00:00:00", "2024-09-01T00:00:00", "2024-10-01T00:00:00", "2024-11-01T00:00:00", "2024-12-01T00:00:00", "2025-01-01T00:00:00", "2025-02-01T00:00:00", "2025-03-01T00:00:00", "2025-04-01T00:00:00", "2025-05-01T00:00:00", "2025-06-01T00:00:00", "2025-07-01T00:00:00", "2025-08-01T00:00:00", "2025-09-01T00:00:00", "2025-10-01T00:00:00", "2025-11-01T00:00:00", "2025-12-01T00:00:00", "2026-01-01T00:00:00", "2026-02-01T00:00:00", "2026-03-01T00:00:00", "2026-04-01T00:00:00", "2026-05-01T00:00:00", "2026-06-01T00:00:00", "2026-07-01T00:00:00", "2026-08-01T00:00:00", "2026-09-01T00:00:00", "2026-10-01T00:00:00", "2026-11-01T00:00:00"], "datasets": [{"label": "ICC: bienes durables e inmuebles", "y": [30.09, 23.51, 24.25, 24.26, 24.48, 22.42, 21.06, 18.25, 22.31, 16.86, 7.74, 8.74, 15.71, 12.18, 11.18, 13.61, 9.38, 12.0, 10.34, 14.86, 19.37, 13.98, 16.0, 17.49, 14.13, 16.43, 16.37, 18.83, 20.94, 25.34, 23.73, 23.94, 24.55, 26.6, 34.19, 35.34, 34.5, 28.91, 32.93, 32.72, 31.59, 30.03, 32.01, 32.96, 35.53, 35.02, 40.58, 41.17, 43.02, 37.82, 37.75, 34.63, 39.14, 41.18, 38.24, 36.69, 41.22, 38.7, 44.93, 44.11, 47.42, 41.16, 47.48, 48.24, 48.56, 44.98, 49.15, 51.32, 50.07, 48.8, 52.21, 52.73, 50.92, 46.19, 47.38, 45.66, 44.16, 39.47, 42.79, 42.73, 43.23, 42.21, 46.11, 45.2, 38.75, 38.23, 34.59, 31.29, 30.6, 31.89, 37.21, 26.95, 25.34, 23.64, 25.63, 24.87, 20.58, 20.53, 23.39, 25.51, 26.89, 29.03, 29.21, 26.79, 28.33, 26.75, 33.55, 34.45, 30.02, 34.18, 41.03, 38.17, 41.23, 43.09, 42.38, 45.28, 46.91, 44.19, 51.16, 46.46, 52.3, 49.34, 51.06, 50.58, 55.34, 51.36, 55.96, 56.94, 53.53, 49.02, 55.66, 50.18, 49.05, 41.63, 42.81, 41.23, 40.22, 40.81, 39.74, 41.54, 41.63, 44.25, 45.43, 47.2, 46.04, 39.96, 41.51, 43.03, 45.9, 46.58, 48.17, 51.18, 48.85, 44.38, 43.15, 17.64, 21.31, 24.86, 25.41, 27.86, 30.3, 32.55, 30.67, 33.9, 32.15, 36.24, 40.8, 40.32, 40.85, 42.13, 43.87, 43.4, 47.24, 47.02, 46.33, 49.17, 44.85, 36.5, 33.96, 22.71, 25.8, 22.16, 19.09, 19.76, 23.03, 21.54, 22.53, 28.15, 26.73, 27.06, 28.59, 23.42, 23.01, 27.5, 28.55, 26.22, 28.69, 31.01, 37.89, 41.48, 40.13, 31.23, 34.53, 36.16, 32.68, 30.39, 22.08, 22.15, 20.22, 18.99, 12.77, 13.36, 12.89, 14.27, 15.58, 15.11, 15.13, 12.17, 13.77, 16.63, 20.68, 18.35, 16.81, 17.76, 17.44, 17.05, 18.0, 18.88, 17.83, 8.0, 15.05, 21.15, 22.05, 26.21, 25.13, 28.89, 29.08, 28.93, 27.55, 28.85, 26.99, 23.95, 23.85, 21.55, 26.58, 29.35, 30.7, 30.19, 31.28, 29.51, 32.42, 33.57, 30.67, 26.57, 29.59, 33.31, 26.71, 27.85, 27.86, 26.59, 26.47, 27.39, 30.03, 27.89, 29.58, 26.04, 26.68, 31.67, 32.93, 31.57, 28.92, 34.4, 32.07, 17.73, 14.66, 16.97, 13.79, 13.5, 16.67, 19.45, 21.38, 24.59, 24.55, 28.15, 31.97, 32.62, 34.76, 34.4, 34.33, 33.49, 34.77, 36.61, 39.9, 33.84, 28.8, 32.27, 35.63, 34.42, 37.83, 37.82, 36.09, 32.66, 32.93, 35.5, 35.33, 33.91, 32.74, 35.62, 34.88], "full_y": [30.09, 23.51, 24.25, 24.26, 24.48, 22.42, 21.06, 18.25, 22.31, 16.86, 7.74, 8.74, 15.71, 12.18, 11.18, 13.61, 9.38, 12.0, 10.34, 14.86, 19.37, 13.98, 16.0, 17.49, 14.13, 16.43, 16.37, 18.83, 20.94, 25.34, 23.73, 23.94, 24.55, 26.6, 34.19, 35.34, 34.5, 28.91, 32.93, 32.72, 31.59, 30.03, 32.01, 32.96, 35.53, 35.02, 40.58, 41.17, 43.02, 37.82, 37.75, 34.63, 39.14, 41.18, 38.24, 36.69, 41.22, 38.7, 44.93, 44.11, 47.42, 41.16, 47.48, 48.24, 48.56, 44.98, 49.15, 51.32, 50.07, 48.8, 52.21, 52.73, 50.92, 46.19, 47.38, 45.66, 44.16, 39.47, 42.79, 42.73, 43.23, 42.21, 46.11, 45.2, 38.75, 38.23, 34.59, 31.29, 30.6, 31.89, 37.21, 26.95, 25.34, 23.64, 25.63, 24.87, 20.58, 20.53, 23.39, 25.51, 26.89, 29.03, 29.21, 26.79, 28.33, 26.75, 33.55, 34.45, 30.02, 34.18, 41.03, 38.17, 41.23, 43.09, 42.38, 45.28, 46.91, 44.19, 51.16, 46.46, 52.3, 49.34, 51.06, 50.58, 55.34, 51.36, 55.96, 56.94, 53.53, 49.02, 55.66, 50.18, 49.05, 41.63, 42.81, 41.23, 40.22, 40.81, 39.74, 41.54, 41.63, 44.25, 45.43, 47.2, 46.04, 39.96, 41.51, 43.03, 45.9, 46.58, 48.17, 51.18, 48.85, 44.38, 43.15, 17.64, 21.31, 24.86, 25.41, 27.86, 30.3, 32.55, 30.67, 33.9, 32.15, 36.24, 40.8, 40.32, 40.85, 42.13, 43.87, 43.4, 47.24, 47.02, 46.33, 49.17, 44.85, 36.5, 33.96, 22.71, 25.8, 22.16, 19.09, 19.76, 23.03, 21.54, 22.53, 28.15, 26.73, 27.06, 28.59, 23.42, 23.01, 27.5, 28.55, 26.22, 28.69, 31.01, 37.89, 41.48, 40.13, 31.23, 34.53, 36.16, 32.68, 30.39, 22.08, 22.15, 20.22, 18.99, 12.77, 13.36, 12.89, 14.27, 15.58, 15.11, 15.13, 12.17, 13.77, 16.63, 20.68, 18.35, 16.81, 17.76, 17.44, 17.05, 18.0, 18.88, 17.83, 8.0, 15.05, 21.15, 22.05, 26.21, 25.13, 28.89, 29.08, 28.93, 27.55, 28.85, 26.99, 23.95, 23.85, 21.55, 26.58, 29.35, 30.7, 30.19, 31.28, 29.51, 32.42, 33.57, 30.67, 26.57, 29.59, 33.31, 26.71, 27.85, 27.86, 26.59, 26.47, 27.39, 30.03, 27.89, 29.58, 26.04, 26.68, 31.67, 32.93, 31.57, 28.92, 34.4, 32.07, 17.73, 14.66, 16.97, 13.79, 13.5, 16.67, 19.45, 21.38, 24.59, 24.55, 28.15, 31.97, 32.62, 34.76, 34.4, 34.33, 33.49, 34.77, 36.61, 39.9, 33.84, 28.8, 32.27, 35.63, 34.42, 37.83, 37.82, 36.09, 32.66, 32.93, 35.5, 35.33, 33.91, 32.74, 35.62, 34.88], "leyenda": "Durables e inmuebles"}, {"label": "ICC: situación macroeconómica", "y": [44.59, 53.91, 49.92, 55.0, 48.02, 51.7, 42.65, 42.89, 46.86, 45.65, 59.6, 51.51, 51.94, 47.84, 48.38, 52.89, 54.57, 54.61, 45.56, 57.59, 59.22, 58.96, 65.8, 59.77, 59.08, 60.72, 69.69, 84.34, 82.37, 79.97, 72.47, 71.68, 69.08, 68.05, 77.48, 78.93, 74.4, 65.0, 63.77, 63.04, 60.22, 56.9, 55.7, 60.93, 66.31, 62.76, 66.92, 64.08, 70.39, 62.56, 58.6, 59.59, 56.58, 55.9, 55.24, 56.89, 60.11, 56.17, 63.87, 63.04, 67.66, 61.46, 61.01, 65.17, 61.38, 59.47, 62.63, 62.6, 59.86, 59.48, 63.01, 60.34, 60.79, 52.08, 52.76, 50.16, 49.86, 45.87, 47.94, 45.19, 52.96, 51.93, 55.59, 50.95, 43.8, 45.73, 39.31, 40.24, 42.24, 44.27, 44.51, 42.98, 45.13, 42.24, 46.71, 46.65, 45.37, 46.95, 48.81, 48.37, 50.17, 46.29, 44.98, 43.82, 45.04, 44.23, 49.46, 45.87, 44.95, 47.6, 50.69, 50.43, 50.41, 51.63, 49.26, 49.75, 59.14, 56.91, 55.75, 56.85, 58.53, 54.86, 55.81, 55.75, 58.15, 60.96, 59.18, 55.51, 55.32, 51.48, 55.44, 49.21, 46.46, 39.12, 44.35, 42.22, 41.51, 39.6, 38.49, 40.4, 39.75, 44.02, 43.57, 44.75, 43.63, 42.44, 39.04, 42.53, 45.03, 51.03, 46.3, 50.35, 49.25, 44.49, 41.18, 40.85, 42.99, 41.38, 44.29, 49.96, 50.11, 50.46, 47.8, 50.41, 51.93, 50.3, 57.13, 58.12, 61.96, 60.8, 63.17, 62.69, 63.78, 64.9, 60.84, 63.63, 73.58, 69.34, 69.48, 62.78, 65.44, 60.43, 62.33, 61.16, 65.59, 59.55, 61.44, 62.08, 58.4, 58.84, 57.05, 54.01, 54.24, 62.1, 59.63, 54.59, 53.63, 62.46, 62.95, 60.59, 62.24, 52.88, 54.49, 51.54, 52.78, 48.3, 48.24, 48.1, 50.6, 51.09, 52.14, 50.86, 50.0, 55.07, 49.16, 54.39, 51.75, 54.03, 58.03, 62.79, 65.88, 61.45, 63.72, 67.09, 61.23, 63.14, 62.11, 59.01, 56.52, 57.55, 53.38, 52.6, 50.41, 52.29, 50.83, 46.85, 49.73, 47.82, 46.2, 43.35, 44.4, 41.8, 42.29, 43.43, 44.64, 45.08, 46.94, 46.94, 44.06, 41.04, 42.96, 40.64, 37.34, 40.26, 39.15, 41.74, 39.6, 44.84, 44.98, 42.09, 41.73, 40.27, 44.61, 41.4, 44.43, 44.66, 49.11, 51.67, 52.74, 55.24, 57.46, 56.75, 63.72, 59.46, 52.64, 52.53, 56.56, 56.14, 56.35, 51.32, 53.36, 55.21, 50.04, 53.28, 56.55, 57.32, 57.21, 57.83, 52.2, 52.41, 55.21, 53.93, 52.2, 45.03, 48.37, 49.99, 54.92, 54.63, 53.42, 50.55, 48.9, 46.8, 48.89, 51.03, 46.7, 48.12, 47.76, 47.01, 48.42], "full_y": [44.59, 53.91, 49.92, 55.0, 48.02, 51.7, 42.65, 42.89, 46.86, 45.65, 59.6, 51.51, 51.94, 47.84, 48.38, 52.89, 54.57, 54.61, 45.56, 57.59, 59.22, 58.96, 65.8, 59.77, 59.08, 60.72, 69.69, 84.34, 82.37, 79.97, 72.47, 71.68, 69.08, 68.05, 77.48, 78.93, 74.4, 65.0, 63.77, 63.04, 60.22, 56.9, 55.7, 60.93, 66.31, 62.76, 66.92, 64.08, 70.39, 62.56, 58.6, 59.59, 56.58, 55.9, 55.24, 56.89, 60.11, 56.17, 63.87, 63.04, 67.66, 61.46, 61.01, 65.17, 61.38, 59.47, 62.63, 62.6, 59.86, 59.48, 63.01, 60.34, 60.79, 52.08, 52.76, 50.16, 49.86, 45.87, 47.94, 45.19, 52.96, 51.93, 55.59, 50.95, 43.8, 45.73, 39.31, 40.24, 42.24, 44.27, 44.51, 42.98, 45.13, 42.24, 46.71, 46.65, 45.37, 46.95, 48.81, 48.37, 50.17, 46.29, 44.98, 43.82, 45.04, 44.23, 49.46, 45.87, 44.95, 47.6, 50.69, 50.43, 50.41, 51.63, 49.26, 49.75, 59.14, 56.91, 55.75, 56.85, 58.53, 54.86, 55.81, 55.75, 58.15, 60.96, 59.18, 55.51, 55.32, 51.48, 55.44, 49.21, 46.46, 39.12, 44.35, 42.22, 41.51, 39.6, 38.49, 40.4, 39.75, 44.02, 43.57, 44.75, 43.63, 42.44, 39.04, 42.53, 45.03, 51.03, 46.3, 50.35, 49.25, 44.49, 41.18, 40.85, 42.99, 41.38, 44.29, 49.96, 50.11, 50.46, 47.8, 50.41, 51.93, 50.3, 57.13, 58.12, 61.96, 60.8, 63.17, 62.69, 63.78, 64.9, 60.84, 63.63, 73.58, 69.34, 69.48, 62.78, 65.44, 60.43, 62.33, 61.16, 65.59, 59.55, 61.44, 62.08, 58.4, 58.84, 57.05, 54.01, 54.24, 62.1, 59.63, 54.59, 53.63, 62.46, 62.95, 60.59, 62.24, 52.88, 54.49, 51.54, 52.78, 48.3, 48.24, 48.1, 50.6, 51.09, 52.14, 50.86, 50.0, 55.07, 49.16, 54.39, 51.75, 54.03, 58.03, 62.79, 65.88, 61.45, 63.72, 67.09, 61.23, 63.14, 62.11, 59.01, 56.52, 57.55, 53.38, 52.6, 50.41, 52.29, 50.83, 46.85, 49.73, 47.82, 46.2, 43.35, 44.4, 41.8, 42.29, 43.43, 44.64, 45.08, 46.94, 46.94, 44.06, 41.04, 42.96, 40.64, 37.34, 40.26, 39.15, 41.74, 39.6, 44.84, 44.98, 42.09, 41.73, 40.27, 44.61, 41.4, 44.43, 44.66, 49.11, 51.67, 52.74, 55.24, 57.46, 56.75, 63.72, 59.46, 52.64, 52.53, 56.56, 56.14, 56.35, 51.32, 53.36, 55.21, 50.04, 53.28, 56.55, 57.32, 57.21, 57.83, 52.2, 52.41, 55.21, 53.93, 52.2, 45.03, 48.37, 49.99, 54.92, 54.63, 53.42, 50.55, 48.9, 46.8, 48.89, 51.03, 46.7, 48.12, 47.76, 47.01, 48.42], "leyenda": "Situación macro"}, {"label": "ICC: situación personal", "y": [42.3, 44.68, 40.37, 42.44, 38.69, 36.99, 35.0, 35.05, 33.89, 31.05, 35.25, 32.22, 30.64, 30.33, 28.47, 28.31, 31.32, 32.14, 29.42, 36.89, 38.94, 38.25, 42.72, 41.23, 41.88, 43.24, 47.5, 60.09, 58.22, 59.09, 54.78, 55.5, 54.32, 55.9, 61.49, 65.23, 61.28, 55.97, 56.38, 56.72, 55.46, 53.1, 54.3, 54.45, 60.55, 58.3, 62.94, 62.66, 61.81, 56.42, 57.89, 57.66, 55.81, 59.1, 56.31, 56.79, 58.77, 58.15, 62.39, 61.52, 64.51, 59.46, 61.81, 62.16, 63.28, 63.13, 65.07, 65.26, 62.84, 63.05, 67.7, 65.54, 64.81, 60.14, 58.61, 58.13, 56.51, 54.49, 56.89, 55.79, 58.17, 60.39, 63.43, 59.93, 53.99, 52.9, 47.04, 47.27, 48.58, 47.98, 51.5, 50.41, 46.89, 45.23, 51.25, 46.81, 46.4, 45.16, 45.08, 46.74, 49.99, 46.75, 45.89, 46.49, 48.11, 49.68, 53.67, 50.3, 49.18, 48.65, 54.1, 54.29, 52.66, 56.4, 54.86, 55.13, 60.04, 58.55, 60.16, 58.57, 61.3, 59.05, 59.8, 60.8, 60.72, 60.07, 62.77, 60.59, 61.22, 57.22, 60.95, 58.5, 55.15, 50.76, 52.12, 49.71, 49.03, 47.8, 48.59, 48.38, 46.76, 51.02, 51.57, 50.9, 51.05, 49.77, 44.4, 47.92, 51.52, 52.48, 51.47, 54.03, 51.55, 49.58, 46.68, 41.91, 44.33, 43.83, 44.59, 47.93, 47.82, 48.66, 46.03, 47.52, 46.91, 46.14, 51.92, 52.97, 54.99, 55.63, 57.94, 58.55, 57.26, 58.42, 56.69, 58.08, 62.62, 58.85, 58.58, 51.29, 53.23, 46.97, 46.56, 46.8, 48.19, 46.71, 45.91, 47.89, 46.67, 47.54, 47.76, 44.61, 45.6, 49.0, 49.09, 45.31, 45.11, 49.36, 52.28, 51.25, 50.94, 45.43, 46.55, 43.77, 45.98, 41.57, 37.88, 37.68, 37.94, 38.67, 36.2, 33.71, 33.4, 38.63, 34.57, 38.62, 37.5, 37.03, 37.61, 42.31, 45.97, 45.79, 45.75, 46.47, 45.39, 46.86, 49.0, 50.31, 49.34, 52.28, 46.81, 44.66, 42.1, 45.44, 44.97, 40.75, 43.79, 41.2, 40.85, 41.1, 43.19, 40.25, 40.17, 38.93, 42.36, 44.86, 43.92, 43.5, 43.74, 42.75, 45.04, 44.07, 42.73, 40.33, 40.16, 42.23, 37.93, 38.45, 38.73, 38.27, 37.24, 40.06, 40.92, 39.25, 40.58, 40.54, 39.14, 42.02, 45.02, 45.39, 43.77, 44.18, 46.74, 42.24, 39.49, 38.62, 39.69, 41.85, 41.89, 40.91, 42.56, 44.57, 42.42, 45.85, 46.53, 48.15, 50.18, 49.54, 45.81, 46.42, 46.49, 45.89, 47.03, 40.96, 42.26, 44.71, 47.58, 47.59, 48.46, 44.77, 41.08, 39.45, 38.59, 41.6, 39.98, 38.66, 43.04, 41.93, 39.67], "full_y": [42.3, 44.68, 40.37, 42.44, 38.69, 36.99, 35.0, 35.05, 33.89, 31.05, 35.25, 32.22, 30.64, 30.33, 28.47, 28.31, 31.32, 32.14, 29.42, 36.89, 38.94, 38.25, 42.72, 41.23, 41.88, 43.24, 47.5, 60.09, 58.22, 59.09, 54.78, 55.5, 54.32, 55.9, 61.49, 65.23, 61.28, 55.97, 56.38, 56.72, 55.46, 53.1, 54.3, 54.45, 60.55, 58.3, 62.94, 62.66, 61.81, 56.42, 57.89, 57.66, 55.81, 59.1, 56.31, 56.79, 58.77, 58.15, 62.39, 61.52, 64.51, 59.46, 61.81, 62.16, 63.28, 63.13, 65.07, 65.26, 62.84, 63.05, 67.7, 65.54, 64.81, 60.14, 58.61, 58.13, 56.51, 54.49, 56.89, 55.79, 58.17, 60.39, 63.43, 59.93, 53.99, 52.9, 47.04, 47.27, 48.58, 47.98, 51.5, 50.41, 46.89, 45.23, 51.25, 46.81, 46.4, 45.16, 45.08, 46.74, 49.99, 46.75, 45.89, 46.49, 48.11, 49.68, 53.67, 50.3, 49.18, 48.65, 54.1, 54.29, 52.66, 56.4, 54.86, 55.13, 60.04, 58.55, 60.16, 58.57, 61.3, 59.05, 59.8, 60.8, 60.72, 60.07, 62.77, 60.59, 61.22, 57.22, 60.95, 58.5, 55.15, 50.76, 52.12, 49.71, 49.03, 47.8, 48.59, 48.38, 46.76, 51.02, 51.57, 50.9, 51.05, 49.77, 44.4, 47.92, 51.52, 52.48, 51.47, 54.03, 51.55, 49.58, 46.68, 41.91, 44.33, 43.83, 44.59, 47.93, 47.82, 48.66, 46.03, 47.52, 46.91, 46.14, 51.92, 52.97, 54.99, 55.63, 57.94, 58.55, 57.26, 58.42, 56.69, 58.08, 62.62, 58.85, 58.58, 51.29, 53.23, 46.97, 46.56, 46.8, 48.19, 46.71, 45.91, 47.89, 46.67, 47.54, 47.76, 44.61, 45.6, 49.0, 49.09, 45.31, 45.11, 49.36, 52.28, 51.25, 50.94, 45.43, 46.55, 43.77, 45.98, 41.57, 37.88, 37.68, 37.94, 38.67, 36.2, 33.71, 33.4, 38.63, 34.57, 38.62, 37.5, 37.03, 37.61, 42.31, 45.97, 45.79, 45.75, 46.47, 45.39, 46.86, 49.0, 50.31, 49.34, 52.28, 46.81, 44.66, 42.1, 45.44, 44.97, 40.75, 43.79, 41.2, 40.85, 41.1, 43.19, 40.25, 40.17, 38.93, 42.36, 44.86, 43.92, 43.5, 43.74, 42.75, 45.04, 44.07, 42.73, 40.33, 40.16, 42.23, 37.93, 38.45, 38.73, 38.27, 37.24, 40.06, 40.92, 39.25, 40.58, 40.54, 39.14, 42.02, 45.02, 45.39, 43.77, 44.18, 46.74, 42.24, 39.49, 38.62, 39.69, 41.85, 41.89, 40.91, 42.56, 44.57, 42.42, 45.85, 46.53, 48.15, 50.18, 49.54, 45.81, 46.42, 46.49, 45.89, 47.03, 40.96, 42.26, 44.71, 47.58, 47.59, 48.46, 44.77, 41.08, 39.45, 38.59, 41.6, 39.98, 38.66, 43.04, 41.93, 39.67], "leyenda": "Situación personal"}, {"label": "ICC: nacional", "y": [38.99, 40.69, 38.17, 40.57, 37.06, 37.03, 32.9, 32.05, 34.35, 31.19, 34.19, 30.82, 32.76, 30.11, 29.34, 31.6, 31.75, 32.92, 28.44, 36.44, 39.17, 37.06, 41.51, 39.5, 38.36, 40.13, 44.52, 54.42, 53.87, 54.8, 50.33, 50.37, 49.32, 50.18, 57.73, 59.83, 56.72, 49.96, 51.02, 50.82, 49.09, 46.68, 47.34, 49.45, 54.13, 52.03, 56.81, 55.97, 58.41, 52.27, 51.41, 50.63, 50.51, 52.06, 49.93, 50.12, 53.37, 51.01, 57.07, 56.22, 59.86, 54.02, 56.76, 58.53, 57.74, 55.86, 58.95, 59.73, 57.59, 57.11, 60.97, 59.54, 58.84, 52.8, 52.92, 51.32, 50.18, 46.61, 49.21, 47.9, 51.45, 51.51, 55.04, 52.03, 45.51, 45.62, 40.31, 39.6, 40.47, 41.38, 44.41, 40.11, 39.12, 37.04, 41.19, 39.44, 37.45, 37.54, 39.09, 40.21, 42.35, 40.69, 40.03, 39.03, 40.49, 40.22, 45.56, 43.54, 41.38, 43.48, 48.61, 47.63, 48.1, 50.37, 48.83, 50.05, 55.36, 53.21, 55.69, 53.96, 57.38, 54.42, 55.55, 55.71, 58.07, 57.46, 59.31, 57.68, 56.69, 52.57, 57.35, 52.63, 50.22, 43.83, 46.43, 44.38, 43.59, 42.74, 42.27, 43.44, 42.71, 46.43, 46.86, 47.62, 46.91, 44.06, 41.65, 44.49, 47.48, 50.03, 48.65, 51.85, 49.89, 46.15, 43.67, 33.46, 36.21, 36.69, 38.1, 41.92, 42.75, 43.89, 41.5, 43.94, 43.66, 44.22, 49.95, 50.47, 52.6, 52.85, 54.99, 54.88, 56.09, 56.78, 54.62, 56.96, 60.35, 54.89, 54.01, 45.59, 48.16, 43.19, 42.66, 42.57, 45.61, 42.6, 43.29, 46.04, 43.93, 44.48, 44.47, 40.68, 40.95, 46.19, 45.76, 42.04, 42.48, 47.61, 51.04, 51.11, 51.1, 43.18, 45.19, 43.82, 43.81, 40.09, 36.07, 35.97, 36.25, 36.25, 33.7, 32.64, 32.1, 35.99, 33.1, 36.04, 34.79, 34.41, 36.47, 40.57, 44.18, 41.86, 42.09, 43.77, 41.35, 42.35, 43.03, 42.73, 41.23, 39.28, 38.42, 39.47, 38.18, 41.31, 40.31, 38.83, 40.87, 39.32, 38.2, 37.77, 38.19, 35.34, 35.44, 34.64, 37.86, 39.76, 40.52, 40.21, 39.69, 37.77, 40.14, 39.43, 36.91, 35.72, 36.3, 39.09, 34.74, 37.05, 37.19, 35.65, 35.15, 35.91, 38.52, 36.18, 38.19, 37.08, 38.31, 41.79, 43.56, 44.06, 43.38, 45.11, 47.51, 39.81, 35.6, 36.04, 36.68, 37.17, 38.3, 37.23, 39.1, 41.46, 39.0, 42.42, 45.02, 46.03, 47.38, 47.26, 44.11, 44.1, 45.49, 45.48, 46.37, 39.94, 39.81, 42.32, 46.04, 45.55, 46.57, 44.38, 42.03, 39.64, 40.14, 42.71, 40.67, 40.23, 41.18, 41.52, 40.99], "full_y": [38.99, 40.69, 38.17, 40.57, 37.06, 37.03, 32.9, 32.05, 34.35, 31.19, 34.19, 30.82, 32.76, 30.11, 29.34, 31.6, 31.75, 32.92, 28.44, 36.44, 39.17, 37.06, 41.51, 39.5, 38.36, 40.13, 44.52, 54.42, 53.87, 54.8, 50.33, 50.37, 49.32, 50.18, 57.73, 59.83, 56.72, 49.96, 51.02, 50.82, 49.09, 46.68, 47.34, 49.45, 54.13, 52.03, 56.81, 55.97, 58.41, 52.27, 51.41, 50.63, 50.51, 52.06, 49.93, 50.12, 53.37, 51.01, 57.07, 56.22, 59.86, 54.02, 56.76, 58.53, 57.74, 55.86, 58.95, 59.73, 57.59, 57.11, 60.97, 59.54, 58.84, 52.8, 52.92, 51.32, 50.18, 46.61, 49.21, 47.9, 51.45, 51.51, 55.04, 52.03, 45.51, 45.62, 40.31, 39.6, 40.47, 41.38, 44.41, 40.11, 39.12, 37.04, 41.19, 39.44, 37.45, 37.54, 39.09, 40.21, 42.35, 40.69, 40.03, 39.03, 40.49, 40.22, 45.56, 43.54, 41.38, 43.48, 48.61, 47.63, 48.1, 50.37, 48.83, 50.05, 55.36, 53.21, 55.69, 53.96, 57.38, 54.42, 55.55, 55.71, 58.07, 57.46, 59.31, 57.68, 56.69, 52.57, 57.35, 52.63, 50.22, 43.83, 46.43, 44.38, 43.59, 42.74, 42.27, 43.44, 42.71, 46.43, 46.86, 47.62, 46.91, 44.06, 41.65, 44.49, 47.48, 50.03, 48.65, 51.85, 49.89, 46.15, 43.67, 33.46, 36.21, 36.69, 38.1, 41.92, 42.75, 43.89, 41.5, 43.94, 43.66, 44.22, 49.95, 50.47, 52.6, 52.85, 54.99, 54.88, 56.09, 56.78, 54.62, 56.96, 60.35, 54.89, 54.01, 45.59, 48.16, 43.19, 42.66, 42.57, 45.61, 42.6, 43.29, 46.04, 43.93, 44.48, 44.47, 40.68, 40.95, 46.19, 45.76, 42.04, 42.48, 47.61, 51.04, 51.11, 51.1, 43.18, 45.19, 43.82, 43.81, 40.09, 36.07, 35.97, 36.25, 36.25, 33.7, 32.64, 32.1, 35.99, 33.1, 36.04, 34.79, 34.41, 36.47, 40.57, 44.18, 41.86, 42.09, 43.77, 41.35, 42.35, 43.03, 42.73, 41.23, 39.28, 38.42, 39.47, 38.18, 41.31, 40.31, 38.83, 40.87, 39.32, 38.2, 37.77, 38.19, 35.34, 35.44, 34.64, 37.86, 39.76, 40.52, 40.21, 39.69, 37.77, 40.14, 39.43, 36.91, 35.72, 36.3, 39.09, 34.74, 37.05, 37.19, 35.65, 35.15, 35.91, 38.52, 36.18, 38.19, 37.08, 38.31, 41.79, 43.56, 44.06, 43.38, 45.11, 47.51, 39.81, 35.6, 36.04, 36.68, 37.17, 38.3, 37.23, 39.1, 41.46, 39.0, 42.42, 45.02, 46.03, 47.38, 47.26, 44.11, 44.1, 45.49, 45.48, 46.37, 39.94, 39.81, 42.32, 46.04, 45.55, 46.57, 44.38, 42.03, 39.64, 40.14, 42.71, 40.67, 40.23, 41.18, 41.52, 40.99], "leyenda": "Nacional"}], "radio_punto": 0, "cruce": null, "escala_log": false, "barras": false, "trans": {"mm": {"unidad": "% m/m", "y": [[null, -21.878, 3.134, 0.077, 0.894, -8.425, -6.067, -13.348, 22.276, -24.436, -54.087, 12.917, 79.737, -22.483, -8.23, 21.814, -31.072, 27.905, -13.829, 43.647, 30.357, -27.829, 14.49, 9.314, -19.235, 16.311, -0.414, 15.069, 11.196, 21.013, -6.361, 0.909, 2.539, 8.361, 28.509, 3.373, -2.387, -16.205, 13.902, -0.635, -3.445, -4.939, 6.591, 2.963, 7.804, -1.445, 15.887, 1.458, 4.497, -12.082, -0.201, -8.274, 13.032, 5.223, -7.144, -4.041, 12.33, -6.111, 16.106, -1.826, 7.495, -13.201, 15.347, 1.619, 0.647, -7.357, 9.254, 4.431, -2.45, -2.528, 6.989, 0.991, -3.423, -9.299, 2.574, -3.629, -3.271, -10.627, 8.396, -0.118, 1.165, -2.371, 9.243, -1.971, -14.275, -1.34, -9.524, -9.537, -2.2, 4.217, 16.67, -27.573, -5.962, -6.712, 8.396, -2.95, -17.254, -0.241, 13.926, 9.058, 5.42, 7.962, 0.634, -8.301, 5.758, -5.575, 25.428, 2.664, -12.859, 13.857, 20.061, -6.979, 8.011, 4.521, -1.645, 6.834, 3.6, -5.8, 15.788, -9.189, 12.569, -5.66, 3.48, -0.949, 9.425, -7.19, 8.947, 1.753, -5.992, -8.426, 13.556, -9.853, -2.246, -15.134, 2.838, -3.7, -2.434, 1.463, -2.629, 4.54, 0.217, 6.299, 2.655, 3.893, -2.445, -13.224, 3.882, 3.663, 6.667, 1.485, 3.429, 6.24, -4.547, -9.161, -2.761, -59.121, 20.822, 16.636, 2.23, 9.627, 8.76, 7.424, -5.78, 10.548, -5.17, 12.711, 12.583, -1.158, 1.304, 3.133, 4.125, -1.056, 8.836, -0.456, -1.485, 6.148, -8.799, -18.606, -6.958, -33.128, 13.614, -14.131, -13.855, 3.523, 16.539, -6.466, 4.592, 24.974, -5.049, 1.223, 5.65, -18.088, -1.751, 19.525, 3.823, -8.152, 9.42, 8.066, 22.182, 9.491, -3.269, -22.183, 10.569, 4.745, -9.624, -7.003, -27.361, 0.312, -8.682, -6.102, -32.767, 4.652, -3.541, 10.724, 9.183, -3.029, 0.154, -19.561, 13.124, 20.772, 24.369, -11.298, -8.383, 5.643, -1.809, -2.19, 5.528, 4.9, -5.574, -55.106, 88.11, 40.472, 4.253, 18.907, -4.139, 14.977, 0.636, -0.502, -4.755, 4.706, -6.438, -11.27, -0.438, -9.617, 23.343, 10.393, 4.604, -1.673, 3.619, -5.664, 9.868, 3.54, -8.636, -13.37, 11.381, 12.584, -19.83, 4.273, 0.046, -4.575, -0.433, 3.459, 9.661, -7.136, 6.048, -11.943, 2.449, 18.693, 3.98, -4.142, -8.389, 18.962, -6.788, -44.72, -17.273, 15.722, -18.739, -2.104, 23.464, 16.704, 9.919, 15.01, -0.169, 14.656, 13.569, 2.038, 6.58, -1.033, -0.226, -2.45, 3.832, 5.306, 8.974, -15.196, -14.872, 12.018, 10.423, -3.384, 9.898, -0.025, -4.578, -9.507, 0.828, 7.801, -0.476, -4.03, -3.422, 8.771, -2.076], [null, 20.894, -7.408, 10.19, -12.694, 7.652, -17.492, 0.546, 9.264, -2.578, 30.544, -13.569, 0.846, -7.9, 1.135, 9.316, 3.166, 0.087, -16.585, 26.408, 2.843, -0.449, 11.612, -9.171, -1.158, 2.785, 14.761, 21.023, -2.335, -2.914, -9.371, -1.094, -3.633, -1.487, 13.852, 1.872, -5.741, -12.631, -1.891, -1.151, -4.462, -5.51, -2.111, 9.381, 8.827, -5.355, 6.638, -4.245, 9.843, -11.124, -6.334, 1.701, -5.049, -1.215, -1.171, 2.977, 5.674, -6.557, 13.709, -1.303, 7.318, -9.157, -0.731, 6.816, -5.819, -3.114, 5.314, -0.049, -4.371, -0.631, 5.93, -4.231, 0.745, -14.329, 1.311, -4.938, -0.589, -8.016, 4.526, -5.742, 17.207, -1.958, 7.057, -8.34, -14.045, 4.412, -14.049, 2.372, 4.974, 4.803, 0.546, -3.432, 4.999, -6.402, 10.569, -0.112, -2.744, 3.467, 3.967, -0.903, 3.716, -7.719, -2.847, -2.572, 2.782, -1.793, 11.822, -7.259, -1.998, 5.882, 6.496, -0.513, -0.03, 2.411, -4.58, 0.991, 18.87, -3.778, -2.04, 1.978, 2.963, -6.276, 1.724, -0.094, 4.296, 4.838, -2.914, -6.208, -0.34, -6.947, 7.705, -11.245, -5.592, -15.803, 13.386, -4.819, -1.682, -4.583, -2.802, 4.942, -1.602, 10.738, -1.007, 2.691, -2.501, -2.718, -8.02, 8.934, 5.88, 13.339, -9.273, 8.736, -2.174, -9.674, -7.431, -0.813, 5.257, -3.744, 7.021, 12.806, 0.304, 0.694, -5.269, 5.462, 3.007, -3.13, 13.563, 1.747, 6.601, -1.872, 3.903, -0.762, 1.736, 1.753, -6.251, 4.59, 15.636, -5.773, 0.213, -9.652, 4.241, -7.655, 3.138, -1.877, 7.258, -9.21, 3.172, 1.041, -5.924, 0.746, -3.036, -5.328, 0.426, 14.483, -3.976, -8.453, -1.768, 16.472, 0.786, -3.754, 2.73, -15.033, 3.032, -5.417, 2.405, -8.483, -0.12, -0.296, 5.204, 0.972, 2.054, -2.463, -1.683, 10.14, -10.741, 10.648, -4.849, 4.4, 7.41, 8.191, 4.927, -6.724, 3.696, 5.289, -8.731, 3.104, -1.626, -4.985, -4.217, 1.815, -7.242, -1.461, -4.171, 3.732, -2.787, -7.836, 6.148, -3.835, -3.387, -6.178, 2.431, -5.858, 1.16, 2.699, 2.796, 0.988, 4.115, 0.015, -6.147, -6.85, 4.672, -5.387, -8.121, 7.798, -2.747, 6.605, -5.12, 13.241, 0.301, -6.412, -0.869, -3.501, 10.785, -7.195, 7.309, 0.534, 9.964, 5.208, 2.07, 4.737, 4.015, -1.225, 12.27, -6.685, -11.461, -0.214, 7.672, -0.738, 0.378, -8.931, 3.969, 3.47, -9.365, 6.467, 6.145, 1.363, -0.191, 1.074, -9.726, 0.392, 5.35, -2.322, -3.209, -13.726, 7.411, 3.358, 9.861, -0.53, -2.225, -5.368, -3.257, -4.295, 4.46, 4.37, -8.489, 3.055, -0.747, -1.575, 2.995], [null, 5.643, -9.656, 5.139, -8.846, -4.377, -5.382, 0.122, -3.3, -8.367, 13.521, -8.599, -4.909, -1.005, -6.128, -0.576, 10.643, 2.613, -8.476, 25.421, 5.545, -1.78, 11.706, -3.497, 1.587, 3.229, 9.852, 26.521, -3.118, 1.501, -7.303, 1.311, -2.122, 2.906, 10.015, 6.081, -6.067, -8.653, 0.723, 0.598, -2.209, -4.265, 2.274, 0.268, 11.204, -3.714, 7.947, -0.436, -1.355, -8.717, 2.598, -0.396, -3.215, 5.908, -4.732, 0.85, 3.49, -1.053, 7.295, -1.403, 4.87, -7.837, 3.956, 0.576, 1.787, -0.234, 3.083, 0.279, -3.703, 0.336, 7.381, -3.196, -1.106, -7.219, -2.53, -0.819, -2.795, -3.576, 4.404, -1.936, 4.268, 3.826, 5.025, -5.522, -9.903, -2.025, -11.075, 0.482, 2.774, -1.232, 7.344, -2.128, -6.983, -3.531, 13.306, -8.668, -0.861, -2.692, -0.176, 3.702, 6.944, -6.487, -1.832, 1.307, 3.489, 3.257, 8.022, -6.267, -2.236, -1.069, 11.193, 0.363, -3.017, 7.109, -2.735, 0.504, 8.903, -2.491, 2.752, -2.641, 4.666, -3.677, 1.274, 1.677, -0.133, -1.077, 4.505, -3.481, 1.038, -6.527, 6.509, -4.015, -5.727, -7.963, 2.678, -4.616, -1.365, -2.504, 1.637, -0.422, -3.349, 9.11, 1.068, -1.283, 0.292, -2.518, -10.781, 7.927, 7.514, 1.848, -1.917, 4.971, -4.583, -3.818, -5.852, -10.226, 5.787, -1.143, 1.743, 7.491, -0.22, 1.746, -5.397, 3.22, -1.28, -1.649, 12.547, 2.018, 3.815, 1.159, 4.157, 1.043, -2.198, 2.029, -2.971, 2.455, 7.821, -6.027, -0.46, -12.432, 3.776, -11.761, -0.877, 0.516, 2.981, -3.069, -1.72, 4.302, -2.549, 1.875, 0.458, -6.584, 2.208, 7.459, 0.193, -7.7, -0.451, 9.427, 5.916, -1.972, -0.612, -10.813, 2.471, -5.983, 5.054, -9.6, -8.861, -0.534, 0.686, 1.917, -6.368, -6.883, -0.917, 15.639, -10.513, 11.73, -2.905, -1.247, 1.574, 12.473, 8.653, -0.38, -0.091, 1.571, -2.313, 3.221, 4.572, 2.686, -1.933, 5.947, -10.451, -4.602, -5.739, 7.941, -1.034, -9.382, 7.461, -5.904, -0.867, 0.617, 5.082, -6.796, -0.2, -3.087, 8.797, 5.91, -2.09, -0.958, 0.541, -2.262, 5.369, -2.164, -3.037, -5.628, -0.412, 5.15, -10.186, 1.372, 0.734, -1.186, -2.688, 7.574, 2.133, -4.073, 3.381, -0.085, -3.461, 7.364, 7.145, 0.813, -3.567, 0.939, 5.788, -9.618, -6.528, -2.192, 2.771, 5.45, 0.088, -2.33, 4.014, 4.721, -4.82, 8.097, 1.482, 3.478, 4.207, -1.261, -7.527, 1.316, 0.156, -1.292, 2.48, -12.892, 3.174, 5.783, 6.418, 0.029, 1.831, -7.622, -8.232, -3.964, -2.183, 7.794, -3.891, -3.306, 11.33, -2.592, -5.381], [null, 4.37, -6.199, 6.284, -8.657, -0.063, -11.159, -2.577, 7.16, -9.21, 9.637, -9.852, 6.287, -8.077, -2.56, 7.693, 0.483, 3.674, -13.613, 28.152, 7.488, -5.397, 12.008, -4.839, -2.882, 4.599, 10.936, 22.247, -1.016, 1.734, -8.158, 0.083, -2.091, 1.75, 15.04, 3.648, -5.199, -11.924, 2.132, -0.396, -3.406, -4.919, 1.42, 4.45, 9.472, -3.888, 9.202, -1.481, 4.353, -10.51, -1.64, -1.527, -0.23, 3.071, -4.093, 0.386, 6.473, -4.422, 11.878, -1.477, 6.471, -9.751, 5.072, 3.102, -1.349, -3.251, 5.531, 1.317, -3.578, -0.829, 6.765, -2.357, -1.165, -10.267, 0.221, -3.027, -2.217, -7.116, 5.571, -2.645, 7.414, 0.106, 6.86, -5.479, -12.521, 0.234, -11.636, -1.769, 2.209, 2.241, 7.316, -9.67, -2.474, -5.322, 11.221, -4.249, -5.049, 0.244, 4.121, 2.853, 5.327, -3.915, -1.63, -2.484, 3.743, -0.675, 13.274, -4.434, -4.954, 5.057, 11.803, -2.008, 0.983, 4.728, -3.054, 2.499, 10.607, -3.884, 4.652, -3.105, 6.336, -5.163, 2.092, 0.279, 4.237, -1.044, 3.205, -2.742, -1.717, -7.261, 9.09, -8.234, -4.578, -12.715, 5.914, -4.399, -1.796, -1.944, -1.092, 2.761, -1.67, 8.702, 0.916, 1.622, -1.487, -6.083, -5.462, 6.825, 6.72, 5.363, -2.759, 6.584, -3.792, -7.49, -5.369, -23.372, 8.213, 1.316, 3.837, 10.025, 1.979, 2.676, -5.441, 5.886, -0.641, 1.289, 12.942, 1.05, 4.216, 0.473, 4.058, -0.206, 2.203, 1.233, -3.81, 4.292, 5.948, -9.04, -1.617, -15.578, 5.623, -10.325, -1.224, -0.201, 7.127, -6.585, 1.623, 6.345, -4.575, 1.242, -0.03, -8.512, 0.66, 12.796, -0.931, -8.123, 1.031, 12.085, 7.204, 0.132, -0.01, -15.502, 4.652, -3.023, -0.022, -8.506, -10.026, -0.256, 0.777, -0.014, -7.021, -3.147, -1.673, 12.126, -8.026, 8.879, -3.455, -1.102, 5.99, 11.246, 8.878, -5.237, 0.55, 3.989, -5.524, 2.403, 1.62, -0.696, -3.52, -4.74, -2.189, 2.74, -3.258, 8.199, -2.431, -3.671, 5.24, -3.783, -2.842, -1.139, 1.134, -7.486, 0.283, -2.251, 9.306, 5.025, 1.902, -0.763, -1.291, -4.853, 6.288, -1.769, -6.382, -3.234, 1.625, 7.691, -11.123, 6.624, 0.387, -4.139, -1.411, 2.158, 7.282, -6.075, 5.556, -2.898, 3.312, 9.073, 4.254, 1.148, -1.55, 3.988, 5.31, -16.205, -10.579, 1.243, 1.776, 1.323, 3.064, -2.806, 5.022, 6.027, -5.918, 8.776, 6.107, 2.251, 2.942, -0.265, -6.652, -0.025, 3.144, -0.027, 1.974, -13.866, -0.329, 6.304, 8.791, -1.073, 2.241, -4.703, -5.305, -5.679, 1.258, 6.405, -4.776, -1.081, 2.37, 0.813, -1.274]]}, "ia": {"unidad": "% i.a.", "y": [[null, null, null, null, null, null, null, null, null, null, null, null, -47.792, -48.197, -53.905, -43.893, -61.669, -46.462, -50.886, -18.582, -13.201, -17.098, 106.726, 100.13, -10.071, 34.935, 46.428, 38.321, 123.142, 111.118, 129.415, 61.159, 26.768, 90.335, 113.641, 102.031, 144.176, 75.914, 101.201, 73.742, 50.867, 18.512, 34.903, 37.65, 44.718, 31.622, 18.693, 16.494, 24.71, 30.845, 14.644, 5.83, 23.89, 37.133, 19.463, 11.335, 16.009, 10.517, 10.726, 7.142, 10.216, 8.814, 25.766, 39.331, 24.065, 9.233, 28.524, 39.872, 21.468, 26.103, 16.201, 19.536, 7.394, 12.223, -0.205, -5.359, -9.044, -12.255, -12.944, -16.737, -13.651, -13.511, -11.689, -14.279, -23.912, -17.236, -26.997, -31.472, -30.713, -19.205, -13.038, -36.941, -41.384, -43.991, -44.424, -44.98, -46.892, -46.3, -32.381, -18.482, -12.13, -8.973, -21.485, -0.593, 11.796, 13.158, 30.939, 38.514, 45.872, 66.487, 75.452, 49.65, 53.329, 48.442, 45.081, 69.027, 65.578, 65.185, 52.489, 34.884, 74.243, 44.374, 24.436, 32.503, 34.238, 19.198, 32.034, 25.755, 14.112, 10.93, 8.791, 7.995, -6.218, -15.636, -16.16, -18.489, -27.322, -20.546, -28.989, -27.044, -22.225, -9.718, -18.385, -5.94, -6.131, -4.019, -3.044, 4.37, 14.106, 14.13, 21.231, 23.203, 17.346, 0.279, -5.011, -62.625, -53.711, -37.783, -38.772, -35.249, -33.979, -30.116, -36.338, -33.757, -34.189, -18.344, -5.459, 128.593, 91.664, 69.475, 72.617, 55.796, 55.905, 44.469, 51.055, 45.043, 39.492, 0.735, -16.75, -43.676, -36.832, -47.406, -56.488, -54.475, -51.253, -54.196, -51.371, -42.746, -40.391, -25.87, -15.825, 3.107, -10.837, 24.11, 49.58, 32.711, 24.604, 43.965, 68.176, 47.341, 50.102, 15.394, 20.767, 54.431, 42.056, 10.527, -22.671, -15.545, -29.517, -38.758, -66.3, -67.789, -67.88, -54.297, -54.87, -58.22, -53.7, -59.952, -37.631, -24.911, 2.267, -3.392, 31.646, 32.892, 35.279, 19.501, 15.501, 24.944, 17.799, -34.255, 9.325, 27.158, 6.59, 42.885, 49.503, 62.712, 66.763, 69.642, 53.112, 52.829, 51.431, 199.294, 58.408, 1.924, 20.588, 11.954, 22.165, 4.474, 7.571, 1.99, 17.648, 16.338, 13.604, 10.915, 24.083, 54.561, 0.461, -5.109, -9.244, -11.922, -15.366, -7.181, -7.356, -16.909, -3.554, -1.965, -9.826, -4.934, 23.301, 13.351, 3.794, 29.395, 21.136, -35.276, -51.172, -39.154, -53.376, -48.166, -37.534, -38.581, -35.072, -22.1, -15.11, -18.183, -0.314, 84.006, 137.061, 102.738, 148.925, 148.046, 108.605, 88.232, 86.612, 37.602, 17.335, 14.635, 11.46, 5.538, 8.822, 9.931, 5.136, -2.47, -5.292, -3.048, -11.456, 0.202, 13.68, 10.384, -2.111], [null, null, null, null, null, null, null, null, null, null, null, null, 16.484, -11.26, -3.073, -3.841, 13.628, 5.643, 6.804, 34.276, 26.385, 29.148, 10.419, 16.038, 13.731, 26.926, 44.028, 59.452, 50.95, 46.423, 59.086, 24.474, 16.637, 15.42, 17.736, 32.05, 25.928, 7.041, -8.491, -25.258, -26.886, -28.841, -23.14, -14.999, -4.009, -7.778, -13.622, -18.808, -5.385, -3.753, -8.111, -5.461, -6.042, -1.771, -0.828, -6.634, -9.339, -10.49, -4.555, -1.623, -3.884, -1.757, 4.12, 9.357, 8.47, 6.385, 13.365, 10.034, -0.426, 5.888, -1.356, -4.283, -10.145, -15.26, -13.517, -23.034, -18.76, -22.871, -23.447, -27.808, -11.518, -12.7, -11.771, -15.556, -27.953, -12.192, -25.505, -19.777, -15.287, -3.481, -7.156, -4.881, -14.788, -18.651, -15.981, -8.439, 3.598, 2.66, 24.178, 20.205, 18.764, 4.574, 1.045, 1.945, -0.208, 4.707, 5.893, -1.683, -0.929, 1.384, 3.85, 4.26, 0.494, 11.525, 9.536, 13.541, 31.314, 28.66, 12.71, 23.936, 30.21, 15.259, 10.094, 10.557, 15.341, 18.075, 20.136, 11.573, -6.458, -9.539, -0.54, -13.436, -20.628, -28.696, -20.521, -24.28, -28.62, -35.035, -34.96, -27.227, -28.149, -14.493, -21.409, -9.069, -6.093, 8.5, -11.983, 0.735, 8.483, 28.858, 20.279, 24.627, 23.902, 1.063, -5.495, -8.72, -1.457, -2.496, 13.448, 17.48, 11.294, -1.123, 3.242, 0.133, 5.436, 13.075, 38.721, 42.3, 44.118, 46.92, 42.641, 25.484, 27.275, 28.613, 27.28, 26.228, 41.704, 37.837, 21.632, 8.006, 5.614, -0.609, -1.341, -2.45, 2.845, -8.236, 0.987, -2.439, -20.629, -15.137, -17.888, -13.958, -17.107, 2.764, -4.324, -10.735, -18.248, 4.878, 2.453, -2.409, 6.568, -10.123, -4.498, -4.588, -2.708, -22.225, -19.102, -11.894, -5.64, -18.198, -17.168, -16.058, -19.664, 4.137, -9.784, 5.539, -1.937, 11.867, 20.301, 30.542, 30.198, 20.274, 22.209, 31.921, 22.466, 14.642, 26.35, 8.498, 9.219, 6.514, -8.015, -16.221, -23.486, -14.909, -20.228, -30.173, -18.789, -24.255, -25.611, -26.545, -21.447, -27.367, -20.788, -17.443, -11.441, -13.783, -7.662, 0.205, -11.402, -14.18, -7.021, -6.237, -15.895, -3.695, -7.415, -3.893, -11.294, -0.532, -4.175, -10.334, -5.291, -1.886, 3.844, 1.86, 18.966, 10.949, 25.449, 23.804, 33.188, 23.185, 27.746, 34.827, 52.697, 47.658, 18.007, 26.884, 27.313, 25.702, 14.744, -0.676, 1.172, -0.052, -12.909, -6.126, -11.248, -3.593, 8.679, 10.082, -7.706, -6.655, -2.031, 5.078, -2.176, -18.434, -3.337, -6.159, -2.874, -4.687, -6.63, -12.581, -6.316, -10.691, -11.445, -5.379, -10.541, 6.861, -1.255, -5.968, -11.845], [null, null, null, null, null, null, null, null, null, null, null, null, -27.558, -32.117, -29.465, -33.299, -19.038, -13.12, -15.961, 5.274, 14.904, 23.163, 21.193, 27.957, 36.698, 42.545, 66.81, 112.272, 85.872, 83.858, 86.214, 50.418, 39.492, 46.147, 43.935, 58.22, 46.299, 29.459, 18.702, -5.619, -4.734, -10.146, -0.863, -1.883, 11.475, 4.304, 2.343, -3.944, 0.875, 0.805, 2.681, 1.667, 0.622, 11.314, 3.689, 4.29, -2.944, -0.262, -0.864, -1.827, 4.368, 5.374, 6.768, 7.81, 13.382, 6.806, 15.567, 14.913, 6.926, 8.426, 8.513, 6.54, 0.47, 1.143, -5.168, -6.483, -10.693, -13.684, -12.578, -14.509, -7.432, -4.213, -6.314, -8.565, -16.699, -12.035, -19.747, -18.695, -14.037, -11.947, -9.468, -9.646, -19.395, -25.106, -19.201, -21.891, -14.052, -14.637, -4.175, -1.104, 2.908, -2.567, -10.895, -7.768, 2.615, 9.835, 4.714, 7.466, 5.975, 7.742, 20.013, 16.149, 5.331, 20.644, 19.534, 18.587, 24.791, 17.845, 12.095, 16.432, 24.652, 21.367, 10.54, 11.987, 15.318, 6.505, 14.432, 9.895, 1.958, -2.262, 1.312, -0.118, -10.036, -14.039, -12.847, -18.241, -19.25, -20.415, -22.599, -20.146, -23.613, -10.835, -15.389, -12.981, -7.425, -1.948, -14.801, -3.598, 5.08, 9.771, 5.933, 11.67, 10.243, -2.819, -9.473, -17.674, -13.163, -11.939, 0.422, 0.016, -7.178, -7.27, -10.56, -12.052, -9.006, -6.954, 11.23, 26.401, 24.045, 26.933, 29.945, 22.151, 19.729, 20.062, 23.139, 22.226, 33.494, 27.552, 12.811, -3.168, -3.205, -15.567, -19.648, -20.067, -15.834, -20.04, -19.008, -17.548, -25.479, -19.213, -18.468, -13.023, -14.337, 4.322, 5.448, -3.172, -6.398, 5.669, 13.879, 7.029, 9.157, -4.437, -2.523, -1.896, 0.836, -15.172, -22.838, -16.847, -15.897, -21.67, -30.754, -34.224, -34.425, -14.977, -25.75, -11.762, -18.446, -10.911, -0.71, 12.275, 21.159, 18.428, 26.367, 37.841, 35.898, 21.305, 41.754, 30.279, 31.584, 41.17, 24.458, 5.563, -8.42, -0.77, -1.707, -12.307, -3.533, -12.061, -16.635, -18.314, -12.471, -22.999, -14.184, -12.822, 0.621, -1.272, -2.325, 6.755, -0.119, 3.747, 10.274, 7.226, -1.059, 0.181, -0.032, 8.465, -10.46, -14.297, -11.825, -12.028, -14.853, -6.284, -9.162, -10.936, -5.041, 0.537, -2.542, -0.491, 18.711, 18.056, 13.016, 15.446, 25.502, 5.444, -3.497, -1.605, -2.186, 3.233, 7.029, -2.635, -5.48, -1.816, -3.092, 3.781, -0.444, 13.982, 27.071, 28.282, 15.428, 10.903, 10.978, 12.158, 10.504, -8.082, -0.362, -2.495, 2.248, -1.16, -3.413, -9.636, -10.324, -14.998, -16.983, -9.342, -14.978, -5.621, 1.839, -6.224, -16.62], [null, null, null, null, null, null, null, null, null, null, null, null, -15.978, -25.998, -23.127, -22.108, -14.313, -11.109, -13.565, 13.697, 14.045, 18.836, 21.406, 28.157, 17.102, 33.25, 51.706, 72.208, 69.638, 66.464, 76.975, 38.213, 25.896, 35.407, 39.071, 51.475, 47.861, 24.504, 14.622, -6.608, -8.863, -14.823, -5.94, -1.836, 9.757, 3.675, -1.586, -6.456, 2.97, 4.623, 0.759, -0.386, 2.889, 11.535, 5.472, 1.368, -1.408, -1.956, 0.446, 0.45, 2.489, 3.359, 10.412, 15.603, 14.307, 7.295, 18.063, 19.158, 7.909, 11.965, 6.849, 5.894, -1.701, -2.264, -6.775, -12.317, -13.089, -16.56, -16.529, -19.793, -10.65, -9.808, -9.728, -12.614, -22.655, -13.603, -23.825, -22.837, -19.344, -11.219, -9.752, -16.264, -23.973, -28.095, -25.16, -24.186, -17.71, -17.701, -3.026, 1.537, 4.634, -1.666, -9.863, -2.692, 3.512, 8.592, 10.597, 10.384, 10.494, 15.799, 24.342, 18.465, 13.579, 23.796, 22.004, 28.238, 36.722, 32.305, 22.234, 23.933, 38.655, 25.167, 14.295, 16.962, 20.732, 14.077, 21.442, 15.233, 2.394, -1.205, 2.985, -2.467, -12.478, -19.447, -16.432, -20.331, -24.942, -25.624, -28.721, -24.688, -24.651, -11.682, -18.299, -9.524, -6.593, 0.505, -10.29, 0.243, 8.937, 17.054, 15.081, 19.363, 16.788, -0.608, -6.798, -29.721, -22.801, -16.719, -8.528, -5.788, -9.974, -12.271, -14.69, -15.25, -12.474, -4.169, 14.374, 50.826, 45.254, 44.047, 44.353, 30.93, 31.218, 29.374, 31.605, 29.624, 38.221, 24.127, 8.126, -9.667, -8.447, -18.286, -22.434, -22.43, -18.693, -24.972, -20.734, -19.173, -27.202, -18.973, -17.665, -10.774, -14.967, 6.957, 7.274, -1.242, -6.861, 11.754, 17.892, 11.004, 16.315, -2.923, 1.624, 7.721, 6.991, -13.214, -21.182, -14.433, -14.648, -23.861, -33.964, -36.127, -37.189, -16.652, -26.749, -17.759, -20.584, -14.157, 1.124, 12.785, 21.851, 15.485, 24.889, 34.092, 28.84, 17.668, 30.009, 18.577, 18.497, 14.138, 5.33, -2.723, -13.566, -1.311, -4.237, -11.29, -1.184, -7.153, -11.231, -11.627, -7.364, -10.034, -7.761, -12.241, -0.844, -3.753, 0.521, 3.555, -2.872, -3.952, 5.075, 4.406, -3.353, 1.089, 2.443, 12.862, -8.232, -6.834, -8.219, -11.342, -11.45, -4.925, -4.036, -8.242, 3.457, 3.817, 5.54, 6.893, 25.387, 18.947, 16.652, 26.542, 35.168, 10.871, -7.587, -0.387, -3.954, 0.22, -0.02, -10.908, -10.252, -5.922, -10.096, -5.957, -5.245, 15.626, 33.108, 31.125, 20.267, 18.667, 18.759, 22.154, 18.609, -3.645, 2.079, -0.241, 2.283, -1.042, -1.716, -6.089, -4.733, -10.121, -11.764, -6.086, -12.303, 0.714, 3.441, -1.902, -10.979]]}, "mm3": {"unidad": "índice", "y": [[null, null, 25.949, 24.007, 24.331, 23.722, 22.653, 20.575, 20.54, 19.14, 15.638, 11.114, 10.731, 12.21, 13.022, 12.323, 11.391, 11.667, 10.576, 12.401, 14.856, 16.067, 16.449, 15.825, 15.875, 16.018, 15.642, 17.21, 18.712, 21.703, 23.336, 24.337, 24.074, 25.033, 28.448, 32.045, 34.676, 32.916, 32.111, 31.518, 32.412, 31.446, 31.21, 31.666, 33.499, 34.502, 37.042, 38.923, 41.591, 40.673, 39.532, 36.733, 37.17, 38.315, 39.52, 38.705, 38.717, 38.871, 41.617, 42.581, 45.487, 44.229, 45.351, 45.626, 48.091, 47.261, 47.562, 48.485, 50.179, 50.064, 50.36, 51.247, 51.955, 49.948, 48.164, 46.408, 45.734, 43.098, 42.14, 41.664, 42.917, 42.725, 43.85, 44.505, 43.352, 40.725, 37.188, 34.701, 32.159, 31.26, 33.233, 32.015, 29.832, 25.31, 24.869, 24.712, 23.691, 21.992, 21.498, 23.141, 25.261, 27.141, 28.377, 28.343, 28.11, 27.29, 29.545, 31.584, 32.673, 32.881, 35.076, 37.794, 40.144, 40.829, 42.234, 43.584, 44.857, 45.459, 47.421, 47.272, 49.977, 49.37, 50.903, 50.327, 52.326, 52.427, 54.222, 54.755, 55.476, 53.162, 52.737, 51.62, 51.631, 46.953, 44.496, 41.887, 41.419, 40.752, 40.257, 40.696, 40.97, 42.476, 43.772, 45.627, 46.224, 44.399, 42.502, 41.496, 43.476, 45.166, 46.882, 48.644, 49.403, 48.137, 45.461, 35.057, 27.369, 21.271, 23.862, 26.044, 27.858, 30.237, 31.173, 32.374, 32.241, 34.097, 36.395, 39.119, 40.657, 41.101, 42.283, 43.134, 44.838, 45.89, 46.864, 47.509, 46.783, 43.509, 38.438, 31.06, 27.493, 23.558, 22.35, 20.335, 20.625, 21.443, 22.365, 24.074, 25.805, 27.316, 27.461, 26.356, 25.005, 24.642, 26.353, 27.425, 27.823, 28.642, 32.53, 36.793, 39.832, 37.612, 35.293, 33.972, 34.458, 33.081, 28.386, 24.874, 21.483, 20.454, 17.328, 15.04, 13.006, 13.507, 14.247, 14.987, 15.275, 14.138, 13.692, 14.191, 17.028, 18.553, 18.613, 17.637, 17.334, 17.416, 17.495, 17.976, 18.234, 14.902, 13.628, 14.735, 19.416, 23.136, 24.463, 26.745, 27.7, 28.967, 28.521, 28.446, 27.8, 26.599, 24.931, 23.118, 23.995, 25.829, 28.877, 30.078, 30.721, 30.323, 31.067, 31.83, 32.217, 30.266, 28.941, 29.823, 29.87, 29.29, 27.472, 27.432, 26.973, 26.815, 27.964, 28.437, 29.167, 27.837, 27.435, 28.132, 30.428, 32.056, 31.138, 31.629, 31.796, 28.065, 21.486, 16.454, 15.142, 14.753, 14.652, 16.54, 19.167, 21.808, 23.507, 25.762, 28.22, 30.91, 33.116, 33.929, 34.498, 34.072, 34.194, 34.956, 37.094, 36.783, 34.18, 31.636, 32.233, 34.106, 35.961, 36.692, 37.247, 35.523, 33.893, 33.695, 34.585, 34.911, 33.993, 34.089, 34.413], [null, null, 49.474, 52.945, 50.981, 51.574, 47.458, 45.746, 44.134, 45.133, 50.703, 52.252, 54.35, 50.432, 49.39, 49.706, 51.947, 54.024, 51.579, 52.586, 54.122, 58.59, 61.329, 61.511, 61.551, 59.857, 63.162, 71.582, 78.797, 82.224, 78.27, 74.707, 71.077, 69.602, 71.534, 74.817, 76.933, 72.773, 67.721, 63.934, 62.342, 60.054, 57.61, 57.846, 60.98, 63.331, 65.329, 64.587, 67.131, 65.677, 63.848, 60.25, 58.258, 57.358, 55.908, 56.009, 57.415, 57.725, 60.054, 61.03, 64.857, 64.052, 63.375, 62.546, 62.519, 62.004, 61.156, 61.562, 61.693, 60.645, 60.783, 60.944, 61.38, 57.738, 55.212, 51.668, 50.928, 48.629, 47.89, 46.332, 48.698, 50.027, 53.494, 52.825, 50.115, 46.828, 42.945, 41.758, 40.595, 42.249, 43.673, 43.921, 44.208, 43.452, 44.694, 45.201, 46.245, 46.325, 47.044, 48.042, 49.115, 48.276, 47.145, 45.03, 44.611, 44.363, 46.243, 46.52, 46.761, 46.14, 47.746, 49.572, 50.511, 50.824, 50.436, 50.216, 52.72, 55.267, 57.265, 56.501, 57.043, 56.747, 56.399, 55.473, 56.569, 58.287, 59.431, 58.552, 56.672, 54.104, 54.082, 52.045, 50.371, 44.929, 43.31, 41.895, 42.692, 41.109, 39.868, 39.498, 39.547, 41.388, 42.447, 44.113, 43.983, 43.606, 41.703, 41.336, 42.197, 46.195, 47.453, 49.226, 48.632, 48.027, 44.972, 42.17, 41.673, 41.74, 42.888, 45.21, 48.12, 50.177, 49.458, 49.558, 50.047, 50.881, 53.119, 55.184, 59.069, 60.294, 61.978, 62.222, 63.215, 63.79, 63.173, 63.124, 66.02, 68.851, 70.801, 67.198, 65.899, 62.882, 62.731, 61.304, 63.025, 62.101, 62.196, 61.025, 60.643, 59.775, 58.099, 56.636, 55.104, 56.786, 58.658, 58.774, 55.949, 56.891, 59.677, 61.998, 61.925, 58.57, 56.537, 52.969, 52.933, 50.87, 49.771, 48.212, 48.979, 49.93, 51.278, 51.364, 51.0, 51.977, 51.41, 52.873, 51.766, 53.391, 54.606, 58.284, 62.234, 63.373, 63.684, 64.088, 64.016, 63.82, 62.159, 61.419, 59.215, 57.695, 55.819, 54.511, 52.131, 51.766, 51.176, 49.99, 49.136, 48.133, 47.917, 45.79, 44.65, 43.183, 42.829, 42.504, 43.451, 44.383, 45.553, 46.321, 45.98, 44.015, 42.686, 41.548, 40.315, 39.414, 38.916, 40.381, 40.162, 42.059, 43.14, 43.971, 42.933, 41.362, 42.201, 42.092, 43.479, 43.496, 46.067, 48.482, 51.175, 53.217, 55.146, 56.483, 59.309, 59.976, 58.605, 54.877, 53.911, 55.077, 56.352, 54.606, 53.678, 53.297, 52.87, 52.842, 53.289, 55.716, 57.027, 57.453, 55.746, 54.145, 53.273, 53.848, 53.779, 50.386, 48.534, 47.799, 51.096, 53.184, 54.325, 52.867, 50.958, 48.753, 48.2, 48.907, 48.871, 48.615, 47.527, 47.632, 47.731], [null, null, 42.448, 42.497, 40.499, 39.374, 36.895, 35.681, 34.646, 33.33, 33.399, 32.843, 32.705, 31.064, 29.815, 29.038, 29.368, 30.591, 30.96, 32.817, 35.083, 38.027, 39.97, 40.733, 41.946, 42.117, 44.205, 50.275, 55.269, 59.135, 57.363, 56.455, 54.864, 55.237, 57.236, 60.875, 62.668, 60.828, 57.876, 56.356, 56.186, 55.092, 54.288, 53.951, 56.435, 57.768, 60.596, 61.3, 62.469, 60.299, 58.709, 57.325, 57.12, 57.524, 57.073, 57.4, 57.288, 57.902, 59.77, 60.686, 62.807, 61.828, 61.925, 61.143, 62.416, 62.856, 63.825, 64.485, 64.389, 63.714, 64.53, 65.431, 66.019, 63.497, 61.188, 58.961, 57.753, 56.378, 55.962, 55.722, 56.948, 58.116, 60.664, 61.249, 59.115, 55.605, 51.31, 49.068, 47.628, 47.941, 49.353, 49.963, 49.599, 47.508, 47.789, 47.763, 48.154, 46.123, 45.545, 45.659, 47.27, 47.827, 47.543, 46.377, 46.832, 48.095, 50.486, 51.216, 51.048, 49.377, 50.642, 52.347, 53.682, 54.449, 54.636, 55.462, 56.676, 57.906, 59.581, 59.09, 60.008, 59.638, 60.048, 59.882, 60.44, 60.53, 61.187, 61.142, 61.526, 59.675, 59.794, 58.888, 58.197, 54.801, 52.674, 50.861, 50.286, 48.849, 48.474, 48.257, 47.91, 48.721, 49.783, 51.164, 51.175, 50.575, 48.408, 47.364, 47.949, 50.64, 51.822, 52.657, 52.349, 51.721, 49.272, 46.057, 44.307, 43.356, 44.25, 45.449, 46.782, 48.138, 47.506, 47.404, 46.82, 46.853, 48.323, 50.344, 53.296, 54.532, 56.188, 57.373, 57.916, 58.076, 57.456, 57.729, 59.128, 59.848, 60.014, 56.238, 54.367, 50.498, 48.919, 46.775, 47.183, 47.235, 46.94, 46.837, 46.821, 47.364, 47.321, 46.637, 45.99, 46.404, 47.898, 47.803, 46.506, 46.596, 48.918, 50.966, 51.491, 49.207, 47.641, 45.25, 45.434, 43.771, 41.809, 39.043, 37.834, 38.095, 37.603, 36.194, 34.439, 35.247, 35.532, 37.271, 36.895, 37.716, 37.381, 38.983, 41.962, 44.688, 45.836, 46.003, 45.871, 46.239, 47.082, 48.723, 49.551, 50.644, 49.477, 47.916, 44.522, 44.064, 44.168, 43.719, 43.169, 41.915, 41.947, 41.05, 41.712, 41.514, 41.205, 39.786, 40.488, 42.05, 43.714, 44.096, 43.721, 43.33, 43.843, 43.954, 43.948, 42.375, 41.072, 40.905, 40.105, 39.534, 38.368, 38.482, 38.08, 38.525, 39.407, 40.076, 40.248, 40.123, 40.086, 40.568, 42.061, 44.145, 44.728, 44.447, 44.897, 44.388, 42.823, 40.116, 39.265, 40.054, 41.144, 41.552, 41.787, 42.678, 43.18, 44.278, 44.933, 46.844, 48.285, 49.289, 48.51, 47.257, 46.24, 46.264, 46.468, 44.626, 43.418, 42.645, 44.85, 46.625, 47.877, 46.941, 44.772, 41.769, 39.711, 39.883, 40.059, 40.082, 40.562, 41.209, 41.545], [null, null, 39.285, 39.812, 38.599, 38.22, 35.664, 33.997, 33.102, 32.529, 33.242, 32.066, 32.591, 31.232, 30.739, 30.353, 30.899, 32.091, 31.037, 32.601, 34.685, 37.559, 39.247, 39.357, 39.791, 39.33, 41.002, 46.354, 50.933, 54.361, 52.998, 51.833, 50.006, 49.957, 52.409, 55.914, 58.095, 55.506, 52.569, 50.602, 50.313, 48.864, 47.703, 47.821, 50.305, 51.867, 54.322, 54.936, 57.064, 55.55, 54.03, 51.436, 50.849, 51.066, 50.834, 50.704, 51.14, 51.499, 53.814, 54.766, 57.717, 56.703, 56.884, 56.438, 57.675, 57.374, 57.515, 58.178, 58.754, 58.141, 58.558, 59.207, 59.785, 57.061, 54.855, 52.346, 51.472, 49.368, 48.664, 47.906, 49.521, 50.289, 52.669, 52.86, 50.861, 47.719, 43.814, 41.843, 40.127, 40.483, 42.086, 41.966, 41.213, 38.757, 39.117, 39.225, 39.363, 38.147, 38.029, 38.947, 40.549, 41.082, 41.022, 39.917, 39.851, 39.916, 42.091, 43.106, 43.494, 42.799, 44.488, 46.571, 48.112, 48.701, 49.102, 49.754, 51.418, 52.877, 54.755, 54.288, 55.676, 55.252, 55.784, 55.227, 56.445, 57.082, 58.28, 58.15, 57.891, 55.647, 55.538, 54.184, 53.4, 48.894, 46.827, 44.881, 44.799, 43.57, 42.866, 42.817, 42.809, 44.195, 45.334, 46.968, 47.127, 46.193, 44.204, 43.399, 44.541, 47.334, 48.719, 50.176, 50.128, 49.295, 46.568, 41.095, 37.783, 35.456, 37.0, 38.901, 40.92, 42.851, 42.712, 43.112, 43.036, 43.944, 45.945, 48.216, 51.008, 51.975, 53.482, 54.242, 55.322, 55.918, 55.83, 56.121, 57.31, 57.403, 56.418, 51.499, 49.253, 45.646, 44.667, 42.805, 43.611, 43.593, 43.834, 43.979, 44.423, 44.818, 44.294, 43.21, 42.033, 42.607, 44.3, 44.664, 43.426, 44.043, 47.042, 49.919, 51.083, 48.463, 46.49, 44.064, 44.275, 42.574, 39.989, 37.376, 36.099, 36.16, 35.403, 34.199, 32.815, 33.577, 33.729, 35.044, 34.645, 35.082, 35.226, 37.153, 40.408, 42.205, 42.711, 42.576, 42.407, 42.492, 42.246, 42.706, 42.333, 41.081, 39.641, 39.054, 38.69, 39.656, 39.936, 40.151, 40.002, 39.671, 39.462, 38.429, 38.054, 37.099, 36.322, 35.136, 35.978, 37.421, 39.381, 40.165, 40.141, 39.222, 39.199, 39.112, 38.828, 37.355, 36.311, 37.038, 36.713, 36.961, 36.327, 36.628, 35.995, 35.567, 36.524, 36.868, 37.63, 37.151, 37.862, 39.061, 41.221, 43.139, 43.671, 44.186, 45.334, 44.143, 40.971, 37.149, 36.106, 36.628, 37.383, 37.566, 38.211, 39.261, 39.852, 40.961, 42.148, 44.49, 46.143, 46.89, 46.252, 45.158, 44.569, 45.023, 45.78, 43.932, 42.044, 40.693, 42.726, 44.639, 46.055, 45.5, 44.326, 42.015, 40.601, 40.829, 41.172, 41.202, 40.694, 40.977, 41.23]]}}}]);   // inglés: unidades y nombres traducidos (i18n.py)
+const TEMA = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "fuente_titulares": "Georgia, \"Times New Roman\", Times, serif"};
+const COLOR_NEG = "bordó";   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
+// Etiquetas directas por nombre de serie. En inglés los nombres de SERIES ya vienen traducidos: se suma la misma
+// tabla con nombre y etiqueta en inglés (sin perder las claves en español).
+const ETIQUETAS = (function (e) {
+  if (!window.i18nDatos) return e;
+  const o = Object.assign({}, e);
+  window.i18nDatos(Object.entries(e)).forEach(([k, v]) => { o[k] = v; });
+  return o;
+})({"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "IPC Núcleo (var. interanual)": "Núcleo", "IPC Regulados (var. interanual)": "Regulados", "IPC Estacionales (var. interanual)": "Estacionales", "Inflación mensual GBA": "GBA", "Inflación mensual región Pampeana": "Pampeana", "Inflación mensual región Noreste": "Noreste", "Inflación mensual región Noroeste": "Noroeste", "Inflación mensual región Cuyo": "Cuyo", "Inflación mensual región Patagonia": "Patagonia", "IPP (var. mensual)": "IPP", "IPIB (var. mensual)": "IPIB", "IPIM (var. mensual)": "IPIM", "ICC: materiales (var. mensual)": "Materiales", "ICC: mano de obra (var. mensual)": "Mano de obra", "ICC: gastos generales (var. mensual)": "Gastos generales", "ICC: nivel general (var. mensual)": "Nivel general", "Banda cambiaria: límite inferior": "Piso", "Banda cambiaria: límite superior": "Techo", "Base monetaria: compras de divisas al sector privado": "Compras de divisas al sector privado", "Base monetaria: operaciones con el Tesoro": "Tesoro", "Base monetaria: pases y letras del BCRA": "Pases y letras del BCRA", "Base monetaria: otros factores": "Otros", "Base monetaria: billetes y monedas en poder del público": "Billetes del público", "Base monetaria: efectivo en bancos": "Efectivo en bancos", "Base monetaria: cuentas corrientes de los bancos en el BCRA": "Cuentas corrientes en el BCRA", "Base monetaria (pesos constantes)": "Base monetaria", "M2 transaccional privado (pesos constantes)": "M2 transaccional privado", "Base monetaria (% del PBI)": "Base monetaria", "M2 transaccional privado (% del PBI)": "M2 transaccional privado", "Pasivos remunerados: pases pasivos (pesos constantes)": "Pases pasivos", "Pasivos remunerados: LELIQ y NOTALQ (pesos constantes)": "LELIQ y NOTALQ", "Pasivos remunerados: LEFI (pesos constantes)": "LEFI", "Tasa real ex ante (TAMAR vs. REM 12 meses)": "Ex ante", "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": "Ex post", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT", "Salario mínimo, vital y móvil": "Salario mínimo", "Haber mínimo jubilatorio": "Jubilación mínima", "Salario mínimo (pesos constantes)": "Salario mínimo", "Jubilación mínima (pesos constantes)": "Jubilación mínima", "Trabajo registrado: asalariados privados": "Asalariados privados", "Trabajo registrado: asalariados públicos": "Asalariados públicos", "Trabajo registrado: monotributistas": "Monotributo", "Trabajo registrado: casas particulares": "Casas particulares", "Trabajo registrado: autónomos": "Autónomos", "Trabajo registrado: monotributo social": "Monotributo social", "Tasa de actividad": "Actividad", "Tasa de subocupación": "Subocupación", "Tasa de empleo": "Empleo", "Indigencia (personas)": "Indigencia", "Pobreza (personas)": "Pobreza", "Canasta básica alimentaria (var. mensual)": "CBA", "Canasta básica total (var. mensual)": "CBT", "Canasta básica alimentaria: hogar de 4 integrantes": "CBA (indigencia)", "Canasta básica total: hogar de 4 integrantes": "CBT (pobreza)", "Pobreza (hogares)": "Pobreza", "Indigencia (hogares)": "Indigencia", "Canasta de crianza: menores de 1 año": "Menos de 1 año", "Canasta de crianza: de 1 a 3 años": "1 a 3 años", "Canasta de crianza: de 4 a 5 años": "4 a 5 años", "Canasta de crianza: de 6 a 12 años": "6 a 12 años", "Salario mínimo en canastas (CBT hogar de 4)": "Salario mínimo", "Jubilación mínima en canastas (CBT hogar de 4)": "Jubilación mínima", "AUH en canastas (CBT hogar de 4)": "AUH", "Canasta básica alimentaria real": "CBA", "Canasta básica total real": "CBT", "PTF (ARKLEMS)": "ARKLEMS", "PTF (Penn World Table)": "Penn World Table", "Trabajo (ARKLEMS)": "Trabajo (L)", "Capital (ARKLEMS)": "Capital (K)", "Producto (ARKLEMS)": "Producto (Y)", "Inversión bruta interna fija (% del PBI)": "Total", "Inversión en construcción (% del PBI)": "Construcción", "Inversión en equipo durable de producción (% del PBI)": "Equipo durable", "PBI real (serie original)": "Original", "PBI real (desestacionalizado)": "Desestacionalizado", "PBI real: variación interanual": "Interanual", "PBI real: variación trimestral desestacionalizada": "Trimestral desest.", "Demanda: importaciones (desest.)": "Importaciones", "Demanda: exportaciones (desest.)": "Exportaciones", "Demanda: consumo público (desest.)": "Consumo público", "Demanda: inversión (desest.)": "Inversión", "Demanda: consumo privado (desest.)": "Consumo privado", "Contribución al crecimiento: consumo privado": "Consumo privado", "Contribución al crecimiento: consumo público": "Consumo público", "Contribución al crecimiento: inversión": "Inversión", "Contribución al crecimiento: exportaciones": "Exportaciones", "Contribución al crecimiento: importaciones": "Importaciones", "Contribución al crecimiento: resto": "Resto", "Confianza en el Gobierno (UTDT)": "ICG", "Promedio histórico del ICG": "Promedio histórico", "ICG: interés general": "Interés general", "ICG: eficiencia": "Eficiencia", "ICG: honestidad": "Honestidad", "ICG: capacidad para resolver problemas": "Capacidad", "ICG: evaluación general del gobierno": "Evaluación general", "ICC: situación personal": "Situación personal", "ICC: situación macroeconómica": "Situación macro", "ICC: bienes durables e inmuebles": "Durables e inmuebles", "ICC: nacional": "Nacional", "ICC: Capital Federal": "Capital", "ICC: Gran Buenos Aires": "GBA", "ICC: interior": "Interior", "Préstamos en pesos: adelantos (pesos constantes)": "Adelantos", "Préstamos en pesos: documentos (pesos constantes)": "Documentos", "Préstamos en pesos: hipotecarios (pesos constantes)": "Hipotecarios", "Préstamos en pesos: prendarios (pesos constantes)": "Prendarios", "Préstamos en pesos: tarjetas (pesos constantes)": "Tarjetas", "Préstamos en pesos: personales (pesos constantes)": "Personales", "Préstamos en dólares: documentos": "Documentos", "Préstamos en dólares: total": "Total", "Tasa activa: adelantos": "Adelantos", "Tasa activa: documentos": "Documentos", "Tasa activa: hipotecarios": "Hipotecarios", "Tasa activa: prendarios": "Prendarios", "Tasa activa: tarjetas": "Tarjetas", "Tasa activa: personales": "Personales", "IPI manufacturero (desestacionalizado)": "Desest.", "IPI manufacturero (serie original)": "Original", "IPI minero (desestacionalizado)": "Desest.", "IPI minero (serie original)": "Original", "Demanda de electricidad: residencial": "Residencial", "Demanda de electricidad: comercio e industria": "Comercio e industria", "Demanda de electricidad: total": "Total", "ISAC (desestacionalizado)": "Desest.", "ISAC (serie original)": "Original", "Producción de utilitarios": "Utilitarios", "Producción de automóviles": "Automóviles", "Exportaciones de utilitarios": "Utilitarios", "Exportaciones de automóviles": "Automóviles", "Ventas al mercado interno: vehículos importados": "Importados", "Ventas al mercado interno: vehículos nacionales": "Nacionales", "Ventas en supermercados (desestacionalizadas)": "Desest.", "Ventas en supermercados (serie original)": "Original", "Ventas en autoservicios mayoristas (desestacionalizadas)": "Desest.", "Ventas en autoservicios mayoristas (serie original)": "Original", "Ventas en centros de compras (desestacionalizadas)": "Desest.", "Ventas en centros de compras (serie original)": "Original", "Exportaciones a Brasil": "Brasil", "Exportaciones a China": "China", "Exportaciones a Estados Unidos": "EE.UU.", "Exportaciones a Chile": "Chile", "Exportaciones a India": "India", "Importaciones desde China": "China", "Importaciones desde Brasil": "Brasil", "Importaciones desde Estados Unidos": "EE.UU.", "Índice de precios de exportación": "Precios de exportación", "Índice de precios de importación": "Precios de importación", "Índice de términos del intercambio": "Términos del intercambio", "Recaudación: IVA (pesos constantes)": "IVA", "Recaudación: Ganancias (pesos constantes)": "Ganancias", "Recaudación: seguridad social (pesos constantes)": "Seguridad social", "Recaudación: créditos y débitos (pesos constantes)": "Créditos y débitos", "Recaudación: derechos de exportación (pesos constantes)": "Derechos de exportación", "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)": "Jubilaciones", "Gasto: asignaciones familiares y AUH (real, 12 meses)": "Asignaciones y AUH", "Gasto: subsidios a la energía (real, 12 meses)": "Subsidios a la energía", "Gasto: subsidios al transporte (real, 12 meses)": "Subsidios al transporte", "Gasto: transferencias corrientes a provincias (real, 12 meses)": "Transferencias a provincias", "Gasto: gastos de capital (real, 12 meses)": "Gastos de capital", "Tasa call interbancaria (BAIBAR)": "Call (BAIBAR)", "Tasa de pases entre terceros a 1 día": "Pases 1 día", "Tasa TM20": "TM20"});
+const GOBIERNOS = [{"fecha": "1898-10-12", "es": "Roca", "en": "Roca"}, {"fecha": "1904-10-12", "es": "Quintana", "en": "Quintana"}, {"fecha": "1906-03-12", "es": "Figueroa Alcorta", "en": "Figueroa Alcorta"}, {"fecha": "1910-10-12", "es": "Sáenz Peña", "en": "Sáenz Peña"}, {"fecha": "1914-08-09", "es": "De la Plaza", "en": "De la Plaza"}, {"fecha": "1916-10-12", "es": "Yrigoyen", "en": "Yrigoyen"}, {"fecha": "1922-10-12", "es": "Alvear", "en": "Alvear"}, {"fecha": "1928-10-12", "es": "Yrigoyen", "en": "Yrigoyen"}, {"fecha": "1930-09-06", "es": "Gobierno de facto (Uriburu)", "en": "De facto government (Uriburu)"}, {"fecha": "1932-02-20", "es": "Justo", "en": "Justo"}, {"fecha": "1938-02-20", "es": "Ortiz", "en": "Ortiz"}, {"fecha": "1942-06-27", "es": "Castillo", "en": "Castillo"}, {"fecha": "1943-06-04", "es": "Gobierno de facto (Ramírez, Farrell)", "en": "De facto government (Ramírez, Farrell)"}, {"fecha": "1946-06-04", "es": "Perón", "en": "Perón"}, {"fecha": "1955-09-21", "es": "Gobierno de facto (Lonardi, Aramburu)", "en": "De facto government (Lonardi, Aramburu)"}, {"fecha": "1958-05-01", "es": "Frondizi", "en": "Frondizi"}, {"fecha": "1962-03-29", "es": "Guido", "en": "Guido"}, {"fecha": "1963-10-12", "es": "Illia", "en": "Illia"}, {"fecha": "1966-06-28", "es": "Gobierno de facto (Onganía, Levingston, Lanusse)", "en": "De facto government (Onganía, Levingston, Lanusse)"}, {"fecha": "1973-05-25", "es": "Cámpora", "en": "Cámpora"}, {"fecha": "1973-10-12", "es": "Perón", "en": "Perón"}, {"fecha": "1974-07-01", "es": "Martínez de Perón", "en": "Martínez de Perón"}, {"fecha": "1976-03-24", "es": "Gobierno de facto (Videla, Viola, Galtieri, Bignone)", "en": "De facto government (Videla, Viola, Galtieri, Bignone)"}, {"fecha": "1983-12-10", "es": "Alfonsín", "en": "Alfonsín"}, {"fecha": "1989-07-08", "es": "Menem", "en": "Menem"}, {"fecha": "1999-12-10", "es": "De la Rúa", "en": "De la Rúa"}, {"fecha": "2002-01-02", "es": "Duhalde", "en": "Duhalde"}, {"fecha": "2003-05-25", "es": "Kirchner", "en": "Kirchner"}, {"fecha": "2007-12-10", "es": "Fernández de Kirchner", "en": "Fernández de Kirchner"}, {"fecha": "2015-12-10", "es": "Macri", "en": "Macri"}, {"fecha": "2019-12-10", "es": "A. Fernández", "en": "A. Fernández"}, {"fecha": "2023-12-10", "es": "Milei", "en": "Milei"}];   // Bloque 6.1: [{fecha, es, en}] de gobiernos.yaml
+const charts = {};
+// Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
+// historia" consumen un idx sin agregar serie.
+const SERIE_POR_I = {};
+const ESCALA_FORZADA = {};   // página de serie: escala elegida a mano ('linear' | 'logarithmic'); sin clave = automática
+SERIES.forEach(s => { SERIE_POR_I[s.i] = s; });
+
+/* ---------- C1: tema único. Todos los gráficos heredan de acá; ninguno se estiliza por separado ---------- */
+const FUENTE = TEMA.fuente;
+const GRILLA = '#EEEEEE';
+const NIVEL = [TEMA.principal_1, TEMA.principal_2, TEMA.principal_3, TEMA.principal_contexto];   // jerarquía: 0 = protagonista
+const ANCHO = [2.5, 1.75, 1.75, 1.25];
+const TRAZO = [[], [], [5, 3], [2, 2]];
+const alfa = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const esPP = u => u === 'p.p.' || u === 'pp';
+const esPct = u => !!u && (u.includes('%') || esPP(u));
+// Decimales según la unidad (D4, mismo criterio que titulares.decimales en Python)
+function decDe(u, v) {
+  if (esPct(u)) return esPP(u) ? 2 : 1;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
+  const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
+}
+const sufijo = u => esPP(u) ? ' pp' : (esPct(u) ? '%' : '');
+const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const fmtU = (v, u) => fmtN(v, decDe(u, v));
+const nivel = (i, n) => Math.min(n - 1 - i, 3);   // overlays: la ÚLTIMA serie es la protagonista (resume la card)
+function ultimoIdx(arr) { let k = (arr || []).length - 1; while (k >= 0 && arr[k] == null) k--; return k; }
+const colorSigno = (pos, neg) => c => (c.raw != null && c.raw < 0) ? neg : pos;
+const tieneNeg = arr => (arr || []).some(v => v != null && v < 0);
+
+Chart.defaults.font.family = FUENTE;
+Chart.defaults.font.size = 11;
+Chart.defaults.color = TEMA.texto_3;
+Chart.defaults.responsive = true;
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.animation = false;
+Chart.defaults.plugins.legend.display = false;          // leyenda en prosa, sobre el gráfico (.cdesc)
+Chart.defaults.elements.point.radius = 0;
+Chart.defaults.elements.point.hoverRadius = 3;
+Chart.defaults.elements.point.hitRadius = 8;
+Chart.defaults.elements.line.borderWidth = 2;
+Chart.defaults.elements.line.tension = 0;
+Chart.defaults.elements.bar.borderWidth = 0;
+Chart.defaults.interaction = { mode:'index', intersect:false };
+Chart.defaults.scale.grid.color = GRILLA;
+Chart.defaults.scale.border.display = false;
+Chart.defaults.scale.ticks.color = TEMA.texto_3;
+Object.assign(Chart.defaults.plugins.tooltip, {
+  backgroundColor:'#FFFFFF', borderColor:TEMA.principal_contexto, borderWidth:1, titleColor:TEMA.texto,
+  bodyColor:TEMA.texto_2, footerColor:TEMA.texto_2, padding:8, cornerRadius:2, boxWidth:8, boxHeight:8,
+  titleFont:{ weight:'700' }, filter: it => it.raw != null,
+});
+const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
+const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
+  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
+const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
+
+// Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
+// sobre la barra destacada, con anti-superposición vertical simple. Reemplazan a la leyenda.
+function textoEtiqueta(e, v) { return (e.texto ? e.texto + ' ' : '') + fmtU(v, e.u) + sufijo(e.u); }
+const etiquetasDirectas = {
+  id:'etiquetasDirectas',
+  beforeUpdate(chart) {
+    const x = chart.options.scales && chart.options.scales.x;
+    if (x && x.ticks && chart.width && chart.width < 500) x.ticks.maxTicksLimit = 4;   // pantallas angostas
+    const ctx = chart.ctx; let ancho = 0;
+    ctx.save(); ctx.font = `700 12px ${FUENTE}`;
+    chart.data.datasets.forEach(ds => {
+      const e = ds.etiqueta; if (!e || e.arriba !== undefined) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data); if (k < 0) return;
+      const w = ctx.measureText(textoEtiqueta(e, ds.data[k])).width;
+      // barra: la etiqueta va centrada sobre la barra, sólo necesita media etiqueta de margen
+      ancho = Math.max(ancho, e.barra ? w / 2 : w);
+    });
+    ctx.restore();
+    chart.options.layout.padding = { top:18, right: ancho ? ancho + 12 : 8, left:0, bottom:0 };
+  },
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart, items = [];
+    chart.data.datasets.forEach((ds, i) => {
+      const e = ds.etiqueta; if (!e || !chart.isDatasetVisible(i)) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data);
+      if (k < 0 || ds.data[k] == null) return;
+      const el = chart.getDatasetMeta(i).data[k]; if (!el) return;
+      const txt = textoEtiqueta(e, ds.data[k]);
+      if (e.barra) items.push({ x:el.x, y: ds.data[k] < 0 ? el.y + 11 : el.y - 8, txt, color:TEMA.texto, align:'center', bold:true });
+      else if (e.arriba !== undefined) items.push({ x:el.x - 2, y:el.y + e.arriba, txt, color:e.color || ds.borderColor, align:'right', bold:e.bold });
+      else items.push({ x:el.x + 6, y:el.y, txt, color:e.color || ds.borderColor, align:'left', bold:e.bold });
+    });
+    items.filter(o => o.align === 'left').sort((a, b) => a.y - b.y).forEach((o, j, arr) => {
+      if (j && o.y - arr[j - 1].y < 13) o.y = arr[j - 1].y + 13;
+    });
+    ctx.save(); ctx.textBaseline = 'middle';
+    items.forEach(o => {
+      ctx.font = `${o.bold ? '700' : '400'} 12px ${FUENTE}`;
+      ctx.textAlign = o.align;
+      const w = ctx.measureText(o.txt).width;
+      const x0 = o.align === 'left' ? o.x - 2 : o.align === 'right' ? o.x - w - 2 : o.x - w / 2 - 2;
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0, o.y - 7, w + 4, 14);
+      ctx.fillStyle = o.color; ctx.fillText(o.txt, o.x, o.y);
+    });
+    ctx.restore();
+  },
+};
+// Serie frenada (franja ⏸ del B2, D9): el eje sigue hasta hoy y se sombrea el tramo sin datos.
+const tramoSinDatos = {
+  id:'tramoSinDatos',
+  beforeDatasetsDraw(chart, _a, opts) {
+    if (!opts || !opts.activo) return;
+    const d = chart.data.datasets[0].data, k = ultimoIdx(d);
+    if (k < 0 || k >= d.length - 1) return;
+    const a = chart.chartArea, x0 = chart.scales.x.getPixelForValue(k), { ctx } = chart;
+    ctx.save();
+    ctx.fillStyle = TEMA.franja_fondo; ctx.fillRect(x0, a.top, a.right - x0, a.bottom - a.top);
+    ctx.fillStyle = TEMA.texto_3; ctx.font = `11px ${FUENTE}`; ctx.textAlign = 'center';
+    ctx.fillText('sin datos', (x0 + a.right) / 2, a.top + 10);
+    ctx.restore();
+  },
+};
+// Línea del cero, fina y oscura, en todo gráfico con negativos.
+const lineaCero = {
+  id:'lineaCero',
+  beforeDatasetsDraw(chart) {
+    const y = chart.scales.y; if (!y || y.type === 'logarithmic' || !(y.min < 0 && y.max > 0)) return;
+    const p = y.getPixelForValue(0), a = chart.chartArea, { ctx } = chart;
+    ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
+  },
+};
+// Bloque 6.1 (ronda post-Twitter): líneas de gobierno, grises punteadas e iguales para todos, con el rótulo vertical
+// arriba. Sólo si el botón "Gobiernos" está prendido (chart.$gob) y la asunción cae dentro del rango visible: la línea
+// va entre el último dato anterior a la asunción y el primero desde ella. Un rótulo que se pisaría con el anterior no
+// se escribe (la línea sí).
+const lineasGobierno = {
+  id:'lineasGobierno',
+  afterDatasetsDraw(chart) {
+    const s = chart.$serie;
+    if (!chart.$gob || !s || !s.full_dates || !s.full_x) return;
+    const pos = new Map(chart.data.labels.map((l, k) => [l, k]));
+    const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
+    let previo = -Infinity;
+    ctx.save();
+    ctx.font = `10px ${FUENTE}`; ctx.textBaseline = 'bottom';
+    GOBIERNOS.forEach(g => {
+      const k = s.full_dates.findIndex(d => d.slice(0, 10) >= g.fecha);
+      if (k <= 0) return;
+      const j = pos.get(s.full_x[k]);
+      if (j === undefined || j <= 0) return;
+      const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
+      ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      if (px - previo >= 12) {
+        ctx.save(); ctx.translate(px + 2, a.top + 2); ctx.rotate(Math.PI / 2);
+        const txt = en ? g.en : g.es, w = ctx.measureText(txt).width;
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -11, w + 2, 12);   // legible sobre la serie
+        ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, 0, 0); ctx.restore();
+        previo = px;
+      }
+    });
+    ctx.restore();
+  },
+};
+Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero, lineasGobierno);
+
+// Leyenda en prosa (C1): muestras con el color real de cada serie, sobre el gráfico.
+function escribirLeyenda(i, items, extra) {
+  const el = document.querySelector(`.cdesc[data-idx='${i}']`); if (!el) return;
+  const partes = items.filter(it => it.label).map(it => {
+    const sw = it.linea
+      ? `<span class="sw sw-l" style="border-top:${it.ancho || 2}px ${it.dash ? 'dashed' : 'solid'} ${it.color}"></span>`
+      : `<span class="sw" style="background:${it.color}"></span>`;
+    return `<span class="ley">${sw}${it.label}</span>`;
+  });
+  if (extra) partes.push(`<span class="ley-x">${extra}</span>`);
+  el.innerHTML = partes.join('');
+}
+
+// 'eventos' (opcional): [{fecha:"dd/mm/yy", texto:"..."}, ...] -- anotaciones de eventos puntuales
+// dibujadas por eventosPlugin; el texto sale en el tooltip normal (afterBody).
+function eventoTooltip(eventos) {
+  return (items) => {
+    if (!eventos || !eventos.length || !items.length) return [];
+    const ev = eventos.find(e => e.fecha === items[0].label);
+    return ev ? [`▾ ${ev.texto}`] : [];
+  };
+}
+
+function eventosPlugin(eventos) {
+  return {
+    id:'eventosPolitica',
+    afterDatasetsDraw(chart) {
+      if (!eventos || !eventos.length) return;
+      const { ctx, chartArea, scales } = chart;
+      eventos.forEach(ev => {
+        const i = chart.data.labels.indexOf(ev.fecha);
+        if (i === -1) return;
+        const x = scales.x.getPixelForValue(i);
+        ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `10px ${FUENTE}`; ctx.textAlign = 'center';
+        ctx.fillText('▾', x, chartArea.top - 1); ctx.restore();
+      });
+    }
+  };
+}
+
+function calcFechaCorte(rango) {
+  const hoy = new Date();
+  const hace = (meses) => new Date(hoy.getFullYear(), hoy.getMonth() - meses, hoy.getDate()).toISOString().split('T')[0];
+  switch(rango) {
+    case '6m': return hace(6);
+    case '1a': return hace(12);
+    case '5a': return hace(60);
+    case 'todo': return '1900-01-01';
+    default: return null;
+  }
+}
+
+function filtrarDatos(s, rango) {
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    if (rango === 'default') {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) }))
+    };
+  }
+  if (s.kind === 'espejo') {
+    if (rango === 'default') {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    if (rango === 'default') {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    if (rango === 'default') {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    if (rango === 'default') {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  if (rango === 'default') {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  const fechaCorte = calcFechaCorte(rango);
+  const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+  if (indices.length === 0) {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+// Percentil con interpolación lineal (mismo método que pandas .quantile() por defecto),
+// para que el eje calculado en el navegador para un rango "Personalizado" arbitrario sea
+// consistente con el que ya viene precalculado en Python para Default/1A/5A/2008/Todo.
+function percentil(arr, p) {
+  if (!arr.length) return null;
+  const orden = [...arr].sort((a, b) => a - b);
+  const idx = p * (orden.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return orden[lo];
+  return orden[lo] + (orden[hi] - orden[lo]) * (idx - lo);
+}
+
+// Recalcula el eje (percentil 95 + atípicos) de incidencia_stack para un rango de fechas
+// arbitrario (ver Punto 6): mismo mecanismo que _serie_incidencia en Python, pero aplicado a
+// los índices que caen dentro del rango "Personalizado" que eligió el usuario, ya que ese rango
+// no es uno de los 5 precalculados server-side.
+function calcularEjeIncidencia(s, indices) {
+  const MARGEN = 1.15;
+  const totales = indices.map(i => {
+    let pos = 0, neg = 0;
+    s.datasets.forEach(d => { const v = d.full_y[i]; if (v > 0) pos += v; else if (v < 0) neg += v; });
+    return [pos, neg];
+  });
+  const positivos = totales.filter(([p]) => p > 0).map(([p]) => p);
+  const negativos = totales.filter(([, n]) => n < 0).map(([, n]) => Math.abs(n));
+  const yMax = positivos.length ? Math.round(percentil(positivos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const yMin = negativos.length ? Math.round(-percentil(negativos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const atipicos = {};
+  indices.forEach((i, k) => {
+    const [pos, neg] = totales[k];
+    if ((yMax !== undefined && pos > yMax) || (yMin !== undefined && neg < yMin)) {
+      atipicos[s.full_x[i]] = Math.round((pos + neg) * 100) / 100;
+    }
+  });
+  return { y_max: yMax, y_min: yMin, atipicos };
+}
+
+// Filtro de rango personalizado (Punto 6): reutiliza los mismos arrays full_* que ya alimentan
+// filtrarDatos(), sólo cambia el criterio de selección de índices (desde/hasta elegidos por el
+// usuario en vez de uno de los 5 rangos fijos).
+function filtrarDatosPersonalizado(s, desde, hasta) {
+  const hastaCmp = hasta + 'T23:59:59';
+  const indices = s.full_dates.map((d, i) => (d >= desde && d <= hastaCmp) ? i : -1).filter(i => i >= 0);
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    const resultado = { x: indices.map(i => s.full_x[i]), datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) })) };
+    if (s.kind === 'incidencia') resultado.eje = calcularEjeIncidencia(s, indices);
+    return resultado;
+  }
+  if (s.kind === 'espejo') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+const tooltipU = (unidad) => (c) => ` ${c.dataset.label ? c.dataset.label + ': ' : ''}${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, unidad)} ${unidad || ''}`;
+
+const baseOpts = (s) => ({
+  plugins:{ tramoSinDatos:{ activo: !!s.frenada },
+    tooltip:{ callbacks:{ label: tooltipU(s.unidad), afterBody: eventoTooltip(s.eventos) } } },
+  scales:{ x: ejeX(s.x && s.x.length < 30 && !s.full_dates ? { ticks:{ maxRotation:0, autoSkip:true } } : undefined),
+           y: s.kind === 'bar' ? { display:false, grace:'8%' } : ejeY() },
+});
+
+const espejoOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      const v = c.dataset.type === 'line' ? c.parsed.y : Math.abs(c.parsed.y);
+      return ` ${c.dataset.label}: ${v == null ? 's/d' : fmtU(v, unidad)} ${unidad}`;
+    } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString(window.LOC || 'es-AR') } }) },
+});
+
+const overlayOpts = (s) => ({
+  // spanGaps: series superpuestas de frecuencias distintas (ej. trimestral + diaria) dejan huecos (null)
+  // en el eje compartido; sin esto la de menor frecuencia no se dibuja como línea.
+  spanGaps: true,
+  plugins:{ tooltip:{ callbacks:{ label: tooltipU(s.unidad),
+      afterBody:(items) => (s.cruce && items.length && items[0].label === s.cruce.fecha) ? [`◆ ${s.cruce.texto}`] : [] } } },
+  scales:{ x: ejeX(), y: ejeY({ type: s.escala_log ? 'logarithmic' : 'linear' }) },
+  elements:{ point:{ radius: s.radio_punto || 0 } },
+});
+
+// Barras AGRUPADAS (no apiladas): cada bono amortiza en % de SU PROPIO valor nominal.
+const muroOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label: tooltipU(unidad) } } },
+  scales:{ x:{ grid:{ display:false } }, y: ejeY() },
+});
+
+// Marca vertical de "cambio de liderazgo" en un overlay (ver 'cruce' en _serie_overlay).
+function cruceOverlayPlugin(cruce) {
+  return {
+    id:'cruceOverlay',
+    afterDatasetsDraw(chart) {
+      if (!cruce) return;
+      const i = chart.data.labels.indexOf(cruce.fecha);
+      if (i === -1) return;
+      const { ctx, chartArea, scales } = chart;
+      const x = scales.x.getPixelForValue(i);
+      ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `bold 11px ${FUENTE}`; ctx.textAlign = 'center';
+      ctx.fillText('◆', x, chartArea.top - 2); ctx.restore();
+    }
+  };
+}
+
+const comboOpts = (unidad, unidadLinea, tituloBarras) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? (unidadLinea || unidad) : unidad;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(tituloBarras || 'Var. mensual') }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje('Stock') }) },
+});
+
+// Combo genérico de 1-2 barras + 1 línea (ver _serie_combo_barras_linea en Python).
+const comboBLOpts = (unidadBarras, unidadLinea) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadLinea : unidadBarras;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadBarras) }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadLinea) }) },
+});
+
+// Alinea el cero de los ejes 'y' e 'y1' del gráfico de eventos (decisión de Pedro): ver _planCero.
+const N_INTERVALOS_CERO = 6;
+function _pasoRedondo(x) {
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  const m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+function _planCero(chart) {
+  const rangos = { y: { min: 0, max: 0 }, y1: { min: 0, max: 0 } };  // el 0 siempre entra
+  chart.data.datasets.forEach(d => {
+    const r = rangos[d.yAxisID || 'y'];
+    if (!r || chart.getDatasetMeta(chart.data.datasets.indexOf(d)).hidden) return;
+    (d.data || []).forEach(v => { if (v != null && isFinite(v)) { r.min = Math.min(r.min, v); r.max = Math.max(r.max, v); } });
+  });
+  const N = N_INTERVALOS_CERO;
+  let mejor = null;
+  for (let k = 0; k <= N; k++) {  // k = cantidad de intervalos debajo del cero
+    let costo = 0, pasos = {}, posible = true;
+    for (const [id, r] of Object.entries(rangos)) {
+      if (r.max === r.min) { pasos[id] = null; continue; }  // eje sin rango: se resuelve abajo
+      const abajo = r.min < 0 ? (k ? -r.min / k : Infinity) : 0;
+      const arriba = r.max > 0 ? (k < N ? r.max / (N - k) : Infinity) : 0;
+      const necesario = Math.max(abajo, arriba);
+      if (!isFinite(necesario)) { posible = false; break; }
+      pasos[id] = _pasoRedondo(necesario);
+      costo += N * pasos[id] / (r.max - r.min);  // 1 = sin desperdicio
+    }
+    if (posible && (!mejor || costo < mejor.costo)) mejor = { k, pasos, costo };
+  }
+  if (!mejor) return null;
+  // Eje sin rango (todo en 0): toma el paso del otro eje en vez de una escala 0..N inventada
+  // (en este gráfico los dos ejes están en la misma unidad); 1 si ninguno tiene rango.
+  const otroPaso = Object.values(mejor.pasos).find(p => p !== null) || 1;
+  for (const id of Object.keys(mejor.pasos)) if (mejor.pasos[id] === null) mejor.pasos[id] = otroPaso;
+  return { k: mejor.k, N, pasos: mejor.pasos };
+}
+function alinearCeroLimites(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.min = -plan.k * paso || 0;  // "|| 0": evita un -0 en el eje
+  scale.max = (plan.N - plan.k) * paso;
+}
+function alinearCeroTicks(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.ticks = Array.from({ length: plan.N + 1 }, (_, i) => ({ value: (i - plan.k) * paso || 0 }));
+}
+
+const comboEventoOpts = (unidadBarra, unidadEvento) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      if (c.parsed.y == null) return null;
+      const u = c.dataset.yAxisID === 'y1' ? unidadEvento : unidadBarra;
+      return ` ${c.dataset.label}: ${fmtU(c.parsed.y, u)} ${u}`;
+    } } } },
+  scales:{ x: ejeX(),
+           y:{ position:'left', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ color:GRILLA, drawTicks:false }, title: tituloEje(unidadBarra) },
+           y1:{ position:'right', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ display:false }, title: tituloEje(unidadEvento) } },
+});
+
+// Combo de DOS líneas en dos ejes (ver _serie_combo_2lineas en Python).
+const combo2LOpts = (unidadIzq, unidadDer) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadDer : unidadIzq;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadIzq) }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadDer) }) },
+});
+
+const incidenciaOpts = (unidad, yMax, yMin) => ({
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtN(c.parsed.y, 2)} pp`,
+      afterBody:(items) => {
+        if (!items.length) return [];
+        const lineas = [];
+        const atipicos = items[0].chart.$atipicos;
+        const total = atipicos ? atipicos[items[0].label] : undefined;
+        if (total !== undefined) {
+          lineas.push(`⚠ Valor atípico, fuera de escala del gráfico — total real: ${total > 0 ? '+' : ''}${fmtN(total, 2)} pp`);
+        }
+        // Detalle de "Resto": qué divisiones lo componen y cuánto aportó cada una ESE mes.
+        const restoDetalle = items[0].chart.$restoDetalle;
+        const detalle = restoDetalle ? restoDetalle[items[0].label] : null;
+        if (detalle && detalle.length) {
+          lineas.push('Detalle de "Resto":');
+          detalle.forEach(d => lineas.push(`  ${d.nombre}: ${d.valor > 0 ? '+' : ''}${fmtN(d.valor, 2)} pp`));
+        }
+        return lineas;
+      } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, max: yMax ?? undefined, min: yMin ?? undefined }) },
+});
+
+// Marca los meses "atípicos" (fuera del rango normal del eje) con un ⚠ arriba o abajo de la barra recortada.
+const atipicosIncidenciaPlugin = {
+  id:'atipicosIncidencia',
+  afterDatasetsDraw(chart) {
+    const atipicos = chart.$atipicos;
+    if (!atipicos || !Object.keys(atipicos).length) return;
+    const { ctx, chartArea, scales } = chart;
+    ctx.save(); ctx.font = `bold 12px ${FUENTE}`; ctx.fillStyle = TEMA.texto_2; ctx.textAlign = 'center';
+    chart.data.labels.forEach((label, i) => {
+      if (atipicos[label] === undefined) return;
+      const x = scales.x.getPixelForValue(i);
+      ctx.fillText('⚠', x, atipicos[label] >= 0 ? chartArea.top - 2 : chartArea.bottom + 16);
+    });
+    ctx.restore();
+  }
+};
+
+// "Actividad por sector": una columna por sector, ordenadas por la variación de actividad, con burbuja
+// de % del empleo en la punta (radio ~ raíz del %, para que el ÁREA sea proporcional al peso).
+const sectorBarOpts = (empleoPct) => ({
+  layout:{ padding:{ top:18 } },
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => [`Actividad (EMAE, i.a.): ${c.parsed.y > 0 ? '+' : ''}${fmtN(c.parsed.y, 1)}%`,
+                    `% del empleo total: ${fmtN(empleoPct[c.dataIndex], 1)}%`] } } },
+  scales:{ x:{ grid:{ display:false }, ticks:{ font:{ size:9 }, maxRotation:60, minRotation:60 } },
+           y: ejeY({ title: tituloEje('Variación % interanual de actividad (EMAE)') }) },
+});
+function burbujaSectorPlugin(empleoPct) {
+  return {
+    id:'burbujaSector',
+    afterDatasetsDraw(chart) {
+      const meta = chart.getDatasetMeta(0), { ctx } = chart;
+      ctx.save();
+      meta.data.forEach((bar, i) => {
+        const r = Math.max(3, Math.sqrt(empleoPct[i] || 0) * 6);
+        ctx.beginPath(); ctx.arc(bar.x, bar.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = alfa(TEMA.principal_1, .55); ctx.strokeStyle = TEMA.principal_1; ctx.lineWidth = 1;
+        ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+    }
+  };
+}
+
+const NEG_TXT = `Valores negativos en ${COLOR_NEG}.`;
+SERIES.forEach(s => {
+  const el = document.getElementById('ch' + s.i);
+  if (!el) return;
+  const ctx = el.getContext('2d');
+  let ley = [], extra = '';
+  if (s.kind === 'combo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label: s.label_barras || 'Variación mensual', data:s.flujo, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:'Stock', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, yAxisID:'y1', order:0,
+          etiqueta:{ u:s.unidad_linea || s.unidad, arriba:-12, bold:true } }
+      ]}, options: comboOpts(s.unidad, s.unidad_linea, s.titulo_barras) });
+    ley = [{ label:'Stock (eje derecho)', color:TEMA.principal_1, linea:true },
+           { label: (s.label_barras ? s.label_barras.toLowerCase() + ', ' + s.unidad : 'variación mensual') + ' (eje izquierdo)', color:TEMA.principal_3 }];
+    if (tieneNeg(s.full_flujo || s.flujo)) extra = s.label_barras ? `Ventas netas (negativos) en ${COLOR_NEG}.` : `Caídas en ${COLOR_NEG}.`;
+  } else if (s.kind === 'overlay') {
+    const n = s.datasets.length;
+    const dss = s.datasets.map((d, i) => {
+      const r = nivel(i, n), col = NIVEL[r];
+      if (s.barras) {
+        const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
+        return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
+      }
+      return { label:d.leyenda || d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
+               etiqueta:{ texto: ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
+                          color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
+    });
+    charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
+      options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
+    ley = s.datasets.map((d, i) => { const r = nivel(i, n);
+      return { label:d.leyenda || d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
+    if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
+    if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';
+  } else if (s.kind === 'incidencia') {
+    const dss = s.datasets.map((d, i) => {
+      const r = d.label.startsWith('Resto') ? 3 : Math.min(i, 2);
+      return { label:d.label, data:d.y, backgroundColor: colorSigno(NIVEL[r], TEMA.negativo), stack:'incidencia' };
+    });
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets:dss },
+      options: incidenciaOpts(s.unidad, s.y_max, s.y_min), plugins:[atipicosIncidenciaPlugin] });
+    charts[s.i].$atipicos = s.atipicos;
+    charts[s.i].$restoDetalle = s.resto_detalle;
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[d.label.startsWith('Resto') ? 3 : Math.min(i, 2)] }));
+    extra = `Aportes negativos en ${COLOR_NEG}.`;
+  } else if (s.kind === 'espejo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:'Exportaciones', data:s.expo, backgroundColor:TEMA.principal_3, stack:'comercio', order:2 },
+        { type:'bar', label:'Importaciones', data:s.impo, backgroundColor:TEMA.principal_contexto, stack:'comercio', order:2 },
+        { type:'line', label:'Saldo comercial', data:s.saldo, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.25, order:1,
+          segment:{ borderColor: g => (g.p0.parsed.y < 0 || g.p1.parsed.y < 0) ? TEMA.negativo : undefined },
+          etiqueta:{ texto:'Saldo', u:s.unidad, bold:true } },
+      ]}, options: espejoOpts(s.unidad) });
+    ley = [{ label:'Exportaciones (arriba)', color:TEMA.principal_3 }, { label:'importaciones (abajo)', color:TEMA.principal_contexto },
+           { label:'saldo', color:TEMA.principal_1, linea:true }];
+    if (tieneNeg(s.full_saldo || s.saldo)) extra = `Saldo negativo en ${COLOR_NEG}.`;
+  } else if (s.kind === 'bar') {
+    const dest = s.destacar;
+    const bg = (c) => {
+      const k = (dest !== undefined && dest !== null) ? dest : ultimoIdx(c.chart.data.datasets[0].data);
+      const ult = c.dataIndex === k;
+      if (c.raw != null && c.raw < 0) return ult ? TEMA.negativo : alfa(TEMA.negativo, .45);
+      return ult ? TEMA.principal_1 : TEMA.principal_contexto;
+    };
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor:bg, categoryPercentage:.85, barPercentage:.9,
+                                     etiqueta:{ barra:true, idx:dest, u:s.unidad } }] },
+      options: baseOpts(s) });
+    extra = (dest !== undefined && dest !== null) ? 'En el color más oscuro, el contrato más cercano.' : 'En el color más oscuro, el último dato.';
+    if (tieneNeg(s.full_y || s.y)) extra += ' ' + NEG_TXT;
+  } else if (s.kind === 'bar_sectores') {
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo) }] },
+      options: sectorBarOpts(s.empleo_pct), plugins:[burbujaSectorPlugin(s.empleo_pct)] });
+    extra = `Barras: variación interanual de la actividad (caídas en ${COLOR_NEG}). Burbujas: peso de cada sector en el empleo.`;
+  } else if (s.kind === 'combo_bl') {
+    const nb = s.barras.length;
+    const datasets = s.barras.map((b, i) => ({ type:'bar', label:b.label, data:b.y, yAxisID:'y', order:1,
+        backgroundColor: nb === 1 ? colorSigno(TEMA.principal_3, TEMA.negativo) : (i === 0 ? TEMA.principal_3 : TEMA.principal_contexto) }));
+    datasets.push({ type:'line', label:s.linea_label, data:s.linea, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1,
+        yAxisID:'y1', order:0, etiqueta:{ u:s.unidad_linea, arriba:-12, bold:true } });
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets }, options: comboBLOpts(s.unidad_barras, s.unidad_linea) });
+    ley = s.barras.map((b, i) => ({ label: b.label + (i === nb - 1 ? ' (eje izquierdo)' : ''), color: nb === 1 || i === 0 ? TEMA.principal_3 : TEMA.principal_contexto }))
+          .concat([{ label: s.linea_label + ' (eje derecho)', color:TEMA.principal_1, linea:true }]);
+    if (nb === 1 && tieneNeg(s.barras[0].full_y || s.barras[0].y)) extra = NEG_TXT;
+  } else if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    const v0 = s.kind === 'combo_rezago' ? s.variantes[String(s.rezago_default)] : s;
+    charts[s.i] = new Chart(ctx, { data:{ labels:v0.x, datasets:[
+        { type:'line', label:s.label_izq, data:v0.izq, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.5, yAxisID:'y',
+          etiqueta:{ u:s.unidad_izq, arriba:-12, bold:true } },
+        { type:'line', label:s.label_der, data:v0.der, borderColor:TEMA.principal_3, backgroundColor:TEMA.principal_3, borderWidth:1.75, borderDash:[5, 3], yAxisID:'y1',
+          etiqueta:{ u:s.unidad_der, arriba:13, color:TEMA.principal_2 } },   // texto: principal_3 no llega a 4,5:1
+      ]}, options: combo2LOpts(s.unidad_izq, s.unidad_der) });
+    ley = [{ label: s.label_izq + ' (eje izquierdo)', color:TEMA.principal_1, linea:true, ancho:2.5 },
+           { label: s.label_der + ' (eje derecho)', color:TEMA.principal_3, linea:true, dash:true }];
+  } else if (s.kind === 'combo_evento') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:s.label_barra, data:s.barra, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:s.label_evento, data:s.evento, showLine:false, pointRadius:6, pointHoverRadius:8,
+          pointBackgroundColor:TEMA.principal_1, pointBorderColor:'#fff', pointBorderWidth:1.5, yAxisID:'y1', order:0 },
+      ]}, options: comboEventoOpts(s.unidad_barra, s.unidad_evento) });
+    ley = [{ label: s.label_barra + ' (barras, eje izquierdo)', color:TEMA.principal_3 }, { label: s.label_evento + ' (puntos, eje derecho)', color:TEMA.principal_1 }];
+    if (tieneNeg(s.full_barra || s.barra)) extra = NEG_TXT;
+  } else if (s.kind === 'muro') {
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets: s.datasets.map((d, i) => (
+        { label:d.label, data:d.y, backgroundColor: NIVEL[Math.min(i, 3)] }
+      )) }, options: muroOpts(s.unidad) });
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[Math.min(i, 3)] }));
+  } else {
+    charts[s.i] = new Chart(ctx, { type:'line',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, fill:false,
+                                     etiqueta:{ u:s.unidad, bold:true } }] },
+      options: baseOpts(s), plugins: s.eventos ? [eventosPlugin(s.eventos)] : [] });
+    if (s.eventos && s.eventos.length) extra = '▾ marca eventos (detalle en el tooltip).';
+  }
+  if (s.frenada) extra = (extra ? extra + ' ' : '') + 'El tramo sombreado no tiene datos de la fuente.';
+  escribirLeyenda(s.i, ley, extra);
+});
+
+// Redibuja un chart ya creado con los datos ya filtrados (por un botón de rango fijo o por
+// el rango "Personalizado"). Los colores son funciones del valor (tema), no hace falta recolorear.
+function aplicarFiltro(idx, serie, rango, datFiltrados) {
+  charts[idx].data.labels = datFiltrados.x;
+  if (serie.kind === 'combo') {
+    charts[idx].data.datasets[0].data = datFiltrados.flujo;
+    charts[idx].data.datasets[1].data = datFiltrados.y;
+  } else if (serie.kind === 'overlay' || serie.kind === 'incidencia') {
+    datFiltrados.datasets.forEach((d, i) => { charts[idx].data.datasets[i].data = d.y; });
+    if (serie.kind === 'incidencia') {
+      // Rangos fijos usan el eje precalculado en Python (serie.ejes); "Personalizado" trae el
+      // suyo ya calculado en JS (ver calcularEjeIncidencia) dentro de datFiltrados.eje.
+      const eje = (serie.ejes && serie.ejes[rango]) || datFiltrados.eje;
+      if (eje) {
+        charts[idx].options.scales.y.max = eje.y_max ?? undefined;
+        charts[idx].options.scales.y.min = eje.y_min ?? undefined;
+        charts[idx].$atipicos = eje.atipicos;
+      }
+    }
+  } else if (serie.kind === 'espejo') {
+    charts[idx].data.datasets[0].data = datFiltrados.expo;
+    charts[idx].data.datasets[1].data = datFiltrados.impo;
+    charts[idx].data.datasets[2].data = datFiltrados.saldo;
+  } else if (serie.kind === 'combo_bl') {
+    datFiltrados.barras.forEach((b, i) => { charts[idx].data.datasets[i].data = b.y; });
+    charts[idx].data.datasets[datFiltrados.barras.length].data = datFiltrados.linea;
+  } else if (serie.kind === 'combo_2lineas' || serie.kind === 'combo_rezago') {
+    charts[idx].data.datasets[0].data = datFiltrados.izq;
+    charts[idx].data.datasets[1].data = datFiltrados.der;
+  } else if (serie.kind === 'combo_evento') {
+    charts[idx].data.datasets[0].data = datFiltrados.barra;
+    charts[idx].data.datasets[1].data = datFiltrados.evento;
+  } else {
+    charts[idx].data.datasets[0].data = datFiltrados.y;
+  }
+  // 5A y Máx en escala logarítmica para las nominales en pesos (escala_larga en Python), con rótulo visible.
+  if (serie.escala_larga === 'log') {
+    const forz = ESCALA_FORZADA[idx];
+    const log = forz ? forz === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+  }
+  charts[idx].update('none');
+}
+
+// Selector de escala de la página de serie (Bloque 2.5): fija la escala y vuelve a aplicar el rango activo.
+document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.escala-sel'), idx = parseInt(cont.dataset.idx);
+    if (!charts[idx]) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
+    const act = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
+    const rango = act ? act.dataset.rango : 'default';
+    const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+    charts[idx].update('none');
+  });
+});
+
+// Event listeners para botones de filtro (rango de fecha). Selector acotado a
+// '.filtro[data-rango]' (no todo '.filtro') por si en el futuro se reusa la misma
+// clase visual con otro atributo data-* para un mecanismo distinto.
+document.querySelectorAll('.filtro[data-rango]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const filtrosContainer = this.closest('.filtros');
+    const idx = parseInt(filtrosContainer.dataset.idx);
+    const rango = this.dataset.rango;
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+
+    // Actualizar estado del botón
+    filtrosContainer.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+
+    const customDiv = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+    if (rango === 'personalizado') {
+      // Sólo despliega el selector de fechas; el filtrado real ocurre al tocar "Aplicar".
+      if (customDiv) customDiv.style.display = 'flex';
+      return;
+    }
+    if (customDiv) customDiv.style.display = 'none';
+
+    aplicarFiltro(idx, serie, rango, filtrarDatos(serie, rango));
+  });
+});
+
+// Selector de rezago (Punto 2.1 storytelling): swap de qué variante precalculada (0/3/6/12
+// meses de desplazamiento) se muestra -- todo el cálculo ya vino hecho de Python, acá sólo
+// se reemplazan labels/datasets del chart ya creado, mismo patrón liviano que aplicarFiltro.
+document.querySelectorAll('.rezago-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rezago-btns');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const variante = serie.variantes[this.dataset.rezago];
+    if (!variante) return;
+    container.querySelectorAll('.rezago-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    // La variante elegida pasa a ser la "serie" que filtran los botones de fecha (mismos
+    // campos x/izq/der/full_* que combo_2lineas), y se reaplica el rango de fecha activo
+    // para que cambiar de rezago no resetee el período que el usuario estaba mirando.
+    Object.assign(serie, variante);
+    reaplicarRango(idx, serie);
+  });
+});
+
+// Reaplica el rango de fecha activo (botón de Vista o rango personalizado) después de cambiar los datos de la serie.
+function reaplicarRango(idx, serie) {
+    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
+    const rango = rangoBtn ? rangoBtn.dataset.rango : 'default';
+    if (rango === 'personalizado') {
+      const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+      const desde = custom && custom.querySelector('.rango-desde').value;
+      const hasta = custom && custom.querySelector('.rango-hasta').value;
+      if (desde && hasta && desde <= hasta) {
+        aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+        return;
+      }
+    }
+    aplicarFiltro(idx, serie, rango === 'personalizado' ? 'default' : rango,
+                  filtrarDatos(serie, rango === 'personalizado' ? 'default' : rango));
+}
+
+// Bloque 5: "Ver: Nivel · m/m · i.a. · …" (página de serie). Los datos de cada transformación vienen de Python
+// (serie.trans, alineados con full_dates); acá se cambian los datos, la unidad (tooltip y etiqueta directa) y se
+// reaplica el rango activo. Con una transformación, sin escala log ni máx/mín de la vista inicial (son del nivel).
+document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.trans-sel'), idx = parseInt(cont.dataset.idx);
+    const s = SERIE_POR_I[idx];
+    if (!s || !charts[idx] || !s.trans) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (!s._orig) s._orig = { unidad:s.unidad, full_y:s.full_y, escala:s.escala_larga,
+                              ds:(s.datasets || []).map(d => d.full_y) };
+    const T = this.dataset.trans === 'nivel' ? null : s.trans[this.dataset.trans];
+    const cola = (arr) => arr.slice(Math.max(0, arr.length - s.x.length));
+    if (s.kind === 'overlay') {
+      s.datasets.forEach((d, j) => { d.full_y = T ? T.y[j] : s._orig.ds[j]; d.y = cola(d.full_y); });
+    } else {
+      s.full_y = T ? T.y[0] : s._orig.full_y; s.y = cola(s.full_y);
+    }
+    s.unidad = T ? T.unidad : s._orig.unidad;
+    s.escala_larga = T ? null : s._orig.escala;
+    const ch = charts[idx];
+    ch.options.plugins.tooltip.callbacks.label = tooltipU(s.unidad);
+    ch.data.datasets.forEach(ds => { if (ds.etiqueta) ds.etiqueta.u = s.unidad; });
+    if (T) ch.options.scales.y.type = 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot && T) rot.hidden = true;
+    const esc = document.querySelector(`.escala-sel[data-idx='${idx}']`); if (esc) esc.hidden = !!T;
+    const mx = document.querySelector(`.mxmn[data-idx='${idx}']`); if (mx) mx.hidden = !!T;
+    const nt = document.querySelector(`.trans-nota[data-idx='${idx}']`);
+    if (nt) { nt.textContent = T && T.nota ? T.nota : ''; nt.hidden = !(T && T.nota); }
+    reaplicarRango(idx, s);
+  });
+});
+
+// Botón "Gobiernos" (Bloque 6.1): apagado de entrada; el navegador recuerda la elección para todas las series.
+document.querySelectorAll('.gob-sel .filtro[data-gob]').forEach(btn => {
+  const idx = parseInt(btn.closest('.gob-sel').dataset.idx);
+  const poner = (on) => {
+    const ch = charts[idx]; if (!ch) return;
+    ch.$gob = on; ch.$serie = SERIE_POR_I[idx];
+    btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const nt = document.querySelector(`.gob-nota[data-idx='${idx}']`); if (nt) nt.hidden = !on;
+    ch.update('none');
+  };
+  let on = false;
+  try { on = localStorage.getItem('coy_gobiernos') === '1'; } catch (e) { /* sin almacenamiento */ }
+  poner(on);
+  btn.addEventListener('click', () => {
+    const nuevo = !btn.classList.contains('active');
+    try { localStorage.setItem('coy_gobiernos', nuevo ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+    poner(nuevo);
+  });
+});
+
+// "Aplicar" del rango personalizado (Punto 6)
+document.querySelectorAll('.rango-aplicar').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rango-custom');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const desde = container.querySelector('.rango-desde').value;
+    const hasta = container.querySelector('.rango-hasta').value;
+    if (!desde || !hasta || desde > hasta) return;
+    aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+  });
+});
+
+// Ícono de pantalla completa (Punto 11): implementado UNA sola vez acá para las ~38
+// tarjetas -- cada botón .fs-btn expande el .cell que lo contiene entero (no sólo el
+// <canvas>) para que título/valor/filtros también se vean grandes. Usa la Fullscreen API
+// nativa del navegador; si no existe (Safari iOS históricamente irregular), cae a un
+// fallback con position:fixed (.fs-fallback en el CSS) controlado a mano.
+function redimensionarChartDe(cell) {
+  const canvas = cell.querySelector('canvas');
+  if (!canvas) return;
+  const idx = parseInt(canvas.id.replace('ch', ''));
+  if (charts[idx]) charts[idx].resize();
+}
+
+const tieneFullscreenNativo = !!(document.documentElement.requestFullscreen);
+
+// Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
+// nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
+// un pie con las fuentes de la página + la marca chica del sitio (la dirección de esta misma página).
+function lineasDe(ctx, texto, ancho) {
+  const out = []; let linea = '';
+  texto.split(/\s+/).filter(Boolean).forEach(p => {
+    const prueba = linea ? linea + ' ' + p : p;
+    if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+  });
+  if (linea) out.push(linea);
+  return out;
+}
+function descargarPNG(cell) {
+  const cv = cell.querySelector('canvas');
+  if (!cv || !cv.width) return;
+  // En pantallas angostas (celular) el gráfico se redibuja un instante a 1000 px de ancho: la imagen para
+  // compartir sale siempre apaisada. Después vuelve a su tamaño.
+  const ch = window.Chart && Chart.getChart(cv);
+  if (ch && cv.clientWidth < 900) {
+    const anim = ch.options.animation;
+    ch.options.animation = false;
+    ch.resize(1000, 520);
+    try { armarPNG(cell, cv); } finally { ch.resize(); ch.options.animation = anim; }
+    return;
+  }
+  armarPNG(cell, cv);
+}
+function armarPNG(cell, cv) {
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const s = cv.width / (cv.clientWidth || cv.width);
+  const kicker = txt(cell.querySelector('.cn') || document.querySelector('.s-izq .cn'));
+  const titulo = txt(cell.querySelector('.ct') || document.querySelector('.s-tit')) || document.title;
+  const desc = txt(cell.querySelector('.cdesc'));
+  const sub = txt(document.querySelector('header .sub'));
+  const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
+  const marca = 'Radar AR · por Pedro Thill · ' + location.host + location.pathname;
+  const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
+  const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
+  const m = document.createElement('canvas').getContext('2d');
+  const bloques = [];
+  if (kicker) bloques.push({ t: [kicker.toUpperCase()], f: `600 ${11 * s}px ${sans}`, c: TEMA.texto_3, h: 15 * s });
+  m.font = `700 ${21 * s}px ${serif}`;
+  bloques.push({ t: lineasDe(m, titulo, ancho), f: m.font, c: TEMA.texto, h: 27 * s });
+  if (desc) { m.font = `${13 * s}px ${sans}`; bloques.push({ t: lineasDe(m, desc, ancho), f: m.font, c: TEMA.texto_2, h: 18 * s }); }
+  m.font = `${11 * s}px ${sans}`;
+  const pie = [fuentes ? lineasDe(m, fuentes, ancho) : [], lineasDe(m, marca, ancho)];
+  const altoCab = bloques.reduce((a, b) => a + b.t.length * b.h, 0) + 10 * s;
+  const altoPie = (pie[0].length + pie[1].length) * 15 * s + 12 * s;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = pad + altoCab + cv.height + altoPie + pad;
+  const c = out.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, out.width, out.height);
+  c.fillStyle = TEMA.principal_1; c.fillRect(0, 0, out.width, 4 * s);
+  let y = pad; c.textBaseline = 'top';
+  bloques.forEach(b => { c.font = b.f; c.fillStyle = b.c; b.t.forEach(l => { c.fillText(l, pad, y); y += b.h; }); });
+  y += 10 * s;
+  c.drawImage(cv, pad, y); y += cv.height + 12 * s;
+  c.font = `${11 * s}px ${sans}`;
+  c.fillStyle = TEMA.texto_2; pie[0].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  c.fillStyle = TEMA.texto_3; pie[1].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  const nombreArchivo = (location.pathname.split('/').filter(Boolean).pop() || 'grafico') + '.png';
+  out.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
+document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
+}));
+
+document.querySelectorAll('.fs-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cell = this.closest('.cell');
+    if (!cell) return;
+    if (tieneFullscreenNativo) {
+      if (document.fullscreenElement === cell) {
+        document.exitFullscreen();
+      } else {
+        cell.requestFullscreen().catch(() => {});
+      }
+    } else {
+      // Fallback sin Fullscreen API: el mismo botón alterna la clase a mano.
+      cell.classList.toggle('fs-fallback');
+      redimensionarChartDe(cell);
+    }
+  });
+});
+
+if (tieneFullscreenNativo) {
+  let cellFullscreenAnterior = null;
+  document.addEventListener('fullscreenchange', () => {
+    // Chart.js no redimensiona solo si el contenedor cambia de tamaño por la Fullscreen
+    // API (no dispara resize del window) -- hay que llamarlo a mano, tanto al entrar como
+    // al salir (document.fullscreenElement es null al salir, por eso se guarda la anterior).
+    const actual = document.fullscreenElement;
+    if (actual && actual.classList.contains('cell')) {
+      redimensionarChartDe(actual);
+      cellFullscreenAnterior = actual;
+    } else if (cellFullscreenAnterior) {
+      redimensionarChartDe(cellFullscreenAnterior);
+      cellFullscreenAnterior = null;
+    }
+  });
+}
+
+// Barra de secciones: resalta la sección que se está leyendo.
+const navLinks = [...document.querySelectorAll('nav.secciones a[href^="#"]')];
+function marcarNav() {
+  let activo = navLinks[0];
+  navLinks.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.getBoundingClientRect().top < 90) activo = a; });
+  navLinks.forEach(a => a.classList.toggle('activo', a === activo));
+}
+window.addEventListener('scroll', marcarNav, { passive:true });
+marcarNav();
+</script>
+<script>window.i18nAplicar&&window.i18nAplicar();</script>
+</body></html>

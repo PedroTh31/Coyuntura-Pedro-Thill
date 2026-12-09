@@ -6,142 +6,142 @@
   "externos": {
     "banxico": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "bce": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 17,
         "fuente": "pagina"
       }
     },
     "bcra": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 53,
         "fuente": "pagina"
       }
     },
     "bcra_com": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
         "items": 0
       }
     },
     "bcra_com_c": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
-        "items": 0
+        "items": 1
       }
     },
     "bea": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 70,
         "fuente": "pagina"
       }
     },
     "bls": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
         "items": 0
       }
     },
     "boe": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "boj": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "census": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 25,
         "fuente": "pagina"
       }
     },
     "copom": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 146,
         "fuente": "pagina"
       }
     },
     "deuda": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 12,
         "fuente": "pagina"
       }
     },
     "fed": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 24,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
         "items": 8
       }
     },
     "hacienda": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 24,
         "fuente": "pagina"
       }
     },
     "tesoro": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 69,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
         "items": 9
       }
     },
     "utdt": {
       "anunciados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-09T06:30:54-03:00",
+        "bajado": "2026-12-09T13:23:13-03:00",
         "fuente": "feed",
         "items": 0
       }
@@ -149,41 +149,41 @@
   },
   "meses": {
     "2026-08": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2026-09": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2026-10": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2026-11": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2026-12": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2027-01": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2027-02": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2027-03": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     },
     "2027-04": {
-      "bajado": "2026-12-09T06:30:39-03:00",
+      "bajado": "2026-12-09T13:23:00-03:00",
       "fuente": "endpoint"
     }
   },
-  "ultima_verificacion": "2026-12-09T06:31:17-03:00"
+  "ultima_verificacion": "2026-12-09T13:23:39-03:00"
 }

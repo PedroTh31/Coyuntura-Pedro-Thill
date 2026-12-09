@@ -419,6 +419,16 @@
 "interes": "Devengarán intereses sobre la base de un año de 360 días integrado por 12 meses de 30 días cada uno, de la siguiente manera: Desde el 30.06.21 (inclusive) hasta el 01.09.21 (exclusive) 2,000%; Desde el 01.09.21 (inclusive) hasta el 01.09.22 (exclusive) 3,000%; Desde el 01.09.22 (inclusive) hasta el 01.09.23 (exclusive) 4,000%; Desde el 01.09.23 (inclusive) hasta el 01.09.24 (exclusive) 5,000%; Desde el 01.09.24 (inclusive) hasta el 01.09.37 (exclusive) 5,250%. \nSerán pagaderos semestralmente el 1° de marzo y el 1° de septiembre de cada año. El primer pago correspondiente al 01.09.21 será pagado el 13.09.21",
 "moneda": "Dólares"
 },
+"BC37E": {
+"codigoIsin": "XS2385151142",
+"denominacion": "BONOS C EN EUROS CON VENCIMIENTO EN 2037",
+"emisor": "Provincia de Buenos Aires",
+"fechaEmision": "2021-06-30 00:00:00.0",
+"fechaVencimiento": "2037-09-01 00:00:00.0",
+"formaAmortizacion": "en 19 cuotas semestrales que se calcularán de la siguiente manera: el 01.09.2028, el 01.03.2029 y el 01.09.2029 serán iguales al 0,75%; el 01.03.2030 y el 01.09.2030 serán iguales al 6,15%; el 01.03.2031, el 01.09.2031, el 01.03.2032, el 01.09.2032, 01.03.2033 y el 01.09.2033 serán iguales al 6,35%; el 01.03.2034, el 01.09.2034, el 01.03.2035, el 01.09.2035, 01.03.2036 y el 01.09.2036 serán iguales al 5,90%; el 01.03.2037 será igual al 5,98% y el 01.09.2037 sera igual al 5,97%.",
+"interes": "Devengarán intereses sobre la base de un año de 360 días integrado por 12 meses de 30 días cada uno, de la siguiente manera: Desde el 30.06.21 (inclusive) hasta el 01.09.21 (exclusive) 1,000%; Desde el 01.09.21 (inclusive) hasta el 01.09.22 (exclusive) 2,000%; Desde el 01.09.22 (inclusive) hasta el 01.09.23 (exclusive) 3,000%; Desde el 01.09.23 (inclusive) hasta el 01.09.24 (exclusive) 4,000%; Desde el 01.09.24 (inclusive) hasta el 01.09.37 (exclusive) 4,500%.\nSerán pagaderos semestralmente el 1° de marzo y el 1° de septiembre de cada año. El primer pago correspondiente al 01.09.21 será pagado el 13.09.21\n",
+"moneda": "Euro"
+},
 "BC7DC": {
 "codigoIsin": "XS2385150847",
 "denominacion": "BONOS C EN DOLARES ESTADOUNIDENSES CON VENCIMIENTO EN 2037",
