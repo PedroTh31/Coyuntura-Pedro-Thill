@@ -73,12 +73,12 @@ CSS_IDENTIDAD = """
   /* --- E5 · A+B: cabecera en principal-1 con título en serif y filete doble --- */
   header.masthead { background:var(--principal-1); color:#fff; border-top:0; padding:22px 0 14px; text-align:center; }
   header.masthead .wrap { padding-bottom:12px; border-bottom:3px double rgba(255,255,255,.65); }
-  header.masthead h1 { font-family:var(--fuente-titulares); font-size:38px; letter-spacing:-.005em; color:#fff; }
+  header.masthead h1 { font-family:var(--fuente-marca); font-size:36px; letter-spacing:-.005em; color:#fff; }
   header.masthead h1 a { color:#fff; } header.masthead h1 a:hover { text-decoration:none; }
   header.masthead .sub { color:rgba(255,255,255,.82); }
   header.masthead .sub a { color:#fff; }
   /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
-  header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
+  header.masthead .firma { font-family:var(--fuente-titulares); font-size:15px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
   .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:14px; }
   .h-suscribite a { font-weight:700; }
@@ -174,6 +174,30 @@ CSS_IDENTIDAD = """
     header.masthead .firma .idioma { padding:6px 10px; }
     .filtro, .rezago-btn { padding:7px 7px; }
     .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
+  }
+  /* --- 10d.1 post-Twitter (decisión de Pedro, 09/12/2026): escala tipográfica única. Una familia (sans; la serif sólo
+     en la marca) y 7 tamaños, cada uno con un rol: 36 marca · 28 título de página · 22 sección y valor · 18 titular de
+     card · 15 texto · 13 secundario · 11 rótulos y pies. Va al final y con !important porque cada módulo traía sus
+     tamaños propios; un estilo nuevo usa estas variables en vez de un tamaño suelto. --- */
+  :root { --t-xs:11px; --t-s:13px; --t-m:15px; --t-l:18px; --t-xl:22px; --t-xxl:28px; }
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3, article.acerca h2, main h2,
+  .autor-n, .ag-d .dd { font-family:var(--fuente-titulares) !important; font-style:normal; }
+  section.bloque > h2, main h2, .s-tit { font-size:var(--t-xxl) !important; font-weight:700 !important;
+    letter-spacing:-.015em !important; line-height:1.2 !important; }
+  .h-tit h2, article.acerca h2 { font-size:var(--t-xl) !important; font-weight:700 !important; letter-spacing:-.01em !important; }
+  .ct, a.cc .ct, .tm-h b, .s-ctx-tit { font-size:var(--t-l) !important; font-weight:700 !important;
+    letter-spacing:-.005em !important; line-height:1.3 !important; }
+  h3.grupo, .kicker, .tabla th, .ag-ev .org, .autor-k, .se-est, .tile-d, .tile-m, .s-prox-l { font-size:var(--t-xs) !important;
+    font-weight:600 !important; letter-spacing:.06em !important; }
+  .cv, a.cc .cv, .dk-v .cv { font-size:var(--t-xl) !important; font-weight:700 !important; }
+  .bajada, .tema-bajada, .s-desc, .sub, ul.lee li, .ag-ev, .filtros, .rezago-btns, nav.secciones a,
+  nav.secciones details.menu > summary, nav.secciones .menu-l a, article.acerca p { font-size:var(--t-m) !important; }
+  .cdesc, .csub, .chg, .uni, .dk-n, .h-sub, .miga, .nota, .notas-list, .tabla, a.tm p, .trans-nota, .gob-nota, .avisos,
+  .h-nada, .ver, header .sub, header.masthead .bajada-sitio { font-size:var(--t-s) !important; }
+  .cf, .cn, .cc-pie, .fuente-pie, footer, footer.pie, .sello, .sello .se-per, .ag-ev .hr { font-size:var(--t-xs) !important; }
+  @media (max-width:760px) {
+    section.bloque > h2, main h2, .s-tit { font-size:24px !important; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:var(--t-s) !important; }
   }
 """
 

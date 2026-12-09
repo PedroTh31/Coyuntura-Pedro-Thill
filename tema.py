@@ -30,7 +30,10 @@ TEMA = {
     "franja_borde": "#4A5A68",
     "fondo": "#FFFFFF",
     "fuente": "Helvetica, Arial, sans-serif",
-    "fuente_titulares": 'Georgia, "Times New Roman", Times, serif',
+    # 10d.1 post-Twitter (09/12/2026, decisión de Pedro): una sola familia en todo el sitio; la serif queda sólo para la
+    # marca "Radar AR" de la cabecera (como la R del favicon).
+    "fuente_titulares": "Helvetica, Arial, sans-serif",
+    "fuente_marca": 'Georgia, "Times New Roman", Times, serif',
 }
 
 # Nombre del color en los textos visibles (leyendas de los gráficos, tabla-semáforo, Acerca). Va acá, junto al

@@ -15,7 +15,18 @@ class TestTema(unittest.TestCase):
         self.assertEqual([TEMA[f"principal_{i}"] for i in (1, 2, 3)] + [TEMA["principal_contexto"]],
                          ["#1F3A5F", "#4A6FA5", "#7696C2", "#DCE5F0"])
         self.assertFalse([k for k in TEMA if k.startswith("azul")])
-        self.assertIn("serif", TEMA["fuente_titulares"])
+        # 10d.1 post-Twitter: una sola familia; la serif sólo en la marca de la cabecera.
+        self.assertEqual(TEMA["fuente_titulares"], TEMA["fuente"])
+        self.assertIn("Georgia", TEMA["fuente_marca"])
+
+    def test_escala_tipografica(self):
+        import re
+        import sitio
+        css = sitio.CSS_IDENTIDAD
+        self.assertIn("header.masthead h1 { font-family:var(--fuente-marca)", css)
+        escala = css[css.index("10d.1 post-Twitter"):]
+        tamanos = {int(x) for x in re.findall(r"font-size:(\d+)px", escala)} |                   {int(x) for x in re.findall(r"--t-[a-z]+:(\d+)px", escala)}
+        self.assertLessEqual(tamanos, {11, 13, 15, 18, 22, 24, 28})   # 24 = título de página en el celular
 
     def test_sin_azul_viejo_en_el_codigo(self):
         for f in ("dashboard.py", "pagina_home.py", "pagina_calendario.py", "sitio.py", "mail_agenda.py", "enviar_mail.py"):

@@ -315,6 +315,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     y la plantilla de dashboard.py). Mail: botón "Ver el dashboard completo" = `principal_1`, "Leer nota" =
     `principal_2`, texto = `texto`, gris de variación nula = `texto_3`, desde tema.py; el verde/rojo de la
     variación de los indicadores queda para el Bloque 2 de PROMPT_mail_v3.md. Tests: `tests/test_identidad_e5.py`.
+- **Escala tipográfica** (ronda post-Twitter, Bloque 10d.1, decisión de Pedro del 09/12/2026): reemplaza la serif del E5. Una sola familia (sans del sistema; `fuente_titulares` de tema.py = `fuente`), la serif SÓLO en la marca "Radar AR" de la cabecera (`fuente_marca`). Siete tamaños con rol fijo (variables `--t-xs`…`--t-xxl` al final de `sitio.CSS_IDENTIDAD`, con !important porque cada módulo traía los suyos): 36 marca · 28 título de página · 22 sección y valor · 18 titular de card · 15 texto · 13 secundario · 11 rótulos y pies. Un estilo nuevo usa esas variables, no un tamaño suelto (test en `tests/test_identidad_e5.py`).
 - **Compartir y descargas** (ronda Twitter, Bloque 1, 30/11/2026): `descargas.py` escribe en cada corrida
   `docs/datos/<slug>.csv` (`fecha,valor`; mensuales y trimestrales con el PRIMER día del período aunque la serie se
   guarde a fin de mes), `docs/datos/catalogo.csv` y la página `/descargas/`. Sólo series del yaml con datos (sin
