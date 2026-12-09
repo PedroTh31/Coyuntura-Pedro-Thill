@@ -9,7 +9,7 @@
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-08",
+    "fecha": "2026-12-09",
     "resumen": {
       "bono_usd:AE38": {
         "byma_cruce": {
@@ -134,26 +134,6 @@
       },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
         "estado": "ok"
-      },
-      "ust:1 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-08"
-      },
-      "ust:2 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-08"
-      },
-      "ust:3 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-08"
-      },
-      "ust:5 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-08"
-      },
-      "ust:6 Mo": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-08"
       }
     }
   }
