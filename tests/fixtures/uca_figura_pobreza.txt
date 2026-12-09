@@ -1,0 +1,56 @@
+INDIGENCIA Y POBREZA MONETARIA
+Figura 2.4 Personas en hogares en situación de pobreza¥.
+SERIE BICENTENARIO EMPALMADA A
+SERIE EQUIDAD**
+Años 2010-2025. En PARÁMETROS SERIE EQUIDAD*
+porcentaje de población.
+2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020*** 2021***2022 2023 2024 2025
+TOTALES
+Límite inferior 29,5 24,1 23,8 25,4 26,1 28,0 30,4 26,4 31,6 37,7 41,4 39,1 40,8 42,6 40,7 32,9
+Estadístico 31,8 25,9 25,9 27,4 28,2 30,0 32,8 28,2 33,6 39,9 44,7 42,4 43,1 44,7 45,0 36,3
+Límite superior 34,0 27,6 28,1 29,4 30,2 32,1 35,2 30,0 35,7 42,0 48,0 45,8 45,4 46,8 49,2 39,7
+CARACTERÍSTICAS ESTRUCTURALES
+ESTRATO SOCIO-OCUPACIONAL
+Medio profesional 2,4 4,7 1,0 3,0 0,6 6,7 3,7 0,7 0,2 0,7 1,8 1,2 2,7 2,6 3,8 3,4
+Medio no profesional 7,1 7,2 6,1 7,0 7,6 9,4 10,4 4,9 8,1 13,5 11,6 14,6 18,2 19,3 16,0 10,3
+Bajo integrado 41,9 33,4 32,5 32,4 36,8 39,7 41,9 35,1 43,3 50,6 50,3 52,8 51,7 58,2 54,7 40,6
+Bajo marginal 49,6 42,5 43,8 49,5 48,9 51,7 54,8 57,6 61,6 65,5 75,9 68,8 70,5 72,2 72,3 68,2
+NIVEL SOCIO-ECONÓMICO
+Medio alto 3,0 4,4 2,6 3,1 1,8 6,1 5,8 2,3 0,6 2,6 5,0 3,9 4,1 11,0 9,6 4,3
+Medio bajo 21,3 15,1 12,7 15,7 16,7 16,6 23,6 13,0 14,4 20,8 28,3 29,4 25,9 32,8 33,5 19,0
+Bajo 43,7 33,0 32,7 39,6 38,5 43,2 44,0 37,0 41,7 50,4 54,2 57,6 52,0 56,8 57,1 44,4
+Muy bajo 55,7 49,2 52,4 48,9 52,7 52,2 56,2 54,1 65,4 72,0 76,6 66,5 73,7 68,3 71,3 65,1
+REGIONES URBANAS
+Ciudad Autónoma de Buenos Aires 12,3 10,6 8,8 7,6 6,2 8,4 10,3 7,8 8,9 9,8 13,6 13,8 12,7 14,2 14,8 11,8
+Conurbano Bonaerense 40,9 31,9 33,1 33,2 38,3 40,4 41,8 36,1 43,4 51,1 56,6 51,5 50,5 53,8 58,7 44,1
+Otras Áreas Metropolitanas 27,1 23,5 24,0 26,5 23,7 23,6 29,6 25,9 29,6 36,4 40,8 42,2 45,6 43,3 40,4 39,3
+Resto Urbano Interior 28,8 24,3 22,5 27,4 24,4 27,7 29,9 24,3 29,4 34,7 38,8 37,6 40,4 41,8 33,5 27,5
+CARACTERÍSTICAS DEL HOGAR
+SEXO DEL JEFE
+Varón 34,1 26,8 26,0 28,2 29,5 31,2 32,9 26,9 33,8 39,8 43,7 42,8 42,3 43,9 44,3 33,5
+Mujer 27,5 25,1 27,0 26,5 26,1 28,5 33,9 32,0 33,3 39,9 46,8 41,8 44,4 45,8 46,1 40,6
+EMPLEO DEL JEFE
+Empleo pleno 21,7 21,0 17,3 19,8 18,6 21,3 21,2 14,6 18,9 23,0 26,5 25,7 26,3 26,2 26,9 17,5
+Empleo precario 42,5 33,2 34,2 34,5 37,5 39,0 42,8 29,1 44,9 53,5 50,0 49,3 51,0 56,1 44,2 40,6
+Subempleo/ Desempleo 67,0 59,0 51,9 53,9 57,2 61,5 62,6 63,1 64,4 73,4 81,0 78,4 74,8 79,5 77,9 59,8
+Inactivo 19,1 16,5 20,6 18,4 20,3 23,0 26,7 28,2 26,7 33,7 38,7 34,8 38,0 37,8 43,3 38,3
+NIVEL EDUCATIVO DEL JEFE
+Con secundario completo 13,0 10,6 10,5 13,9 10,0 15,1 16,6 13,8 20,1 22,8 26,6 27,1 29,9 29,3 29,7 23,0
+Sin secundario completo 46,5 37,4 38,7 39,7 43,8 43,5 47,0 42,1 47,1 55,4 61,2 56,9 57,3 60,6 59,4 48,9
+PRESENCIA DE NIÑOS EN EL HOGAR
+Sin niños 8,3 6,5 5,7 6,8 6,4 7,6 8,9 8,1 10,4 14,7 16,7 13,4 14,8 16,8 13,0 10,8
+Con niños 44,2 36,3 36,6 38,0 39,0 41,2 44,7 38,7 45,9 53,4 60,5 57,5 57,1 60,8 58,3 48,8
+¥ Los resultados incluyen estimaciones por no respuesta o falta de datos comparables.
+* Los valores de EDSA-Bicentenario (2010-2016) se estiman a partir de aplicar un coeficiente de empalme con la EDSA-Agenda para la Equidad 2017 a nivel de cada indicador y sus
+diferentes categorías y/o aperturas. Este coeficiente busca controlar el cambio metodológico introducido por la EDSA-Equidad en la medición de los indicadores. Los coeficientes así
+elaborados se aplican una vez estimados los valores generados por la muestra EDSA-Agenda para la Equidad (2017-2025) comparable con la EDSA-Bicentenario (2010-2016).
+** El diseño muestral de la EDSA-Bicentenario (2010-2016) se elaboró a partir del marco muestral del CENSO 2001, la EDSA-Agenda para la Equidad de los años 2017 a 2024 introdujo
+una actualización de dicho diseño a partir del CENSO 2010 y la EDSA-Agenda para la Equidad 2025 lo actualizó a partir del CENSO 2022. La primera actualización se hizo introduciendo
+una estrategia de solapamiento que permite hacer estimaciones de empalme entre las series -hacia atrás o hacia adelante- a partir de un sistema de ponderadores y coeficientes de ajuste.
+En el caso de los datos correspondientes al período 2010-2016 son estimaciones de empalme que ajustan hacia atrás los valores calculados con la EDSA-Bicentenario, tomando como
+parámetro la EDSA-Agenda para la Equidad 2017. En el caso de la actualización implementada en la EDSA 2025 se genero un ponderador de empalme que permite la comparación de
+la muestra 2017-2024 con la del 2025. (ver Documento Metodológico 2010-2025 #01|2026. (Tinoboras, Donza y Cicciari (2026)).
+*** A los fines de su comparación con el resto de la serie, los datos de la EDSA 2020 y 2021 deben ser considerados con reserva debido a los cambios metodológicos introducidos debido
+al contexto de pandemia COVID-19 (ver Anexo Metodológico).
+Fuente: EDSA - Bicentenario (2010-2016) - EDSA-Agenda para la Equidad (2017-2025), Observatorio de la Deuda Social Argentina, UCA.
+CAMBIOS EN LAS PRIVACIONES SOCIO-ECONÓMICAS DE LOS HOGARES URBANOS DE LA ARGENTINA (2010-2025) | 49

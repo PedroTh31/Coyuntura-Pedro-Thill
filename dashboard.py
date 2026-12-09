@@ -513,6 +513,18 @@ def _serie_overlay(idx, ind, historico):
             y=_en(fechas_default), full_y=_en(fechas_full)))
         if ind.get("leyenda_corta") and ETIQUETA_DE.get(nombre_serie):
             datasets[-1]["leyenda"] = ETIQUETA_DE[nombre_serie]
+        if (ind.get("etiquetas") or {}).get(nombre_serie):   # rótulo propio de la serie EN ESTA card (leyenda y etiqueta)
+            datasets[-1]["leyenda"] = datasets[-1]["etq"] = ind["etiquetas"][nombre_serie]
+    # `banda: [inferior, superior]` (10d.5 post-Twitter): intervalo de confianza de una serie del overlay, franja
+    # sombreada sin línea ni etiqueta. Va al final de `datasets` (el orden de las series del overlay no cambia).
+    for nombre_b in ind.get("banda") or []:
+        g = historico[historico["indicador"] == nombre_b].sort_values("fecha")
+        if g.empty:
+            continue
+        vpf = dict(zip(_fechas_card(ind, g)["fecha"], g["valor"]))
+        datasets.append(dict(label=nombre_b, banda=True,
+                             y=[round(float(vpf[d]), 2) if d in vpf else None for d in fechas_default],
+                             full_y=[round(float(vpf[d]), 2) if d in vpf else None for d in fechas_full]))
 
     # Marca de "cambio de liderazgo": la fecha en la que la serie que termina arriba (la de
     # mayor valor en el último dato disponible) pasó a ser la más alta de forma DEFINITIVA
@@ -548,7 +560,7 @@ def _serie_overlay(idx, ind, historico):
         x=[rot(d) for d in fechas_default],
         full_x=[rot(d) for d in fechas_full],
         full_dates=[d.isoformat() for d in fechas_full],
-        datasets=datasets, radio_punto=ind.get("radio_punto", 0), cruce=cruce,
+        datasets=datasets, radio_punto=ind.get("radio_punto", 0), cruce=cruce, banda_texto=ind.get("banda_texto"),
         escala_log=ind.get("escala_log", False), barras=ind.get("barras", False))
     return card, serie_js
 
@@ -877,7 +889,7 @@ def _usos_indec(ind, fuentes_indec):
 FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos · BCRA"
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
                  "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912",
-                 "ARKLEMS", "Penn World Table", "UTDT"]
+                 "ARKLEMS", "Penn World Table", "UTDT", "UCA (ODSA)"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
                    "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA", "rem_12m": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
@@ -885,7 +897,7 @@ ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "Argentin
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
                    "trabajo_ripte": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
                    "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table",
-                   "utdt_icg": "UTDT"}
+                   "utdt_icg": "UTDT", "uca_odsa": "UCA (ODSA)"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
@@ -1674,7 +1686,10 @@ def _mini_card(ind, sj, historico):
     if v in ("combo_rezago", "combo_barras_evento"):
         return {"texto": TEXTO_MINI_COMPLETO}
     if v == "overlay":
-        return _mini_series(historico, list(ind["series"]), u, barras=ind.get("barras", False))
+        m = _mini_series(historico, list(ind["series"]), u, barras=ind.get("barras", False))
+        if m and ind.get("banda"):   # series de frecuencias distintas (UCA anual + INDEC semestral): unir los puntos
+            m["span"] = True
+        return m
     if v == "comercio_espejo":
         expo, impo, saldo = ind["series"]
         m = _mini_series(historico, [expo, impo, saldo], u, barras=False)
@@ -2082,7 +2097,7 @@ document.querySelectorAll('canvas[data-mini]').forEach(cv => {
       barPercentage:.85, categoryPercentage:.9, borderRadius:0 };
     const n = d.y.length;
     return { type:'line', label:d.label, data:d.y, order:1, borderColor:col, borderWidth:d.rol === 0 ? 1.75 : 1.25,
-      borderDash:d.rol === 2 && !hayBar ? [4, 2] : [], tension:0, spanGaps:false,
+      borderDash:d.rol === 2 && !hayBar ? [4, 2] : [], tension:0, spanGaps:!!m.span,
       pointRadius:d.rol === 0 && !m.categorias ? d.y.map((v, k) => k === n - 1 ? 2.5 : 0) : 0,
       pointBackgroundColor:col, pointHoverRadius:3 };
   });
@@ -3019,21 +3034,25 @@ SERIES.forEach(s => {
            { label: (s.label_barras ? s.label_barras.toLowerCase() + ', ' + s.unidad : 'variación mensual') + ' (eje izquierdo)', color:TEMA.principal_3 }];
     if (tieneNeg(s.full_flujo || s.flujo)) extra = s.label_barras ? `Ventas netas (negativos) en ${COLOR_NEG}.` : `Caídas en ${COLOR_NEG}.`;
   } else if (s.kind === 'overlay') {
-    const n = s.datasets.length;
+    const n = s.datasets.filter(d => !d.banda).length;
+    let nb = 0;
     const dss = s.datasets.map((d, i) => {
+      if (d.banda) return { label:d.label, data:d.y, borderWidth:0, borderColor:'rgba(0,0,0,0)', pointRadius:0,
+        pointHoverRadius:0, backgroundColor:alfa(TEMA.principal_3, .22), fill: nb++ === 0 ? false : '-1', order:9 };
       const r = nivel(i, n), col = NIVEL[r];
       if (s.barras) {
         const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
         return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
       }
       return { label:d.leyenda || d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
-               etiqueta:{ texto: ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
+               etiqueta:{ texto: d.etq || ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
                           color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
     });
     charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
       options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
-    ley = s.datasets.map((d, i) => { const r = nivel(i, n);
+    ley = s.datasets.filter(d => !d.banda).map((d, i) => { const r = nivel(i, n);
       return { label:d.leyenda || d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
+    if (s.banda_texto && s.datasets.some(d => d.banda)) extra = (extra ? extra + ' ' : '') + s.banda_texto;
     if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
     if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';
   } else if (s.kind === 'incidencia') {

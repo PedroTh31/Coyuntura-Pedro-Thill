@@ -249,7 +249,18 @@
   "b10d_01": "Stock (outstanding balance) of loans, in millions of current pesos; not the number of loans",
   "b10d_02": "Stock (outstanding balance) of loans, in trillions of Oct-2026 pesos",
   "colocaciones_del_tesoro_en_pesos": "Treasury peso placements",
-  "resumen_del_comercio_exterior": "Foreign trade summary"
+  "resumen_del_comercio_exterior": "Foreign trade summary",
+  "uca": "UCA",
+  "franja_intervalo_de_confianza_del_95_de_la_uca": "Band: UCA's 95% confidence interval.",
+  "indec_oficial_semestral_y_uca_observatorio_de_la_deuda_socia": "INDEC (official, half-yearly) and UCA (Social Debt Observatory, private source, annual)",
+  "pobreza_uca": "Poverty (UCA)",
+  "pobreza_uca_limite_inferior": "Poverty (UCA, lower bound)",
+  "pobreza_uca_limite_superior": "Poverty (UCA, upper bound)",
+  "pobreza_indec_y_uca": "Poverty: INDEC and UCA",
+  "indigencia_uca": "Extreme poverty (UCA)",
+  "indigencia_uca_limite_inferior": "Extreme poverty (UCA, lower bound)",
+  "indigencia_uca_limite_superior": "Extreme poverty (UCA, upper bound)",
+  "indigencia_indec_y_uca": "Extreme poverty: INDEC and UCA"
  },
  "meses": {
   "ene": "Jan",
