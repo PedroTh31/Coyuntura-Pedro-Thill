@@ -7,13 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-11-27",
-      "hora": "06:34:26"
-    },
-    {
       "disparo": "schedule",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -229,6 +222,13 @@
       "fallbacks": [],
       "fecha": "2026-12-09",
       "hora": "13:31:46"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-09",
+      "hora": "15:24:29"
     }
   ],
   "fallback_dg_vacios": [],
@@ -1179,6 +1179,14 @@
         "motivo": null,
         "tabla": "indice_salarios"
       },
+      {
+        "clave": "148.3_INIVELNAL_DICI_M_26",
+        "fuente": "indec_api",
+        "motivo": null,
+        "tabla": "ipc_nacional"
+      }
+    ],
+    "Stock de préstamos al sector privado en pesos constantes": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
         "fuente": "indec_api",

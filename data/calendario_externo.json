@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -86,7 +86,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -176,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -446,15 +446,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -949,11 +949,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1038,7 +1038,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1123,7 +1123,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1303,7 +1303,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2038,7 +2038,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2115,7 +2115,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2240,7 +2240,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2389,7 +2389,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2808,13 +2808,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -2945,11 +2945,21 @@
      "titulo_en": "BCRA Communication “A” 8518 (in Spanish): Proveedores de Servicios de Pago. Actualización",
      "titulo_fuente": "Proveedores de Servicios de Pago. Actualización",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8518.pdf"
+    },
+    {
+     "fecha": "2026-12-09",
+     "hora": null,
+     "numero": 13270,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13270: Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación \"…",
+     "titulo_en": "BCRA Communication “B” 13270 (in Spanish): Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación \"…",
+     "titulo_fuente": "Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación \"…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13270.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3094,11 +3104,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": []
   },
   "fed": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3166,7 +3176,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3279,7 +3289,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-09T13:23:13-03:00",
+   "bajado": "2026-12-09T15:16:07-03:00",
    "items": []
   }
  }

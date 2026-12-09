@@ -1,6 +1,6 @@
 <!doctype html><html lang="es"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Acerca · Radar AR</title><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=9dfa322795"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<title>Acerca · Radar AR</title><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=1734ccbfea"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
 <meta name="description" content="Qué es el monitor, de dónde salen los datos y quién lo hace.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Radar AR">
@@ -30,7 +30,8 @@
     --franja-fondo: #EEF1F4;
     --franja-borde: #4A5A68;
     --fondo: #FFFFFF;
-    --fuente-titulares: Georgia, "Times New Roman", Times, serif;
+    --fuente-titulares: Helvetica, Arial, sans-serif;
+    --fuente-marca: Georgia, "Times New Roman", Times, serif;
     --linea:#E3E8ED;
   }
 
@@ -88,13 +89,15 @@
   /* --- E5 · A+B: cabecera en principal-1 con título en serif y filete doble --- */
   header.masthead { background:var(--principal-1); color:#fff; border-top:0; padding:22px 0 14px; text-align:center; }
   header.masthead .wrap { padding-bottom:12px; border-bottom:3px double rgba(255,255,255,.65); }
-  header.masthead h1 { font-family:var(--fuente-titulares); font-size:38px; letter-spacing:-.005em; color:#fff; }
+  header.masthead h1 { font-family:var(--fuente-marca); font-size:36px; letter-spacing:-.005em; color:#fff; }
   header.masthead h1 a { color:#fff; } header.masthead h1 a:hover { text-decoration:none; }
   header.masthead .sub { color:rgba(255,255,255,.82); }
   header.masthead .sub a { color:#fff; }
   /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
-  header.masthead .firma { font-family:var(--fuente-titulares); font-style:italic; font-size:19px; color:#fff; margin-top:4px; }
+  header.masthead .firma { font-family:var(--fuente-titulares); font-size:15px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:14px; }
+  .h-suscribite a { font-weight:700; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:6px; }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
   /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
@@ -188,13 +191,37 @@
     .filtro, .rezago-btn { padding:7px 7px; }
     .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
   }
+  /* --- 10d.1 post-Twitter (decisión de Pedro, 09/12/2026): escala tipográfica única. Una familia (sans; la serif sólo
+     en la marca) y 7 tamaños, cada uno con un rol: 36 marca · 28 título de página · 22 sección y valor · 18 titular de
+     card · 15 texto · 13 secundario · 11 rótulos y pies. Va al final y con !important porque cada módulo traía sus
+     tamaños propios; un estilo nuevo usa estas variables en vez de un tamaño suelto. --- */
+  :root { --t-xs:11px; --t-s:13px; --t-m:15px; --t-l:18px; --t-xl:22px; --t-xxl:28px; }
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3, article.acerca h2, main h2,
+  .autor-n, .ag-d .dd { font-family:var(--fuente-titulares) !important; font-style:normal; }
+  section.bloque > h2, main h2, .s-tit { font-size:var(--t-xxl) !important; font-weight:700 !important;
+    letter-spacing:-.015em !important; line-height:1.2 !important; }
+  .h-tit h2, article.acerca h2 { font-size:var(--t-xl) !important; font-weight:700 !important; letter-spacing:-.01em !important; }
+  .ct, a.cc .ct, .tm-h b, .s-ctx-tit { font-size:var(--t-l) !important; font-weight:700 !important;
+    letter-spacing:-.005em !important; line-height:1.3 !important; }
+  h3.grupo, .kicker, .tabla th, .ag-ev .org, .autor-k, .se-est, .tile-d, .tile-m, .s-prox-l { font-size:var(--t-xs) !important;
+    font-weight:600 !important; letter-spacing:.06em !important; }
+  .cv, a.cc .cv, .dk-v .cv { font-size:var(--t-xl) !important; font-weight:700 !important; }
+  .bajada, .tema-bajada, .s-desc, .sub, ul.lee li, .ag-ev, .filtros, .rezago-btns, nav.secciones a,
+  nav.secciones details.menu > summary, nav.secciones .menu-l a, article.acerca p { font-size:var(--t-m) !important; }
+  .cdesc, .csub, .chg, .uni, .dk-n, .h-sub, .miga, .nota, .notas-list, .tabla, a.tm p, .trans-nota, .gob-nota, .avisos,
+  .h-nada, .ver, header .sub, header.masthead .bajada-sitio { font-size:var(--t-s) !important; }
+  .cf, .cn, .cc-pie, .fuente-pie, footer, footer.pie, .sello, .sello .se-per, .ag-ev .hr { font-size:var(--t-xs) !important; }
+  @media (max-width:760px) {
+    section.bloque > h2, main h2, .s-tit { font-size:24px !important; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:var(--t-s) !important; }
+  }
 
 </style></head>
 <body>
 <header class="masthead"><div class="wrap">
   <h1><a href="../">Radar AR</a></h1>
   <div class="firma">por <a href="../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div><div class="bajada-sitio">Datos de la economía argentina, actualizados todos los días</div>
-  <div class="sub">Actualizado 09/12/2026 13:34</div>
+  <div class="sub">Actualizado 09/12/2026 15:27</div>
 </div></header>
 <nav class="secciones"><div class="wrap"><a href="../">Pulso</a><details class="menu"><summary>Macro</summary><div class="menu-l"><a href="../coyuntura/">Coyuntura</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../pobreza/">Pobreza</a><a href="../sector-externo/">Comercio exterior</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../expectativas/">Expectativas y confianza</a><a href="../estructural/">Estructural</a></div></details><details class="menu"><summary>Mercados</summary><div class="menu-l"><a href="../mercados/">Hoy en el mercado</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../tasas/">Tasas</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../cruces/">Cruces macro-finanzas</a></div></details><details class="menu"><summary>Agenda</summary><div class="menu-l"><a href="../calendario/?vista=semana">Esta semana</a><a href="../calendario/?vista=mes">Mes</a><a href="../pagos/">Calendario de pagos de deuda</a><a href="../calendario/agenda.ics">Suscribirse al calendario (.ics)</a></div></details><details class="menu"><summary>Datos</summary><div class="menu-l"><a href="../descargas/">Descargas (CSV)</a><a href="../descargas/#diccionario">Diccionario de series</a><a href="../estado/">Estado de las series</a><a href="../acerca/">Acerca y metodología</a></div></details><script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});})();</script></div></nav>
 <main class="wrap">

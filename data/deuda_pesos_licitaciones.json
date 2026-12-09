@@ -1,0 +1,1142 @@
+{
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y": {
+  "fecha": "2026-01-14",
+  "titulo": "Resultado de la licitación de instrumentos del tesoro nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S27F6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 27 DE FEBRERO DE 2026 (S27F6 - reapertura) (1)",
+    "tipo": "fija",
+    "vencimiento": "2026-02-27",
+    "ve": 2849950.0
+   },
+   {
+    "ticker": "S29Y6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE MAYO DE 2026 (S29Y6 - reapertura) (2)",
+    "tipo": "fija",
+    "vencimiento": "2026-05-29",
+    "ve": 2958472.0
+   },
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura) (3)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 259998.0
+   },
+   {
+    "ticker": "T30J7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE JUNIO DE 2027 (T30J7 - nuevo)",
+    "tipo": "fija",
+    "vencimiento": "2027-06-30",
+    "ve": 384242.0
+   },
+   {
+    "ticker": "X29Y6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 29 DE MAYO DE 2026 (X29Y6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-05-29",
+    "ve": 946403.0
+   },
+   {
+    "ticker": "X30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (X30N6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-11-30",
+    "ve": 95341.0
+   },
+   {
+    "ticker": "TZX27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2027 (TZX27 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-06-30",
+    "ve": 83519.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2028 (TZX28 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 161649.0
+   },
+   {
+    "ticker": "M31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2026 (M31G6 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2026-08-31",
+    "ve": 1445501.0
+   },
+   {
+    "ticker": "D27F6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 27 DE FEBRERO DE 2026 (D27F6 - nueva)",
+    "tipo": "dl",
+    "vencimiento": "2026-02-27",
+    "ve": 185500.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-0": {
+  "fecha": "2026-01-28",
+  "titulo": "Resultado de la licitación de instrumentos del tesoro nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S16M6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE MARZO DE 2026 (S16M6 - nueva);",
+    "tipo": "fija",
+    "vencimiento": "2026-03-16",
+    "ve": 4913730.0
+   },
+   {
+    "ticker": "S31L6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE JULIO DE 2026 (S31L6 - nueva);",
+    "tipo": "fija",
+    "vencimiento": "2026-07-31",
+    "ve": 1844892.0
+   },
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura) (1)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 36161.0
+   },
+   {
+    "ticker": "T15E7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE ENERO DE 2027 (T15E7 - reapertura) (2)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-15",
+    "ve": 186394.0
+   },
+   {
+    "ticker": "X31L6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 31 DE JULIO DE 2026 (X31L6 - nueva)",
+    "tipo": "cer",
+    "vencimiento": "2026-07-31",
+    "ve": 440947.0
+   },
+   {
+    "ticker": "X30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (X30N6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-11-30",
+    "ve": 1067394.0
+   },
+   {
+    "ticker": "TZX27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2027 (TZX27 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-06-30",
+    "ve": 740229.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2028 (TZX28 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 260375.0
+   },
+   {
+    "ticker": "M31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2026 (M31G6 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2026-08-31",
+    "ve": 745796.0
+   },
+   {
+    "ticker": "D30A6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE ABRIL DE 2026 (D30A6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-04-30",
+    "ve": 102935.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-1": {
+  "fecha": "2026-02-11",
+  "titulo": "Resultado de la licitación de instrumentos del tesoro nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S17A6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 17 DE ABRIL DE 2026 (S17A6 - reapertura) (1)",
+    "tipo": "fija",
+    "vencimiento": "2026-04-17",
+    "ve": 5027551.0
+   },
+   {
+    "ticker": "S31L6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE JULIO DE 2026 (S31L6 - reapertura) (2)",
+    "tipo": "fija",
+    "vencimiento": "2026-07-31",
+    "ve": 909610.0
+   },
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura) (3)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 87970.0
+   },
+   {
+    "ticker": "T15E7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE ENERO DE 2027 (T15E7 - reapertura) (4)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-15",
+    "ve": 507027.0
+   },
+   {
+    "ticker": "TZX26",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2026 (TZX26 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-06-30",
+    "ve": 1000858.0
+   },
+   {
+    "ticker": "TZXD6",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 15 DE DICIEMBRE DE 2026 (TZXD6 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-12-15",
+    "ve": 959083.0
+   },
+   {
+    "ticker": "TZX27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2027 (TZX27 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-06-30",
+    "ve": 83409.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2028 (TZX28 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 145483.0
+   },
+   {
+    "ticker": "M31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2026 (M31G6 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2026-08-31",
+    "ve": 94313.0
+   },
+   {
+    "ticker": "TMF27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027 (TMF27 - nuevo)",
+    "tipo": "tamar",
+    "vencimiento": "2027-02-26",
+    "ve": 181927.0
+   },
+   {
+    "ticker": "D30A6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE ABRIL DE 2026 (D30A6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-04-30",
+    "ve": 26889.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-en-pesos-y-en-dolares": {
+  "fecha": "2026-02-25",
+  "titulo": "Resultado de la Licitación de Instrumentos del Tesoro Nacional en Pesos y en Dólares Estadounidenses",
+  "titulos": [
+   {
+    "ticker": "X15Y6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 15 DE MAYO DE 2026 (X15Y6 -nueva)",
+    "tipo": "cer",
+    "vencimiento": "2026-05-15",
+    "ve": 3819408.0
+   },
+   {
+    "ticker": "X31L6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 31 DE JULIO DE 2026 (X31L6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-07-31",
+    "ve": 954172.0
+   },
+   {
+    "ticker": "X30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (X30N6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-11-30",
+    "ve": 900691.0
+   },
+   {
+    "ticker": "TZX27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2027 (TZX27 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-06-30",
+    "ve": 699722.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2028 (TZX28 – reapertura);",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 222244.0
+   },
+   {
+    "ticker": "TZV27",
+    "nombre": "BONO DEL TESORO NACIONAL EN DOLARES ESTADOUNIDENSES CERO CUPON CON VENCIMIENTO 30 DE JUNIO DE 2027 (TZV27 - nuevo)",
+    "tipo": "dl",
+    "vencimiento": "2027-06-30",
+    "ve": 147335.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-de-instrumentos-del-tesoro-nacional-en-pesos-y-en-dolares-0": {
+  "fecha": "2026-03-12",
+  "titulo": "Resultado de la Licitación de Instrumentos del Tesoro Nacional en Pesos y en Dólares Estadounidenses",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE MAYO DE 2026 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-05-15",
+    "ve": 2209319.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-09-30",
+    "ve": 407370.0
+   },
+   {
+    "ticker": "X15Y6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 15 DE MAYO DE 2026 (X15Y6 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2026-05-15",
+    "ve": 2736496.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (nueva)",
+    "tipo": "cer",
+    "vencimiento": "2026-09-30",
+    "ve": 1088361.0
+   },
+   {
+    "ticker": "TZXM7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2027 (TZXM7 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-03-31",
+    "ve": 854554.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO 2028 (TZX28 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 1865685.0
+   },
+   {
+    "ticker": "M31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2026 (M31G6 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2026-08-31",
+    "ve": 593373.0
+   },
+   {
+    "ticker": "TMF27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027 (TMF27 - nuevo)",
+    "tipo": "tamar",
+    "vencimiento": "2027-02-26",
+    "ve": 418481.0
+   },
+   {
+    "ticker": "D30A6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE ABRIL DE 2026 (D30A6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-04-30",
+    "ve": 81980.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2026-09-30",
+    "ve": 162533.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-en": {
+  "fecha": "2026-03-27",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólar linked y de la conversión de TZX26",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 17 DE JULIO DE 2026 (nuevo - S17L6)",
+    "tipo": "fija",
+    "vencimiento": "2026-07-17",
+    "ve": 2751779.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE SEPTIEMBRE DE 2027 (nuevo – TZXS7)",
+    "tipo": "cer",
+    "vencimiento": "2027-09-30",
+    "ve": 1141163.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028 (nuevo – TZXS8)",
+    "tipo": "cer",
+    "vencimiento": "2028-09-29",
+    "ve": 4778379.0
+   },
+   {
+    "ticker": "TMF27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027 (TMF27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-02-26",
+    "ve": 2108234.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028 (nuevo – TZV28)",
+    "tipo": "dl",
+    "vencimiento": "2028-06-30",
+    "ve": 263067.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-0": {
+  "fecha": "2026-04-15",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked, dólar estadounidenses y de la conversión de TZXD6, TZXM7 Y TTS26",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 14 DE AGOSTO DE 2026 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-08-14",
+    "ve": 4447234.0
+   },
+   {
+    "ticker": "TZXS8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028 (TZXS8 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-09-29",
+    "ve": 1642719.0
+   },
+   {
+    "ticker": "TZXM9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 28 DE MARZO 2029 (TZXM9 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2029-03-28",
+    "ve": 528126.0
+   },
+   {
+    "ticker": "TMF27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027 (TMF27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-02-26",
+    "ve": 1980227.0
+   },
+   {
+    "ticker": "TMG27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2027 (TMG27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-08-31",
+    "ve": 802438.0
+   },
+   {
+    "ticker": "TZV28",
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028 (TZV28 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2028-06-30",
+    "ve": 519565.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-1": {
+  "fecha": "2026-04-28",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked, dólar estadounidenses y de la conversión de TZV26, TTD26, M31G6 y TZXD6",
+  "titulos": [
+   {
+    "ticker": "S12J6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 12 DE JUNIO DE 2026 (S12J6 - nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-06-12",
+    "ve": 4937002.0
+   },
+   {
+    "ticker": "TZXS8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028 (TZXS8 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-09-29",
+    "ve": 1036517.0
+   },
+   {
+    "ticker": "TMG28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2028 (TMG28 - nueva)",
+    "tipo": "tamar",
+    "vencimiento": "2028-08-31",
+    "ve": 1026517.0
+   },
+   {
+    "ticker": "TXMJ9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 29 DE JUNIO DE 2029 (TXMJ9 - nuevo)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-06-29",
+    "ve": 949186.0
+   },
+   {
+    "ticker": "D30S6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (D30S6 - reapertura);",
+    "tipo": "dl",
+    "vencimiento": "2026-09-30",
+    "ve": 159843.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-2": {
+  "fecha": "2026-05-13",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S30S6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (S30S6 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2026-09-30",
+    "ve": 4481586.0
+   },
+   {
+    "ticker": "TZXY7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MAYO DE 2027 (TZXY7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-05-31",
+    "ve": 244641.0
+   },
+   {
+    "ticker": "TZXS7",
+    "nombre": "c. BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE SEPTIEMBRE DE 2027 (TZXS7 - reapertura);",
+    "tipo": "cer",
+    "vencimiento": "2027-09-30",
+    "ve": 717683.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 30 DE JUNIO DE 2028 (nuevo)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2028-06-30",
+    "ve": 2239594.0
+   },
+   {
+    "ticker": "TXMJ9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 29 DE JUNIO DE 2029 (TXMJ9 - reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-06-29",
+    "ve": 2449647.0
+   },
+   {
+    "ticker": "D30S6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (D30S6 - reapertura);",
+    "tipo": "dl",
+    "vencimiento": "2026-09-30",
+    "ve": 577908.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-3": {
+  "fecha": "2026-05-27",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S15S6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE SEPTIEMBRE DE 2026 (S15S6 - nueva);",
+    "tipo": "fija",
+    "vencimiento": "2026-09-15",
+    "ve": 5156402.0
+   },
+   {
+    "ticker": "TZXM7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2027 (TZXM7 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-03-31",
+    "ve": 535120.0
+   },
+   {
+    "ticker": "TZXS7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE SEPTIEMBRE DE 2027 (TZXS7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-09-30",
+    "ve": 1304408.0
+   },
+   {
+    "ticker": "TMG28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2028 (TMG28 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2028-08-31",
+    "ve": 3762842.0
+   },
+   {
+    "ticker": "D31L6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE JULIO DE 2026 (D31L6 - nueva);",
+    "tipo": "dl",
+    "vencimiento": "2026-07-31",
+    "ve": 749518.0
+   },
+   {
+    "ticker": "D31M7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE MARZO DE 2027 (D31M7 - nueva);",
+    "tipo": "dl",
+    "vencimiento": "2027-03-31",
+    "ve": 1059797.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-4": {
+  "fecha": "2026-06-10",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked, dólar estadounidenses y de la conversión de TZX26 y TTJ26",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (nuevo)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2028-12-15",
+    "ve": 1445395.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 14 DE DICIEMBRE DE 2029 (nuevo)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-12-14",
+    "ve": 827978.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 28 DE JUNIO DE 2030 (nuevo)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2030-06-28",
+    "ve": 2110309.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE AGOSTO DE 2026 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2026-08-31",
+    "ve": 1620618.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (nuevo)",
+    "tipo": "dl",
+    "vencimiento": "2028-12-15",
+    "ve": 116129.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-5": {
+  "fecha": "2026-06-26",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólar estadounidenses",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 13 DE NOVIEMBRE DE 2026 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-13",
+    "ve": 4178076.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE OCTUBRE DE 2027 (nuevo)",
+    "tipo": "cer",
+    "vencimiento": "2027-10-29",
+    "ve": 465748.0
+   },
+   {
+    "ticker": "TZXM8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2028 (TZXM8 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-03-31",
+    "ve": 197576.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 15 DE DICIEMBRE DE 2028 (nuevo)",
+    "tipo": "cer",
+    "vencimiento": "2028-12-15",
+    "ve": 1477290.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE JULIO DE 2027 (nuevo);",
+    "tipo": "tamar",
+    "vencimiento": "2027-07-30",
+    "ve": 2425482.0
+   },
+   {
+    "ticker": "TXMD9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 14 DE DICIEMBRE DE 2029 (TXMD9 - reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-12-14",
+    "ve": 3777602.0
+   },
+   {
+    "ticker": "D31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE AGOSTO DE 2026 (D31G6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-08-31",
+    "ve": 572689.0
+   },
+   {
+    "ticker": "TZVD8",
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (TZVD8 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2028-12-15",
+    "ve": 121404.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-6": {
+  "fecha": "2026-07-15",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólar estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 2382801.0
+   },
+   {
+    "ticker": "TZXM8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2028 (TZXM8 – reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-03-31",
+    "ve": 1077691.0
+   },
+   {
+    "ticker": "TMG28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2028 (TMG28 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2028-08-31",
+    "ve": 627511.0
+   },
+   {
+    "ticker": "D31G6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE AGOSTO DE 2026 (D31G6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-08-31",
+    "ve": 259998.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 10 DE MAYO DE 2027 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2027-05-10",
+    "ve": 868063.0
+   },
+   {
+    "ticker": "TZVD8",
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (TZVD8 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2028-12-15",
+    "ve": 222177.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-8": {
+  "fecha": "2026-07-29",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólar estadounidenses",
+  "titulos": [
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE OCTUBRE DE 2026 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2026-10-16",
+    "ve": 4612305.0
+   },
+   {
+    "ticker": "TXMD8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (TXMD8 – reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2028-12-15",
+    "ve": 867189.0
+   },
+   {
+    "ticker": null,
+    "nombre": "BONO DEL TESORO NACIONAL EN MONEDA DUAL TAMAR / DÓLAR LINKED CON VENCIMIENTO 31 DE ENERO DE 2028 (nuevo)",
+    "tipo": "dual_tamar_dl",
+    "vencimiento": "2028-01-31",
+    "ve": 4722120.0
+   },
+   {
+    "ticker": "D30S6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (D30S6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-09-30",
+    "ve": 671207.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE ENERO DE 2027 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2027-01-15",
+    "ve": 1332707.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-10": {
+  "fecha": "2026-08-12",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos, dólar linked y dólar estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 3286206.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 29 DE ENERO DE 2027 (nueva)",
+    "tipo": "cer",
+    "vencimiento": "2027-01-29",
+    "ve": 646521.0
+   },
+   {
+    "ticker": "D30S6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE SEPTIEMBRE DE 2026 (D30S6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-09-30",
+    "ve": 234411.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE OCTUBRE DE 2026 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2026-10-30",
+    "ve": 324511.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-11": {
+  "fecha": "2026-08-27",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólar linked",
+  "titulos": [
+   {
+    "ticker": "S30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (S30N6 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-30",
+    "ve": 6085000.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027 (nueva)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-29",
+    "ve": 2379233.0
+   },
+   {
+    "ticker": "T31Y7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE MAYO DE 2027 (T31Y7 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2027-05-31",
+    "ve": 2448505.0
+   },
+   {
+    "ticker": "X29E7",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 29 DE ENERO DE 2027 (X29E7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-01-29",
+    "ve": 834350.0
+   },
+   {
+    "ticker": "D30O6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE OCTUBRE DE 2026 (D30O6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-10-30",
+    "ve": 417824.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-12": {
+  "fecha": "2026-09-11",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólar linked",
+  "titulos": [
+   {
+    "ticker": "S13N6",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 13 DE NOVIEMBRE DE 2026 (S13N6 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2026-11-13",
+    "ve": 4066407.0
+   },
+   {
+    "ticker": "X29E7",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS AJUSTADA POR CER A DESCUENTO VENCIMIENTO 29 DE ENERO DE 2027 (X29E7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-01-29",
+    "ve": 688925.0
+   },
+   {
+    "ticker": "TMF27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 26 DE FEBRERO DE 2027 (TMF27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-02-26",
+    "ve": 1389349.0
+   },
+   {
+    "ticker": "TML27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE JULIO DE 2027 (TML27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-07-30",
+    "ve": 1282316.0
+   },
+   {
+    "ticker": "D30O6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE OCTUBRE DE 2026 (D30O6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-10-30",
+    "ve": 470216.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (nueva)",
+    "tipo": "dl",
+    "vencimiento": "2026-11-30",
+    "ve": 93697.0
+   },
+   {
+    "ticker": "D31M7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE MARZO DE 2027 (D31M7 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-03-31",
+    "ve": 224105.0
+   },
+   {
+    "ticker": "TZV27",
+    "nombre": "BONO DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2027 (TZV27 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-06-30",
+    "ve": 194090.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-13": {
+  "fecha": "2026-09-28",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólar linked",
+  "titulos": [
+   {
+    "ticker": "T15E7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 15 DE ENERO DE 2027 (T15E7 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-15",
+    "ve": 2848264.0
+   },
+   {
+    "ticker": "TZXY7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MAYO DE 2027 (TZXY7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-05-31",
+    "ve": 1023185.0
+   },
+   {
+    "ticker": "TML27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE JULIO DE 2027 (TML27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-07-30",
+    "ve": 2920581.0
+   },
+   {
+    "ticker": "D30O6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE OCTUBRE DE 2026 (D30O6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-10-30",
+    "ve": 1171108.0
+   },
+   {
+    "ticker": "D30N6",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE NOVIEMBRE DE 2026 (D30N6 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2026-11-30",
+    "ve": 658787.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-15": {
+  "fecha": "2026-10-14",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S29E7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027 (S29E7 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-29",
+    "ve": 2705963.0
+   },
+   {
+    "ticker": "TMG28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2028 (TMG28 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2028-08-31",
+    "ve": 1156970.0
+   },
+   {
+    "ticker": "TXMD9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 14 DE DICIEMBRE DE 2029 (TXMD9 – reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-12-14",
+    "ve": 1704454.0
+   },
+   {
+    "ticker": "TMVE8",
+    "nombre": "BONO DEL TESORO NACIONAL EN MONEDA DUAL TAMAR / DÓLAR LINKED CON VENCIMIENTO 31 DE ENERO DE 2028 (TMVE8 – reapertura)",
+    "tipo": "dual_tamar_dl",
+    "vencimiento": "2028-01-31",
+    "ve": 1042888.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-16": {
+  "fecha": "2026-10-28",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S26F7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 26 DE FEBRERO DE 2027 (S26F7 - nueva)",
+    "tipo": "fija",
+    "vencimiento": "2027-02-26",
+    "ve": 2078224.0
+   },
+   {
+    "ticker": "TZXM7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MARZO DE 2027 (TZXM7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-03-31",
+    "ve": 1124968.0
+   },
+   {
+    "ticker": "TZXO7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE OCTUBRE DE 2027 (TZXO7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-10-29",
+    "ve": 830828.0
+   },
+   {
+    "ticker": "TMG27",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 31 DE AGOSTO DE 2027 (TMG27 - reapertura)",
+    "tipo": "tamar",
+    "vencimiento": "2027-08-31",
+    "ve": 1461770.0
+   },
+   {
+    "ticker": "TXMD8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (TXMD8 – reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2028-12-15",
+    "ve": 3534897.0
+   },
+   {
+    "ticker": "D15E7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE ENERO DE 2027 (D15E7 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-01-15",
+    "ve": 2527963.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-17": {
+  "fecha": "2026-11-11",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S29E7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027 (S29E7 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2027-01-29",
+    "ve": 2154197.0
+   },
+   {
+    "ticker": "T30J7",
+    "nombre": "BONO DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 30 DE JUNIO DE 2027 (T30J7 - reapertura)",
+    "tipo": "fija",
+    "vencimiento": "2027-06-30",
+    "ve": 1615628.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2028 (TZX28 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 407413.0
+   },
+   {
+    "ticker": null,
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE ABRIL DE 2027 (nueva)",
+    "tipo": "tamar",
+    "vencimiento": "2027-04-30",
+    "ve": 3513769.0
+   },
+   {
+    "ticker": "D15E7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 15 DE ENERO DE 2027 (D15E7 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-01-15",
+    "ve": 1177229.0
+   }
+  ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-18": {
+  "fecha": "2026-11-26",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S16F7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE FEBRERO DE 2027 (S16F7 - nueva) (***)",
+    "tipo": "fija",
+    "vencimiento": "2027-02-16",
+    "ve": 7000000.0
+   },
+   {
+    "ticker": "S16L7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027 (S16L7 - nueva)",
+    "tipo": "fija",
+    "vencimiento": "2027-07-16",
+    "ve": 3795267.0
+   },
+   {
+    "ticker": "TZXY7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MAYO DE 2027 (TZXY7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-05-31",
+    "ve": 1050306.0
+   },
+   {
+    "ticker": "TZX28",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 30 DE JUNIO DE 2028 (TZX28 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2028-06-30",
+    "ve": 5718944.0
+   },
+   {
+    "ticker": "M10Y7",
+    "nombre": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 10 DE MAYO DE 2027 (M10Y7 - nueva)",
+    "tipo": "tamar",
+    "vencimiento": "2027-05-10",
+    "ve": 6100799.0
+   },
+   {
+    "ticker": "TMVE8",
+    "nombre": "BONO DEL TESORO NACIONAL EN MONEDA DUAL TAMAR / DÓLAR LINKED CON VENCIMIENTO 31 DE ENERO DE 2028 (TMVE8 – reapertura)",
+    "tipo": "dual_tamar_dl",
+    "vencimiento": "2028-01-31",
+    "ve": 1546715.0
+   },
+   {
+    "ticker": "D12M7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 12 DE MARZO DE 2027 (D12M7 - nueva)",
+    "tipo": "dl",
+    "vencimiento": "2027-03-12",
+    "ve": 502760.0
+   },
+   {
+    "ticker": "D10Y7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 10 DE MAYO DE 2027 (D10Y7 - reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-05-10",
+    "ve": 998818.0
+   }
+  ]
+ }
+}
