@@ -229,6 +229,10 @@ temas:
     secciones:
       - titulo: Panel del día
         items: ["Panel de bonos en pesos"]
+      # Bloque 10e post-Twitter (09/12/2026): colocaciones del Tesoro en pesos que vencen después de las elecciones de
+      # oct-2027 y su perfil de vencimientos (deuda_pesos.py, resultados oficiales de Finanzas).
+      - titulo: Colocaciones del Tesoro
+        items: ["Colocaciones del Tesoro en pesos"]
   # Bloque 2.4 de la ronda Twitter (04/12/2026): futuros de dólar de A3 Mercados (futuros.py).
   - slug: futuros
     titulo: Futuros

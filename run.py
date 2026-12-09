@@ -13,7 +13,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import yaml
@@ -31,6 +31,9 @@ import cruces
 import curva_pesos
 import futuros
 import pagos
+import deuda_pesos
+import cal_tesoro
+import calendario_externo
 import fetchers
 import requests
 import dashboard
@@ -927,6 +930,7 @@ def main(modo: str = "completa"):
     panel_lider = _panel_lider(historico) if indicadores_financiera else None
     panel_pagos = _panel_pagos(cfg) if indicadores_financiera else None
     panel_cruces = _panel_cruces(cfg, historico) if indicadores_financiera else None
+    panel_deuda = _panel_deuda() if indicadores_financiera else None
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -940,7 +944,7 @@ def main(modo: str = "completa"):
     cards_sitio, temas_cfg = _generar_temas(cfg, historico, indicadores, financiera_propios, todos,
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
-                                            panel_futuros, panel_lider, panel_pagos, panel_cruces)
+                                            panel_futuros, panel_lider, panel_pagos, panel_cruces, panel_deuda)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -1048,7 +1052,8 @@ def _ctx_solo(ctx, indicadores):
 
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
-                   panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None):
+                   panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None,
+                   panel_deuda=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -1057,7 +1062,7 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                  + ([temas.BONOS] if panel_bonos else []) + ([temas.MERCADO_HOY] if panel_mercado else [])
                  + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
                  + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else [])
-                 + ([temas.CRUCES] if panel_cruces else []))
+                 + ([temas.CRUCES] if panel_cruces else []) + ([temas.DEUDA_PESOS] if panel_deuda else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -1097,6 +1102,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.PAGOS] = panel_pagos
         if panel_cruces and temas.CRUCES in its:
             eh[temas.CRUCES] = panel_cruces
+        if panel_deuda and temas.DEUDA_PESOS in its:
+            eh[temas.DEUDA_PESOS] = panel_deuda
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1177,7 +1184,8 @@ def _post_byma(url, cuerpo):
 FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
                  temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"],
                  temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],
-                 temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"]}
+                 temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"],
+                 temas.DEUDA_PESOS: ["Secretaría de Finanzas"]}
 # Paneles ya armados en esta corrida que usa otro panel (el calendario de pagos usa los títulos del de bonos en pesos).
 _PANELES: dict = {}
 
@@ -1210,6 +1218,32 @@ def _panel_cruces(cfg, historico):
         return cruces.html(panel, link)
     except Exception as e:
         print(f"::warning title=Cruces::no se pudo armar: {type(e).__name__}: {e}")
+        return None
+
+
+def _panel_deuda():
+    """Bloque 10e post-Twitter: colocaciones del Tesoro en pesos (deuda_pesos.py) de los resultados oficiales de las
+    licitaciones. Baja sólo los resultados nuevos (caché permanente); si el listado o un resultado falla, queda la
+    caché con warning. Nunca corta el pipeline."""
+    try:
+        hoy = hoy_ar().date()
+        cache = deuda_pesos.cargar_cache()
+        try:
+            cache, nuevos = deuda_pesos.actualizar(calendario_externo.bajar, cal_tesoro.listado, date(hoy.year, 1, 1), cache)
+            if nuevos:
+                deuda_pesos.guardar_cache(cache)
+        except Exception as e:
+            print(f"::warning title=Deuda en pesos::no se pudieron bajar los resultados nuevos, queda la caché: "
+                  f"{type(e).__name__}: {e}")
+        if not cache:
+            return None
+        anio = int(max(v["fecha"] for v in cache.values())[:4])
+        panel = deuda_pesos.armar(cache, anio, hoy)
+        if panel:
+            print(f"Deuda en pesos: {panel['n']} licitaciones de {anio}, {panel['total']:.1f} billones colocados")
+        return deuda_pesos.html(panel) if panel else None
+    except Exception as e:
+        print(f"::warning title=Deuda en pesos::no se pudo armar: {type(e).__name__}: {e}")
         return None
 
 
