@@ -10,6 +10,8 @@ serie desestacionalizada.
   STL), marcada en la fila. Ver docs_internos/DESEST_VALIDACION.md.
 - Selector m/m · 3m/3m (promedio de 3 meses contra los 3 anteriores): la variación de un solo mes desestacionalizada
   es ruidosa (la validación lo muestra); los 3 meses son la lectura más estable.
+- i.a. (Bloque 10d.4 post-Twitter): variación interanual de la serie ORIGINAL (`ia_serie:` en el yaml cuando la fila
+  usa la desestacionalizada oficial; si no, la serie de la fila), sin desestacionalizar.
 - El color es la variación dividida por el desvío de las variaciones de esa misma fila en los 5 años anteriores a
   la ventana (desvío robusto, 1,4826 × MAD: la pandemia no aplana la escala) (cada indicador contra su propia volatilidad: un 2% en centros de compras no es lo mismo
   que en el IPI minero), recortado a ±2 desvíos. El número de la celda es la variación en %. Azul = sube, bordó =
@@ -74,6 +76,9 @@ def fila(historico: pd.DataFrame, cfg: dict) -> dict | None:
             return None
         sa = pd.Series(desest.desestacionalizar(ts).to_numpy(), index=tramo.index).reindex(s.index)
     mm = (sa / sa.shift(1) - 1) * 100
+    orig = _mensual(historico, cfg["ia_serie"]) if cfg.get("ia_serie") else s
+    orig = orig.reindex(pd.period_range(orig.index.min(), orig.index.max(), freq="M")) if len(orig) else orig
+    ia = (orig / orig.shift(12) - 1) * 100
     prom = sa.rolling(3, min_periods=3).mean()
     t3 = (prom / prom.shift(3) - 1) * 100
     ultimo = sa.dropna().index.max()
@@ -84,7 +89,8 @@ def fila(historico: pd.DataFrame, cfg: dict) -> dict | None:
     return {"etiqueta": cfg.get("etiqueta") or cfg["serie"], "serie": cfg["serie"], "grupo": cfg.get("grupo", ""),
             "oficial": bool(cfg.get("oficial")), "card": cfg.get("card"),
             "mm": {p: float(v) for p, v in mm.dropna().items()}, "t3": {p: float(v) for p, v in t3.dropna().items()},
-            "desvio_mm": z(mm), "desvio_t3": z(t3), "ultimo": ultimo}
+            "ia": {p: float(v) for p, v in ia.replace([np.inf, -np.inf], np.nan).dropna().items()},
+            "desvio_mm": z(mm), "desvio_t3": z(t3), "desvio_ia": z(ia), "ultimo": ultimo}
 
 
 def columnas(filas: list[dict], meses: int = MESES) -> list[pd.Period]:
@@ -117,7 +123,7 @@ def _num(v: float | None) -> str:
 
 
 def tabla(filas: list[dict], cols: list[pd.Period], medida: str, raiz: str = "../") -> str:
-    """<table> del mapa para una medida ('mm' o 't3'): el número va en la celda; el color, por intensidad."""
+    """<table> del mapa para una medida ('mm', 't3' o 'ia'): el número va en la celda; el color, por intensidad."""
     enc = "".join(f'<th>{MESES_CORTOS[p.month - 1]}<br>{p.year % 100:02d}</th>' for p in cols)
     cuerpo, grupo = [], None
     for f in filas:
@@ -133,7 +139,7 @@ def tabla(filas: list[dict], cols: list[pd.Period], medida: str, raiz: str = "..
         nombre = escape(f["etiqueta"])
         if f.get("card"):
             nombre = f'<a href="{raiz}serie/{f["card"]}/">{nombre}</a>'
-        marca = "" if f["oficial"] else ' <span class="hm-propia" title="desestacionalización propia (STL)">†</span>'
+        marca = "" if f["oficial"] or medida == "ia" else ' <span class="hm-propia" title="desestacionalización propia (STL)">†</span>'
         cuerpo.append(f'<tr><th class="hm-fila">{nombre}{marca}</th>{"".join(celdas)}</tr>')
     return (f'<div class="tabla-scroll"><table class="hm" data-medida="{medida}"'
             f'{"" if medida == "mm" else " hidden"}><thead><tr><th></th>{enc}</tr></thead>'
@@ -188,16 +194,18 @@ def html_pagina(filas: list[dict], ahora: str, temas_nav) -> str:
     intro_en = ('Leading indicators of activity: the change in each seasonally adjusted series, month by month. The number '
                 'is the change in %; the color, how large it is for that series. The one-month change of a seasonally '
                 'adjusted series is noisy: the 3-month change (average of the last 3 months against the previous 3) is '
-                'the most stable reading.')
+                'the most stable reading. y/y: change against the same month a year earlier, on the original series.')
     intro = (f'<h2>Coyuntura</h2><p class="bajada"{i18n.attr_en(intro_en)}>Indicadores tempranos de la actividad: variación de cada serie '
              'desestacionalizada, mes por mes. El número es la variación en %; el color, qué tan grande es para '
              'esa serie. La variación de un solo mes desestacionalizada es ruidosa: la de 3 meses (promedio de los '
-             'últimos 3 contra los 3 anteriores) es la lectura más estable.</p>')
+             'últimos 3 contra los 3 anteriores) es la lectura más estable. i.a.: variación contra el mismo mes del año '
+             'anterior, sobre la serie original.</p>')
     sel = ('<div class="hm-sel"><span class="vista">Ver:</span>'
            '<button class="filtro active" data-medida="mm">m/m desest.</button>'
-           '<button class="filtro" data-medida="t3">3m/3m desest.</button></div>')
+           '<button class="filtro" data-medida="t3">3m/3m desest.</button>'
+           '<button class="filtro" data-medida="ia">i.a.</button></div>')
     leyenda = leyenda.replace('<p class="hm-ley">', f'<p class="hm-ley"{i18n.attr_en_html(leyenda_en)}>', 1)
-    cuerpo = intro + sel + tabla(filas, cols, "mm") + tabla(filas, cols, "t3") + leyenda
+    cuerpo = intro + sel + tabla(filas, cols, "mm") + tabla(filas, cols, "t3") + tabla(filas, cols, "ia") + leyenda
     return sitio.pagina(f"Coyuntura · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO,
                         f"Actualizado el {escape(ahora)}", sitio.nav_sitio("../", sitio.NAV_COYUNTURA, temas_nav), cuerpo,
                         css=CSS, js=JS, pie=sitio.pie_sitio("../"), inicio="../", ruta="coyuntura/",

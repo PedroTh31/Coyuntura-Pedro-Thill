@@ -81,9 +81,19 @@ class Pagina(unittest.TestCase):
             html = (Path(d) / "coyuntura" / "index.html").read_text(encoding="utf-8")
         self.assertEqual([f["serie"] for f in filas], ["A", "B"])
         self.assertIn('href="../serie/serie-a/"', html)
-        self.assertEqual(html.count('class="hm"'), 2)          # m/m y 3m/3m
-        self.assertEqual(html.count("hm-propia"), 2 + 1)       # A en las dos tablas + el CSS
+        self.assertEqual(html.count('class="hm"'), 3)          # m/m, 3m/3m e i.a. (Bloque 10d.4)
+        self.assertEqual(html.count("hm-propia"), 2 + 1)       # A en m/m y 3m/3m (la i.a. no se desestacionaliza) + el CSS
+        self.assertAlmostEqual(list(filas[1]["ia"].values())[-1], (1.01 ** 12 - 1) * 100, places=6)
         self.assertIn("<th>oct<br>26</th>", html)
+
+
+class Interanual(unittest.TestCase):
+    def test_ia_sobre_la_serie_original(self):
+        """`ia_serie`: la i.a. sale de la serie original aunque la fila use la desestacionalizada oficial."""
+        h = pd.concat([hist("D", [100 * 1.01 ** i for i in range(60)]), hist("O", [100 * 1.02 ** i for i in range(60)])])
+        f = C.fila(h, {"serie": "D", "oficial": True, "ia_serie": "O"})
+        self.assertAlmostEqual(list(f["ia"].values())[-1], (1.02 ** 12 - 1) * 100, places=6)
+        self.assertAlmostEqual(list(f["mm"].values())[-1], 1.0, places=6)
 
 
 class Yaml(unittest.TestCase):
@@ -95,6 +105,9 @@ class Yaml(unittest.TestCase):
             self.assertIn(f["serie"], nombres)
             if f.get("oficial"):
                 self.assertRegex(f["serie"].lower(), "desestacionaliz|sipa")
+            if f.get("ia_serie"):
+                self.assertIn(f["ia_serie"], nombres)
+                self.assertNotRegex(f["ia_serie"].lower(), "desestacionaliz")
 
 
 if __name__ == "__main__":

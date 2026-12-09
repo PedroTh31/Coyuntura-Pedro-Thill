@@ -312,20 +312,20 @@ bonos_usd:
 # fuente (INDEC; SIPA "sin estacionalidad"); sin él, el monitor la desestacionaliza (STL, desest.py, marca †).
 coyuntura:
   - {grupo: "Actividad", serie: "EMAE (actividad económica)", etiqueta: "EMAE"}
-  - {grupo: "Industria y construcción", serie: "IPI manufacturero (desestacionalizado)", etiqueta: "IPI manufacturero", oficial: true}
+  - {grupo: "Industria y construcción", serie: "IPI manufacturero (desestacionalizado)", ia_serie: "IPI manufacturero (serie original)", etiqueta: "IPI manufacturero", oficial: true}
   - {grupo: "Industria y construcción", serie: "Producción de acero crudo", etiqueta: "Acero crudo"}
   - {grupo: "Industria y construcción", serie: "Producción de automóviles", etiqueta: "Producción de automóviles"}
   - {grupo: "Industria y construcción", serie: "Producción de utilitarios", etiqueta: "Producción de utilitarios"}
-  - {grupo: "Industria y construcción", serie: "ISAC (desestacionalizado)", etiqueta: "ISAC (construcción)", oficial: true}
+  - {grupo: "Industria y construcción", serie: "ISAC (desestacionalizado)", ia_serie: "ISAC (serie original)", etiqueta: "ISAC (construcción)", oficial: true}
   - {grupo: "Industria y construcción", serie: "Insumos de la construcción: cemento portland", etiqueta: "Cemento portland"}
-  - {grupo: "Energía, minería y agro", serie: "IPI minero (desestacionalizado)", etiqueta: "IPI minero", oficial: true}
+  - {grupo: "Energía, minería y agro", serie: "IPI minero (desestacionalizado)", ia_serie: "IPI minero (serie original)", etiqueta: "IPI minero", oficial: true}
   - {grupo: "Energía, minería y agro", serie: "Producción de petróleo crudo", etiqueta: "Petróleo"}
   - {grupo: "Energía, minería y agro", serie: "Producción de gas natural", etiqueta: "Gas natural"}
   - {grupo: "Energía, minería y agro", serie: "Demanda de electricidad: total", etiqueta: "Demanda de electricidad"}
   - {grupo: "Energía, minería y agro", serie: "Faena de vacunos", etiqueta: "Faena de vacunos"}
-  - {grupo: "Consumo", serie: "Ventas en supermercados (desestacionalizadas)", etiqueta: "Supermercados", oficial: true}
-  - {grupo: "Consumo", serie: "Ventas en autoservicios mayoristas (desestacionalizadas)", etiqueta: "Autoservicios mayoristas", oficial: true}
-  - {grupo: "Consumo", serie: "Ventas en centros de compras (desestacionalizadas)", etiqueta: "Centros de compras", oficial: true}
+  - {grupo: "Consumo", serie: "Ventas en supermercados (desestacionalizadas)", ia_serie: "Ventas en supermercados (serie original)", etiqueta: "Supermercados", oficial: true}
+  - {grupo: "Consumo", serie: "Ventas en autoservicios mayoristas (desestacionalizadas)", ia_serie: "Ventas en autoservicios mayoristas (serie original)", etiqueta: "Autoservicios mayoristas", oficial: true}
+  - {grupo: "Consumo", serie: "Ventas en centros de compras (desestacionalizadas)", ia_serie: "Ventas en centros de compras (serie original)", etiqueta: "Centros de compras", oficial: true}
   - {grupo: "Consumo", serie: "Recaudación: IVA (pesos constantes)", etiqueta: "Recaudación de IVA (real)"}
   - {grupo: "Empleo y comercio exterior", serie: "Trabajo registrado (SIPA)", etiqueta: "Trabajo registrado (SIPA)", oficial: true}
   - {grupo: "Empleo y comercio exterior", serie: "Exportaciones totales", etiqueta: "Exportaciones (USD)"}
