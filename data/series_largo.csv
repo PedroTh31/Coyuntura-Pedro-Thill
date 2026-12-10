@@ -2332,7 +2332,7 @@
 2026-08-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26383.004225806453
 2026-09-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26514.5429
 2026-10-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26654.49835483871
-2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27258.710266666665
+2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27258.037466666665
 2004-01-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.6282727000000001
 2004-02-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,0.5419791
 2004-03-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.3166270000000004
@@ -3157,7 +3157,7 @@
 2026-08-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2237.4667419354837
 2026-09-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2109.2521
 2026-10-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2195.3987741935484
-2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2663.593766666667
+2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2664.266566666667
 2004-01-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.07444419999999999
 2004-02-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.08893140000000001
 2004-03-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-2.582609500000001
@@ -19821,12 +19821,13 @@
 2026-11-18,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),67270895.6017
 2026-11-19,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),67461744.1666
 2026-11-20,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),68465884.5968
-2026-11-24,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),69560247.8311
+2026-11-24,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),69557063.7857
 2026-11-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70705301.0616
 2026-11-26,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70366209.312
 2026-11-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70408092.1712
 2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71076658.7355
-2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71559351.7359
+2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71573924.9526
+2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71688154.189
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -20363,12 +20364,13 @@
 2026-11-18,Depósitos: sector privado en pesos,mercados,miles de millones de $,126408.16
 2026-11-19,Depósitos: sector privado en pesos,mercados,miles de millones de $,126323.119
 2026-11-20,Depósitos: sector privado en pesos,mercados,miles de millones de $,126848.841
-2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126678.642
+2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126677.503
 2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127262.652
-2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127253.638
-2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129917.588
+2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.883
+2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129904.615
 2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132431.986
-2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132535.744
+2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132549.225
+2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132495.589
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -40509,6 +40511,7 @@
 2026-12-02,Dólar mayorista (A3500),monetario_financiero,$/USD,1617.5855
 2026-12-03,Dólar mayorista (A3500),monetario_financiero,$/USD,1618.8328
 2026-12-04,Dólar mayorista (A3500),monetario_financiero,$/USD,1619.0835
+2026-12-09,Dólar mayorista (A3500),monetario_financiero,$/USD,1624.4364
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -62100,135 +62103,136 @@
 2026-08-01,IPC nivel general (índice),precios,índice dic-2016 = 100,12276.766
 2026-09-01,IPC nivel general (índice),precios,índice dic-2016 = 100,12514.1508
 2026-10-01,IPC nivel general (índice),precios,índice dic-2016 = 100,12785.9321
-2016-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.743554706681
-2016-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.957190573481
-2016-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.511211170441
-2016-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.840932781423
-2016-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.776703105426
-2016-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.423074432128
-2016-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.883724103312
-2016-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.433159917749
-2016-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.26333606058
-2016-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,127.796484708865
-2016-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.997191354996
-2016-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.284044257583
-2017-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.323380763014
-2017-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.467520263396
-2017-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.302979683831
-2017-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.735434982851
-2017-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.54791834095101
-2017-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.789826732271
-2017-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,135.032773339683
-2017-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.17457722328
-2017-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.120182902683
-2017-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.309323582934
-2017-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,138.069296143757
-2017-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.522711253182
-2018-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.743450672652
-2018-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.217854042839
-2018-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.023156221111
-2018-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.095563043947
-2018-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.497781861334
-2018-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.634312691777
-2018-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.066829278132
-2018-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.067022930462
-2018-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.371479498045
-2018-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.167260771186
-2018-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.526431089873
-2018-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.037551379431
-2019-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.969948357552
-2019-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.193491286597
-2019-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.462518896408
-2019-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.973103955383
-2019-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.016822275344
-2019-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.293868692445
-2019-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.10293509577
-2019-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.140424330589
-2019-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.028812895629
-2019-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.219257070285
-2019-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.912726678649
-2019-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.807304689297
-2020-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.375012049649
-2020-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.088862400314
-2020-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,95.7217111329558
-2020-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,78.5341699833888
-2020-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,94.5054109613305
-2020-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,106.255405681944
-2020-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,109.548494916555
-2020-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,112.308870021557
-2020-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.599184263362
-2020-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.271908344056
-2020-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.410280121633
-2020-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.792137442146
-2021-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.614495413145
-2021-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.334916528208
-2021-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.663755741428
-2021-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.816440989378
-2021-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.719478645282
-2021-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.680510750393
-2021-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.475412858819
-2021-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.226202049918
-2021-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.602410260518
-2021-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.247325925839
-2021-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.656118218627
-2021-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.418231065904
-2022-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.80469641177
-2022-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.007816715261
-2022-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.499818131671
-2022-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.238112651865
-2022-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.995913372311
-2022-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.129490094477
-2022-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.798615772435
-2022-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.23445999996
-2022-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.605896045895
-2022-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.005357881523
-2022-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.523499698676
-2022-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.260428154136
-2023-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.631488302878
-2023-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.268289726531
-2023-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.740974503571
-2023-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,137.279985153518
-2023-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.670245417078
-2023-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.89891451632
-2023-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.065876801991
-2023-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,127.882068950372
-2023-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.829319669493
-2023-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.266267232289
-2023-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.37519485085
-2023-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.426757701229
-2024-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,113.193601618509
-2024-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,113.721949064697
-2024-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,110.805610226279
-2024-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,109.858273533357
-2024-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.638674179674
-2024-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.218964786342
-2024-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.578228519441
-2024-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.637980675766
-2024-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.861874786104
-2024-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.305312840918
-2024-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.15139105114
-2024-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.472594840668
-2025-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.583187251437
-2025-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.541194549214
-2025-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.477083271879
-2025-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.363990827174
-2025-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.08724713068
-2025-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.130781195239
-2025-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.855725844162
-2025-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.470054290955
-2025-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.700871111913
-2025-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.958907211906
-2025-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.729506012678
-2025-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.861962357981
-2026-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.502984675236
-2026-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.75305956789
-2026-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.315153785547
-2026-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.064000339566
-2026-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.239485624503
-2026-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.067502365341
-2026-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.713203805155
-2026-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.23492951543
-2026-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.070504026556
+2016-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.796417399416
+2016-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.904407638777
+2016-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.523974305335
+2016-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.839887664756
+2016-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.737728628868
+2016-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.431839438985
+2016-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.952784431759
+2016-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.469740163811
+2016-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.26649745931
+2016-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,127.727196143416
+2016-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.020423684876
+2016-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.271492868633
+2017-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.281932476915
+2017-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.37679578419
+2017-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.35491210056
+2017-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.773690245503
+2017-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.596029057587
+2017-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.820044774618
+2017-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,135.015232514972
+2017-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.191861152095
+2017-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.093105803431
+2017-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.224717742909
+2017-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,138.066023536904
+2017-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.561379547484
+2018-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.788060283782
+2018-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.198320927896
+2018-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.015281180705
+2018-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.06005040953
+2018-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.528691886546
+2018-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.630125823583
+2018-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.046634511769
+2018-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.132358756964
+2018-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.382178957597
+2018-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.15141472859
+2018-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.541811185475
+2018-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.985757016871
+2019-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.997437751416
+2019-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.160616466574
+2019-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.503128120055
+2019-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.920143457514
+2019-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.089694650306
+2019-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.324277108916
+2019-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.156145870703
+2019-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.16198870033
+2019-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,113.970880904811
+2019-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.174126114937
+2019-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.900595067914
+2019-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.750181579876
+2020-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.440771117311
+2020-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.070578232484
+2020-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,95.6704982003767
+2020-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,78.5515179802346
+2020-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,94.5709518997524
+2020-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,106.191511820897
+2020-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,109.614854190408
+2020-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,112.304652008161
+2020-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.599961939633
+2020-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.204055014638
+2020-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.368779364711
+2020-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.798025976585
+2021-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.665213500637
+2021-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,124.33624199692
+2021-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.678878036625
+2021-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.857564400535
+2021-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,122.707510775308
+2021-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.707505401597
+2021-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.480861600776
+2021-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,125.234644543631
+2021-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.579459089713
+2021-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.210558479178
+2021-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.595516264756
+2021-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.473229950207
+2022-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.762331051892
+2022-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.931163238583
+2022-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.48717709716
+2022-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.248671082448
+2022-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,133.980000199904
+2022-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.141538953809
+2022-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,136.846443037707
+2022-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.341774831899
+2022-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.609358415612
+2022-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.84674810318
+2022-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,129.553539734781
+2022-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.271029923095
+2023-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.57901244575
+2023-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.183880837919
+2023-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,134.763076677907
+2023-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,137.316215757725
+2023-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,132.736398318599
+2023-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,131.935825301123
+2023-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,130.99184026627
+2023-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.003972814293
+2023-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,128.817850960917
+2023-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,126.089596695647
+2023-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.392254844757
+2023-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.501507448621
+2024-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,113.217999851286
+2024-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,113.720271474247
+2024-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,110.817689713233
+2024-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,109.785843148584
+2024-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.711657958014
+2024-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.258274621969
+2024-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.545847248727
+2024-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.762021105389
+2024-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.835874662193
+2024-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.165553395425
+2024-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.173084703022
+2024-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.456831020253
+2025-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,120.622421133666
+2025-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,123.572565727175
+2025-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.403613772653
+2025-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.355322037064
+2025-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,121.099830544837
+2025-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.099952811695
+2025-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.782300603367
+2025-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.679345375027
+2025-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.666299777409
+2025-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.820889705845
+2025-11-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.807264483509
+2025-12-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.928764583404
+2026-01-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.490245017205
+2026-02-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.769985031299
+2026-03-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,119.235105306092
+2026-04-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.023295116865
+2026-05-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,117.293001107483
+2026-06-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,118.002845376939
+2026-07-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,111.662716015101
+2026-08-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,114.472999476024
+2026-09-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,115.323204688392
+2026-10-01,IPI manufacturero (desestacionalizado),real,índice 2004=100,116.112023529813
 2016-01-01,IPI manufacturero (industria),real,índice 2004=100,117.05119421077302
 2016-02-01,IPI manufacturero (industria),real,índice 2004=100,118.90029357259574
 2016-03-01,IPI manufacturero (industria),real,índice 2004=100,136.80623010580314
@@ -62472,135 +62476,137 @@
 2025-07-01,IPI manufacturero (serie original),real,índice 2004=100,123.95584302985108
 2025-08-01,IPI manufacturero (serie original),real,índice 2004=100,123.02163248829737
 2025-09-01,IPI manufacturero (serie original),real,índice 2004=100,124.65587364808907
-2025-10-01,IPI manufacturero (serie original),real,índice 2004=100,126.46205206528066
+2025-10-01,IPI manufacturero (serie original),real,índice 2004=100,126.44118291517125
 2025-11-01,IPI manufacturero (serie original),real,índice 2004=100,114.16802268473845
 2025-12-01,IPI manufacturero (serie original),real,índice 2004=100,111.75712305405085
-2026-01-01,IPI manufacturero (serie original),real,índice 2004=100,106.23024294149404
-2026-02-01,IPI manufacturero (serie original),real,índice 2004=100,100.22257337211694
-2026-03-01,IPI manufacturero (serie original),real,índice 2004=100,121.86983796332359
-2026-04-01,IPI manufacturero (serie original),real,índice 2004=100,118.28545271178392
-2026-05-01,IPI manufacturero (serie original),real,índice 2004=100,116.67329690872033
-2026-06-01,IPI manufacturero (serie original),real,índice 2004=100,119.56713139373542
-2026-07-01,IPI manufacturero (serie original),real,índice 2004=100,117.78386695676153
-2026-08-01,IPI manufacturero (serie original),real,índice 2004=100,119.15984016240812
-2026-09-01,IPI manufacturero (serie original),real,índice 2004=100,122.43674110669237
-2017-01-01,IPI minero (desestacionalizado),real,índice 2004=100,98.4505446163921
-2017-02-01,IPI minero (desestacionalizado),real,índice 2004=100,97.1354719197973
-2017-03-01,IPI minero (desestacionalizado),real,índice 2004=100,97.1068699039978
-2017-04-01,IPI minero (desestacionalizado),real,índice 2004=100,99.1962994044394
-2017-05-01,IPI minero (desestacionalizado),real,índice 2004=100,100.694189387861
-2017-06-01,IPI minero (desestacionalizado),real,índice 2004=100,100.459239159658
-2017-07-01,IPI minero (desestacionalizado),real,índice 2004=100,103.04980158729
-2017-08-01,IPI minero (desestacionalizado),real,índice 2004=100,102.537037186558
-2017-09-01,IPI minero (desestacionalizado),real,índice 2004=100,102.525677622355
-2017-10-01,IPI minero (desestacionalizado),real,índice 2004=100,103.190779069902
-2017-11-01,IPI minero (desestacionalizado),real,índice 2004=100,100.081991907797
-2017-12-01,IPI minero (desestacionalizado),real,índice 2004=100,102.453922130704
-2018-01-01,IPI minero (desestacionalizado),real,índice 2004=100,102.442844905697
-2018-02-01,IPI minero (desestacionalizado),real,índice 2004=100,105.490431200761
-2018-03-01,IPI minero (desestacionalizado),real,índice 2004=100,103.87603083559
-2018-04-01,IPI minero (desestacionalizado),real,índice 2004=100,102.374326881657
-2018-05-01,IPI minero (desestacionalizado),real,índice 2004=100,103.863420057969
-2018-06-01,IPI minero (desestacionalizado),real,índice 2004=100,104.68799490284
-2018-07-01,IPI minero (desestacionalizado),real,índice 2004=100,102.612333321911
-2018-08-01,IPI minero (desestacionalizado),real,índice 2004=100,103.052599807638
-2018-09-01,IPI minero (desestacionalizado),real,índice 2004=100,104.576797750459
-2018-10-01,IPI minero (desestacionalizado),real,índice 2004=100,103.726496208877
-2018-11-01,IPI minero (desestacionalizado),real,índice 2004=100,106.525605934827
-2018-12-01,IPI minero (desestacionalizado),real,índice 2004=100,109.340083879714
-2019-01-01,IPI minero (desestacionalizado),real,índice 2004=100,107.688062305373
-2019-02-01,IPI minero (desestacionalizado),real,índice 2004=100,106.99652952271
-2019-03-01,IPI minero (desestacionalizado),real,índice 2004=100,109.507776828075
-2019-04-01,IPI minero (desestacionalizado),real,índice 2004=100,110.387237552288
-2019-05-01,IPI minero (desestacionalizado),real,índice 2004=100,107.400362170668
-2019-06-01,IPI minero (desestacionalizado),real,índice 2004=100,108.71690569995
-2019-07-01,IPI minero (desestacionalizado),real,índice 2004=100,109.073245853434
-2019-08-01,IPI minero (desestacionalizado),real,índice 2004=100,109.670416774643
-2019-09-01,IPI minero (desestacionalizado),real,índice 2004=100,107.799774694359
-2019-10-01,IPI minero (desestacionalizado),real,índice 2004=100,107.139219935662
-2019-11-01,IPI minero (desestacionalizado),real,índice 2004=100,105.155152395908
-2019-12-01,IPI minero (desestacionalizado),real,índice 2004=100,103.306457162473
-2020-01-01,IPI minero (desestacionalizado),real,índice 2004=100,104.740173357672
-2020-02-01,IPI minero (desestacionalizado),real,índice 2004=100,104.170204081327
-2020-03-01,IPI minero (desestacionalizado),real,índice 2004=100,94.9162623527765
-2020-04-01,IPI minero (desestacionalizado),real,índice 2004=100,75.8259378750324
-2020-05-01,IPI minero (desestacionalizado),real,índice 2004=100,75.5835415114883
-2020-06-01,IPI minero (desestacionalizado),real,índice 2004=100,81.8995578123542
-2020-07-01,IPI minero (desestacionalizado),real,índice 2004=100,81.7825386983656
-2020-08-01,IPI minero (desestacionalizado),real,índice 2004=100,82.6094108999255
-2020-09-01,IPI minero (desestacionalizado),real,índice 2004=100,84.8446088036897
-2020-10-01,IPI minero (desestacionalizado),real,índice 2004=100,88.7089655489994
-2020-11-01,IPI minero (desestacionalizado),real,índice 2004=100,90.7995565218354
-2020-12-01,IPI minero (desestacionalizado),real,índice 2004=100,89.6374410427478
-2021-01-01,IPI minero (desestacionalizado),real,índice 2004=100,91.8480101742037
-2021-02-01,IPI minero (desestacionalizado),real,índice 2004=100,94.9870151498439
-2021-03-01,IPI minero (desestacionalizado),real,índice 2004=100,93.3884242575268
-2021-04-01,IPI minero (desestacionalizado),real,índice 2004=100,94.7995392678304
-2021-05-01,IPI minero (desestacionalizado),real,índice 2004=100,96.6020704444627
-2021-06-01,IPI minero (desestacionalizado),real,índice 2004=100,98.4254246546152
-2021-07-01,IPI minero (desestacionalizado),real,índice 2004=100,99.8990448005737
-2021-08-01,IPI minero (desestacionalizado),real,índice 2004=100,99.7613058444223
-2021-09-01,IPI minero (desestacionalizado),real,índice 2004=100,104.75714701046
-2021-10-01,IPI minero (desestacionalizado),real,índice 2004=100,102.664316268178
-2021-11-01,IPI minero (desestacionalizado),real,índice 2004=100,104.471395135335
-2021-12-01,IPI minero (desestacionalizado),real,índice 2004=100,106.599070140646
-2022-01-01,IPI minero (desestacionalizado),real,índice 2004=100,104.325436544678
-2022-02-01,IPI minero (desestacionalizado),real,índice 2004=100,105.685998784557
-2022-03-01,IPI minero (desestacionalizado),real,índice 2004=100,108.193831557079
-2022-04-01,IPI minero (desestacionalizado),real,índice 2004=100,108.891105721288
-2022-05-01,IPI minero (desestacionalizado),real,índice 2004=100,111.061167362035
-2022-06-01,IPI minero (desestacionalizado),real,índice 2004=100,110.430411034543
-2022-07-01,IPI minero (desestacionalizado),real,índice 2004=100,112.809825790205
-2022-08-01,IPI minero (desestacionalizado),real,índice 2004=100,116.130417008195
-2022-09-01,IPI minero (desestacionalizado),real,índice 2004=100,114.833970644159
-2022-10-01,IPI minero (desestacionalizado),real,índice 2004=100,117.419618377131
-2022-11-01,IPI minero (desestacionalizado),real,índice 2004=100,116.788152173508
-2022-12-01,IPI minero (desestacionalizado),real,índice 2004=100,118.033715927447
-2023-01-01,IPI minero (desestacionalizado),real,índice 2004=100,118.57351603426
-2023-02-01,IPI minero (desestacionalizado),real,índice 2004=100,118.799101248308
-2023-03-01,IPI minero (desestacionalizado),real,índice 2004=100,120.081890763413
-2023-04-01,IPI minero (desestacionalizado),real,índice 2004=100,120.455583081277
-2023-05-01,IPI minero (desestacionalizado),real,índice 2004=100,121.074465670674
-2023-06-01,IPI minero (desestacionalizado),real,índice 2004=100,122.226576519489
-2023-07-01,IPI minero (desestacionalizado),real,índice 2004=100,123.868330999424
-2023-08-01,IPI minero (desestacionalizado),real,índice 2004=100,125.868445835471
-2023-09-01,IPI minero (desestacionalizado),real,índice 2004=100,125.923505030135
-2023-10-01,IPI minero (desestacionalizado),real,índice 2004=100,124.936926623362
-2023-11-01,IPI minero (desestacionalizado),real,índice 2004=100,126.547465100126
-2023-12-01,IPI minero (desestacionalizado),real,índice 2004=100,132.764258766765
-2024-01-01,IPI minero (desestacionalizado),real,índice 2004=100,131.35868162243
-2024-02-01,IPI minero (desestacionalizado),real,índice 2004=100,135.319571541691
-2024-03-01,IPI minero (desestacionalizado),real,índice 2004=100,129.096474440353
-2024-04-01,IPI minero (desestacionalizado),real,índice 2004=100,129.955573441948
-2024-05-01,IPI minero (desestacionalizado),real,índice 2004=100,130.858427231366
-2024-06-01,IPI minero (desestacionalizado),real,índice 2004=100,128.235506523124
-2024-07-01,IPI minero (desestacionalizado),real,índice 2004=100,129.122882449805
-2024-08-01,IPI minero (desestacionalizado),real,índice 2004=100,128.078024400497
-2024-09-01,IPI minero (desestacionalizado),real,índice 2004=100,133.599190217499
-2024-10-01,IPI minero (desestacionalizado),real,índice 2004=100,131.788874524989
-2024-11-01,IPI minero (desestacionalizado),real,índice 2004=100,131.993164671064
-2024-12-01,IPI minero (desestacionalizado),real,índice 2004=100,131.123497215013
-2025-01-01,IPI minero (desestacionalizado),real,índice 2004=100,133.732553449521
-2025-02-01,IPI minero (desestacionalizado),real,índice 2004=100,132.02117035791
-2025-03-01,IPI minero (desestacionalizado),real,índice 2004=100,130.832367918536
-2025-04-01,IPI minero (desestacionalizado),real,índice 2004=100,132.141706062375
-2025-05-01,IPI minero (desestacionalizado),real,índice 2004=100,131.123651751061
-2025-06-01,IPI minero (desestacionalizado),real,índice 2004=100,135.12911340097
-2025-07-01,IPI minero (desestacionalizado),real,índice 2004=100,135.11536072983
-2025-08-01,IPI minero (desestacionalizado),real,índice 2004=100,135.922951549437
-2025-09-01,IPI minero (desestacionalizado),real,índice 2004=100,135.309339661804
-2025-10-01,IPI minero (desestacionalizado),real,índice 2004=100,136.979278247879
-2025-11-01,IPI minero (desestacionalizado),real,índice 2004=100,137.86280650016
-2025-12-01,IPI minero (desestacionalizado),real,índice 2004=100,139.056830991647
-2026-01-01,IPI minero (desestacionalizado),real,índice 2004=100,140.947668329654
-2026-02-01,IPI minero (desestacionalizado),real,índice 2004=100,140.775974369748
-2026-03-01,IPI minero (desestacionalizado),real,índice 2004=100,143.751623465759
-2026-04-01,IPI minero (desestacionalizado),real,índice 2004=100,144.414524518674
-2026-05-01,IPI minero (desestacionalizado),real,índice 2004=100,146.328826238143
-2026-06-01,IPI minero (desestacionalizado),real,índice 2004=100,148.520554586313
-2026-07-01,IPI minero (desestacionalizado),real,índice 2004=100,143.563821998812
-2026-08-01,IPI minero (desestacionalizado),real,índice 2004=100,146.258846045077
-2026-09-01,IPI minero (desestacionalizado),real,índice 2004=100,146.121162074182
+2026-01-01,IPI manufacturero (serie original),real,índice 2004=100,106.22955639169662
+2026-02-01,IPI manufacturero (serie original),real,índice 2004=100,100.22754226640068
+2026-03-01,IPI manufacturero (serie original),real,índice 2004=100,121.87133599125937
+2026-04-01,IPI manufacturero (serie original),real,índice 2004=100,118.28805748331528
+2026-05-01,IPI manufacturero (serie original),real,índice 2004=100,116.67318045566914
+2026-06-01,IPI manufacturero (serie original),real,índice 2004=100,119.56240514682867
+2026-07-01,IPI manufacturero (serie original),real,índice 2004=100,117.7877606105242
+2026-08-01,IPI manufacturero (serie original),real,índice 2004=100,119.25447700026642
+2026-09-01,IPI manufacturero (serie original),real,índice 2004=100,122.62242835007879
+2026-10-01,IPI manufacturero (serie original),real,índice 2004=100,123.04260353201207
+2017-01-01,IPI minero (desestacionalizado),real,índice 2004=100,98.4041317969821
+2017-02-01,IPI minero (desestacionalizado),real,índice 2004=100,97.1149221011528
+2017-03-01,IPI minero (desestacionalizado),real,índice 2004=100,97.1251548017783
+2017-04-01,IPI minero (desestacionalizado),real,índice 2004=100,99.1533084551555
+2017-05-01,IPI minero (desestacionalizado),real,índice 2004=100,100.675128270889
+2017-06-01,IPI minero (desestacionalizado),real,índice 2004=100,100.464207370346
+2017-07-01,IPI minero (desestacionalizado),real,índice 2004=100,103.00863810817
+2017-08-01,IPI minero (desestacionalizado),real,índice 2004=100,102.509576027823
+2017-09-01,IPI minero (desestacionalizado),real,índice 2004=100,102.504881141562
+2017-10-01,IPI minero (desestacionalizado),real,índice 2004=100,103.110874185471
+2017-11-01,IPI minero (desestacionalizado),real,índice 2004=100,100.536999599799
+2017-12-01,IPI minero (desestacionalizado),real,índice 2004=100,102.355960662061
+2018-01-01,IPI minero (desestacionalizado),real,índice 2004=100,102.441325902927
+2018-02-01,IPI minero (desestacionalizado),real,índice 2004=100,105.51752735551
+2018-03-01,IPI minero (desestacionalizado),real,índice 2004=100,103.79478908111
+2018-04-01,IPI minero (desestacionalizado),real,índice 2004=100,102.309051904543
+2018-05-01,IPI minero (desestacionalizado),real,índice 2004=100,103.819459814221
+2018-06-01,IPI minero (desestacionalizado),real,índice 2004=100,104.584458230203
+2018-07-01,IPI minero (desestacionalizado),real,índice 2004=100,102.556029901172
+2018-08-01,IPI minero (desestacionalizado),real,índice 2004=100,103.055312969106
+2018-09-01,IPI minero (desestacionalizado),real,índice 2004=100,104.563037616794
+2018-10-01,IPI minero (desestacionalizado),real,índice 2004=100,103.678902429701
+2018-11-01,IPI minero (desestacionalizado),real,índice 2004=100,107.131813889365
+2018-12-01,IPI minero (desestacionalizado),real,índice 2004=100,109.197224749632
+2019-01-01,IPI minero (desestacionalizado),real,índice 2004=100,107.642891423353
+2019-02-01,IPI minero (desestacionalizado),real,índice 2004=100,106.991564301631
+2019-03-01,IPI minero (desestacionalizado),real,índice 2004=100,109.487524595814
+2019-04-01,IPI minero (desestacionalizado),real,índice 2004=100,110.300136635292
+2019-05-01,IPI minero (desestacionalizado),real,índice 2004=100,107.38529988537
+2019-06-01,IPI minero (desestacionalizado),real,índice 2004=100,108.715229056724
+2019-07-01,IPI minero (desestacionalizado),real,índice 2004=100,109.062895139377
+2019-08-01,IPI minero (desestacionalizado),real,índice 2004=100,109.569212905439
+2019-09-01,IPI minero (desestacionalizado),real,índice 2004=100,107.775185005479
+2019-10-01,IPI minero (desestacionalizado),real,índice 2004=100,107.064086396387
+2019-11-01,IPI minero (desestacionalizado),real,índice 2004=100,105.694505631523
+2019-12-01,IPI minero (desestacionalizado),real,índice 2004=100,103.151934903465
+2020-01-01,IPI minero (desestacionalizado),real,índice 2004=100,104.723353696286
+2020-02-01,IPI minero (desestacionalizado),real,índice 2004=100,104.088486453314
+2020-03-01,IPI minero (desestacionalizado),real,índice 2004=100,94.8638623592129
+2020-04-01,IPI minero (desestacionalizado),real,índice 2004=100,75.7808423061129
+2020-05-01,IPI minero (desestacionalizado),real,índice 2004=100,75.5509402360046
+2020-06-01,IPI minero (desestacionalizado),real,índice 2004=100,81.8400060415565
+2020-07-01,IPI minero (desestacionalizado),real,índice 2004=100,81.780907841016
+2020-08-01,IPI minero (desestacionalizado),real,índice 2004=100,82.5792130286201
+2020-09-01,IPI minero (desestacionalizado),real,índice 2004=100,84.8759136308966
+2020-10-01,IPI minero (desestacionalizado),real,índice 2004=100,88.6107564695826
+2020-11-01,IPI minero (desestacionalizado),real,índice 2004=100,91.2738860464271
+2020-12-01,IPI minero (desestacionalizado),real,índice 2004=100,89.5359851706113
+2021-01-01,IPI minero (desestacionalizado),real,índice 2004=100,91.8048680086958
+2021-02-01,IPI minero (desestacionalizado),real,índice 2004=100,94.9641825428993
+2021-03-01,IPI minero (desestacionalizado),real,índice 2004=100,93.3694908425469
+2021-04-01,IPI minero (desestacionalizado),real,índice 2004=100,94.7755722780239
+2021-05-01,IPI minero (desestacionalizado),real,índice 2004=100,96.545209024433
+2021-06-01,IPI minero (desestacionalizado),real,índice 2004=100,98.4041656099031
+2021-07-01,IPI minero (desestacionalizado),real,índice 2004=100,99.8058396490049
+2021-08-01,IPI minero (desestacionalizado),real,índice 2004=100,99.7211820882313
+2021-09-01,IPI minero (desestacionalizado),real,índice 2004=100,101.813421730519
+2021-10-01,IPI minero (desestacionalizado),real,índice 2004=100,102.630812855944
+2021-11-01,IPI minero (desestacionalizado),real,índice 2004=100,104.361186472467
+2021-12-01,IPI minero (desestacionalizado),real,índice 2004=100,106.522919238362
+2022-01-01,IPI minero (desestacionalizado),real,índice 2004=100,104.259000530626
+2022-02-01,IPI minero (desestacionalizado),real,índice 2004=100,105.634319893772
+2022-03-01,IPI minero (desestacionalizado),real,índice 2004=100,108.134901252193
+2022-04-01,IPI minero (desestacionalizado),real,índice 2004=100,108.771459703342
+2022-05-01,IPI minero (desestacionalizado),real,índice 2004=100,110.986098699515
+2022-06-01,IPI minero (desestacionalizado),real,índice 2004=100,110.39554962178
+2022-07-01,IPI minero (desestacionalizado),real,índice 2004=100,112.795346699512
+2022-08-01,IPI minero (desestacionalizado),real,índice 2004=100,116.162050180947
+2022-09-01,IPI minero (desestacionalizado),real,índice 2004=100,115.023617908178
+2022-10-01,IPI minero (desestacionalizado),real,índice 2004=100,117.366437558575
+2022-11-01,IPI minero (desestacionalizado),real,índice 2004=100,117.185478591445
+2022-12-01,IPI minero (desestacionalizado),real,índice 2004=100,117.837939504625
+2023-01-01,IPI minero (desestacionalizado),real,índice 2004=100,118.476837989226
+2023-02-01,IPI minero (desestacionalizado),real,índice 2004=100,118.723436229323
+2023-03-01,IPI minero (desestacionalizado),real,índice 2004=100,120.048572180992
+2023-04-01,IPI minero (desestacionalizado),real,índice 2004=100,120.414776317535
+2023-05-01,IPI minero (desestacionalizado),real,índice 2004=100,121.059489483316
+2023-06-01,IPI minero (desestacionalizado),real,índice 2004=100,122.277212101836
+2023-07-01,IPI minero (desestacionalizado),real,índice 2004=100,123.845626383757
+2023-08-01,IPI minero (desestacionalizado),real,índice 2004=100,125.927644168
+2023-09-01,IPI minero (desestacionalizado),real,índice 2004=100,126.146907832461
+2023-10-01,IPI minero (desestacionalizado),real,índice 2004=100,124.78441280891
+2023-11-01,IPI minero (desestacionalizado),real,índice 2004=100,126.737156577808
+2023-12-01,IPI minero (desestacionalizado),real,índice 2004=100,132.625950800771
+2024-01-01,IPI minero (desestacionalizado),real,índice 2004=100,131.312219124465
+2024-02-01,IPI minero (desestacionalizado),real,índice 2004=100,135.264285207939
+2024-03-01,IPI minero (desestacionalizado),real,índice 2004=100,129.035370323463
+2024-04-01,IPI minero (desestacionalizado),real,índice 2004=100,129.896462986517
+2024-05-01,IPI minero (desestacionalizado),real,índice 2004=100,130.872826621397
+2024-06-01,IPI minero (desestacionalizado),real,índice 2004=100,128.311705303161
+2024-07-01,IPI minero (desestacionalizado),real,índice 2004=100,129.179808021961
+2024-08-01,IPI minero (desestacionalizado),real,índice 2004=100,128.129830484143
+2024-09-01,IPI minero (desestacionalizado),real,índice 2004=100,130.372429089994
+2024-10-01,IPI minero (desestacionalizado),real,índice 2004=100,131.52923720902
+2024-11-01,IPI minero (desestacionalizado),real,índice 2004=100,131.900858361922
+2024-12-01,IPI minero (desestacionalizado),real,índice 2004=100,130.947451759207
+2025-01-01,IPI minero (desestacionalizado),real,índice 2004=100,133.699007132621
+2025-02-01,IPI minero (desestacionalizado),real,índice 2004=100,131.965239890328
+2025-03-01,IPI minero (desestacionalizado),real,índice 2004=100,130.770698662917
+2025-04-01,IPI minero (desestacionalizado),real,índice 2004=100,132.16714605444
+2025-05-01,IPI minero (desestacionalizado),real,índice 2004=100,131.043498792159
+2025-06-01,IPI minero (desestacionalizado),real,índice 2004=100,135.2514780829
+2025-07-01,IPI minero (desestacionalizado),real,índice 2004=100,135.332602488708
+2025-08-01,IPI minero (desestacionalizado),real,índice 2004=100,136.139779208444
+2025-09-01,IPI minero (desestacionalizado),real,índice 2004=100,135.830233104669
+2025-10-01,IPI minero (desestacionalizado),real,índice 2004=100,136.536082247535
+2025-11-01,IPI minero (desestacionalizado),real,índice 2004=100,137.767111549542
+2025-12-01,IPI minero (desestacionalizado),real,índice 2004=100,138.920330662713
+2026-01-01,IPI minero (desestacionalizado),real,índice 2004=100,140.765642633224
+2026-02-01,IPI minero (desestacionalizado),real,índice 2004=100,140.637291633415
+2026-03-01,IPI minero (desestacionalizado),real,índice 2004=100,143.697083047952
+2026-04-01,IPI minero (desestacionalizado),real,índice 2004=100,144.427082475096
+2026-05-01,IPI minero (desestacionalizado),real,índice 2004=100,146.360635552537
+2026-06-01,IPI minero (desestacionalizado),real,índice 2004=100,148.644743935708
+2026-07-01,IPI minero (desestacionalizado),real,índice 2004=100,143.313998145183
+2026-08-01,IPI minero (desestacionalizado),real,índice 2004=100,146.370025751426
+2026-09-01,IPI minero (desestacionalizado),real,índice 2004=100,146.486014755213
+2026-10-01,IPI minero (desestacionalizado),real,índice 2004=100,148.490527949303
 2017-01-01,IPI minero (serie original),real,índice 2004=100,97.10879610077876
 2017-02-01,IPI minero (serie original),real,índice 2004=100,87.12920874288751
 2017-03-01,IPI minero (serie original),real,índice 2004=100,99.58802234572858
@@ -62697,7 +62703,7 @@
 2024-10-01,IPI minero (serie original),real,índice 2004=100,135.38245464761098
 2024-11-01,IPI minero (serie original),real,índice 2004=100,130.8847873510516
 2024-12-01,IPI minero (serie original),real,índice 2004=100,135.29544989638032
-2025-01-01,IPI minero (serie original),real,índice 2004=100,133.03709044244852
+2025-01-01,IPI minero (serie original),real,índice 2004=100,133.0438351475898
 2025-02-01,IPI minero (serie original),real,índice 2004=100,125.02926327396848
 2025-03-01,IPI minero (serie original),real,índice 2004=100,132.58081386013436
 2025-04-01,IPI minero (serie original),real,índice 2004=100,130.3292890315096
@@ -62709,15 +62715,16 @@
 2025-10-01,IPI minero (serie original),real,índice 2004=100,141.05528166077482
 2025-11-01,IPI minero (serie original),real,índice 2004=100,133.80393944605413
 2025-12-01,IPI minero (serie original),real,índice 2004=100,142.1414392093442
-2026-01-01,IPI minero (serie original),real,índice 2004=100,140.67954206427515
-2026-02-01,IPI minero (serie original),real,índice 2004=100,129.4842686971785
-2026-03-01,IPI minero (serie original),real,índice 2004=100,147.00208681768694
-2026-04-01,IPI minero (serie original),real,índice 2004=100,142.90693486317517
+2026-01-01,IPI minero (serie original),real,índice 2004=100,140.6869844975345
+2026-02-01,IPI minero (serie original),real,índice 2004=100,129.48430264137198
+2026-03-01,IPI minero (serie original),real,índice 2004=100,147.0021900129905
+2026-04-01,IPI minero (serie original),real,índice 2004=100,142.90697005859624
 2026-05-01,IPI minero (serie original),real,índice 2004=100,147.07839101651373
-2026-06-01,IPI minero (serie original),real,índice 2004=100,149.0491233410349
-2026-07-01,IPI minero (serie original),real,índice 2004=100,146.35353542440873
-2026-08-01,IPI minero (serie original),real,índice 2004=100,149.5546206227392
-2026-09-01,IPI minero (serie original),real,índice 2004=100,146.16982490802445
+2026-06-01,IPI minero (serie original),real,índice 2004=100,149.01437479827572
+2026-07-01,IPI minero (serie original),real,índice 2004=100,145.96803086223403
+2026-08-01,IPI minero (serie original),real,índice 2004=100,149.40103448115943
+2026-09-01,IPI minero (serie original),real,índice 2004=100,145.85886070938514
+2026-10-01,IPI minero (serie original),real,índice 2004=100,153.49756689661135
 2016-01-01,IPI · Alimentos y bebidas,real,índice 2004=100,130.67616072746296
 2016-02-01,IPI · Alimentos y bebidas,real,índice 2004=100,129.2639730718447
 2016-03-01,IPI · Alimentos y bebidas,real,índice 2004=100,141.65062327052485
@@ -62835,18 +62842,19 @@
 2025-07-01,IPI · Alimentos y bebidas,real,índice 2004=100,152.89525195398943
 2025-08-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.92854500965635
 2025-09-01,IPI · Alimentos y bebidas,real,índice 2004=100,154.42700380272154
-2025-10-01,IPI · Alimentos y bebidas,real,índice 2004=100,155.3815893242686
+2025-10-01,IPI · Alimentos y bebidas,real,índice 2004=100,155.29712777248054
 2025-11-01,IPI · Alimentos y bebidas,real,índice 2004=100,139.7333295615829
 2025-12-01,IPI · Alimentos y bebidas,real,índice 2004=100,143.6538301814007
-2026-01-01,IPI · Alimentos y bebidas,real,índice 2004=100,143.19094216727416
+2026-01-01,IPI · Alimentos y bebidas,real,índice 2004=100,143.18816356532014
 2026-02-01,IPI · Alimentos y bebidas,real,índice 2004=100,129.9132260361625
 2026-03-01,IPI · Alimentos y bebidas,real,índice 2004=100,152.30650900498782
 2026-04-01,IPI · Alimentos y bebidas,real,índice 2004=100,142.08995399344474
 2026-05-01,IPI · Alimentos y bebidas,real,índice 2004=100,144.02610067173913
-2026-06-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.42115249531946
-2026-07-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.72654078826807
-2026-08-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.7803590916194
-2026-09-01,IPI · Alimentos y bebidas,real,índice 2004=100,154.309557412104
+2026-06-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.42122054730078
+2026-07-01,IPI · Alimentos y bebidas,real,índice 2004=100,151.72684021002277
+2026-08-01,IPI · Alimentos y bebidas,real,índice 2004=100,152.007586328075
+2026-09-01,IPI · Alimentos y bebidas,real,índice 2004=100,154.59748203561202
+2026-10-01,IPI · Alimentos y bebidas,real,índice 2004=100,155.90684566062598
 2016-01-01,IPI · Industrias metálicas básicas,real,índice 2004=100,94.7960633986088
 2016-02-01,IPI · Industrias metálicas básicas,real,índice 2004=100,80.06826152925196
 2016-03-01,IPI · Industrias metálicas básicas,real,índice 2004=100,100.90171178426834
@@ -62974,8 +62982,9 @@
 2026-05-01,IPI · Industrias metálicas básicas,real,índice 2004=100,92.39400693437207
 2026-06-01,IPI · Industrias metálicas básicas,real,índice 2004=100,92.14532110058764
 2026-07-01,IPI · Industrias metálicas básicas,real,índice 2004=100,88.54771889717134
-2026-08-01,IPI · Industrias metálicas básicas,real,índice 2004=100,93.26044001441622
-2026-09-01,IPI · Industrias metálicas básicas,real,índice 2004=100,88.57038624761847
+2026-08-01,IPI · Industrias metálicas básicas,real,índice 2004=100,93.19744689753067
+2026-09-01,IPI · Industrias metálicas básicas,real,índice 2004=100,88.14987727022782
+2026-10-01,IPI · Industrias metálicas básicas,real,índice 2004=100,94.2811720731805
 2016-01-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,112.05220811386322
 2016-02-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,110.44869988099354
 2016-03-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,118.03318929102018
@@ -63103,8 +63112,9 @@
 2026-05-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,102.72624168217922
 2026-06-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,104.0371981597421
 2026-07-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,107.10682155082925
-2026-08-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,104.0375689422083
-2026-09-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,113.46337066046084
+2026-08-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,104.37576335119415
+2026-09-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,113.58810873539429
+2026-10-01,"IPI · Madera, papel, edición e impresión",real,índice 2004=100,108.75668851720214
 2016-01-01,IPI · Maquinaria y equipo,real,índice 2004=100,118.26385336994944
 2016-02-01,IPI · Maquinaria y equipo,real,índice 2004=100,132.20384140671027
 2016-03-01,IPI · Maquinaria y equipo,real,índice 2004=100,156.4699353251079
@@ -63231,9 +63241,10 @@
 2026-04-01,IPI · Maquinaria y equipo,real,índice 2004=100,143.16823571126727
 2026-05-01,IPI · Maquinaria y equipo,real,índice 2004=100,120.35374373964159
 2026-06-01,IPI · Maquinaria y equipo,real,índice 2004=100,123.40834544724366
-2026-07-01,IPI · Maquinaria y equipo,real,índice 2004=100,114.98419227777336
-2026-08-01,IPI · Maquinaria y equipo,real,índice 2004=100,111.44171673293748
-2026-09-01,IPI · Maquinaria y equipo,real,índice 2004=100,120.37952884189741
+2026-07-01,IPI · Maquinaria y equipo,real,índice 2004=100,115.05502810529052
+2026-08-01,IPI · Maquinaria y equipo,real,índice 2004=100,111.9019423889671
+2026-09-01,IPI · Maquinaria y equipo,real,índice 2004=100,121.87978668200226
+2026-10-01,IPI · Maquinaria y equipo,real,índice 2004=100,113.82245466550066
 2016-01-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,110.07757779040487
 2016-02-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,104.75954868353593
 2016-03-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,130.56408129497115
@@ -63351,18 +63362,19 @@
 2025-07-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,108.92718628488151
 2025-08-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,96.70156871952429
 2025-09-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,96.86346793348739
-2025-10-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.49400240843096
+2025-10-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.48911547601358
 2025-11-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,90.35303341619795
 2025-12-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,90.14198091575214
-2026-01-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,79.94594344701392
-2026-02-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,74.18593173607451
-2026-03-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,94.48263080406713
-2026-04-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,98.87379042514347
-2026-05-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,97.83161119863048
-2026-06-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.50458452136441
-2026-07-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.2014877750974
-2026-08-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,91.8148981552343
-2026-09-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,92.15858712274641
+2026-01-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,79.94578267753151
+2026-02-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,74.1870953028909
+2026-03-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,94.48298159752268
+2026-04-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,98.87440038493433
+2026-05-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,97.83158392879976
+2026-06-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.50347777532541
+2026-07-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,99.20239955265879
+2026-08-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,91.56668068467692
+2026-09-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,92.14547192941532
+2026-10-01,"IPI · Muebles y colchones, y otras industrias manufactureras",real,índice 2004=100,91.85438658599492
 2016-01-01,IPI · Otro equipo de transporte,real,índice 2004=100,130.2030975868206
 2016-02-01,IPI · Otro equipo de transporte,real,índice 2004=100,143.32330289733605
 2016-03-01,IPI · Otro equipo de transporte,real,índice 2004=100,174.82504820001336
@@ -63491,7 +63503,8 @@
 2026-06-01,IPI · Otro equipo de transporte,real,índice 2004=100,132.27964901376805
 2026-07-01,IPI · Otro equipo de transporte,real,índice 2004=100,132.4513933404984
 2026-08-01,IPI · Otro equipo de transporte,real,índice 2004=100,139.12850702752567
-2026-09-01,IPI · Otro equipo de transporte,real,índice 2004=100,150.4203657138204
+2026-09-01,IPI · Otro equipo de transporte,real,índice 2004=100,150.59808874354542
+2026-10-01,IPI · Otro equipo de transporte,real,índice 2004=100,166.0082813445007
 2016-01-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,133.3201206881297
 2016-02-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,157.27953051480023
 2016-03-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,187.5511417132777
@@ -63620,7 +63633,8 @@
 2026-06-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,96.36765122922877
 2026-07-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,94.83376500489828
 2026-08-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,100.41629920047872
-2026-09-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,102.00059103010759
+2026-09-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,102.12725355623127
+2026-10-01,"IPI · Otros equipos, aparatos e instrumentos",real,índice 2004=100,102.75080143271505
 2016-01-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,85.08686346111747
 2016-02-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,102.30285068061991
 2016-03-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,135.02520729455148
@@ -63749,7 +63763,8 @@
 2026-06-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,76.34472724820024
 2026-07-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,71.75812133235605
 2026-08-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,71.33867443036858
-2026-09-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,78.47813178766158
+2026-09-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,78.4647745567673
+2026-10-01,"IPI · Prendas de vestir, cuero y calzado",real,índice 2004=100,83.68073361997435
 2016-01-01,IPI · Productos de caucho y plástico,real,índice 2004=100,119.0923090309344
 2016-02-01,IPI · Productos de caucho y plástico,real,índice 2004=100,113.90864790192519
 2016-03-01,IPI · Productos de caucho y plástico,real,índice 2004=100,136.58945230719007
@@ -63878,7 +63893,8 @@
 2026-06-01,IPI · Productos de caucho y plástico,real,índice 2004=100,93.65296962316476
 2026-07-01,IPI · Productos de caucho y plástico,real,índice 2004=100,93.1611233071137
 2026-08-01,IPI · Productos de caucho y plástico,real,índice 2004=100,94.03057589838869
-2026-09-01,IPI · Productos de caucho y plástico,real,índice 2004=100,101.3244755546761
+2026-09-01,IPI · Productos de caucho y plástico,real,índice 2004=100,101.25413897494343
+2026-10-01,IPI · Productos de caucho y plástico,real,índice 2004=100,103.09512238935342
 2016-01-01,IPI · Productos de metal,real,índice 2004=100,109.0918228586668
 2016-02-01,IPI · Productos de metal,real,índice 2004=100,105.93590527958594
 2016-03-01,IPI · Productos de metal,real,índice 2004=100,124.94458309102679
@@ -64007,7 +64023,8 @@
 2026-06-01,IPI · Productos de metal,real,índice 2004=100,86.57702684823042
 2026-07-01,IPI · Productos de metal,real,índice 2004=100,84.8605782446247
 2026-08-01,IPI · Productos de metal,real,índice 2004=100,81.73317750086946
-2026-09-01,IPI · Productos de metal,real,índice 2004=100,86.76592997500126
+2026-09-01,IPI · Productos de metal,real,índice 2004=100,87.75948425770348
+2026-10-01,IPI · Productos de metal,real,índice 2004=100,81.63944347860718
 2016-01-01,IPI · Productos de tabaco,real,índice 2004=100,106.19948389078264
 2016-02-01,IPI · Productos de tabaco,real,índice 2004=100,127.90479009035263
 2016-03-01,IPI · Productos de tabaco,real,índice 2004=100,148.56314934240984
@@ -64137,6 +64154,7 @@
 2026-07-01,IPI · Productos de tabaco,real,índice 2004=100,48.574652614465855
 2026-08-01,IPI · Productos de tabaco,real,índice 2004=100,47.231378824280526
 2026-09-01,IPI · Productos de tabaco,real,índice 2004=100,53.25527201780263
+2026-10-01,IPI · Productos de tabaco,real,índice 2004=100,51.225324665128014
 2016-01-01,IPI · Productos minerales no metálicos,real,índice 2004=100,162.74024047405936
 2016-02-01,IPI · Productos minerales no metálicos,real,índice 2004=100,159.8483519316733
 2016-03-01,IPI · Productos minerales no metálicos,real,índice 2004=100,171.77895833246978
@@ -64266,6 +64284,7 @@
 2026-07-01,IPI · Productos minerales no metálicos,real,índice 2004=100,136.31566592834022
 2026-08-01,IPI · Productos minerales no metálicos,real,índice 2004=100,145.34803793422043
 2026-09-01,IPI · Productos minerales no metálicos,real,índice 2004=100,160.75432066561106
+2026-10-01,IPI · Productos minerales no metálicos,real,índice 2004=100,160.78326372487194
 2016-01-01,IPI · Productos textiles,real,índice 2004=100,84.2676481531378
 2016-02-01,IPI · Productos textiles,real,índice 2004=100,96.96522817278039
 2016-03-01,IPI · Productos textiles,real,índice 2004=100,119.3409024118058
@@ -64387,14 +64406,15 @@
 2025-11-01,IPI · Productos textiles,real,índice 2004=100,47.10621178595289
 2025-12-01,IPI · Productos textiles,real,índice 2004=100,45.915084264276395
 2026-01-01,IPI · Productos textiles,real,índice 2004=100,34.306724601690995
-2026-02-01,IPI · Productos textiles,real,índice 2004=100,44.82867143880543
-2026-03-01,IPI · Productos textiles,real,índice 2004=100,58.3143636747273
-2026-04-01,IPI · Productos textiles,real,índice 2004=100,58.93434736257741
-2026-05-01,IPI · Productos textiles,real,índice 2004=100,60.84818393531297
-2026-06-01,IPI · Productos textiles,real,índice 2004=100,69.64679858967669
-2026-07-01,IPI · Productos textiles,real,índice 2004=100,73.3645714162482
-2026-08-01,IPI · Productos textiles,real,índice 2004=100,69.53954639827303
-2026-09-01,IPI · Productos textiles,real,índice 2004=100,66.51314302430633
+2026-02-01,IPI · Productos textiles,real,índice 2004=100,44.82081700530663
+2026-03-01,IPI · Productos textiles,real,índice 2004=100,58.303532210815476
+2026-04-01,IPI · Productos textiles,real,índice 2004=100,58.92440125399745
+2026-05-01,IPI · Productos textiles,real,índice 2004=100,60.83920714303184
+2026-06-01,IPI · Productos textiles,real,índice 2004=100,69.63701881876962
+2026-07-01,IPI · Productos textiles,real,índice 2004=100,73.35546368631178
+2026-08-01,IPI · Productos textiles,real,índice 2004=100,69.52790343536917
+2026-09-01,IPI · Productos textiles,real,índice 2004=100,66.98661049301666
+2026-10-01,IPI · Productos textiles,real,índice 2004=100,58.35874673275839
 2016-01-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,116.082454628975
 2016-02-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,111.27368225233077
 2016-03-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,115.28262401793978
@@ -64524,6 +64544,7 @@
 2026-07-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,134.5687408446237
 2026-08-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,134.71383999396232
 2026-09-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,125.51431129221673
+2026-10-01,"IPI · Refinación del petróleo, coque y combustible nuclear",real,índice 2004=100,130.89162193947715
 2016-01-01,IPI · Sustancias y productos químicos,real,índice 2004=100,137.1525913618032
 2016-02-01,IPI · Sustancias y productos químicos,real,índice 2004=100,133.6941566533575
 2016-03-01,IPI · Sustancias y productos químicos,real,índice 2004=100,148.31859864284024
@@ -64652,7 +64673,8 @@
 2026-06-01,IPI · Sustancias y productos químicos,real,índice 2004=100,146.69296490679767
 2026-07-01,IPI · Sustancias y productos químicos,real,índice 2004=100,138.88309402350816
 2026-08-01,IPI · Sustancias y productos químicos,real,índice 2004=100,145.9704421682864
-2026-09-01,IPI · Sustancias y productos químicos,real,índice 2004=100,145.52051945281556
+2026-09-01,IPI · Sustancias y productos químicos,real,índice 2004=100,145.52358860131008
+2026-10-01,IPI · Sustancias y productos químicos,real,índice 2004=100,150.82795986086907
 2016-01-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,63.268128716067245
 2016-02-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,113.13788419960012
 2016-03-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,151.33603399603416
@@ -64774,14 +64796,15 @@
 2025-11-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,130.9715810538412
 2025-12-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,107.29868294354483
 2026-01-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,70.91733111113112
-2026-02-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,107.50750373588822
-2026-03-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,150.64549997005517
-2026-04-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,135.19845850133288
-2026-05-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,136.02443394901906
-2026-06-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,139.55387518242347
-2026-07-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,127.65744205109974
-2026-08-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,140.25988724048278
-2026-09-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,153.39573375799677
+2026-02-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,107.63776888099108
+2026-03-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,150.69104316371238
+2026-04-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,135.27106406097468
+2026-05-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,136.02816840112905
+2026-06-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,139.4423314006248
+2026-07-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,127.67773896904026
+2026-08-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,140.3281322140342
+2026-09-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,153.5714098432386
+2026-10-01,"IPI · Vehículos automotores, carrocerías, remolques y autopartes",real,índice 2004=100,141.99608828581412
 2016-01-01,IPIB (var. mensual),precios,% mensual,9.0
 2016-02-01,IPIB (var. mensual),precios,% mensual,5.1
 2016-03-01,IPIB (var. mensual),precios,% mensual,2.4
@@ -65172,183 +65195,184 @@
 2026-08-01,IPP (var. mensual),precios,% mensual,2.3
 2026-09-01,IPP (var. mensual),precios,% mensual,3.8
 2026-10-01,IPP (var. mensual),precios,% mensual,1.5
-2012-01-01,ISAC (desestacionalizado),real,índice 2004=100,182.299390495531
-2012-02-01,ISAC (desestacionalizado),real,índice 2004=100,171.049870143467
-2012-03-01,ISAC (desestacionalizado),real,índice 2004=100,182.470431078157
-2012-04-01,ISAC (desestacionalizado),real,índice 2004=100,172.590691115526
-2012-05-01,ISAC (desestacionalizado),real,índice 2004=100,174.497073911397
-2012-06-01,ISAC (desestacionalizado),real,índice 2004=100,176.850779522672
-2012-07-01,ISAC (desestacionalizado),real,índice 2004=100,170.677592755967
-2012-08-01,ISAC (desestacionalizado),real,índice 2004=100,161.958512878186
-2012-09-01,ISAC (desestacionalizado),real,índice 2004=100,167.390565329912
-2012-10-01,ISAC (desestacionalizado),real,índice 2004=100,163.159584024252
-2012-11-01,ISAC (desestacionalizado),real,índice 2004=100,172.042375664775
-2012-12-01,ISAC (desestacionalizado),real,índice 2004=100,179.884306249632
-2013-01-01,ISAC (desestacionalizado),real,índice 2004=100,180.081218875362
-2013-02-01,ISAC (desestacionalizado),real,índice 2004=100,184.824097815842
-2013-03-01,ISAC (desestacionalizado),real,índice 2004=100,186.781134076155
-2013-04-01,ISAC (desestacionalizado),real,índice 2004=100,190.370901344479
-2013-05-01,ISAC (desestacionalizado),real,índice 2004=100,196.660194459406
-2013-06-01,ISAC (desestacionalizado),real,índice 2004=100,189.966009874543
-2013-07-01,ISAC (desestacionalizado),real,índice 2004=100,187.790052714094
-2013-08-01,ISAC (desestacionalizado),real,índice 2004=100,191.836403371837
-2013-09-01,ISAC (desestacionalizado),real,índice 2004=100,187.085311342666
-2013-10-01,ISAC (desestacionalizado),real,índice 2004=100,185.255396083174
-2013-11-01,ISAC (desestacionalizado),real,índice 2004=100,186.959054925046
-2013-12-01,ISAC (desestacionalizado),real,índice 2004=100,195.491351787097
-2014-01-01,ISAC (desestacionalizado),real,índice 2004=100,189.024279527141
-2014-02-01,ISAC (desestacionalizado),real,índice 2004=100,189.538673125371
-2014-03-01,ISAC (desestacionalizado),real,índice 2004=100,183.927054181001
-2014-04-01,ISAC (desestacionalizado),real,índice 2004=100,184.303618052788
-2014-05-01,ISAC (desestacionalizado),real,índice 2004=100,185.052587052168
-2014-06-01,ISAC (desestacionalizado),real,índice 2004=100,184.318421959242
-2014-07-01,ISAC (desestacionalizado),real,índice 2004=100,181.29339042093
-2014-08-01,ISAC (desestacionalizado),real,índice 2004=100,180.838599216834
-2014-09-01,ISAC (desestacionalizado),real,índice 2004=100,188.077083846564
-2014-10-01,ISAC (desestacionalizado),real,índice 2004=100,191.153617981201
-2014-11-01,ISAC (desestacionalizado),real,índice 2004=100,188.557524849889
-2014-12-01,ISAC (desestacionalizado),real,índice 2004=100,182.441290025056
-2015-01-01,ISAC (desestacionalizado),real,índice 2004=100,188.444531882993
-2015-02-01,ISAC (desestacionalizado),real,índice 2004=100,196.892938988542
-2015-03-01,ISAC (desestacionalizado),real,índice 2004=100,187.519651615739
-2015-04-01,ISAC (desestacionalizado),real,índice 2004=100,206.8558250125
-2015-05-01,ISAC (desestacionalizado),real,índice 2004=100,200.140416573779
-2015-06-01,ISAC (desestacionalizado),real,índice 2004=100,203.874984823826
-2015-07-01,ISAC (desestacionalizado),real,índice 2004=100,202.689700359842
-2015-08-01,ISAC (desestacionalizado),real,índice 2004=100,192.768175710567
-2015-09-01,ISAC (desestacionalizado),real,índice 2004=100,200.669958213409
-2015-10-01,ISAC (desestacionalizado),real,índice 2004=100,201.489486279074
-2015-11-01,ISAC (desestacionalizado),real,índice 2004=100,195.21761770228
-2015-12-01,ISAC (desestacionalizado),real,índice 2004=100,186.572476744371
-2016-01-01,ISAC (desestacionalizado),real,índice 2004=100,185.580068217674
-2016-02-01,ISAC (desestacionalizado),real,índice 2004=100,179.469644708547
-2016-03-01,ISAC (desestacionalizado),real,índice 2004=100,166.501326167504
-2016-04-01,ISAC (desestacionalizado),real,índice 2004=100,159.69206307922
-2016-05-01,ISAC (desestacionalizado),real,índice 2004=100,167.2116456721
-2016-06-01,ISAC (desestacionalizado),real,índice 2004=100,160.183493868014
-2016-07-01,ISAC (desestacionalizado),real,índice 2004=100,160.506960870976
-2016-08-01,ISAC (desestacionalizado),real,índice 2004=100,170.396839873323
-2016-09-01,ISAC (desestacionalizado),real,índice 2004=100,171.118062511596
-2016-10-01,ISAC (desestacionalizado),real,índice 2004=100,163.666951045561
-2016-11-01,ISAC (desestacionalizado),real,índice 2004=100,167.11782834098
-2016-12-01,ISAC (desestacionalizado),real,índice 2004=100,176.491819367894
-2017-01-01,ISAC (desestacionalizado),real,índice 2004=100,178.523955814478
-2017-02-01,ISAC (desestacionalizado),real,índice 2004=100,172.387530571814
-2017-03-01,ISAC (desestacionalizado),real,índice 2004=100,184.148527060251
-2017-04-01,ISAC (desestacionalizado),real,índice 2004=100,182.227004426936
-2017-05-01,ISAC (desestacionalizado),real,índice 2004=100,183.559974898977
-2017-06-01,ISAC (desestacionalizado),real,índice 2004=100,191.471733410005
-2017-07-01,ISAC (desestacionalizado),real,índice 2004=100,195.688342247422
-2017-08-01,ISAC (desestacionalizado),real,índice 2004=100,195.674732301992
-2017-09-01,ISAC (desestacionalizado),real,índice 2004=100,199.058837565479
-2017-10-01,ISAC (desestacionalizado),real,índice 2004=100,204.069753273826
-2017-11-01,ISAC (desestacionalizado),real,índice 2004=100,209.13915132802
-2017-12-01,ISAC (desestacionalizado),real,índice 2004=100,208.361652177041
-2018-01-01,ISAC (desestacionalizado),real,índice 2004=100,207.810165617081
-2018-02-01,ISAC (desestacionalizado),real,índice 2004=100,202.839789278248
-2018-03-01,ISAC (desestacionalizado),real,índice 2004=100,205.079521986565
-2018-04-01,ISAC (desestacionalizado),real,índice 2004=100,203.218619038544
-2018-05-01,ISAC (desestacionalizado),real,índice 2004=100,196.329538976163
-2018-06-01,ISAC (desestacionalizado),real,índice 2004=100,196.876446375263
-2018-07-01,ISAC (desestacionalizado),real,índice 2004=100,189.517328133178
-2018-08-01,ISAC (desestacionalizado),real,índice 2004=100,193.940365487072
-2018-09-01,ISAC (desestacionalizado),real,índice 2004=100,197.948089817202
-2018-10-01,ISAC (desestacionalizado),real,índice 2004=100,186.880169977561
-2018-11-01,ISAC (desestacionalizado),real,índice 2004=100,172.633338940223
-2018-12-01,ISAC (desestacionalizado),real,índice 2004=100,168.792232480094
-2019-01-01,ISAC (desestacionalizado),real,índice 2004=100,176.121263428527
-2019-02-01,ISAC (desestacionalizado),real,índice 2004=100,192.681958946835
-2019-03-01,ISAC (desestacionalizado),real,índice 2004=100,184.283298033914
-2019-04-01,ISAC (desestacionalizado),real,índice 2004=100,182.326704494529
-2019-05-01,ISAC (desestacionalizado),real,índice 2004=100,189.158947092485
-2019-06-01,ISAC (desestacionalizado),real,índice 2004=100,180.268148966316
-2019-07-01,ISAC (desestacionalizado),real,índice 2004=100,181.322900306863
-2019-08-01,ISAC (desestacionalizado),real,índice 2004=100,185.499161023245
-2019-09-01,ISAC (desestacionalizado),real,índice 2004=100,176.212223626493
-2019-10-01,ISAC (desestacionalizado),real,índice 2004=100,167.570634086897
-2019-11-01,ISAC (desestacionalizado),real,índice 2004=100,168.227149077603
-2019-12-01,ISAC (desestacionalizado),real,índice 2004=100,153.561175646008
-2020-01-01,ISAC (desestacionalizado),real,índice 2004=100,152.466567762594
-2020-02-01,ISAC (desestacionalizado),real,índice 2004=100,154.232990266826
-2020-03-01,ISAC (desestacionalizado),real,índice 2004=100,94.3845419075925
-2020-04-01,ISAC (desestacionalizado),real,índice 2004=100,47.2360907330131
-2020-05-01,ISAC (desestacionalizado),real,índice 2004=100,104.688451724706
-2020-06-01,ISAC (desestacionalizado),real,índice 2004=100,145.26734855795
-2020-07-01,ISAC (desestacionalizado),real,índice 2004=100,154.92007001135
-2020-08-01,ISAC (desestacionalizado),real,índice 2004=100,157.040867961415
-2020-09-01,ISAC (desestacionalizado),real,índice 2004=100,162.149504847334
-2020-10-01,ISAC (desestacionalizado),real,índice 2004=100,168.514613195891
-2020-11-01,ISAC (desestacionalizado),real,índice 2004=100,181.428867039901
-2020-12-01,ISAC (desestacionalizado),real,índice 2004=100,190.88588002175
-2021-01-01,ISAC (desestacionalizado),real,índice 2004=100,197.552577199712
-2021-02-01,ISAC (desestacionalizado),real,índice 2004=100,186.867974171338
-2021-03-01,ISAC (desestacionalizado),real,índice 2004=100,187.917182195541
-2021-04-01,ISAC (desestacionalizado),real,índice 2004=100,180.632261283715
-2021-05-01,ISAC (desestacionalizado),real,índice 2004=100,177.309187129533
-2021-06-01,ISAC (desestacionalizado),real,índice 2004=100,185.054989582279
-2021-07-01,ISAC (desestacionalizado),real,índice 2004=100,188.98551289083
-2021-08-01,ISAC (desestacionalizado),real,índice 2004=100,186.623340027257
-2021-09-01,ISAC (desestacionalizado),real,índice 2004=100,185.918797721203
-2021-10-01,ISAC (desestacionalizado),real,índice 2004=100,187.695385173613
-2021-11-01,ISAC (desestacionalizado),real,índice 2004=100,190.265852796012
-2021-12-01,ISAC (desestacionalizado),real,índice 2004=100,199.355505024408
-2022-01-01,ISAC (desestacionalizado),real,índice 2004=100,190.173217755572
-2022-02-01,ISAC (desestacionalizado),real,índice 2004=100,199.185605008246
-2022-03-01,ISAC (desestacionalizado),real,índice 2004=100,192.123995630325
-2022-04-01,ISAC (desestacionalizado),real,índice 2004=100,200.627114715061
-2022-05-01,ISAC (desestacionalizado),real,índice 2004=100,202.465443831383
-2022-06-01,ISAC (desestacionalizado),real,índice 2004=100,198.974538734222
-2022-07-01,ISAC (desestacionalizado),real,índice 2004=100,202.232971228495
-2022-08-01,ISAC (desestacionalizado),real,índice 2004=100,196.060594018222
-2022-09-01,ISAC (desestacionalizado),real,índice 2004=100,191.849846626393
-2022-10-01,ISAC (desestacionalizado),real,índice 2004=100,189.247280596195
-2022-11-01,ISAC (desestacionalizado),real,índice 2004=100,187.552756858424
-2022-12-01,ISAC (desestacionalizado),real,índice 2004=100,183.468885610795
-2023-01-01,ISAC (desestacionalizado),real,índice 2004=100,187.094981727819
-2023-02-01,ISAC (desestacionalizado),real,índice 2004=100,185.089065272337
-2023-03-01,ISAC (desestacionalizado),real,índice 2004=100,194.675831073524
-2023-04-01,ISAC (desestacionalizado),real,índice 2004=100,198.242216401388
-2023-05-01,ISAC (desestacionalizado),real,índice 2004=100,192.392165993768
-2023-06-01,ISAC (desestacionalizado),real,índice 2004=100,189.962864181345
-2023-07-01,ISAC (desestacionalizado),real,índice 2004=100,192.737695787309
-2023-08-01,ISAC (desestacionalizado),real,índice 2004=100,190.026196075265
-2023-09-01,ISAC (desestacionalizado),real,índice 2004=100,188.04044472831
-2023-10-01,ISAC (desestacionalizado),real,índice 2004=100,188.137639336754
-2023-11-01,ISAC (desestacionalizado),real,índice 2004=100,185.969258589833
-2023-12-01,ISAC (desestacionalizado),real,índice 2004=100,166.98330699122
-2024-01-01,ISAC (desestacionalizado),real,índice 2004=100,144.171028617839
-2024-02-01,ISAC (desestacionalizado),real,índice 2004=100,137.994118782574
-2024-03-01,ISAC (desestacionalizado),real,índice 2004=100,118.006721810914
-2024-04-01,ISAC (desestacionalizado),real,índice 2004=100,118.276856072543
-2024-05-01,ISAC (desestacionalizado),real,índice 2004=100,128.537973786676
-2024-06-01,ISAC (desestacionalizado),real,índice 2004=100,131.595759378788
-2024-07-01,ISAC (desestacionalizado),real,índice 2004=100,143.864014144037
-2024-08-01,ISAC (desestacionalizado),real,índice 2004=100,141.005405868092
-2024-09-01,ISAC (desestacionalizado),real,índice 2004=100,140.932859398807
-2024-10-01,ISAC (desestacionalizado),real,índice 2004=100,134.527714822066
-2024-11-01,ISAC (desestacionalizado),real,índice 2004=100,141.357376804947
-2024-12-01,ISAC (desestacionalizado),real,índice 2004=100,145.491919563548
-2025-01-01,ISAC (desestacionalizado),real,índice 2004=100,141.706281464697
-2025-02-01,ISAC (desestacionalizado),real,índice 2004=100,146.443800909462
-2025-03-01,ISAC (desestacionalizado),real,índice 2004=100,138.285889558673
-2025-04-01,ISAC (desestacionalizado),real,índice 2004=100,147.981827825586
-2025-05-01,ISAC (desestacionalizado),real,índice 2004=100,144.082469764758
-2025-06-01,ISAC (desestacionalizado),real,índice 2004=100,145.200472698315
-2025-07-01,ISAC (desestacionalizado),real,índice 2004=100,147.167348841316
-2025-08-01,ISAC (desestacionalizado),real,índice 2004=100,145.825153242748
-2025-09-01,ISAC (desestacionalizado),real,índice 2004=100,145.640894699373
-2025-10-01,ISAC (desestacionalizado),real,índice 2004=100,146.398495351744
-2025-11-01,ISAC (desestacionalizado),real,índice 2004=100,140.219235994245
-2025-12-01,ISAC (desestacionalizado),real,índice 2004=100,145.464603304803
-2026-01-01,ISAC (desestacionalizado),real,índice 2004=100,145.76484281009
-2026-02-01,ISAC (desestacionalizado),real,índice 2004=100,144.171181806529
-2026-03-01,ISAC (desestacionalizado),real,índice 2004=100,149.542835174189
-2026-04-01,ISAC (desestacionalizado),real,índice 2004=100,144.752972717517
-2026-05-01,ISAC (desestacionalizado),real,índice 2004=100,153.418799560457
-2026-06-01,ISAC (desestacionalizado),real,índice 2004=100,145.902912860877
-2026-07-01,ISAC (desestacionalizado),real,índice 2004=100,140.383284404762
-2026-08-01,ISAC (desestacionalizado),real,índice 2004=100,141.834329913473
-2026-09-01,ISAC (desestacionalizado),real,índice 2004=100,152.963675373338
+2012-01-01,ISAC (desestacionalizado),real,índice 2004=100,181.958699713101
+2012-02-01,ISAC (desestacionalizado),real,índice 2004=100,170.749540011812
+2012-03-01,ISAC (desestacionalizado),real,índice 2004=100,183.480648147481
+2012-04-01,ISAC (desestacionalizado),real,índice 2004=100,172.449994689094
+2012-05-01,ISAC (desestacionalizado),real,índice 2004=100,174.364198268923
+2012-06-01,ISAC (desestacionalizado),real,índice 2004=100,176.864120612016
+2012-07-01,ISAC (desestacionalizado),real,índice 2004=100,170.638188161554
+2012-08-01,ISAC (desestacionalizado),real,índice 2004=100,161.891035162247
+2012-09-01,ISAC (desestacionalizado),real,índice 2004=100,167.355334626127
+2012-10-01,ISAC (desestacionalizado),real,índice 2004=100,163.059973798696
+2012-11-01,ISAC (desestacionalizado),real,índice 2004=100,172.03096216324
+2012-12-01,ISAC (desestacionalizado),real,índice 2004=100,179.853005389128
+2013-01-01,ISAC (desestacionalizado),real,índice 2004=100,179.788430267719
+2013-02-01,ISAC (desestacionalizado),real,índice 2004=100,184.768166550827
+2013-03-01,ISAC (desestacionalizado),real,índice 2004=100,187.627964638715
+2013-04-01,ISAC (desestacionalizado),real,índice 2004=100,190.311205514785
+2013-05-01,ISAC (desestacionalizado),real,índice 2004=100,196.519074082042
+2013-06-01,ISAC (desestacionalizado),real,índice 2004=100,189.942008084703
+2013-07-01,ISAC (desestacionalizado),real,índice 2004=100,187.737260372733
+2013-08-01,ISAC (desestacionalizado),real,índice 2004=100,191.848216979469
+2013-09-01,ISAC (desestacionalizado),real,índice 2004=100,187.017435970477
+2013-10-01,ISAC (desestacionalizado),real,índice 2004=100,185.23030764999
+2013-11-01,ISAC (desestacionalizado),real,índice 2004=100,186.92856609823
+2013-12-01,ISAC (desestacionalizado),real,índice 2004=100,195.45065922502
+2014-01-01,ISAC (desestacionalizado),real,índice 2004=100,188.727219621218
+2014-02-01,ISAC (desestacionalizado),real,índice 2004=100,189.521207682512
+2014-03-01,ISAC (desestacionalizado),real,índice 2004=100,184.619551458875
+2014-04-01,ISAC (desestacionalizado),real,índice 2004=100,184.230463070096
+2014-05-01,ISAC (desestacionalizado),real,índice 2004=100,185.034811708568
+2014-06-01,ISAC (desestacionalizado),real,índice 2004=100,184.252579756511
+2014-07-01,ISAC (desestacionalizado),real,índice 2004=100,181.303696949136
+2014-08-01,ISAC (desestacionalizado),real,índice 2004=100,180.759065910837
+2014-09-01,ISAC (desestacionalizado),real,índice 2004=100,188.072448606774
+2014-10-01,ISAC (desestacionalizado),real,índice 2004=100,191.109749115958
+2014-11-01,ISAC (desestacionalizado),real,índice 2004=100,188.518382638317
+2014-12-01,ISAC (desestacionalizado),real,índice 2004=100,182.384834502042
+2015-01-01,ISAC (desestacionalizado),real,índice 2004=100,188.269394679234
+2015-02-01,ISAC (desestacionalizado),real,índice 2004=100,196.925718150981
+2015-03-01,ISAC (desestacionalizado),real,índice 2004=100,187.980173224597
+2015-04-01,ISAC (desestacionalizado),real,índice 2004=100,206.851408453644
+2015-05-01,ISAC (desestacionalizado),real,índice 2004=100,200.071352147876
+2015-06-01,ISAC (desestacionalizado),real,índice 2004=100,203.872892363995
+2015-07-01,ISAC (desestacionalizado),real,índice 2004=100,202.672504630916
+2015-08-01,ISAC (desestacionalizado),real,índice 2004=100,192.709662855689
+2015-09-01,ISAC (desestacionalizado),real,índice 2004=100,200.616110508015
+2015-10-01,ISAC (desestacionalizado),real,índice 2004=100,201.535131073019
+2015-11-01,ISAC (desestacionalizado),real,índice 2004=100,195.167817456766
+2015-12-01,ISAC (desestacionalizado),real,índice 2004=100,186.570294384139
+2016-01-01,ISAC (desestacionalizado),real,índice 2004=100,185.37299395939
+2016-02-01,ISAC (desestacionalizado),real,índice 2004=100,179.346629459069
+2016-03-01,ISAC (desestacionalizado),real,índice 2004=100,166.827217825166
+2016-04-01,ISAC (desestacionalizado),real,índice 2004=100,159.735074371696
+2016-05-01,ISAC (desestacionalizado),real,índice 2004=100,167.165878382761
+2016-06-01,ISAC (desestacionalizado),real,índice 2004=100,160.156152353031
+2016-07-01,ISAC (desestacionalizado),real,índice 2004=100,160.483942050542
+2016-08-01,ISAC (desestacionalizado),real,índice 2004=100,170.339878418922
+2016-09-01,ISAC (desestacionalizado),real,índice 2004=100,171.148693672729
+2016-10-01,ISAC (desestacionalizado),real,índice 2004=100,163.623923148327
+2016-11-01,ISAC (desestacionalizado),real,índice 2004=100,167.115913547932
+2016-12-01,ISAC (desestacionalizado),real,índice 2004=100,176.535751460038
+2017-01-01,ISAC (desestacionalizado),real,índice 2004=100,178.366133049977
+2017-02-01,ISAC (desestacionalizado),real,índice 2004=100,172.458823583481
+2017-03-01,ISAC (desestacionalizado),real,índice 2004=100,184.295618470686
+2017-04-01,ISAC (desestacionalizado),real,índice 2004=100,182.233641166605
+2017-05-01,ISAC (desestacionalizado),real,índice 2004=100,183.516632468623
+2017-06-01,ISAC (desestacionalizado),real,índice 2004=100,191.49325172934
+2017-07-01,ISAC (desestacionalizado),real,índice 2004=100,195.676943666218
+2017-08-01,ISAC (desestacionalizado),real,índice 2004=100,195.696667406289
+2017-09-01,ISAC (desestacionalizado),real,índice 2004=100,199.073915181018
+2017-10-01,ISAC (desestacionalizado),real,índice 2004=100,204.048737494382
+2017-11-01,ISAC (desestacionalizado),real,índice 2004=100,209.173153900782
+2017-12-01,ISAC (desestacionalizado),real,índice 2004=100,208.295980610218
+2018-01-01,ISAC (desestacionalizado),real,índice 2004=100,207.704775963626
+2018-02-01,ISAC (desestacionalizado),real,índice 2004=100,202.889004463191
+2018-03-01,ISAC (desestacionalizado),real,índice 2004=100,205.226404870672
+2018-04-01,ISAC (desestacionalizado),real,índice 2004=100,203.168315805032
+2018-05-01,ISAC (desestacionalizado),real,índice 2004=100,196.342520356339
+2018-06-01,ISAC (desestacionalizado),real,índice 2004=100,196.861618071635
+2018-07-01,ISAC (desestacionalizado),real,índice 2004=100,189.501255242336
+2018-08-01,ISAC (desestacionalizado),real,índice 2004=100,193.945225147138
+2018-09-01,ISAC (desestacionalizado),real,índice 2004=100,197.952294716612
+2018-10-01,ISAC (desestacionalizado),real,índice 2004=100,186.874356170112
+2018-11-01,ISAC (desestacionalizado),real,índice 2004=100,172.72061131598
+2018-12-01,ISAC (desestacionalizado),real,índice 2004=100,168.7147377678
+2019-01-01,ISAC (desestacionalizado),real,índice 2004=100,176.125367465301
+2019-02-01,ISAC (desestacionalizado),real,índice 2004=100,192.717261033956
+2019-03-01,ISAC (desestacionalizado),real,índice 2004=100,184.261312844312
+2019-04-01,ISAC (desestacionalizado),real,índice 2004=100,182.341446352496
+2019-05-01,ISAC (desestacionalizado),real,índice 2004=100,189.118733831995
+2019-06-01,ISAC (desestacionalizado),real,índice 2004=100,180.235959561241
+2019-07-01,ISAC (desestacionalizado),real,índice 2004=100,181.282424997185
+2019-08-01,ISAC (desestacionalizado),real,índice 2004=100,185.605254866839
+2019-09-01,ISAC (desestacionalizado),real,índice 2004=100,176.200029884043
+2019-10-01,ISAC (desestacionalizado),real,índice 2004=100,167.650386876528
+2019-11-01,ISAC (desestacionalizado),real,índice 2004=100,168.278719870704
+2019-12-01,ISAC (desestacionalizado),real,índice 2004=100,153.490868337658
+2020-01-01,ISAC (desestacionalizado),real,índice 2004=100,152.464359484703
+2020-02-01,ISAC (desestacionalizado),real,índice 2004=100,154.101575970714
+2020-03-01,ISAC (desestacionalizado),real,índice 2004=100,94.3486414661455
+2020-04-01,ISAC (desestacionalizado),real,índice 2004=100,47.2559996153413
+2020-05-01,ISAC (desestacionalizado),real,índice 2004=100,104.613880207591
+2020-06-01,ISAC (desestacionalizado),real,índice 2004=100,145.277003155108
+2020-07-01,ISAC (desestacionalizado),real,índice 2004=100,154.882316487711
+2020-08-01,ISAC (desestacionalizado),real,índice 2004=100,157.070752179623
+2020-09-01,ISAC (desestacionalizado),real,índice 2004=100,162.193369033068
+2020-10-01,ISAC (desestacionalizado),real,índice 2004=100,168.694784164356
+2020-11-01,ISAC (desestacionalizado),real,índice 2004=100,181.399207828468
+2020-12-01,ISAC (desestacionalizado),real,índice 2004=100,190.893846636807
+2021-01-01,ISAC (desestacionalizado),real,índice 2004=100,197.548364352555
+2021-02-01,ISAC (desestacionalizado),real,índice 2004=100,186.890455559719
+2021-03-01,ISAC (desestacionalizado),real,índice 2004=100,187.827917666451
+2021-04-01,ISAC (desestacionalizado),real,índice 2004=100,180.618634612018
+2021-05-01,ISAC (desestacionalizado),real,índice 2004=100,177.159561648895
+2021-06-01,ISAC (desestacionalizado),real,índice 2004=100,184.962826261417
+2021-07-01,ISAC (desestacionalizado),real,índice 2004=100,189.045170600307
+2021-08-01,ISAC (desestacionalizado),real,índice 2004=100,186.691288272866
+2021-09-01,ISAC (desestacionalizado),real,índice 2004=100,185.97786805149
+2021-10-01,ISAC (desestacionalizado),real,índice 2004=100,187.885027236268
+2021-11-01,ISAC (desestacionalizado),real,índice 2004=100,190.25338020508
+2021-12-01,ISAC (desestacionalizado),real,índice 2004=100,199.334141619534
+2022-01-01,ISAC (desestacionalizado),real,índice 2004=100,190.165863220755
+2022-02-01,ISAC (desestacionalizado),real,índice 2004=100,199.289363058086
+2022-03-01,ISAC (desestacionalizado),real,índice 2004=100,192.066819241715
+2022-04-01,ISAC (desestacionalizado),real,índice 2004=100,200.532451644281
+2022-05-01,ISAC (desestacionalizado),real,índice 2004=100,202.240342427071
+2022-06-01,ISAC (desestacionalizado),real,índice 2004=100,198.837652032401
+2022-07-01,ISAC (desestacionalizado),real,índice 2004=100,202.228978123649
+2022-08-01,ISAC (desestacionalizado),real,índice 2004=100,196.159610599358
+2022-09-01,ISAC (desestacionalizado),real,índice 2004=100,191.950321446072
+2022-10-01,ISAC (desestacionalizado),real,índice 2004=100,189.550248379164
+2022-11-01,ISAC (desestacionalizado),real,índice 2004=100,187.430897911866
+2022-12-01,ISAC (desestacionalizado),real,índice 2004=100,183.501722447833
+2023-01-01,ISAC (desestacionalizado),real,índice 2004=100,187.100861107852
+2023-02-01,ISAC (desestacionalizado),real,índice 2004=100,185.289634066226
+2023-03-01,ISAC (desestacionalizado),real,índice 2004=100,194.564045203883
+2023-04-01,ISAC (desestacionalizado),real,índice 2004=100,198.103211548525
+2023-05-01,ISAC (desestacionalizado),real,índice 2004=100,192.110534593405
+2023-06-01,ISAC (desestacionalizado),real,índice 2004=100,189.809418444175
+2023-07-01,ISAC (desestacionalizado),real,índice 2004=100,192.743796924781
+2023-08-01,ISAC (desestacionalizado),real,índice 2004=100,190.209078301508
+2023-09-01,ISAC (desestacionalizado),real,índice 2004=100,188.118330559737
+2023-10-01,ISAC (desestacionalizado),real,índice 2004=100,188.554508047304
+2023-11-01,ISAC (desestacionalizado),real,índice 2004=100,185.808504597629
+2023-12-01,ISAC (desestacionalizado),real,índice 2004=100,166.909072939325
+2024-01-01,ISAC (desestacionalizado),real,índice 2004=100,144.164298271608
+2024-02-01,ISAC (desestacionalizado),real,índice 2004=100,138.194511670686
+2024-03-01,ISAC (desestacionalizado),real,índice 2004=100,117.859773626817
+2024-04-01,ISAC (desestacionalizado),real,índice 2004=100,118.19513988243
+2024-05-01,ISAC (desestacionalizado),real,índice 2004=100,128.307472867719
+2024-06-01,ISAC (desestacionalizado),real,índice 2004=100,131.369972537495
+2024-07-01,ISAC (desestacionalizado),real,índice 2004=100,143.844785440122
+2024-08-01,ISAC (desestacionalizado),real,índice 2004=100,141.214163488013
+2024-09-01,ISAC (desestacionalizado),real,índice 2004=100,140.929743910795
+2024-10-01,ISAC (desestacionalizado),real,índice 2004=100,135.030687115946
+2024-11-01,ISAC (desestacionalizado),real,índice 2004=100,141.161146234398
+2024-12-01,ISAC (desestacionalizado),real,índice 2004=100,145.381710003579
+2025-01-01,ISAC (desestacionalizado),real,índice 2004=100,141.733809676519
+2025-02-01,ISAC (desestacionalizado),real,índice 2004=100,146.834260352132
+2025-03-01,ISAC (desestacionalizado),real,índice 2004=100,138.126750194194
+2025-04-01,ISAC (desestacionalizado),real,índice 2004=100,147.818590628042
+2025-05-01,ISAC (desestacionalizado),real,índice 2004=100,143.875123154283
+2025-06-01,ISAC (desestacionalizado),real,índice 2004=100,144.895827824295
+2025-07-01,ISAC (desestacionalizado),real,índice 2004=100,147.194307239577
+2025-08-01,ISAC (desestacionalizado),real,índice 2004=100,145.911872547723
+2025-09-01,ISAC (desestacionalizado),real,índice 2004=100,145.702531282047
+2025-10-01,ISAC (desestacionalizado),real,índice 2004=100,147.028603002807
+2025-11-01,ISAC (desestacionalizado),real,índice 2004=100,139.942655265569
+2025-12-01,ISAC (desestacionalizado),real,índice 2004=100,145.330866835062
+2026-01-01,ISAC (desestacionalizado),real,índice 2004=100,145.860145302036
+2026-02-01,ISAC (desestacionalizado),real,índice 2004=100,144.632057335159
+2026-03-01,ISAC (desestacionalizado),real,índice 2004=100,149.352306817033
+2026-04-01,ISAC (desestacionalizado),real,índice 2004=100,144.602209635746
+2026-05-01,ISAC (desestacionalizado),real,índice 2004=100,153.092305165403
+2026-06-01,ISAC (desestacionalizado),real,índice 2004=100,145.652731669915
+2026-07-01,ISAC (desestacionalizado),real,índice 2004=100,140.341824280708
+2026-08-01,ISAC (desestacionalizado),real,índice 2004=100,141.894375094029
+2026-09-01,ISAC (desestacionalizado),real,índice 2004=100,152.993331433107
+2026-10-01,ISAC (desestacionalizado),real,índice 2004=100,146.369036253404
 2012-01-01,ISAC (serie original),real,índice 2004=100,169.9071198282058
 2012-02-01,ISAC (serie original),real,índice 2004=100,151.76677881411672
 2012-03-01,ISAC (serie original),real,índice 2004=100,188.20224034749174
@@ -65525,7 +65549,8 @@
 2026-06-01,ISAC (serie original),real,índice 2004=100,146.14043903626123
 2026-07-01,ISAC (serie original),real,índice 2004=100,147.42197390597593
 2026-08-01,ISAC (serie original),real,índice 2004=100,146.8568630047049
-2026-09-01,ISAC (serie original),real,índice 2004=100,168.6661743934657
+2026-09-01,ISAC (serie original),real,índice 2004=100,168.66680043606485
+2026-10-01,ISAC (serie original),real,índice 2004=100,163.09007253459052
 2004-01-01,Importaciones desde Brasil,externo,millones de USD,452.350668
 2004-02-01,Importaciones desde Brasil,externo,millones de USD,480.858594
 2004-03-01,Importaciones desde Brasil,externo,millones de USD,611.293009
@@ -68221,7 +68246,8 @@
 2026-06-01,Insumos de la construcción: cemento portland,real,índice 2004=100,160.38594755071747
 2026-07-01,Insumos de la construcción: cemento portland,real,índice 2004=100,161.49846610588818
 2026-08-01,Insumos de la construcción: cemento portland,real,índice 2004=100,161.19881246907474
-2026-09-01,Insumos de la construcción: cemento portland,real,índice 2004=100,189.9904997525977
+2026-09-01,Insumos de la construcción: cemento portland,real,índice 2004=100,189.99524987629886
+2026-10-01,Insumos de la construcción: cemento portland,real,índice 2004=100,173.74270163285502
 2015-01-01,Intereses netos de deuda pública,fiscal,millones de $,8648.299999999997
 2015-02-01,Intereses netos de deuda pública,fiscal,millones de $,1261.7000000000003
 2015-03-01,Intereses netos de deuda pública,fiscal,millones de $,5710.999999999999
@@ -69414,12 +69440,12 @@
 2026-03-01,M2 (agregado total),monetario_financiero,millones de $,81240371.19354838
 2026-04-01,M2 (agregado total),monetario_financiero,millones de $,80630352.1
 2026-05-01,M2 (agregado total),monetario_financiero,millones de $,83372948.06451613
-2026-06-01,M2 (agregado total),monetario_financiero,millones de $,86789627.1
+2026-06-01,M2 (agregado total),monetario_financiero,millones de $,86790875.16666667
 2026-07-01,M2 (agregado total),monetario_financiero,millones de $,90486028.38709678
 2026-08-01,M2 (agregado total),monetario_financiero,millones de $,91472048.74193548
-2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91805102.26666667
-2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92562920.83870968
-2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96740188.96666667
+2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806243.23333333
+2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92564516.77419356
+2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96739333.93333334
 2021-01-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,12.32832612763838
 2021-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,10.97873646052826
 2021-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,11.166689191931646
@@ -69510,7 +69536,7 @@
 2026-06-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,67119.49492339962
 2026-07-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,70843.05640179121
 2026-08-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,68046.93453573667
-2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.2894190688
+2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.16779359756
 2026-10-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65200.85684790323
 2004-01-01,M3 (agregado amplio),monetario_financiero,millones de $,111552.85260988695
 2004-02-01,M3 (agregado amplio),monetario_financiero,millones de $,113522.60910809808
@@ -73804,10 +73830,11 @@
 2026-03-01,Producción de gas natural,real,millones de m³,4396.835464
 2026-04-01,Producción de gas natural,real,millones de m³,4218.858756999998
 2026-05-01,Producción de gas natural,real,millones de m³,4850.516264000002
-2026-06-01,Producción de gas natural,real,millones de m³,4792.689774500002
-2026-07-01,Producción de gas natural,real,millones de m³,4910.805929193936
-2026-08-01,Producción de gas natural,real,millones de m³,4819.113754811706
-2026-09-01,Producción de gas natural,real,millones de m³,4286.675416937619
+2026-06-01,Producción de gas natural,real,millones de m³,4792.727564500002
+2026-07-01,Producción de gas natural,real,millones de m³,4911.255103267862
+2026-08-01,Producción de gas natural,real,millones de m³,4819.439453166491
+2026-09-01,Producción de gas natural,real,millones de m³,4286.410890500001
+2026-10-01,Producción de gas natural,real,millones de m³,4209.997862100357
 2017-01-01,Producción de petróleo crudo,real,miles de m³,2451.0719885000003
 2017-02-01,Producción de petróleo crudo,real,miles de m³,2162.1767758000005
 2017-03-01,Producción de petróleo crudo,real,miles de m³,2392.2444130999993
@@ -73921,10 +73948,11 @@
 2026-03-01,Producción de petróleo crudo,real,miles de m³,4287.536547899999
 2026-04-01,Producción de petróleo crudo,real,miles de m³,4221.0899544
 2026-05-01,Producción de petróleo crudo,real,miles de m³,4409.238693599998
-2026-06-01,Producción de petróleo crudo,real,miles de m³,4313.635796300001
-2026-07-01,Producción de petróleo crudo,real,miles de m³,4485.113847712367
-2026-08-01,Producción de petróleo crudo,real,miles de m³,4606.157513705291
-2026-09-01,Producción de petróleo crudo,real,miles de m³,4599.280436379768
+2026-06-01,Producción de petróleo crudo,real,miles de m³,4313.6693963
+2026-07-01,Producción de petróleo crudo,real,miles de m³,4484.066956373318
+2026-08-01,Producción de petróleo crudo,real,miles de m³,4604.996518856104
+2026-09-01,Producción de petróleo crudo,real,miles de m³,4598.182065019588
+2026-10-01,Producción de petróleo crudo,real,miles de m³,4774.178822220905
 2004-01-01,Producción de utilitarios,real,unidades,4230.0
 2004-02-01,Producción de utilitarios,real,unidades,3766.0
 2004-03-01,Producción de utilitarios,real,unidades,6087.0
@@ -75122,8 +75150,8 @@
 2026-07-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,74669745.76020323
 2026-08-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,77125738.44068389
 2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,78925936.94883333
-2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,80850227.8838645
-2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83558368.68682997
+2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,80850098.85160644
+2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83559544.95349663
 2004-01-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15448.187840000002
 2004-02-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15354.979072413797
 2004-03-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15329.782274193547
@@ -75398,7 +75426,7 @@
 2026-08-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,64121572.0797
 2026-09-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,65242871.165680006
 2026-10-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,67049094.33793871
-2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68352370.45937
+2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68366863.92619666
 2004-01-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30373.08829666667
 2004-02-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30484.796503448273
 2004-03-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30816.393158064522
@@ -75672,8 +75700,8 @@
 2026-07-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,137895435.38810644
 2026-08-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,141247310.5203839
 2026-09-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,144168808.11451334
-2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,147899322.22180325
-2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,151910739.14620003
+2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,147899193.18954518
+2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,151926408.87969336
 2017-03-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.1673987522748536
 2017-04-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),-0.38107108018772634
 2017-05-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.21691115591637722
@@ -75789,7 +75817,7 @@
 2026-07-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),1.2519787822686732
 2026-08-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),1.2899380912666507
 2026-09-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.8662362198817547
-2026-10-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.4326997088809564
+2026-10-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.4326705094273384
 2004-01-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,655.8666666666667
 2004-02-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,674.448275862069
 2004-03-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,671.516129032258
@@ -76339,7 +76367,7 @@
 2026-08-01,Préstamos en dólares: total,monetario_financiero,millones de USD,25037.483870967742
 2026-09-01,Préstamos en dólares: total,monetario_financiero,millones de USD,25770.5
 2026-10-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26086.129032258064
-2026-11-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26351.033333333333
+2026-11-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26351.833333333332
 2016-12-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13716.69846294929
 2017-01-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13240.168935470472
 2017-02-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13591.850435197588
@@ -78569,6 +78597,7 @@
 2026-11-30,Reservas internacionales (BCRA),monetario_financiero,millones de USD,47434.0
 2026-12-01,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49371.0
 2026-12-02,Reservas internacionales (BCRA),monetario_financiero,millones de USD,48805.0
+2026-12-03,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49167.0
 2004-01-01,Resto (importaciones por uso),externo,millones de USD,7.012686
 2004-02-01,Resto (importaciones por uso),externo,millones de USD,8.426854
 2004-03-01,Resto (importaciones por uso),externo,millones de USD,11.993789
@@ -88831,6 +88860,7 @@
 2026-12-02,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,1068.492
 2026-12-03,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,997.395
 2026-12-04,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,865.8580000000001
+2026-12-09,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,924.8376000000001
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -88949,7 +88979,7 @@
 2026-07-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,145.99736623130016
 2026-08-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.10539580384966
 2026-09-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.29985445677198
-2026-10-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.89932222180323
+2026-10-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.89919318954517
 2021-09-23,TIR AL30 (USD),mercados,% anual,20.4514
 2021-09-24,TIR AL30 (USD),mercados,% anual,20.661
 2021-09-27,TIR AL30 (USD),mercados,% anual,20.7733
@@ -90216,6 +90246,7 @@
 2026-12-02,TIR AL30 (USD),mercados,% anual,17.6576
 2026-12-03,TIR AL30 (USD),mercados,% anual,16.9847
 2026-12-04,TIR AL30 (USD),mercados,% anual,16.1607
+2026-12-09,TIR AL30 (USD),mercados,% anual,15.7304
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -91481,6 +91512,7 @@
 2026-12-02,TIR GD30 (USD),mercados,% anual,15.4801
 2026-12-03,TIR GD30 (USD),mercados,% anual,14.766
 2026-12-04,TIR GD30 (USD),mercados,% anual,13.3956
+2026-12-09,TIR GD30 (USD),mercados,% anual,13.992
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -92745,6 +92777,7 @@
 2026-12-02,TIR GD35 (USD),mercados,% anual,14.143
 2026-12-03,TIR GD35 (USD),mercados,% anual,13.9136
 2026-12-04,TIR GD35 (USD),mercados,% anual,13.1998
+2026-12-09,TIR GD35 (USD),mercados,% anual,13.1029
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
@@ -93289,6 +93322,7 @@
 2026-12-01,Tasa BADLAR (bancos privados),mercados,% TNA,23.3125
 2026-12-02,Tasa BADLAR (bancos privados),mercados,% TNA,22.4375
 2026-12-03,Tasa BADLAR (bancos privados),mercados,% TNA,23.5625
+2026-12-04,Tasa BADLAR (bancos privados),mercados,% TNA,22.0625
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -102017,6 +102051,7 @@
 2026-12-01,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.1875
 2026-12-02,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.625
 2026-12-03,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.5625
+2026-12-04,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.625
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -102540,6 +102575,7 @@
 2026-12-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.25
 2026-12-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.125
 2026-12-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.75
+2026-12-04,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.5625
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -103017,6 +103053,7 @@
 2026-12-01,Tasa TM20,mercados,% TNA,23.5
 2026-12-02,Tasa TM20,mercados,% TNA,22.625
 2026-12-03,Tasa TM20,mercados,% TNA,23.6875
+2026-12-04,Tasa TM20,mercados,% TNA,22.5
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -105137,7 +105174,8 @@
 2026-11-30,Tasa call interbancaria (BAIBAR),mercados,% TNA,24.1
 2026-12-01,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.69
 2026-12-02,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.93
-2026-12-03,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.6
+2026-12-03,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.48
+2026-12-04,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.74
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -105898,6 +105936,7 @@
 2026-12-01,Tasa de pases entre terceros a 1 día,mercados,% TNA,23.68
 2026-12-02,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.73
 2026-12-03,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.24
+2026-12-04,Tasa de pases entre terceros a 1 día,mercados,% TNA,25.98
 2024-09-02,Tasa de plazo fijo a 30 días,mercados,% TNA,37.43
 2024-09-03,Tasa de plazo fijo a 30 días,mercados,% TNA,37.3
 2024-09-04,Tasa de plazo fijo a 30 días,mercados,% TNA,37.24
@@ -106442,6 +106481,7 @@
 2026-12-01,Tasa de plazo fijo a 30 días,mercados,% TNA,20.86
 2026-12-02,Tasa de plazo fijo a 30 días,mercados,% TNA,20.3
 2026-12-03,Tasa de plazo fijo a 30 días,mercados,% TNA,21.67
+2026-12-04,Tasa de plazo fijo a 30 días,mercados,% TNA,20.72
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0
@@ -112302,18 +112342,18 @@
 2025-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.534771337593352
 2025-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.325643379158066
 2025-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.223240349454986
-2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.80324742306238
+2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.803247423062402
 2025-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,14.407144916624226
 2025-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,15.318432255160875
 2025-07-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,22.325302769886022
 2025-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,53.827214933385314
 2025-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.940727634307432
-2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.313614460728857
+2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.31361446072888
 2025-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.658462105683487
 2025-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,8.773066814959973
 2026-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.79077445069947
 2026-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.770780566939496
-2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.8360395006492576
+2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.83603950064928
 2026-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.5411719288307637
 2026-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.415353165401422
 2026-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,1.6244372448223743
@@ -112327,18 +112367,18 @@
 2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
 2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
 2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341607
 2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
 2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
 2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
 2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
 2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.599709985431673
 2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
 2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
 2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
 2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888535
 2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
 2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
 2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423

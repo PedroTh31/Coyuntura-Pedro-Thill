@@ -1,16 +1,16 @@
 {
   "fecha": "2026-12-09",
-  "hora": "15:27:15",
+  "hora": "21:40:04",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "modo": "completa",
   "ultima_completa": {
     "fecha": "2026-12-09",
-    "hora": "15:27:15",
+    "hora": "21:40:04",
     "estado": "ok"
   },
   "reintentados": null,
-  "disparo": "workflow_dispatch",
+  "disparo": "schedule",
   "por_fuente": {
     "argentinadatos": {
       "ok": 1,
@@ -1090,528 +1090,528 @@
   },
   "datos_gob_csv": {
     "116.4_TCRZE_2015_D_36_4": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tipo de cambio real multilateral"
       ],
-      "racha": 5
+      "racha": 6
     },
     "142.3_CREDI_2001_M_24": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación: créditos y débitos (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "142.3_DEREC_2001_M_20": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación: derechos de exportación (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "142.3_GANAN_2001_M_9": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación: Ganancias (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "142.3_IVA_2001_M_3": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación: IVA (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "142.3_SISTE_2001_M_24": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación: seguridad social (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "142.3_TOTAL_2001_M_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Recaudación tributaria (pesos constantes)",
         "Presión tributaria nacional (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_AARIADOTAC_2012_M_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: asalariados públicos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_AARIADOTAC_2012_M_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: asalariados privados"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_AARIADOTAC_2012_M_40": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: casas particulares"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_IPENDIETAC_2012_M_34": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: autónomos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_IPENDIETAC_2012_M_36": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: monotributistas"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_IPENDIETAC_2012_M_43": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado: monotributo social"
       ],
-      "racha": 2
+      "racha": 3
     },
     "151.1_TL_SIN_TAC_2012_M_15": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Trabajo registrado (SIPA)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "165.1_AAUH_0_0_3": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "AUH en canastas (CBT hogar de 4)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "2.2_OGP_1993_T_17": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "PBI real, historia larga (bases 1993 y 2004 empalmadas)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_DGCP_D_2004_T_27": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda: consumo privado (desest.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_DGCP_D_2004_T_30": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda: consumo público (desest.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_DGE_D_2004_T_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda: exportaciones (desest.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_DGI_D_2004_T_19": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda: inversión (desest.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_OGI_D_2004_T_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda: importaciones (desest.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "3.2_OGP_D_2004_T_17": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "PBI real (desestacionalizado)",
         "PBI real: variación trimestral desestacionalizada"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_A_AGRICULTREG__58": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Agricultura, ganadería y silvicultura"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_B_PESCA_PUADO__45": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Pesca"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_C_EXPLOTACREG__59": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Explotación de minas y canteras"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_D_INDUSTRIREG__56": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Industria manufacturera"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_E_ELECT_GAADO__54": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Electricidad, gas y agua"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_F_CONSTRUCADO__52": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Construcción"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_G_COMERCIOADO__48": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Comercio mayorista y minorista"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_H_HOTELES_ADO__60": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Hoteles y restaurantes"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_I_TRANSPORREG__58": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Transporte y comunicaciones"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_J_INTERMEDADO__65": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Intermediación financiera"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_K_ACT_INMOADO__57": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Inmobiliarias y empresariales"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_L_ADM_PUB_REG__59": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Administración pública y defensa"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_M_ENSENIANZADO__49": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Enseñanza"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_N_SERVICIOREG__57": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Servicios sociales y de salud"
       ],
-      "racha": 2
+      "racha": 3
     },
     "324.1_O_OTRAS_ACREG__51": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Empleo registrado: Otros servicios comunitarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "33.2_ISAC_NIVELRAL_0_M_18_63": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ISAC (serie original)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "33.2_ISAC_SIN_EDAD_0_M_23_56": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ISAC (desestacionalizado)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "33.3_ISAC_CEMENAND_0_0_21_29": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Insumos de la construcción: cemento portland"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_EXPORTACIOIOS__25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Exportaciones de utilitarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_EXPORTACIOLES__25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Exportaciones de automóviles"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_PRODUCCIONIOS__22": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Producción de utilitarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_PRODUCCIONLES__22": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Producción de automóviles"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_VENTAS_MERTAL_III__49": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas al mercado interno: vehículos importados"
       ],
-      "racha": 2
+      "racha": 3
     },
     "330.3_VENTAS_MERTAL__49": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas al mercado interno: vehículos nacionales"
       ],
-      "racha": 2
+      "racha": 3
     },
     "331.1_COMPRAS_NENAL__39": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Compras netas de divisas: Tesoro Nacional"
       ],
-      "racha": 2
+      "racha": 3
     },
     "331.1_COMPRAS_NEROS__40": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Compras netas de divisas: Sector privado"
       ],
-      "racha": 2
+      "racha": 3
     },
     "331.1_COMPRAS_NETAL__45": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Compras netas de divisas del BCRA"
       ],
-      "racha": 2
+      "racha": 3
     },
     "331.1_OTRAS_OPERDES__39": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "331.1_OTRAS_OPERIOS__58": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "332.2_BANCOS_PRIADA__51": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 2
+      "racha": 3
     },
     "332.2_BANCOS_PUBADA__55": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "332.2_SISTEMA_FIADA__53": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 2
+      "racha": 3
     },
     "359.3_ACERO_CRUDUDO__11": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Producción de acero crudo"
       ],
-      "racha": 2
+      "racha": 3
     },
     "367.3_COMERCIO_ERIA__20": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda de electricidad: comercio e industria"
       ],
-      "racha": 2
+      "racha": 3
     },
     "367.3_DEMANDA_REIAL__19": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda de electricidad: residencial"
       ],
-      "racha": 2
+      "racha": 3
     },
     "367.3_DEMANDA_TOTAL__13": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Demanda de electricidad: total"
       ],
-      "racha": 2
+      "racha": 3
     },
     "379.9_GTOS_CORR_017__40_84": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 2
+      "racha": 3
     },
     "379.9_RESULTADO_017__18_38": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "379.9_RESULTADO_017__31_73": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACCRO_0_T_40": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: situación macroeconómica"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACGBA_0_T_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: Gran Buenos Aires"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACIOR_0_T_31": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: interior"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACLES_0_T_50": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: bienes durables e inmuebles"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACNAL_0_T_43": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: situación personal"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_DESAGREGACTAL_0_T_30": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: Capital Federal"
       ],
-      "racha": 2
+      "racha": 3
     },
     "380.3_ICC_NACIONNAL_0_T_12": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "ICC: nacional"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_DGCP_2004_T_30": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Contribución al crecimiento: consumo público",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_DGE_2004_T_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Contribución al crecimiento: exportaciones",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_DGIT_2004_T_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Contribución al crecimiento: inversión",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_MGCP_2004_T_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Contribución al crecimiento: consumo privado",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_OGI_2004_T_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Contribución al crecimiento: importaciones",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.2_OGP_2004_T_17": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "PBI real (serie original)",
         "PBI real: variación interanual",
@@ -1623,31 +1623,31 @@
         "Contribución al crecimiento: resto",
         "PBI real, historia larga (bases 1993 y 2004 empalmadas)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.4_DGIC_2004_T_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Inversión en construcción (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.4_DGIEDP_2004_T_45": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Inversión en equipo durable de producción (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.4_DGI_2004_T_19": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Inversión bruta interna fija (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "4.4_OGP_2004_T_17": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Base monetaria (% del PBI)",
         "M2 transaccional privado (% del PBI)",
@@ -1658,566 +1658,566 @@
         "Deuda pública bruta / PBI",
         "Presión tributaria nacional (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "40.3_VC_0_M_15": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Faena de vacunos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "451.2_GPC_PIBPIB_0_0_7_85": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto público consolidado (% del PBI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_ASIGNACIONIJO_0_T_26_67": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: asignaciones familiares y AUH (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_CAPITAL_ENION_0_T_22_35": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_ENERGIAGIA_0_T_7_56": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: subsidios a la energía (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_JUBILACIONVAS_0_T_36_18": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSFERENIAL_0_T_53_66": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSFERENIAL_0_T_54_58": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSFERENION_0_T_46_94": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSFERENLUD_0_T_42_88": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSFERENRAS_0_T_42_55": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.2_TRANSPORTERTE_0_T_10_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: subsidios al transporte (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_AGIAS_0_M_59_12": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_AGION_0_M_41_40": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_EDIAS_0_M_42_42": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_EDION_0_M_24_92": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_ENIAS_0_M_40_18": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_OTIAS_0_M_38_72": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_OTION_0_M_20_10": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_TRIAS_0_M_43_35": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_TRION_0_M_25_82": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_VIIAS_0_M_41_41": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_CAPITAL_VIION_0_M_23_52": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "452.3_FONDO_FEDERIO_0_M_23_90": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.1_SERIE_DESEADA_0_0_24_58": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI manufacturero (desestacionalizado)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.1_SERIE_ORIGNAL_0_0_14_46": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI manufacturero (serie original)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_ALIMENTOS_DAS_0_0_17_18": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Alimentos y bebidas"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_INDUSTRIASCAS_0_0_28_0": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Industrias metálicas básicas"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_MADERA_PAPION_0_0_30_66": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Madera, papel, edición e impresión"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_MAQUINARIAIPO_0_0_17_14": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Maquinaria y equipo"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_MUEBLES_CORAS_0_0_49_35": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Muebles y colchones, y otras industrias manufactureras"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_OTROS_EQUITOS_0_0_35_77": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Otros equipos, aparatos e instrumentos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_OTRO_EQUIPRTE_0_0_25_29": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Otro equipo de transporte"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRENDAS_VEADO_0_0_28_88": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Prendas de vestir, cuero y calzado"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRODUCTOS_ACO_0_0_16_81": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Productos de tabaco"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRODUCTOS_COS_0_0_32_70": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Productos minerales no metálicos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRODUCTOS_ICO_0_0_25_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Productos de caucho y plástico"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRODUCTOS_LES_0_0_18_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Productos textiles"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_PRODUCTOS_TAL_0_0_15_15": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Productos de metal"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_REFINACIONEAR_0_0_45_82": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Refinación del petróleo, coque y combustible nuclear"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_SUSTANCIASCOS_0_0_29_82": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Sustancias y productos químicos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "453.2_VEHICULOS_TES_0_0_54_37": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "IPI · Vehículos automotores, carrocerías, remolques y autopartes"
       ],
-      "racha": 2
+      "racha": 3
     },
     "455.1_VENTAS_PREADA_0_M_44_44": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en supermercados (desestacionalizadas)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "455.1_VENTAS_PRENAL_0_M_34_10": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en supermercados (serie original)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "456.1_VENTAS_PREADA_0_M_44_40": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (desestacionalizadas)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "456.1_VENTAS_PRENAL_0_M_34_85": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (serie original)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "458.1_VENTAS_TOTADA_0_M_52_56": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en centros de compras (desestacionalizadas)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "458.1_VENTAS_TOTNAL_0_M_42_19": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Ventas en centros de compras (serie original)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "52.2_ASDJ_0_0_37": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "57.1_SMVMM_0_M_34": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Salario mínimo, vital y móvil",
         "Salario mínimo (pesos constantes)",
         "Salario mínimo en canastas (CBT hogar de 4)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "58.1_MP_0_M_24": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Haber mínimo jubilatorio",
         "Jubilación mínima (pesos constantes)",
         "Jubilación mínima en canastas (CBT hogar de 4)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IECE_0_M_35": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IEMOA_0_M_48": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IEMOI_0_M_46": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IEPP_0_M_35": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IET_0_M_16": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIBCA_0_M_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIBCO_0_M_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIBI_0_M_36": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IICL_0_M_42": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIPABC_0_M_50": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIR_0_M_23": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIT_0_M_25": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_IIVAP_0_M_49": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 2
+      "racha": 3
     },
     "74.3_ISC_0_M_19": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 2
+      "racha": 3
     },
     "82.2_IPE_2004_T_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Índice de precios de exportación"
       ],
-      "racha": 2
+      "racha": 3
     },
     "82.2_IPI_2004_T_26": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Índice de precios de importación"
       ],
-      "racha": 2
+      "racha": 3
     },
     "82.2_ITI_2004_T_27": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Índice de términos del intercambio"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTEIOS_0_M_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: prendarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTEIOS_0_M_34": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: hipotecarios"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTELES_0_M_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: personales"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTETAS_0_M_30": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: tarjetas"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTETOS_0_M_31": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: adelantos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "89.1_TS_INTETOS_0_M_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "Tasa activa: documentos"
       ],
-      "racha": 2
+      "racha": 3
     },
     "9.1_POB_2004_A_9": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "PBI real per cápita"
       ],
-      "racha": 2
+      "racha": 3
     },
     "9.1_PP2_2004_A_16": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "PBI real per cápita"
       ],
-      "racha": 2
+      "racha": 3
     },
     "90.1_AMTM3_0_0_31": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "90.1_BMCMP_0_0_44": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 2
+      "racha": 3
     },
     "90.1_DCCT_0_0_32": {
-      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: 521 Server Error: <none> for url: https://apis.datos.g)",
+      "motivo": "la API de series no respondió (RuntimeError: Falló la consulta a https://apis.datos.gob.ar/series/api/series/: HTTPSConnectionPool(host='apis.datos.gob.ar', port=443)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 2
+      "racha": 3
     }
   },
   "datos_gob_csv_descartados": {},
@@ -2234,9 +2234,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1266,
+      "filas": 1267,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
@@ -2245,9 +2245,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-24",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -2256,31 +2256,31 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1264,
+      "filas": 1265,
       "desde": "2021-09-27",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
     "ust:6 Mo": {
       "fuente": "tesoro",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-09"
     },
     "ust:1 Yr": {
       "fuente": "tesoro",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-09"
     },
     "ust:2 Yr": {
       "fuente": "tesoro",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-09"
     },
     "ust:3 Yr": {
       "fuente": "tesoro",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-09"
     },
     "ust:5 Yr": {
       "fuente": "tesoro",
-      "ultimo": "2026-12-08"
+      "ultimo": "2026-12-09"
     },
     "extra:Muro de vencimientos (AL30/GD30/GD35)": {
       "estado": "ok"
@@ -2290,9 +2290,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1266,
+      "filas": 1267,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
@@ -2301,9 +2301,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1266,
+      "filas": 1267,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
@@ -2312,9 +2312,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
@@ -2323,9 +2323,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1265,
+      "filas": 1266,
       "desde": "2021-09-23",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
@@ -2334,9 +2334,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1261,
+      "filas": 1262,
       "desde": "2021-09-27",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -2345,9 +2345,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1247,
+      "filas": 1248,
       "desde": "2021-09-30",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -2356,9 +2356,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1254,
+      "filas": 1255,
       "desde": "2021-09-30",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -2367,9 +2367,9 @@
         "dias": 102,
         "distintos": 0
       },
-      "filas": 1222,
+      "filas": 1223,
       "desde": "2021-11-10",
-      "ultimo": "2026-12-04",
+      "ultimo": "2026-12-09",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
       "difs_mae": 0
     },
@@ -2387,26 +2387,26 @@
           "titulo": "IPI manufacturero de octubre",
           "fuente": "INDEC",
           "hora": "16 h",
-          "url": "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_12_265D36F4DD33.pdf"
         },
         {
           "titulo": "IPI minero de octubre",
           "fuente": "INDEC",
           "hora": "16 h",
-          "url": "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_12_2667EFB253D6.pdf"
         },
         {
           "titulo": "ISAC de octubre",
           "fuente": "INDEC",
           "hora": "16 h",
-          "url": "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
+          "url": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE492.pdf"
         },
         {
           "titulo": "Decisión de tasa (FOMC)",
           "fuente": "FED",
           "hora": "16:00 AR (14:00 ET)",
           "externo": true,
-          "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
+          "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm"
         },
         {
           "titulo": "Informe Monetario Mensual",
@@ -2852,32 +2852,32 @@
       },
       "ipi_manufacturero": {
         "nombre_corto": "IPI manufacturero",
-        "periodo": "2026-09",
-        "titulo": "IPI manufacturero de septiembre",
+        "periodo": "2026-10",
+        "titulo": "IPI manufacturero de octubre",
         "estado": "al_dia",
-        "linea": "sep-26 · ✓ al día · próximo hoy, 16 h",
-        "titulo_publicado": "IPI manufacturero de septiembre",
-        "publicado": "06/11, 16 h",
-        "publicado_iso": "2026-11-06",
+        "linea": "oct-26 · ✓ al día · próximo 08/01, 16 h",
+        "titulo_publicado": "IPI manufacturero de octubre",
+        "publicado": "09/12, 16 h",
+        "publicado_iso": "2026-12-09",
         "fuente": "INDEC",
         "ancla": "real",
         "url": "serie/industria-manufacturera/",
         "apertura": {
-          "titular": "IPI manufacturero de septiembre: −1,8% interanual",
+          "titular": "IPI manufacturero de octubre: −2,7% interanual",
           "detalle": null,
-          "titular_en": "Manufacturing IPI in September: −1.8% year-on-year",
+          "titular_en": "Manufacturing IPI in October: −2.7% year-on-year",
           "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Índice (2004=100)",
-              "valor": "122,4",
-              "ref": "sep-25 124,7",
-              "var": "▼ 1,8%"
+              "valor": "123,0",
+              "ref": "oct-25 126,4",
+              "var": "▼ 2,7%"
             },
             {
               "etiqueta": "Desestacionalizado, contra el mes anterior",
-              "valor": "115,1",
-              "ref": "agosto 114,2",
+              "valor": "116,1",
+              "ref": "septiembre 115,3",
               "var": "▲ 0,7%"
             }
           ],
@@ -2889,39 +2889,39 @@
       },
       "ipi_minero": {
         "nombre_corto": "IPI minero",
-        "periodo": "2026-09",
-        "titulo": "IPI minero de septiembre",
+        "periodo": "2026-10",
+        "titulo": "IPI minero de octubre",
         "estado": "al_dia",
-        "linea": "sep-26 · ✓ al día · próximo hoy, 16 h",
-        "titulo_publicado": "IPI minero de septiembre",
-        "publicado": "06/11, 16 h",
-        "publicado_iso": "2026-11-06",
+        "linea": "oct-26 · ✓ al día · próximo 07/01, 16 h",
+        "titulo_publicado": "IPI minero de octubre",
+        "publicado": "09/12, 16 h",
+        "publicado_iso": "2026-12-09",
         "fuente": "INDEC",
         "ancla": "real",
         "url": "serie/mineria/",
         "apertura": {
-          "titular": "IPI minero de septiembre: +7,1% interanual",
+          "titular": "IPI minero de octubre: +8,8% interanual",
           "detalle": null,
-          "titular_en": "Mining IPI in September: +7.1% year-on-year",
+          "titular_en": "Mining IPI in October: +8.8% year-on-year",
           "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Índice (2004=100)",
-              "valor": "146,2",
-              "ref": "sep-25 136,4",
-              "var": "▲ 7,1%"
+              "valor": "153,5",
+              "ref": "oct-25 141,1",
+              "var": "▲ 8,8%"
             },
             {
               "etiqueta": "Petróleo crudo (miles de m³)",
-              "valor": "4.599,3",
-              "ref": "sep-25 3.979,6",
-              "var": "▲ 15,6%"
+              "valor": "4.774,2",
+              "ref": "oct-25 4.196,3",
+              "var": "▲ 13,8%"
             },
             {
               "etiqueta": "Gas natural (millones de m³)",
-              "valor": "4.286,7",
-              "ref": "sep-25 4.159,4",
-              "var": "▲ 3,1%"
+              "valor": "4.210,0",
+              "ref": "oct-25 3.843,2",
+              "var": "▲ 9,5%"
             }
           ],
           "series": [
@@ -2933,33 +2933,33 @@
       },
       "isac": {
         "nombre_corto": "ISAC",
-        "periodo": "2026-09",
-        "titulo": "ISAC de septiembre",
+        "periodo": "2026-10",
+        "titulo": "ISAC de octubre",
         "estado": "al_dia",
-        "linea": "sep-26 · ✓ al día · próximo hoy, 16 h",
-        "titulo_publicado": "ISAC de septiembre",
-        "publicado": "06/11, 16 h",
-        "publicado_iso": "2026-11-06",
+        "linea": "oct-26 · ✓ al día · próximo 08/01, 16 h",
+        "titulo_publicado": "ISAC de octubre",
+        "publicado": "09/12, 16 h",
+        "publicado_iso": "2026-12-09",
         "fuente": "INDEC",
         "ancla": "real",
         "url": "serie/construccion/",
         "apertura": {
-          "titular": "ISAC de septiembre: +5,1% interanual",
+          "titular": "ISAC de octubre: −3,2% interanual",
           "detalle": null,
-          "titular_en": "ISAC in September: +5.1% year-on-year",
+          "titular_en": "ISAC in October: −3.2% year-on-year",
           "detalle_en": null,
           "filas": [
             {
               "etiqueta": "Índice (2004=100)",
-              "valor": "168,7",
-              "ref": "sep-25 160,5",
-              "var": "▲ 5,1%"
+              "valor": "163,1",
+              "ref": "oct-25 168,4",
+              "var": "▼ 3,2%"
             },
             {
               "etiqueta": "Desestacionalizado, contra el mes anterior",
-              "valor": "153,0",
-              "ref": "agosto 141,8",
-              "var": "▲ 7,8%"
+              "valor": "146,4",
+              "ref": "septiembre 153,0",
+              "var": "▼ 4,3%"
             }
           ],
           "series": [
@@ -3244,6 +3244,6 @@
     ]
   },
   "servidores_caidos": {
-    "apis.datos.gob.ar": "HTTP 521"
+    "apis.datos.gob.ar": "ReadTimeout"
   }
 }

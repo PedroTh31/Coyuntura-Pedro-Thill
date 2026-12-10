@@ -18,9 +18,9 @@
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1265,
+        "filas": 1266,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:AL29": {
         "byma_cruce": {
@@ -29,9 +29,9 @@
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1266,
+        "filas": 1267,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:AL30": {
         "byma_cruce": {
@@ -40,9 +40,9 @@
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1266,
+        "filas": 1267,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:AL35": {
         "byma_cruce": {
@@ -51,9 +51,9 @@
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1266,
+        "filas": 1267,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:AL41": {
         "byma_cruce": {
@@ -62,9 +62,9 @@
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1265,
+        "filas": 1266,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD29": {
         "byma_cruce": {
@@ -73,9 +73,9 @@
         },
         "desde": "2021-09-27",
         "difs_mae": 0,
-        "filas": 1261,
+        "filas": 1262,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD30": {
         "byma_cruce": {
@@ -84,9 +84,9 @@
         },
         "desde": "2021-09-24",
         "difs_mae": 0,
-        "filas": 1265,
+        "filas": 1266,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD35": {
         "byma_cruce": {
@@ -95,9 +95,9 @@
         },
         "desde": "2021-09-27",
         "difs_mae": 0,
-        "filas": 1264,
+        "filas": 1265,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD38": {
         "byma_cruce": {
@@ -106,9 +106,9 @@
         },
         "desde": "2021-09-30",
         "difs_mae": 0,
-        "filas": 1247,
+        "filas": 1248,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD41": {
         "byma_cruce": {
@@ -117,9 +117,9 @@
         },
         "desde": "2021-09-30",
         "difs_mae": 0,
-        "filas": 1254,
+        "filas": 1255,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "bono_usd:GD46": {
         "byma_cruce": {
@@ -128,32 +128,32 @@
         },
         "desde": "2021-11-10",
         "difs_mae": 0,
-        "filas": 1222,
+        "filas": 1223,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-04"
+        "ultimo": "2026-12-09"
       },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
         "estado": "ok"
       },
       "ust:1 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-08"
+        "ultimo": "2026-12-09"
       },
       "ust:2 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-08"
+        "ultimo": "2026-12-09"
       },
       "ust:3 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-08"
+        "ultimo": "2026-12-09"
       },
       "ust:5 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-08"
+        "ultimo": "2026-12-09"
       },
       "ust:6 Mo": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-08"
+        "ultimo": "2026-12-09"
       }
     }
   }

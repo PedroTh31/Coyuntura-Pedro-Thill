@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -906,16 +906,19 @@
     {
      "fecha": "2026-12-09",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_12_265D36F4DD33.pdf",
      "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Octubre de 2026"
     },
     {
      "fecha": "2026-12-09",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_12_2667EFB253D6.pdf",
      "titulo": "Índice de producción industrial minero (IPI minero). Octubre de 2026"
     },
     {
      "fecha": "2026-12-09",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE492.pdf",
      "titulo": "Indicadores de coyuntura de la actividad de la construcción. Octubre de 2026"
     },
     {
@@ -1046,7 +1049,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-06",
@@ -1176,7 +1179,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1326,7 +1329,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1501,7 +1504,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-09T15:15:55-03:00",
+   "bajado": "2026-12-09T21:26:46-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-07",
