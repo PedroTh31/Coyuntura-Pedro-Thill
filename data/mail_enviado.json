@@ -8,9 +8,9 @@
     "informe_avance": "2026Q2",
     "canastas": "2026-10",
     "pobreza": "2026-S1",
-    "ipi_manufacturero": "2026-09",
-    "ipi_minero": "2026-09",
-    "isac": "2026-09",
+    "ipi_manufacturero": "2026-10",
+    "ipi_minero": "2026-10",
+    "isac": "2026-10",
     "supermercados": "2026-09",
     "autoservicios_mayoristas": "2026-09",
     "centros_compras": "2026-09",
@@ -18,8 +18,8 @@
     "precios_cantidades_comex": "2026Q2",
     "icc": "2026-10"
   },
-  "fecha": "2026-12-09",
-  "hora_envio": "07:10:36",
+  "fecha": "2026-12-10",
+  "hora_envio": "07:10:44",
   "zona": "America/Argentina/Buenos_Aires",
   "disparo": "workflow_dispatch",
   "datos_al_momento_del_envio": false
