@@ -134,26 +134,6 @@
       },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
         "estado": "ok"
-      },
-      "ust:1 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-10"
-      },
-      "ust:2 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-10"
-      },
-      "ust:3 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-10"
-      },
-      "ust:5 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-10"
-      },
-      "ust:6 Mo": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-10"
       }
     }
   }
