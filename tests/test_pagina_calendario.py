@@ -175,6 +175,8 @@ class TestHtml(unittest.TestCase):
         self.assertIn("sep-26 se publicó el 19/10", h)
         self.assertIn('<div class="cf grave">⏸ Tipo de cambio real multilateral', h)
         self.assertIn("Sin calendario oficial (1 series)", h)
+        # Pre-lanzamiento (11/12/2026): el resumen cuenta lo mismo que lista.
+        self.assertIn("1 publicación atrasada · 1 serie sin datos nuevos de la fuente hace más de 3 meses", h)
         self.assertIn('id="demorados"', h)
         self.assertIn('id="sin-calendario"', h)
         self.assertIn("jue 12/11, 16 h", h)

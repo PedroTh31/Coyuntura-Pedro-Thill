@@ -310,16 +310,6 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                   + "".join(f"<p{i18n.attr_en(e)}>{escape(x)}</p>"
                           for x, e in zip(t["titulares"], t.get("titulares_en") or [None] * len(t["titulares"]))) + '<span class="ver">Ver tema →</span></a>'
                   for t in temas_res)
-    atr = (agenda or {}).get("atrasados", [])
-    graves = (agenda or {}).get("graves", [])
-    items_atr = "".join(f"<li>{escape(a['texto'])}</li>" for a in atr)
-    demorados = f'<ul class="avisos">{items_atr}</ul>' if atr else ""
-    if graves:
-        n = len(graves)
-        demorados += (f'<p class="h-nada">{"Una serie" if n == 1 else f"{n} series"} sin datos nuevos de la fuente hace más de '
-                      f'3 meses. <a href="estado/#demorados">Ver {"cuál" if n == 1 else "cuáles"} →</a></p>')
-    if not demorados:
-        demorados = '<p class="h-nada">No hay datos demorados.</p>'
     # Bloque 4 post-Twitter: invitación al mail diario (sólo si está el link del Google Form).
     suscribite = (f'<p class="h-suscribite">Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias. '
                   f'<a href="{escape(sitio.URL_SUSCRIBIRSE)}" rel="noopener">Suscribite →</a></p>'
@@ -329,9 +319,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 <section class="h-sec"><div class="h-tit"><h2>Datos clave</h2><span class="h-sub">el último dato de cada uno, con su período y cuándo llega el próximo</span></div>
 <div class="dkgrid">{tiles}</div></section>
 <section class="h-sec"><div class="h-tit"><h2>Temas</h2></div><div class="tmgrid">{tms}</div></section>
-""" + html_agenda(agenda) + f"""
-<section class="h-sec"><div class="h-tit"><h2>Datos demorados</h2><span class="h-sub">los mismos avisos que la agenda</span></div>
-{demorados}</section>"""
+""" + html_agenda(agenda)   # pre-lanzamiento (11/12/2026): "Datos demorados" va sólo en /estado/
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
     pagina = sitio.pagina(sitio.TITULO_HOME, TITULO_SITIO,

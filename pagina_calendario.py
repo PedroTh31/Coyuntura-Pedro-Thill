@@ -567,7 +567,12 @@ def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Cont
     else:
         atr = "".join(f'<li>{escape(a["texto"])}</li>' for a in agenda.get("atrasados", []))
         graves = "".join(f'<li><div class="cf grave">{escape(g["texto"])}</div></li>' for g in agenda.get("graves", []))
-        demorados = (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
+        n_atr, n_gr = len(agenda.get("atrasados", [])), len(agenda.get("graves", []))
+        partes = ([f'{n_atr} {"publicación atrasada" if n_atr == 1 else "publicaciones atrasadas"}'] if n_atr else []) + (
+            [f'{n_gr} {"serie" if n_gr == 1 else "series"} sin datos nuevos de la fuente hace más de 3 meses'] if n_gr else [])
+        # Pre-lanzamiento (11/12/2026): el resumen cuenta lo mismo que lista abajo, todo.
+        resumen = f'<p class="bajada">{" · ".join(partes)}</p>' if partes else ""
+        demorados = resumen + (f'<ul class="avisos">{atr}</ul>' if atr else "") + (f'<ul class="graves">{graves}</ul>' if graves else "")
         if not demorados:
             demorados = '<p class="c-vacio">No hay datos demorados.</p>'
         sin_cal_en = ("Updated when the source publishes; the monitor does not make up a date for them: "

@@ -146,8 +146,9 @@ class TestHome(unittest.TestCase):
         self.assertIn("IPC de octubre", out)
         self.assertLess(out.index("<h2>Datos clave</h2>"), out.index("<h2>Temas</h2>"))   # datos clave, temas, agenda
         self.assertLess(out.index("<h2>Temas</h2>"), out.index('id="agenda"'))
-        self.assertIn("2 series sin datos nuevos", out)
-        self.assertIn('href="estado/#demorados"', out)
+        # Pre-lanzamiento (11/12/2026): "Datos demorados" va sólo en /estado/.
+        self.assertNotIn("Datos demorados", out)
+        self.assertNotIn("sin datos nuevos de la fuente", out)
         self.assertIn("▲", out)
         self.assertIn("mailto:pedrothill31@gmail.com", out)   # pre-lanzamiento: mailto común
         self.assertIn("Calendario del INDEC no disponible hoy", H.html(datos, tr, None, "x"))

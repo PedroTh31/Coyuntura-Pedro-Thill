@@ -571,6 +571,12 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
     `fuente: bcra_prestamos_lineas`: líneas en pesos + líneas en dólares × A3500, promedio mensual); la corrida reescribe
     su historia completa (desde 2004, igual que antes). Las líneas nuevas del
     Bloque 4 ya salían del BCRA.
+40. **Términos del intercambio: datos.gob.ar no cargó el 3T-26** — anotado el 11/12/2026 (revisión pre-lanzamiento,
+    punto 4). El INDEC publicó el 3T-26 el 03/11/2026, pero el dataset 82 de datos.gob.ar (82.2_ITI/IPE/IPI_2004_T_2x)
+    sigue en 2T-26 (API y CSV de distribución). El aviso "⚠ atrasado · 3T-26 se publicó el 03/11" es correcto: la
+    demora es de la fuente. La API del INDEC no publica estos índices y la página del tema arma los cuadros con JS.
+    Para resolverlo: ubicar el Excel oficial del INDEC ("Índices de precios y cantidades del comercio exterior") con
+    una URL verificable y usarlo como fuente primaria o respaldo.
 
 ## Bloques futuros (después del Bloque E; no implementar todavía)
 
