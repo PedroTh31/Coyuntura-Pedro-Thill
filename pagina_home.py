@@ -365,7 +365,7 @@ CSS_ACERCA = """
 
 def html_acerca(ahora_txt: str, temas_nav=None) -> str:
     cuerpo = f"""<article class="acerca">
-<div class="autor"><div class="autor-k">radAR · hecho por</div><div class="autor-n">{escape(sitio.AUTOR)}</div>
+<div class="autor"><div class="autor-k">radAR · hecho por</div><div class="autor-n">{escape(sitio.AUTOR)}{sitio.boton_linkedin()}</div>
 <div class="autor-d">Proyecto personal, gratuito y automatizado</div></div>
 <h2 style="border:0;font-size:26px">Acerca del monitor</h2>
 <p>Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30.

@@ -84,6 +84,14 @@ CSS_IDENTIDAD = """
   .h-suscribite a { font-weight:700; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
     letter-spacing:.14em; font-weight:700; }
+  /* Botón de LinkedIn junto al nombre (pre-lanzamiento, 11/12/2026). */
+  .li-btn { display:inline-block; margin-left:6px; vertical-align:-2px; line-height:0; color:inherit; text-decoration:none !important; opacity:.9; }
+  .li-btn:hover { opacity:1; }
+  .li-btn rect { fill:currentColor; }
+  .li-btn text { fill:#fff; font:700 10px Arial, Helvetica, sans-serif; }
+  header.masthead .li-btn text, footer .li-btn text { fill:var(--principal-1); }
+  .autor-n .li-btn { vertical-align:6px; margin-left:10px; }
+  .autor-n .li-btn svg { width:24px; height:24px; }
   /* Marca "radAR" (11/12/2026): el AR en el celeste de contexto. */
   header.masthead h1 .marca-ar { color:var(--principal-contexto); }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
@@ -254,6 +262,15 @@ LINKEDIN = "https://www.linkedin.com/in/pedro-thill-286076218/"
 # se veía como "#"). Es el único mail que va escrito en el sitio; ningún otro (alertas, suscriptores) va al repo.
 MAIL_CONTACTO = "pedrothill31@gmail.com"
 
+
+def boton_linkedin(clase: str = "") -> str:
+    """Ícono chico de LinkedIn al lado de "Pedro Thill" (pre-lanzamiento, 11/12/2026: cabecera, pie y Acerca). Abre el
+    perfil en otra pestaña. El cuadrado toma el color del texto de alrededor (currentColor); las letras, el fondo."""
+    return (f'<a class="li-btn{" " + clase if clase else ""}" href="{LINKEDIN}" target="_blank" rel="noopener" '
+            f'title="LinkedIn" aria-label="LinkedIn: {AUTOR}">'
+            '<svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect width="16" height="16" rx="3"/>'
+            '<text x="8" y="12.2" text-anchor="middle">in</text></svg></a>')
+
 # (título, carpeta) de las páginas de tema, en el orden del nav. Lo completa run.py desde el bloque
 # `temas:` de indicadores.yaml (temas.py); este default es el mismo orden, para tests y para el calendario.
 # Ronda Twitter, Bloque 1 (30/11/2026): orden nuevo y "Dinero y crédito" partido en Tasas, Dinero y Crédito.
@@ -364,7 +381,7 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     """Pie común: fecha de inicio del proyecto (sin link: el código es privado desde el Bloque 9 post-Twitter),
     contacto (mailto y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
     return (f'{extra}{"<br>" if extra else ""}'
-            f'{NOMBRE_SITIO}. Proyecto iniciado el '
+            f'{NOMBRE_SITIO}, por {AUTOR}{boton_linkedin()}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
             + (f'<a href="{escape(URL_SUSCRIBIRSE)}" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")
             + f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
@@ -388,7 +405,7 @@ def firma(inicio: str) -> str:
     """Firma de la cabecera (C1 del bloque de identidad visual, decisión de Pedro): "por Pedro Thill", en serif,
     bajo el título de todas las páginas, con link a Acerca. `inicio`: ruta a la home desde la página ("./", "../")."""
     return (f'<div class="bajada-sitio">{escape(BAJADA_SITIO)}</div>'
-            f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a> {i18n.BOTON}</div>')
+            f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a>{boton_linkedin()} {i18n.BOTON}</div>')
 
 
 def head_icono(raiz: str) -> str:

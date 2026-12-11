@@ -531,7 +531,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - **Identidad visual** (09/11/2026, decisiones de Pedro): paleta azul marino (`principal_1..3`, `principal_contexto` en
   tema.py; principal_3 = #7696C2 llega a 3:1 y su etiqueta directa va en principal_2; texto_3 = #677987, 4,5:1). Los
   textos que nombran un color salen de `tema.NOMBRE_COLOR` (nunca "bordó"/"azul" escritos a mano). Firma "por Pedro
-  Thill" en la cabecera de todas las páginas (`sitio.firma`) y bloque de autor en /acerca/. Anclas: `[id] {
+  Thill" en la cabecera de todas las páginas (`sitio.firma`) con el botón chico de LinkedIn al lado (`sitio.boton_linkedin`, también en el pie y en el bloque de autor de Acerca; pre-lanzamiento, 11/12/2026) y bloque de autor en /acerca/. Anclas: `[id] {
   scroll-margin-top }` en `sitio.CSS_IDENTIDAD` (la barra de navegación es sticky). **Escala de 5A/Máx**
   (`dashboard.escala_larga`): las series con `nominal_pesos: true` o `escala_log_largo: true` (dólares, depósitos,
   M2/M3) en niveles positivos pasan a escala logarítmica en 5A y Máx, con rótulo "escala logarítmica"; con negativos
