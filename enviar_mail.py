@@ -635,17 +635,17 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
         dato_nuevo = mail_agenda.html_apertura(agenda, DASHBOARD_URL)
         calendario = mail_agenda.html_calendario(agenda, DASHBOARD_URL + URL_AGENDA)
     if sitio.URL_BAJA:   # Bloque 4: el formulario de baja de Google
-        pie_baja = (f'Recibís este mail porque te suscribiste a Radar AR. <a href="{escape(sitio.URL_BAJA)}" '
+        pie_baja = (f'Recibís este mail porque te suscribiste a radAR. <a href="{escape(sitio.URL_BAJA)}" '
                     f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
     elif baja:
-        pie_baja = (f'Recibís este mail porque te suscribiste a Radar AR. <a href="mailto:{escape(baja)}?subject=Baja" '
+        pie_baja = (f'Recibís este mail porque te suscribiste a radAR. <a href="mailto:{escape(baja)}?subject=Baja" '
                     f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
     else:
-        pie_baja = "Recibís este mail porque te suscribiste a Radar AR. Para darte de baja, respondé este mail con la palabra BAJA."
+        pie_baja = "Recibís este mail porque te suscribiste a radAR. Para darte de baja, respondé este mail con la palabra BAJA."
     serif = "Georgia,'Times New Roman',serif"
     return f"""<div style="background:#F3F5F8;padding:0"><div style="max-width:600px;margin:0 auto;background:#fff;font-family:{TEMA['fuente']};color:{TEMA['texto']}">
  <div style="background:{TEMA['principal_1']};color:#fff;padding:18px 24px 16px">
-  <div style="font-family:{serif};font-size:24px;font-weight:700">Radar AR</div>
+  <div style="font-family:{serif};font-size:24px;font-weight:700">rad<span style="color:{TEMA['principal_contexto']}">AR</span></div>
   <div style="font-size:13px;color:{TEMA['principal_contexto']};margin-top:3px">{escape(" · ".join(contexto))}</div>
  </div>
  <div style="padding:2px 24px 22px">{lineas}
@@ -656,7 +656,7 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
   {_render_noticias(argentinas)}
   {_h3("Noticias internacionales")}
   {_render_noticias(internacionales)}
-  <div style="margin-top:26px;text-align:center"><a href="{DASHBOARD_URL}" style="display:inline-block;background:{TEMA['principal_1']};color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;font-size:14px">Ver el Radar completo →</a></div>
+  <div style="margin-top:26px;text-align:center"><a href="{DASHBOARD_URL}" style="display:inline-block;background:{TEMA['principal_1']};color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;font-size:14px">Ver el radAR completo →</a></div>
  </div>
  <div style="background:{TEMA['franja_fondo']};padding:14px 24px;font-size:11px;color:{TEMA['texto_3']};line-height:1.5">
   Fuentes: INDEC, BCRA, BYMA, ArgentinaDatos y los medios citados. Generado automáticamente.<br>{pie_baja}
@@ -697,8 +697,8 @@ def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipa
     ocultos = [x.strip() for x in re.split(r"[,\n\r]+", to_raw or "") if x.strip()]
     sobre = [user] + [x for x in dict.fromkeys(ocultos) if x.lower() != user.lower()]
     msg = MIMEMultipart("alternative")
-    msg["Subject"] = f"Radar AR · {datetime.now(ZONA_AR):%d/%m}"   # Bloque 11: nombre del sitio
-    msg["From"] = formataddr(("Radar AR", user))
+    msg["Subject"] = f"radAR · {datetime.now(ZONA_AR):%d/%m}"   # Bloque 11: nombre del sitio
+    msg["From"] = formataddr(("radAR", user))
     msg["To"] = user
     msg.attach(MIMEText(html, "html", "utf-8"))
     return msg, sobre

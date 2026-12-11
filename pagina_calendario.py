@@ -207,7 +207,7 @@ JS = r"""
     const ymd = s => s.replace(/-/g, '');
     const utc = (f, h) => { const d = new Date(`${f}T${h}:00-03:00`); return d.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; };
     const sello = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
-    const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Radar AR//Agenda//ES', 'CALSCALE:GREGORIAN'];
+    const lin = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//radAR//Agenda//ES', 'CALSCALE:GREGORIAN'];
     E.filter(e => !ocultos.has(e.g)).forEach((e, i) => {
       const fin = new Date(e.f + 'T12:00:00Z'); fin.setUTCDate(fin.getUTCDate() + 1);
       lin.push('BEGIN:VEVENT', `UID:${ymd(e.f)}-${e.g}-${i}@monitor-coyuntura`, `DTSTAMP:${sello}`,
@@ -612,8 +612,8 @@ def ics(eventos: list[dict], ahora: datetime) -> str:
     """Calendario .ics (RFC 5545) con todos los eventos de la página, para suscribirse (docs/calendario/agenda.ics).
     Con hora: en UTC (la hora AR + 3, sin horario de verano), 30 minutos; sin hora: evento de día completo."""
     sello = (ahora + timedelta(hours=3)).strftime("%Y%m%dT%H%M%SZ")
-    lin = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Radar AR//Agenda//ES", "CALSCALE:GREGORIAN",
-           "X-WR-CALNAME:Agenda · Radar AR", "X-WR-TIMEZONE:America/Argentina/Buenos_Aires"]
+    lin = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//radAR//Agenda//ES", "CALSCALE:GREGORIAN",
+           "X-WR-CALNAME:Agenda · radAR", "X-WR-TIMEZONE:America/Argentina/Buenos_Aires"]
     for i, e in enumerate(eventos):
         f = date.fromisoformat(e["f"])
         lin += ["BEGIN:VEVENT", f"UID:{f:%Y%m%d}-{e['g']}-{i}@monitor-coyuntura", f"DTSTAMP:{sello}"]

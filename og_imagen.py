@@ -42,10 +42,12 @@ def generar(salida: Path = SALIDA) -> Path:
     serif = lambda t: _fuente(["georgiab.ttf", "DejaVuSerif-Bold.ttf"], t)
     serif_i = lambda t: _fuente(["georgiai.ttf", "DejaVuSerif.ttf"], t)
     sans = lambda t: _fuente(["arial.ttf", "DejaVuSans.ttf"], t)
-    d.text((88, 130), NOMBRE_SITIO, font=serif(116), fill="#FFFFFF")
-    a, b = BAJADA_SITIO.split(", ", 1)
-    d.text((92, 292), a + ",", font=sans(40), fill=TEMA["principal_contexto"])
-    d.text((92, 344), b, font=sans(40), fill=TEMA["principal_contexto"])
+    # "radAR" (11/12/2026): el AR en el celeste de contexto, como en la cabecera; debajo, el subtítulo.
+    base = NOMBRE_SITIO[:-2]
+    d.text((88, 150), base, font=serif(128), fill="#FFFFFF")
+    d.text((88 + d.textlength(base, font=serif(128)), 150), NOMBRE_SITIO[-2:], font=serif(128),
+           fill=TEMA["principal_contexto"])
+    d.text((94, 322), BAJADA_SITIO.upper(), font=sans(38), fill=TEMA["principal_contexto"])
     d.text((92, 508), "por ", font=serif_i(36), fill="#FFFFFF")
     d.text((92 + d.textlength("por ", font=serif_i(36)), 508), AUTOR, font=serif(36), fill="#FFFFFF")
     _radar(d, 940, 300, 200, 4)

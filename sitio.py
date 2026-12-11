@@ -82,7 +82,10 @@ CSS_IDENTIDAD = """
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
   .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:14px; }
   .h-suscribite a { font-weight:700; }
-  header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:6px; }
+  header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
+    letter-spacing:.14em; font-weight:700; }
+  /* Marca "radAR" (11/12/2026): el AR en el celeste de contexto. */
+  header.masthead h1 .marca-ar { color:var(--principal-contexto); }
   header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
   /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
   header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
@@ -210,9 +213,16 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
 
 
 URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
-NOMBRE_SITIO = "Radar AR"   # ronda post-Twitter, Bloque 11 (nombre elegido por Pedro el 09/12/2026); antes "Monitor de coyuntura · Argentina"
-BAJADA_SITIO = "Datos de la economía argentina, actualizados todos los días"
-TITULO_HOME = f"{NOMBRE_SITIO} · Datos de la economía argentina"
+NOMBRE_SITIO = "radAR"   # Bloque 11 post-Twitter (09/12/2026); escrito "radAR" desde el 11/12/2026 (decisión de Pedro)
+BAJADA_SITIO = "Monitor de coyuntura"   # subtítulo bajo la marca (decisión de Pedro del 11/12/2026)
+TITULO_HOME = f"{NOMBRE_SITIO} · {BAJADA_SITIO}"
+
+
+def marca_html(texto: str) -> str:
+    """La marca de la cabecera con el "AR" destacado (rad<b>AR</b>); cualquier otro texto, escapado tal cual."""
+    if texto != NOMBRE_SITIO:
+        return escape(texto)
+    return 'rad<span class="marca-ar">AR</span>'
 IMAGEN_COMPARTIR = "img/compartir.png"
 # Newsletter (ronda post-Twitter, Bloque 4, Google Forms: decisión de Pedro del 09/12/2026). Links PÚBLICOS de los dos
 # formularios; vacíos = el sitio no muestra "Suscribite" y el mail usa la baja por respuesta. Ver docs_internos/NEWSLETTER.md.
@@ -380,8 +390,8 @@ def head_i18n(raiz: str) -> str:
 def firma(inicio: str) -> str:
     """Firma de la cabecera (C1 del bloque de identidad visual, decisión de Pedro): "por Pedro Thill", en serif,
     bajo el título de todas las páginas, con link a Acerca. `inicio`: ruta a la home desde la página ("./", "../")."""
-    return (f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a>'
-            f' {i18n.BOTON}</div><div class="bajada-sitio">{escape(BAJADA_SITIO)}</div>')
+    return (f'<div class="bajada-sitio">{escape(BAJADA_SITIO)}</div>'
+            f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a> {i18n.BOTON}</div>')
 
 
 def head_icono(raiz: str) -> str:
@@ -418,7 +428,7 @@ def pagina(titulo: str, titulo_sitio: str, sub: str, nav_html: str, cuerpo: str,
 </style></head>
 <body>
 <header class="masthead"><div class="wrap">
-  <h1><a href="{inicio}">{escape(titulo_sitio)}</a></h1>
+  <h1><a href="{inicio}">{marca_html(titulo_sitio)}</a></h1>
   {firma(inicio)}
   <div class="sub">{sub}</div>
 </div></header>

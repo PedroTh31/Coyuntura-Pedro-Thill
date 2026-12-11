@@ -1,4 +1,4 @@
-# Newsletter de Radar AR con Google Forms (ronda post-Twitter, Bloque 4)
+# Newsletter de radAR con Google Forms (ronda post-Twitter, Bloque 4)
 
 Decisión de Pedro del 09/12/2026: sin servicios pagos. Gratis, con su cuenta de Google.
 
@@ -19,15 +19,15 @@ destinatarios por día; pasados los ~400 suscriptores hay que pensar otra cosa.
 
 ## Paso a paso (lo hace Pedro, una vez)
 
-1. **Formulario de alta.** forms.google.com → en blanco → título "Suscribite a Radar AR", descripción "Un mail por
+1. **Formulario de alta.** forms.google.com → en blanco → título "Suscribite a radAR", descripción "Un mail por
    día hábil a las 7: indicadores, agenda y noticias. Te podés dar de baja cuando quieras."
    - Configuración → Respuestas → **Recopilar direcciones de correo electrónico: Verificadas** (la persona entra con su
      cuenta de Google: así nadie puede anotar la dirección de otro). La alternativa "Ingresadas por la persona"
      acepta cualquier mail, pero cualquiera puede anotar a otro.
    - No hace falta ninguna pregunta más.
-2. **Hoja.** En el formulario: Respuestas → Vincular con Hojas de cálculo → Crear una hoja nueva ("Radar AR
+2. **Hoja.** En el formulario: Respuestas → Vincular con Hojas de cálculo → Crear una hoja nueva ("radAR
    suscriptores"). En la hoja, renombrar la pestaña de respuestas a **`Altas`**.
-3. **Formulario de baja.** Otro formulario, "Darte de baja de Radar AR", también con direcciones **Verificadas**.
+3. **Formulario de baja.** Otro formulario, "Darte de baja de radAR", también con direcciones **Verificadas**.
    Respuestas → Vincular con Hojas de cálculo → **Seleccionar una hoja existente** → la misma. Renombrar la pestaña
    nueva a **`Bajas`**.
 4. **Script.** En la hoja: Extensiones → Apps Script → borrar lo que haya y pegar el contenido de

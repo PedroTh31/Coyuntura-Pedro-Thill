@@ -119,8 +119,9 @@ class TestFirma(unittest.TestCase):
     def test_firma_en_la_cabecera(self):
         # Ronda Twitter, Bloque 1: la firma lleva al lado el botón ES/EN.
         # Bloque 11 post-Twitter: debajo, la bajada del sitio.
-        firma = ('<div class="firma">por <a href="../acerca/">Pedro Thill</a> ' + sitio.i18n.BOTON + '</div>'
-                 '<div class="bajada-sitio">Datos de la economía argentina, actualizados todos los días</div>')
+        # 11/12/2026: el subtítulo "Monitor de coyuntura" va arriba de la firma.
+        firma = ('<div class="bajada-sitio">Monitor de coyuntura</div>'
+                 '<div class="firma">por <a href="../acerca/">Pedro Thill</a> ' + sitio.i18n.BOTON + '</div>')
         self.assertEqual(sitio.firma("../"), firma)
         h = sitio.pagina("t", "Sitio", "sub", "", "", inicio="../")
         self.assertIn(firma, h)
@@ -154,14 +155,15 @@ if __name__ == "__main__":
 
 
 class TestNombreRadar(unittest.TestCase):
-    """Ronda post-Twitter, Bloque 11: el sitio se llama "Radar AR" (decisión de Pedro del 09/12/2026)."""
+    """Bloque 11 post-Twitter: "Radar AR" (09/12/2026); desde el 11/12/2026 "radAR", con el AR destacado en la cabecera."""
 
     def test_nombre_en_cabecera_pestania_y_tarjeta(self):
         h = sitio.pagina(f"Precios · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO, "sub", "", "", inicio="../",
                          descripcion="d", ruta="precios/")
-        self.assertIn("<title>Precios · Radar AR</title>", h)
-        self.assertIn('<a href="../">Radar AR</a></h1>', h)
-        self.assertIn('property="og:site_name" content="Radar AR"', h)
+        self.assertIn("<title>Precios · radAR</title>", h)
+        self.assertIn('<a href="../">rad<span class="marca-ar">AR</span></a></h1>', h)
+        self.assertIn('<div class="bajada-sitio">Monitor de coyuntura</div>', h)
+        self.assertIn('property="og:site_name" content="radAR"', h)
         self.assertIn('<link rel="icon" type="image/svg+xml" href="../img/favicon.svg">', h)
         for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "compartir.png"):
             self.assertTrue((RAIZ / "docs" / "img" / f).exists(), f)
@@ -170,12 +172,12 @@ class TestNombreRadar(unittest.TestCase):
         for f in ("sitio.py", "dashboard.py", "pagina_home.py", "pagina_calendario.py", "descargas.py", "coyuntura.py",
                   "enviar_mail.py", "i18n/es.json", "i18n/en.json"):
             s = (RAIZ / f).read_text(encoding="utf-8")
-            for viejo in ("Monitor de coyuntura · Argentina", "Argentina Economic Monitor", "Coyuntura Argentina ·"):
+            for viejo in ("Monitor de coyuntura · Argentina", "Argentina Economic Monitor", "Coyuntura Argentina ·", "Radar AR"):
                 self.assertNotIn(viejo, s.replace('antes "Monitor de coyuntura · Argentina"', ""), f"{viejo} en {f}")
 
     def test_mail(self):
         import enviar_mail as M
         msg, _ = M.armar_mensaje("<p>x</p>", "cuenta@ejemplo.com", "")
-        self.assertTrue(msg["Subject"].startswith("Radar AR · "))
-        self.assertEqual(msg["From"], "Radar AR <cuenta@ejemplo.com>")
-        self.assertIn("Ver el Radar completo →", M.armar_html([], [], []))
+        self.assertTrue(msg["Subject"].startswith("radAR · "))
+        self.assertEqual(msg["From"], "radAR <cuenta@ejemplo.com>")
+        self.assertIn("Ver el radAR completo →", M.armar_html([], [], []))

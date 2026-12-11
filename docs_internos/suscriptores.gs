@@ -1,5 +1,5 @@
 /**
- * Radar AR — lista de suscriptores del mail diario (ronda post-Twitter, Bloque 4, opción Google Form de Pedro).
+ * radAR — lista de suscriptores del mail diario (ronda post-Twitter, Bloque 4, opción Google Form de Pedro).
  *
  * Va pegado en la hoja de cálculo que reciben los dos formularios de Google ("Suscribite" y "Darte de baja"):
  * Extensiones → Apps Script. Lo publica Pedro UNA vez como aplicación web (paso a paso en docs_internos/NEWSLETTER.md).

@@ -3384,7 +3384,7 @@ function armarPNG(cell, cv) {
   const desc = txt(cell.querySelector('.cdesc'));
   const sub = txt(document.querySelector('header .sub'));
   const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
-  const marca = 'Radar AR · por Pedro Thill · ' + location.host + location.pathname;
+  const marca = 'radAR · por Pedro Thill · ' + location.host + location.pathname;
   const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
   const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
   const m = document.createElement('canvas').getContext('2d');
@@ -3474,8 +3474,8 @@ __I18N_PIE__
             .replace("__ICONO__", sitio.head_icono(raiz or "")).replace("__I18N__", sitio.head_i18n(raiz or "")).replace("__I18N_PIE__", i18n.PIE_JS)
             .replace("__AHORA__", ahora).replace("__FIRMA__", sitio.firma(raiz or "./")).replace("__NAV__", nav).replace("__IDENTIDAD__", sitio.CSS_IDENTIDAD)
             .replace("__FUENTES__", fuentes_pagina or FUENTES_HEADER_DEFAULT)
-            .replace("__H1__", f'<a href="{raiz or "./"}" class="h1-link">{titulo_pagina}</a>' if tema is not None
-                     else titulo_pagina)
+            .replace("__H1__", f'<a href="{raiz or "./"}" class="h1-link">{sitio.marca_html(titulo_pagina)}</a>' if tema is not None
+                     else sitio.marca_html(titulo_pagina))
             .replace("__TITULO__", titulo_pagina if tema is None else f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}')
             .replace("__META__", "" if tema is None else sitio.meta_compartir(
                 f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}', _desc_compartir(tema, charts),
