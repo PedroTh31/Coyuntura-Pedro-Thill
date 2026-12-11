@@ -310,7 +310,13 @@ def _calcular(ind, start):
                 s["valor"] = s["valor"].rolling(12, min_periods=12).sum()
             return s[["fecha", "valor"]].dropna()
         s["valor"] = s["nom"] / s["ipc"]
-        s["valor"] = s["valor"] / s["valor"].iloc[0] * 100   # base 100 al inicio de la serie
+        if ind.get("base_indice"):   # pre-lanzamiento (11/12/2026): base fija y nombrada en la unidad ("dic-2016 = 100")
+            b = s.loc[s["fecha"] == pd.Timestamp(ind["base_indice"]), "valor"]
+            if b.empty or not b.iloc[0] > 0:
+                raise ValueError(f"'base_indice' {ind['base_indice']} sin dato en {ind['nombre']}")
+            s["valor"] = s["valor"] / b.iloc[0] * 100
+        else:
+            s["valor"] = s["valor"] / s["valor"].iloc[0] * 100   # base 100 al inicio de la serie
         return s[["fecha", "valor"]]
     if tipo == "brecha":
         # brecha = (paralelo / oficial - 1) * 100, sobre cotizaciones diarias

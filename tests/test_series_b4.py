@@ -53,6 +53,15 @@ class RealConFuentePropia(unittest.TestCase):
         tr.assert_called_once_with(sub, None)
         self.assertEqual(list(s["valor"]), [110.0, 110.0])
 
+    def test_indice_con_base_fija(self):
+        # Pre-lanzamiento (11/12/2026): el salario real va con base nombrada (dic-2016 = 100), no "100 al inicio".
+        nom = pd.DataFrame({"fecha": pd.to_datetime(["2016-11-01", "2016-12-01", "2017-01-01"]), "valor": [90.0, 100.0, 120.0]})
+        ipc = pd.DataFrame({"fecha": nom["fecha"], "valor": [100.0, 100.0, 100.0]})
+        ind = {"nombre": "x", "calculo": "real", "nominal_id": "n", "deflactor_id": "ipc", "base_indice": "2016-12-01"}
+        with mock.patch.object(run, "_dg", side_effect=[nom, ipc]):
+            s = run._calcular(ind, None)
+        self.assertEqual([round(v, 6) for v in s["valor"]], [90.0, 100.0, 120.0])
+
     def test_fuente_en_el_encabezado(self):
         ind = {"nombre": "x", "calculo": "real", "nominal": {"fuente": "bcra", "id_variable": 114},
                "deflactor_id": "148.3_INIVELNAL_DICI_M_26"}

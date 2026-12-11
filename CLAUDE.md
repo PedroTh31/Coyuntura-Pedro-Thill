@@ -817,7 +817,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   Transitorios / Transferencia de Utilidades. Mes base FIJO a propósito: la `nota` y la
   `unidad` lo nombran ("millones de $ de ago-2026"), así que moverlo implica actualizar
   también esos textos. Falla explícitamente si el IPC no tiene dato en `base_fecha`. Con el
-  IPC 148.3_INIVELNAL_DICI_M_26 la serie real arranca en dic-2016 (inicio de ese IPC).
+  IPC 148.3_INIVELNAL_DICI_M_26 la serie real arranca en dic-2016 (inicio de ese IPC). Con `base_indice: "AAAA-MM-01"` el índice vale 100 en ese
+  mes (fijo, nombrado en la `unidad`; falla si no hay dato): el salario real va con `base_indice: "2016-12-01"` y unidad
+  "índice dic-2016 = 100" desde el 11/12/2026 (antes "índice base 100 al inicio").
 - `calculo: brecha` + `casa_alta` + `casa_base` → (alta/base − 1)·100 (brecha cambiaria).
 - `calculo: interanual` + `base_id` → variación % interanual de una serie de datos_gob.
 - `calculo: acumulado_12m` + `base_id` → suma móvil de los últimos 12 meses de una serie de
