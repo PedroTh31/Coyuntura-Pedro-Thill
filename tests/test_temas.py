@@ -87,10 +87,11 @@ class TestSlugs(unittest.TestCase):
 
 
 class TestSitio(unittest.TestCase):
-    def test_mail_ofuscado(self):
+    def test_mail_de_contacto(self):
+        # Pre-lanzamiento (11/12/2026): mailto común, no "#".
         pie = sitio.pie_sitio("../")
-        self.assertNotIn("pedrothill31", pie)
-        self.assertNotIn("@gmail", pie)
+        self.assertIn('href="mailto:pedrothill31@gmail.com"', pie)
+        self.assertNotIn('href="#"', pie)
         self.assertIn("linkedin.com/in/pedro-thill-286076218", pie)
         self.assertNotIn("github.com", pie)   # Bloque 9 post-Twitter: el código es privado
         self.assertIn("9 de julio de 2026", pie)
@@ -148,13 +149,13 @@ class TestHome(unittest.TestCase):
         self.assertIn("2 series sin datos nuevos", out)
         self.assertIn('href="estado/#demorados"', out)
         self.assertIn("▲", out)
-        self.assertNotIn("pedrothill31", out)
+        self.assertIn("mailto:pedrothill31@gmail.com", out)   # pre-lanzamiento: mailto común
         self.assertIn("Calendario del INDEC no disponible hoy", H.html(datos, tr, None, "x"))
 
     def test_acerca(self):
         out = H.html_acerca("07/11/2026")
         self.assertIn("9 de julio de 2026", out)
-        self.assertNotIn("pedrothill31", out)
+        self.assertIn("mailto:pedrothill31@gmail.com", out)   # pre-lanzamiento: mailto común
         self.assertNotIn("[canal a definir]", out)
 
 

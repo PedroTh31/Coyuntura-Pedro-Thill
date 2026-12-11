@@ -2,6 +2,7 @@
 import os
 import sys
 import tempfile
+import re
 import unittest
 from pathlib import Path
 
@@ -45,7 +46,7 @@ class TestChequear(unittest.TestCase):
     def test_el_pie_no_linkea_al_repo(self):
         pie = sitio.pie_sitio("../")
         self.assertNotIn("github.com", pie)
-        self.assertNotIn("@", pie.split("<script>")[0])
+        self.assertEqual(re.findall(r"[\w.]+@[\w.]+", pie), [sitio.MAIL_CONTACTO])   # sólo el de contacto
 
 
 if __name__ == "__main__":

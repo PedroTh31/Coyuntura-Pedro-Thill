@@ -261,8 +261,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     checkbox (D6). Sin agenda: "Calendario del INDEC no disponible hoy". Nada estimado.
   - `sitio.py`: armazón común de las páginas nuevas (cabecera, nav, pie, CSS base desde tema.py), `slug()` de
     las cards (D7, `slug:` opcional en el yaml), `nav_sitio()` (Pulso · Agenda · temas · Descargas), `pie_sitio()`
-    (inicio del proyecto, sin link desde el Bloque 9 post-Twitter: el código es privado, Acerca, LinkedIn y el mail OFUSCADO: va invertido en dos
-    partes y lo arma el JS al hacer click; nunca escribir la dirección completa en un HTML).
+    (inicio del proyecto, sin link desde el Bloque 9 post-Twitter: el código es privado, Acerca, LinkedIn y el mail de contacto como `mailto:` común
+    (`sitio.MAIL_CONTACTO`; pedido de Pedro del 11/12/2026, antes iba ofuscado y el link se veía como "#"). Es la única
+    dirección que va escrita en el sitio).
   - E2: `temas.py` + bloque `temas:` de indicadores.yaml (cada ítem = nombre de card, `tabla:`, "Semáforo
     del EMAE" o los extras de run.py; cada card en UN solo tema, sin las `solo_referencia`). run.py
     (`_generar_temas`) llama a `dashboard.generar(..., tema=, temas_nav=, raiz="../")` una vez por tema ->
@@ -302,7 +303,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     Mercados, PBI nominal en Actividad; URLs `/serie/<slug>/`; mapeo de temas en un bloque `temas:` de
     indicadores.yaml; financiera.html pasa a redirigir a `/mercados/`; anclas viejas (`#precios`, ...)
     redirigidas desde la home. Pie y Acerca: "Proyecto iniciado el 9 de julio de 2026"
-    (sin link al repo desde el Bloque 9 post-Twitter); contacto por mail (ofuscado, nunca completo en el HTML) y LinkedIn.
+    (sin link al repo desde el Bloque 9 post-Twitter); contacto por mail (`mailto:`, sitio.MAIL_CONTACTO) y LinkedIn.
   - E5 (identidad A+B+C, elegida por Pedro): A = cabecera, títulos de página y titulares en serif del sistema
     (`fuente_titulares` de tema.py, Georgia/Times; kickers, valores y datos siguen en sans); B = rampa
     protagonista ciruela (`principal_1..3`, `principal_contexto`; antes `azul_*`, renombrado en tema.py, las

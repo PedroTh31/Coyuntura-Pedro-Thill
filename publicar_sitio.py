@@ -3,7 +3,7 @@
 El código vive en un repo privado; coyuntura.yml copia `docs/` a un repo público aparte (sólo el sitio, sin
 historial) con una clave de despliegue (secret SITIO_DEPLOY_KEY). Antes de cada subida, `python publicar_sitio.py
 docs` revisa que en la carpeta haya sólo archivos del sitio y nada que no deba salir: tokens, claves, direcciones de
-mail completas (el de contacto va ofuscado, sitio.JS_MAIL) ni el valor de ningún secret de la corrida. Si encuentra
+mail completas (salvo la de contacto, sitio.MAIL_CONTACTO, que va a propósito desde el 11/12/2026) ni el valor de ningún secret de la corrida. Si encuentra
 algo, sale con error y no se publica.
 """
 from __future__ import annotations
@@ -22,6 +22,7 @@ PATRONES = [
     ("clave privada", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----")),
     ("dirección de mail", re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")),
 ]
+MAIL_CONTACTO = "pedrothill31@gmail.com"   # el de sitio.MAIL_CONTACTO (pedido de Pedro): el único mail permitido
 # Secrets de la corrida: su valor nunca puede aparecer en el sitio (MAIL_TO puede traer varias direcciones).
 SECRETS = ("INDEC_API_TOKEN", "GMAIL_APP_PASSWORD", "GMAIL_USER", "MAIL_TO", "KIT_API_KEY", "SITIO_DEPLOY_KEY")
 
@@ -49,13 +50,13 @@ def chequear(carpeta: Path, env: dict | None = None) -> list[str]:
             continue
         if f.suffix.lower() in BINARIOS:
             continue
-        texto = f.read_text(encoding="utf-8", errors="replace")
+        texto = f.read_text(encoding="utf-8", errors="replace").replace(MAIL_CONTACTO, "")
         for nombre, rx in PATRONES:
             m = rx.search(texto)
             if m:
                 problemas.append(f"{rel}: {nombre} ({m.group(0)[:4]}…)")
         for s in secretos:
-            if s in texto:
+            if s in texto and s != MAIL_CONTACTO:
                 problemas.append(f"{rel}: contiene el valor de un secret")
                 break
     return problemas

@@ -408,7 +408,7 @@ su método en la nota.</p>
 <h2>Quién lo hace</h2>
 <p>Lo hace Pedro Thill. Es un proyecto personal, gratuito y automatizado. No es asesoramiento financiero ni una publicación
 oficial.</p>
-<p><b>Contacto:</b> <a href="#" class="mail">por mail</a> · <a href="{sitio.LINKEDIN}" rel="noopener">LinkedIn</a></p>
+<p><b>Contacto:</b> <a href="mailto:{sitio.MAIL_CONTACTO}">por mail</a> · <a href="{sitio.LINKEDIN}" rel="noopener">LinkedIn</a></p>
 </article>"""
     return sitio.pagina(f"Acerca · {TITULO_SITIO}", TITULO_SITIO, f"Actualizado {escape(ahora_txt)}",
                         sitio.nav_sitio("../", "", temas_nav), cuerpo, css=CSS_ACERCA, pie=sitio.pie_sitio("../"),

@@ -250,9 +250,9 @@ def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
             + f'{salto}<link rel="canonical" href="{escape(url, quote=True)}">')
 AUTOR = "Pedro Thill"
 LINKEDIN = "https://www.linkedin.com/in/pedro-thill-286076218/"
-# Mail de contacto OFUSCADO (pedido de Pedro: nunca completo en el HTML). Va en dos partes invertidas;
-# el JS lo arma recién al hacer click. Ver JS_MAIL.
-_MAIL_U, _MAIL_D = "pedrothill31"[::-1], "gmail.com"[::-1]
+# Mail de contacto, como mailto: común (pre-lanzamiento, pedido de Pedro del 11/12/2026: antes iba ofuscado y el link
+# se veía como "#"). Es el único mail que va escrito en el sitio; ningún otro (alertas, suscriptores) va al repo.
+MAIL_CONTACTO = "pedrothill31@gmail.com"
 
 # (título, carpeta) de las páginas de tema, en el orden del nav. Lo completa run.py desde el bloque
 # `temas:` de indicadores.yaml (temas.py); este default es el mismo orden, para tests y para el calendario.
@@ -358,20 +358,17 @@ def nav_sitio(raiz: str, activo: str, temas_nav=None) -> str:
             + JS_MENU)
 
 
-JS_MAIL = (f"document.querySelectorAll('a.mail').forEach(a=>a.addEventListener('click',e=>{{e.preventDefault();"
-           f"const r=x=>x.split('').reverse().join('');location.href='mailto:'+r('{_MAIL_U}')+'@'+r('{_MAIL_D}');}}));")
 
 
 def pie_sitio(raiz: str, extra: str = "") -> str:
     """Pie común: fecha de inicio del proyecto (sin link: el código es privado desde el Bloque 9 post-Twitter),
-    contacto (mail ofuscado y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
+    contacto (mailto y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
     return (f'{extra}{"<br>" if extra else ""}'
             f'{NOMBRE_SITIO}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
             + (f'<a href="{escape(URL_SUSCRIBIRSE)}" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")
             + f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
-            f'<a href="#" class="mail">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>'
-            f'<script>{JS_MAIL}</script>')
+            f'<a href="mailto:{MAIL_CONTACTO}">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>')
 
 
 @functools.lru_cache(maxsize=1)
