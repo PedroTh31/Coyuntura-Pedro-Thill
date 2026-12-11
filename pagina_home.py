@@ -296,7 +296,15 @@ def html_agenda(agenda: dict | None) -> str:
     return f'<section class="h-sec ag" id="agenda">{tit}{cuerpo or "<p class=h-nada>Sin eventos en lo que queda de la semana.</p>"}</section>'
 
 
-def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None) -> str:
+def linea_actualizacion(ahora_txt: str, completa_txt: str | None = None) -> str:
+    """Encabezado de la home (pre-lanzamiento, 11/12/2026): lo que pasó, no el horario previsto. `completa_txt`: fecha
+    y hora de la última corrida COMPLETA (macro y cierres de mercado) si ésta fue una liviana; None si fue completa."""
+    medio = f" · macro y cierres: corrida completa del {completa_txt}" if completa_txt else ""
+    return f"Actualizado {ahora_txt}{medio} · mercado: en rueda, cada 30 s"
+
+
+def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None,
+         completa_txt: str | None = None) -> str:
     minis, tiles = {}, ""
     for k, d in enumerate(datos):
         if d.get("mini"):
@@ -323,7 +331,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
     pagina = sitio.pagina(sitio.TITULO_HOME, TITULO_SITIO,
-                          f"Actualizado {escape(ahora_txt)} · datos públicos · macro: cada día hábil a las 17:30 · mercado: en rueda, cada 30 s",
+                          escape(linea_actualizacion(ahora_txt, completa_txt)),
                           sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
                           inicio="./", ruta="",
@@ -332,9 +340,10 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
     return pagina
 
 
-def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html") -> Path:
+def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html",
+            completa_txt: str | None = None) -> Path:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav), encoding="utf-8")
+    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav, completa_txt), encoding="utf-8")
     return ruta
 
 

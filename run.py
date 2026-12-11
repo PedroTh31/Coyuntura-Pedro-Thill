@@ -984,7 +984,12 @@ def main(modo: str = "completa"):
         datos = pagina_home.armar_datos_clave((cfg.get("home") or {}).get("datos_clave", []), cards_sitio,
                                               temas.tema_de_item(temas_cfg), historico,
                                               indicadores + financiera_propios, frescura_ctx)
-        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav)
+        completa_txt = None   # pre-lanzamiento: en una liviana, la home dice de cuándo es la última completa
+        uc_comp = corridas.ultima_completa(previa) if modo != "completa" else None
+        if uc_comp and uc_comp.get("fecha") and uc_comp.get("hora"):
+            completa_txt = f'{date.fromisoformat(uc_comp["fecha"]):%d/%m} {uc_comp["hora"][:5]}'
+        pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav,
+                            completa_txt=completa_txt)
         pagina_home.generar_acerca(ahora_txt, temas_nav)
     except Exception as e:
         print(f"::warning title=Home::no se pudo generar: {type(e).__name__}: {e}")

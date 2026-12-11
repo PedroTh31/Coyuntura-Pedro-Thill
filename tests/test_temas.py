@@ -184,6 +184,15 @@ class TestRedireccionTemaPartido(unittest.TestCase):
         self.assertEqual([s for s, v in viejos.items() if v == "dinero-y-credito"], ["tasas", "dinero", "credito"])
 
 
+class TestLineaActualizacion(unittest.TestCase):
+    def test_dice_lo_que_paso(self):
+        # Pre-lanzamiento (11/12/2026): sin horario prometido; en una liviana, de cuándo es la última completa.
+        import pagina_home
+        self.assertEqual(pagina_home.linea_actualizacion("11/12/2026 06:38", "11/12 00:12"),
+                         "Actualizado 11/12/2026 06:38 · macro y cierres: corrida completa del 11/12 00:12 · mercado: en rueda, cada 30 s")
+        self.assertNotIn("17:30", pagina_home.linea_actualizacion("11/12/2026 17:41"))
+
+
 class TestContadorPortada(unittest.TestCase):
     """Pre-lanzamiento (11/12/2026): los temas que son sólo paneles no dicen "0 series" en la portada."""
 
