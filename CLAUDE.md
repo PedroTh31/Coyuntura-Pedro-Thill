@@ -1008,6 +1008,13 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - `rezago_normal_dias: N` → para series con un rezago de publicación estructural conocido
   (ej. el TCR multilateral depende del IPC de varios países); pone un piso al umbral del
   chequeo de frescura para no repetir la misma alerta todos los días.
+- `variacion_real: true` → la variación bajo el valor de la card es la interanual REAL (deflactada por "IPC nivel general
+  (índice)", `titulares.cambio_real_ia`), sólo si los dos meses son positivos; si no, sin variación. Hoy: resultado fiscal
+  (pre-lanzamiento, 11/12/2026: antes mostraba +204,9% nominal).
+- `indicadores: [...]` en un evento de `externos:` de calendario.yaml → esas series toman la frescura (al día / atrasado /
+  próximo DD/MM (Organismo)) y la caja "Próximo dato" de ese calendario oficial (`frescura.asociar_externos`; período =
+  el mes del título anterior a la fecha). Hoy: resultado fiscal de Hacienda (pre-lanzamiento, 11/12/2026). Misma regla
+  que el INDEC: sólo si esa publicación agrega el período nuevo (no la recaudación real, que espera al IPC).
 - `sube_es_bueno: true` → la flecha de variación se pinta verde cuando el indicador SUBE y
   roja cuando baja (ej. EMAE, reservas, salario real). Por defecto (sin este flag) es al
   revés: verde si baja, roja si sube (ej. inflación, dólar). Mismo criterio en dashboard.py y

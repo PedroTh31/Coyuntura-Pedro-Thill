@@ -237,5 +237,16 @@ class TestAuxiliares(unittest.TestCase):
         self.assertEqual(T.fmt_valor(94.48, "índice"), "94,5")
 
 
+class TestCambioReal(unittest.TestCase):
+    def test_real_interanual_y_signo(self):
+        idx = pd.date_range("2025-01-01", "2026-01-01", freq="MS")
+        ipc = pd.Series([100.0] * 12 + [130.0], index=idx)
+        s = pd.Series([100.0] * 12 + [260.0], index=idx)
+        c = T.cambio_real_ia(s, ipc)     # 260 / 1,3 = 200: +100% real
+        self.assertEqual((c["texto"], c["ref"]), ("+100,0% real", "ene-25"))
+        s2 = pd.Series([-50.0] + [100.0] * 11 + [260.0], index=idx)
+        self.assertIsNone(T.cambio_real_ia(s2, ipc))   # el mismo mes del año anterior era déficit
+
+
 if __name__ == "__main__":
     unittest.main()

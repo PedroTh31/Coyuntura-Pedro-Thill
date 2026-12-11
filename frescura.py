@@ -190,6 +190,11 @@ class Contexto:
     # Bloque F1: eventos de otros organismos (calendario_externo.eventos), ya unidos y en hora AR. Sin
     # período ni frescura: sólo los usan el calendario y el mail.
     externos: list = field(default_factory=list)
+    # Pre-lanzamiento (11/12/2026): series cuyo período nuevo agrega una publicación de OTRO organismo con calendario
+    # oficial (`indicadores:` en un evento de `externos:` de calendario.yaml, hoy el resultado fiscal de Hacienda).
+    ext_de_indicador: dict = field(default_factory=dict)   # nombre -> "org:tipo"
+    fechas_ext: dict = field(default_factory=dict)         # "org:tipo" -> [{fecha, hora, periodo(Period), titulo}]
+    organismo_ext: dict = field(default_factory=dict)      # "org:tipo" -> "Hacienda"
 
     @property
     def hoy(self) -> date:
@@ -225,7 +230,49 @@ def cargar_contexto(ahora: datetime | None = None) -> Contexto:
         ctx.externos = calendario_externo.eventos(calendario_externo.cargar_cache(), cfg, ctx.hoy)
     except Exception as e:
         print(f"::warning title=Calendario externo::no se pudo leer: {type(e).__name__}: {e}")
+    asociar_externos(ctx, cfg)
     return ctx
+
+
+MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre",
+                "noviembre", "diciembre"]
+
+
+def periodo_externo(nombre_mes: str | None, fecha: date) -> pd.Period | None:
+    """El mes `nombre_mes` ("noviembre") más reciente ANTERIOR al mes de `fecha` (un dato se publica después de su
+    mes). None si el nombre no es un mes."""
+    n = (nombre_mes or "").strip().lower()
+    if n not in MESES_LARGOS:
+        return None
+    p = pd.Period(fecha, "M")
+    for k in range(1, 13):
+        q = p - k
+        if q.month == MESES_LARGOS.index(n) + 1:
+            return q
+    return None
+
+
+def asociar_externos(ctx: Contexto, cfg: dict) -> None:
+    """Llena ctx.ext_de_indicador / fechas_ext con los eventos de `externos:` que declaran `indicadores:` (sólo los
+    mensuales con período legible; un evento sin período no sirve para la frescura)."""
+    for org in cfg.get("externos") or []:
+        for ev in org.get("eventos") or []:
+            if not ev.get("indicadores"):
+                continue
+            pid = f'{org["id"]}:{ev["tipo"]}'
+            ctx.organismo_ext[pid] = org.get("organismo", org["id"])
+            for n in ev["indicadores"]:
+                ctx.ext_de_indicador[n] = pid
+            lista = []
+            for e in ctx.externos:
+                if e.get("org") != org["id"] or e.get("tipo") != ev["tipo"]:
+                    continue
+                f = date.fromisoformat(e.get("fecha_ar") or e["fecha"])
+                per = periodo_externo(e.get("periodo"), f)
+                if per is not None:
+                    lista.append({"fecha": f.isoformat(), "hora": e.get("hora_ar") or None, "periodo": per,
+                                  "titulo": e.get("titulo", "")})
+            ctx.fechas_ext[pid] = lista
 
 
 # ---------------------------------------------------------------------------------------------
@@ -274,8 +321,12 @@ def calcular(ind: dict, nombre_serie: str, fechas: pd.Series, ctx: Contexto) -> 
     if grave and frec in ("diaria", None):
         per_txt = ultima.strftime("%d/%m/%y")   # frenada hace meses: sin el año, "28/01" se lee mal
     pid = ctx.pub_de_indicador.get(nombre_serie) or ctx.pub_de_indicador.get(ind.get("nombre"))
+    pid_ext = ctx.ext_de_indicador.get(nombre_serie) or ctx.ext_de_indicador.get(ind.get("nombre"))
     if pid is not None:
         f = _con_calendario(per, frec, per_txt, ctx, pid)
+    elif pid_ext is not None and frec == "mensual":
+        f = _con_calendario(per, frec, per_txt, ctx, pid_ext, ctx.fechas_ext.get(pid_ext, []),
+                            ctx.organismo_ext.get(pid_ext, "el organismo"))
     elif frec == "diaria":
         prox = C.sumar_dias_habiles(ctx.hoy, 1, ctx.no_habiles)
         f = Frescura(per_txt, "diaria", f"próximo {_ddmm(prox)} (estimado)",
@@ -292,12 +343,14 @@ def calcular(ind: dict, nombre_serie: str, fechas: pd.Series, ctx: Contexto) -> 
     return f
 
 
-def _con_calendario(per, frec, per_txt, ctx, pid) -> Frescura:
-    if ctx.fechas is None:
+def _con_calendario(per, frec, per_txt, ctx, pid, fechas=None, organismo="INDEC") -> Frescura:
+    """`fechas`/`organismo`: las de otro organismo (asociar_externos); sin ellos, el calendario del INDEC. Un evento
+    sin hora cuenta como publicado a partir de las 23:59 de su día (no se le inventa la hora)."""
+    if fechas is None and ctx.fechas is None:
         return Frescura(per_txt, "sin_fecha", "", "No se pudo leer el calendario del INDEC en esta corrida.")
     pubs = []
-    for d in ctx.fechas.get(pid, []):
-        momento = datetime.combine(date.fromisoformat(d["fecha"]), time.fromisoformat(d["hora"]))
+    for d in (fechas if fechas is not None else ctx.fechas.get(pid, [])):
+        momento = datetime.combine(date.fromisoformat(d["fecha"]), time.fromisoformat(d["hora"] or "23:59"))
         pubs.append((momento, _misma_frecuencia(d["periodo"], frec), d))
     nuevas_publicadas = [x for x in pubs if x[0] <= ctx.ahora and x[1] > per]
     if nuevas_publicadas:
@@ -307,20 +360,32 @@ def _con_calendario(per, frec, per_txt, ctx, pid) -> Frescura:
         if ctx.hoy <= limite:
             return Frescura(per_txt, "publicado",
                             f"{nuevo_txt} publicado el {_ddmm(momento.date())}, entra en la próxima actualización",
-                            f"El INDEC publicó {nuevo_txt} el {_ddmm(momento.date())}; se incorpora en la "
+                            f"{_quien(organismo)} publicó {nuevo_txt} el {_ddmm(momento.date())}; se incorpora en la "
                             f"próxima corrida (margen: hasta el {_ddmm(limite)}, 1 día hábil).")
         return Frescura(per_txt, "atrasado", f"{nuevo_txt} se publicó el {_ddmm(momento.date())}",
-                        f"El INDEC publicó {nuevo_txt} el {_ddmm(momento.date())} y ya pasó el margen de "
+                        f"{_quien(organismo)} publicó {nuevo_txt} el {_ddmm(momento.date())} y ya pasó el margen de "
                         f"1 día hábil ({_ddmm(limite)}): el dashboard sigue mostrando {per_txt}. Puede ser "
                         "una demora de la fuente intermedia o una falla de la descarga.")
     futuras = sorted(x for x in pubs if x[0] > ctx.ahora and x[1] > per)
     if not futuras:
-        return Frescura(per_txt, "al_dia", "", "Al día. La próxima fecha todavía no figura en el calendario del INDEC.")
+        return Frescura(per_txt, "al_dia", "", f"Al día. La próxima fecha todavía no figura en el calendario {_de(organismo)}.")
     momento, p_prox, d = futuras[0]
     cuando = "hoy" if momento.date() == ctx.hoy else _ddmm(momento.date())
-    return Frescura(per_txt, "al_dia", f"próximo {cuando}, {_hora(d['hora'])}",
-                    f"Próxima publicación ({texto_periodo(p_prox)}) según el calendario del INDEC: "
+    if not d["hora"]:   # calendario sin hora (Hacienda): la fecha sola, con el organismo
+        return Frescura(per_txt, "al_dia", f"próximo {cuando} ({organismo})",
+                        f"Próxima publicación ({texto_periodo(p_prox)}) según el calendario oficial {_de(organismo)}: "
+                        f"{momento.strftime('%d/%m/%Y')} (sin hora anunciada).")
+    return Frescura(per_txt, "al_dia", f"próximo {cuando}, {_hora(d['hora'])}" + ("" if organismo == "INDEC" else f" ({organismo})"),
+                    f"Próxima publicación ({texto_periodo(p_prox)}) según el calendario {_de(organismo)}: "
                     f"{momento.strftime('%d/%m/%Y')} a las {d['hora']} h.")
+
+
+def _quien(organismo: str) -> str:
+    return "El INDEC" if organismo == "INDEC" else organismo
+
+
+def _de(organismo: str) -> str:
+    return "del INDEC" if organismo == "INDEC" else f"de {organismo}"
 
 
 # ---------------------------------------------------------------------------------------------

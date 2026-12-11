@@ -10,7 +10,8 @@ No genera imágenes: embebe los datos como JSON y los dibuja Chart.js en el nave
 """
 from __future__ import annotations
 from pathlib import Path
-from datetime import datetime
+from datetime import date, datetime
+from html import escape
 from zoneinfo import ZoneInfo
 from collections import defaultdict
 import json
@@ -1107,7 +1108,11 @@ def _completar_card(card, ind, historico, indicadores_por_nombre, grave, con_tit
     if ind.get("vista") != "incidencia_stack":
         # `ocultar_variacion: true` (yaml): sin variación bajo el valor mientras se revisa un dato dudoso
         # (ej. base monetaria, PENDIENTES #14)
-        if not ind.get("ocultar_variacion"):
+        if ind.get("variacion_real") and not ind.get("ocultar_variacion"):
+            gi = historico[historico["indicador"] == IPC_NIVEL].dropna(subset=["valor"]).sort_values("fecha")
+            ipc = pd.Series(gi["valor"].values, index=pd.to_datetime(gi["fecha"].values))
+            card["cambio"] = titulares.cambio_real_ia(serie, ipc)
+        elif not ind.get("ocultar_variacion"):
             card["cambio"] = titulares.cambio(serie, unidad_r, comparar, freq)
         card["valor"] = titulares.fmt_valor(serie.iloc[-1], unidad_r)
     if not con_titulares:
@@ -1809,6 +1814,17 @@ def _proximo_dato(f, resumen, ctx, proximas):
         txt = f'<b>{d["titulo"]}</b> · {d["dia"]}, {d["hora"]} · según el calendario oficial del INDEC · {ver}'
     elif pid:
         txt = f"todavía sin fecha en el calendario oficial del INDEC · {ver}"
+    elif resumen in ctx.ext_de_indicador:   # pre-lanzamiento: calendario oficial de otro organismo (Hacienda)
+        pe = ctx.ext_de_indicador[resumen]
+        org = ctx.organismo_ext.get(pe, "")
+        fut = sorted((d for d in ctx.fechas_ext.get(pe, []) if date.fromisoformat(d["fecha"]) >= ctx.hoy),
+                     key=lambda d: d["fecha"])
+        if fut:
+            d0 = date.fromisoformat(fut[0]["fecha"])
+            dia = f'{["lun", "mar", "mié", "jue", "vie", "sáb", "dom"][d0.weekday()]} {d0:%d/%m}'
+            txt = f'<b>{escape(fut[0]["titulo"])}</b> · {dia} · según el calendario oficial de {escape(org)} · {ver}'
+        else:
+            txt = f"todavía sin fecha en el calendario oficial de {escape(org)} · {ver}"
     elif f is not None and f.estado == "diaria":
         prox = [x for x in F_texto(f).split(" · ") if x.startswith("próximo")]
         txt = prox[0] if prox else "el próximo día hábil (estimado)"

@@ -209,5 +209,35 @@ class TestPeriodosIndec(unittest.TestCase):
                 F.parsear_periodo_indec(d["periodo"])
 
 
+class TestCalendarioExterno(unittest.TestCase):
+    """Pre-lanzamiento (11/12/2026): el resultado fiscal toma su próxima fecha del calendario de Hacienda."""
+
+    CFG = {"externos": [{"id": "hacienda", "organismo": "Hacienda",
+                         "eventos": [{"tipo": "resultado_fiscal", "indicadores": ["Fiscal"]}]}]}
+
+    def _ctx(self, ahora):
+        c = F.Contexto(ahora=ahora, no_habiles=FERIADOS)
+        c.externos = [{"org": "hacienda", "tipo": "resultado_fiscal", "fecha": f, "fecha_ar": f, "hora_ar": None,
+                       "periodo": p, "titulo": f"Resultado fiscal de {p}"}
+                      for f, p in (("2026-11-16", "octubre"), ("2026-12-17", "noviembre"), ("2027-01-16", "diciembre"))]
+        F.asociar_externos(c, self.CFG)
+        return c
+
+    def test_periodo_del_evento(self):
+        self.assertEqual(str(F.periodo_externo("diciembre", date(2027, 1, 16))), "2026-12")
+        self.assertEqual(str(F.periodo_externo("noviembre", date(2026, 12, 17))), "2026-11")
+        self.assertIsNone(F.periodo_externo("Q3", date(2026, 12, 17)))
+
+    def test_al_dia_con_la_fecha_de_hacienda(self):
+        f = F.calcular({"nombre": "Fiscal"}, "Fiscal", mensual("2025-01-01", "2026-10-01"), self._ctx(datetime(2026, 12, 11, 18)))
+        self.assertEqual((f.periodo, f.estado), ("oct-26", "al_dia"))
+        self.assertEqual(f.detalle, "próximo 17/12 (Hacienda)")
+
+    def test_atrasado_si_hacienda_ya_publico(self):
+        f = F.calcular({"nombre": "Fiscal"}, "Fiscal", mensual("2025-01-01", "2026-09-01"), self._ctx(datetime(2026, 12, 11, 18)))
+        self.assertEqual(f.estado, "atrasado")
+        self.assertIn("Hacienda publicó oct-26 el 16/11", f.tooltip)
+
+
 if __name__ == "__main__":
     unittest.main()

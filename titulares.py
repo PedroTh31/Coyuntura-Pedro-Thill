@@ -246,6 +246,24 @@ def cambio(serie: pd.Series, unidad: str, comparar: str, freq: str) -> dict | No
     return {"signo": (d > 0) - (d < 0), "texto": texto, "ref": ref_corta(prev_f, freq)}
 
 
+def cambio_real_ia(serie: pd.Series, ipc: pd.Series) -> dict | None:
+    """Variación interanual REAL (deflactada por el IPC del mismo mes) de una serie mensual en pesos corrientes
+    (`variacion_real: true` del yaml; pre-lanzamiento, 11/12/2026: el resultado fiscal mostraba +204,9% nominal).
+    Sólo si los dos meses son positivos (un % de un saldo que cambia de signo o de un déficit no se lee): si no, None."""
+    s = _limpia(serie)
+    if len(s) < 13 or ipc is None or ipc.empty:
+        return None
+    ult_f, ult = s.index[-1], s.iloc[-1]
+    prev = _anio_antes(s).get((ult_f.year - 1, ult_f.month))
+    por_mes = {(f.year, f.month): v for f, v in ipc.dropna().items()}
+    i1, i0 = por_mes.get((ult_f.year, ult_f.month)), por_mes.get((ult_f.year - 1, ult_f.month))
+    if prev is None or i1 is None or i0 is None or not (ult > 0 and prev > 0):
+        return None
+    d = redondear(((ult / i1) / (prev / i0) - 1) * 100, 1)
+    return {"signo": (d > 0) - (d < 0), "texto": f"{fmt(d, 1, signo=True)}% real",
+            "ref": ref_corta(ult_f - pd.DateOffset(years=1), "mensual")}
+
+
 def _extremo_desde(s: pd.Series, freq: str) -> str | None:
     e = _extremo(s)
     return f"{e[0]} desde {MESES[e[1].month - 1]} de {e[1].year}" if e else None

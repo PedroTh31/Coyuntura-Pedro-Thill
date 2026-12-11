@@ -558,8 +558,12 @@ externos:
     # sin hora. `tipo_fuente` = el campo "type" de cada ítem.
     url: "https://www.argentina.gob.ar/economia/sechacienda/calendariodepublicacion"
     eventos:
+      # `indicadores:` (pre-lanzamiento, 11/12/2026): series cuyo mes nuevo agrega esta publicación (el esquema AIF
+      # del SPN de Hacienda, dataset 379.9): su línea de frescura usa estas fechas en vez de "sin calendario oficial".
       - {tipo: resultado_fiscal, tipo_fuente: "Resultado Fiscal", titulo: "Resultado fiscal de {periodo}",
-         url: "https://www.argentina.gob.ar/economia/sechacienda/noticias"}
+         url: "https://www.argentina.gob.ar/economia/sechacienda/noticias",
+         indicadores: ["Resultado primario (Sector Público Nacional)", "Resultado financiero (Sector Público Nacional)",
+                       "Intereses netos de deuda pública", "Resultado primario acumulado 12 meses"]}
       - {tipo: recaudacion, tipo_fuente: "Recaudación", titulo: "Recaudación de {periodo}",
          url: "https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion"}
   - id: deuda
