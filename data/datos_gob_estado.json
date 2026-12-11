@@ -186,29 +186,6 @@
       ],
       "disparo": "workflow_dispatch",
       "fecha": "2026-11-30",
-      "hora": "19:06:29"
-    },
-    {
-      "csv": [
-        "331.1_OTRAS_OPERDES__39",
-        "331.1_OTRAS_OPERIOS__58",
-        "332.2_BANCOS_PRIADA__51",
-        "332.2_BANCOS_PUBADA__55",
-        "332.2_SISTEMA_FIADA__53",
-        "379.9_GTOS_CORR_017__40_84",
-        "379.9_RESULTADO_017__18_38",
-        "379.9_RESULTADO_017__31_73",
-        "52.2_ASDJ_0_0_37",
-        "90.1_AMTM3_0_0_31",
-        "90.1_BMCMP_0_0_44",
-        "90.1_DCCT_0_0_32",
-        "91.1_DETALLE_PRDOC_0_0_47",
-        "91.1_PEFPC_0_0_35",
-        "91.1_PEFPC_0_0_41",
-        "91.1_PEFPD_0_0_45"
-      ],
-      "disparo": "workflow_dispatch",
-      "fecha": "2026-11-30",
       "hora": "19:36:20"
     },
     {
@@ -1768,6 +1745,12 @@
       "disparo": "workflow_dispatch",
       "fecha": "2026-12-11",
       "hora": "16:33:54"
+    },
+    {
+      "csv": [],
+      "disparo": "workflow_dispatch",
+      "fecha": "2026-12-11",
+      "hora": "16:50:18"
     }
   ],
   "rachas": {
