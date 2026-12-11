@@ -679,6 +679,16 @@
 "interes": "Devengará intereses, a la tasa de 5% nominal anual, los que serán pagaderos los días 31 de octubre de 2024, 30 de abril de 2025, 31 de octubre de 2025, 30 de abril de 2026, 31 de octubre de 2026, 30 de abril de 2027 y 31 de octubre de 2027.",
 "moneda": "Dólares"
 },
+"BU2M7": {
+"codigoIsin": "AR0607796569",
+"denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DEL CHUBUT SERIE CXXII CLASE 2 EN PESOS A 189 DÍAS VENCIMIENTO 29.03.2027",
+"emisor": "Provincia del Chubut",
+"fechaEmision": "2026-09-21 00:00:00.0",
+"fechaVencimiento": "2027-03-29 00:00:00.0",
+"formaAmortizacion": "Integra al vencimiento ",
+"interes": "Se pagarán intereses a la tasa TAMAR Privada más un margen fijo del 5,50% nominal anual, los días 21 de noviembre de 2026, 21 de enero de 2027 y 29 de marzo de 2027.",
+"moneda": "Pesos"
+},
 "BUE27": {
 "codigoIsin": "AR0478861831",
 "denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DEL CHUBUT SERIE CXXIII EN PESOS A 97 DÍAS VENCIMIENTO 12.01.2027",
@@ -807,6 +817,16 @@
 "fechaVencimiento": "2027-05-10 00:00:00.0",
 "formaAmortizacion": "integramente al vencimiento\nMoneda de pago: Pesos al tipo de cambio aplicable.",
 "interes": "Cero cupon",
+"moneda": "Dólares"
+},
+"D12M7": {
+"codigoIsin": "AR0713233713",
+"denominacion": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 12 DE MARZO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-03-12 00:00:00.0",
+"formaAmortizacion": "integra al vencimiento ",
+"interes": "Cero cupón.\n",
 "moneda": "Dólares"
 },
 "D15E7": {
@@ -1129,6 +1149,16 @@
 "interes": "Tasa Tamar Bancos Privados más un Margen de corte que será determinado en el proceso\nlicitatorio. Los intereses serán pagaderos trimestralmente en las fechas que se indiquen en el Aviso de resultados ",
 "moneda": "Pesos"
 },
+"M10Y7": {
+"codigoIsin": "AR0712996906",
+"denominacion": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 10 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-05-10 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Devengará intereses a la tasa efectiva mensual ¿TAMAR TEM¿ capitalizable mensualmente\nhasta el vencimiento del instrumento. Los intereses serán calculados sobre la base de meses de treinta\n(30) días y años de trescientos sesenta (360) días (30/360).",
+"moneda": "Pesos"
+},
 "M30A7": {
 "codigoIsin": "AR0517918766",
 "denominacion": "LETRA DEL TESORO NACIONAL EN PESOS A TASA TAMAR CON VENCIMIENTO 30 DE ABRIL DE 2027",
@@ -1369,6 +1399,26 @@
 "interes": "Devengarán intereses a partir de la fecha de emisión, a una tasa anual del 9,45% pagaderos trimestralmente el 29 de enero, 29 de abril, 29 de julio y 29 de octubre de cada año, comenzando el 29 de julio de 2026.\n",
 "moneda": "Dólares"
 },
+"S16F7": {
+"codigoIsin": "AR0827353779",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE FEBRERO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-02-16 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento",
+"moneda": "Pesos"
+},
+"S16L7": {
+"codigoIsin": "AR0609339228",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-07-16 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento ",
+"moneda": "Pesos"
+},
 "S24DC": {
 "codigoIsin": "USP8388TAB00",
 "denominacion": "TITULOS DE DEUDA A TASA INCREMENTAL CON VENCIMIENTO EN 2027",
@@ -1488,6 +1538,16 @@
 "formaAmortizacion": "El capital será amortizado en 3 cuotas anuales y consecutivas, siendo la primera cuota del\n33% del capital pagadera el 1 de octubre de 2033, la segunda cuota del 33% pagadera el 1 de octubre de\n2034 y la última del 34% del capital pagadera en la Fecha de Vencimiento",
 "interes": "Se devengan a una tasa fija nominal anual del 9,55% nominal anual.\nLos pagos de intereses serán realizados semestralmente, en las siguientes fechas: 1 de abril de 2027, 1 de\noctubre de 2027, 1 de abril de 2028, 1 de octubre de 2028, 1 de abril de 2029, 1 de octubre de 2029, 1 de\nabril de 2030, 1 de octubre de 2030, 1 de abril de 2031, 1 de octubre de 2031, 1 de abril de 2032, 1 de\noctubre de 2032, 1 de abril de 2033, 1 de octubre de 2033, 1 de abril de 2034, 1 de octubre de 2034, 1 deabril de 2035 y 1 de octubre de 2035",
 "moneda": "Dólares"
+},
+"SL7D": {
+"codigoIsin": "AR0609339228",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE JULIO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-07-16 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento ",
+"moneda": "Pesos"
 },
 "T15E7": {
 "codigoIsin": "AR0350916307",

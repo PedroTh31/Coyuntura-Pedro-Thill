@@ -9899,6 +9899,8 @@
 2026-12-07,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2026-12-08,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.328267477203653
 2026-12-09,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.375757575757568
+2026-12-10,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.375757575757568
+2026-12-11,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.1208459214501465
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -14767,6 +14769,8 @@
 2026-12-07,Canje MEP/CCL,mercados,%,5.18371519634373
 2026-12-08,Canje MEP/CCL,mercados,%,5.18371519634373
 2026-12-09,Canje MEP/CCL,mercados,%,4.8256091734352635
+2026-12-10,Canje MEP/CCL,mercados,%,4.8256091734352635
+2026-12-11,Canje MEP/CCL,mercados,%,5.8585980350792655
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -25673,6 +25677,8 @@
 2026-12-07,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2026-12-08,Dólar CCL,monetario_financiero,$/USD (venta),1749.1
 2026-12-09,Dólar CCL,monetario_financiero,$/USD (venta),1755.2
+2026-12-10,Dólar CCL,monetario_financiero,$/USD (venta),1755.2
+2026-12-11,Dólar CCL,monetario_financiero,$/USD (venta),1756.3
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -28637,6 +28643,8 @@
 2026-12-07,Dólar MEP,monetario_financiero,$/USD (venta),1662.9
 2026-12-08,Dólar MEP,monetario_financiero,$/USD (venta),1662.9
 2026-12-09,Dólar MEP,monetario_financiero,$/USD (venta),1674.4
+2026-12-10,Dólar MEP,monetario_financiero,$/USD (venta),1674.4
+2026-12-11,Dólar MEP,monetario_financiero,$/USD (venta),1659.1
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -34457,6 +34465,8 @@
 2026-12-07,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2026-12-08,Dólar blue,monetario_financiero,$/USD (venta),1660.0
 2026-12-09,Dólar blue,monetario_financiero,$/USD (venta),1675.0
+2026-12-10,Dólar blue,monetario_financiero,$/USD (venta),1675.0
+2026-12-11,Dólar blue,monetario_financiero,$/USD (venta),1670.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -46345,6 +46355,8 @@
 2026-12-07,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-08,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-09,Dólar oficial,monetario_financiero,$/USD (venta),1650.0
+2026-12-10,Dólar oficial,monetario_financiero,$/USD (venta),1650.0
+2026-12-11,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -85794,6 +85806,7 @@
 2026-12-07,Riesgo país (EMBI),monetario_financiero,puntos básicos,951.0
 2026-12-08,Riesgo país (EMBI),monetario_financiero,puntos básicos,898.0
 2026-12-09,Riesgo país (EMBI),monetario_financiero,puntos básicos,911.0
+2026-12-10,Riesgo país (EMBI),monetario_financiero,puntos básicos,923.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
