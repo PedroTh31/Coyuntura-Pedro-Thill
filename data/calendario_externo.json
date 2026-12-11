@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -86,7 +86,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -176,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -446,15 +446,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -949,11 +949,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1038,7 +1038,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1123,7 +1123,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1303,7 +1303,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2038,7 +2038,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2115,7 +2115,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2240,7 +2240,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2389,7 +2389,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2808,13 +2808,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -2955,11 +2955,21 @@
      "titulo_en": "BCRA Communication “B” 13270 (in Spanish): Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación \"…",
      "titulo_fuente": "Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación \"…",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13270.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 8519,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8519: Financiamiento al sector público no financiero. Programa Global de Emisión de Títulos de Deuda para 2026 de la provin…",
+     "titulo_en": "BCRA Communication “A” 8519 (in Spanish): Financiamiento al sector público no financiero. Programa Global de Emisión de Títulos de Deuda para 2026 de la provin…",
+     "titulo_fuente": "Financiamiento al sector público no financiero. Programa Global de Emisión de Títulos de Deuda para 2026 de la provin…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8519.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3150,15 +3160,76 @@
      "titulo_en": "BCRA Communication “C” 102619 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
      "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102619.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 102620,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102620: Rectifica - Deja sin efecto lo dado a conocer por la Comunicación C 102603",
+     "titulo_en": "BCRA Communication “C” 102620 (in Spanish): Rectifica - Deja sin efecto lo dado a conocer por la Comunicación C 102603",
+     "titulo_fuente": "Rectifica - Deja sin efecto lo dado a conocer por la Comunicación C 102603",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102620.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 102621,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102621: Reservas Internacionales del B.C.R.A. al 04/12/2026",
+     "titulo_en": "BCRA Communication “C” 102621 (in Spanish): Reservas Internacionales del B.C.R.A. al 04/12/2026",
+     "titulo_fuente": "Reservas Internacionales del B.C.R.A. al 04/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102621.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 102622,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102622: Pasivos Monetarios del B.C.R.A. al 04/12/2026",
+     "titulo_en": "BCRA Communication “C” 102622 (in Spanish): Pasivos Monetarios del B.C.R.A. al 04/12/2026",
+     "titulo_fuente": "Pasivos Monetarios del B.C.R.A. al 04/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102622.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 102623,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102623: Tipo de Cambio de Referencia",
+     "titulo_en": "BCRA Communication “C” 102623 (in Spanish): Tipo de Cambio de Referencia",
+     "titulo_fuente": "Tipo de Cambio de Referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102623.pdf"
+    },
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "numero": 102624,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102624: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102624 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102624.pdf"
     }
    ]
   },
   "bls": {
-   "bajado": "2026-12-10T06:05:19-03:00",
-   "items": []
+   "bajado": "2026-12-10T23:58:30-03:00",
+   "items": [
+    {
+     "fecha": "2026-12-10",
+     "hora": null,
+     "periodo_iso": "2026-11",
+     "tipo": "cpi",
+     "titulo": "CPI de EE.UU. de noviembre de 2026: ya publicado (detectado el 10/12)",
+     "titulo_en": "US CPI, November 2026: already out (detected on 12/10)",
+     "titulo_fuente": "CUUR0000SA0 2026-11",
+     "url": "https://www.bls.gov/news.release/cpi.nr0.htm#2026-11"
+    }
+   ]
   },
   "fed": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3233,7 +3304,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3358,7 +3429,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-10T06:05:19-03:00",
+   "bajado": "2026-12-10T23:58:30-03:00",
    "items": []
   }
  }
