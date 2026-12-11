@@ -408,8 +408,8 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - **Bonos en dólares** (ronda Twitter, Bloque 2.2, decisiones de Pedro del 02/12/2026): tema `/bonos-en-dolares/` (en
   el nav después de Mercado; la curva, el spread y el muro de AL30/GD30/GD35 se mudaron ahí desde Mercado). El "Panel
   de bonos en dólares" (`temas.BONOS`, ítem especial como la tabla de acciones) lo arma `bonos_usd.py` desde
-  `run._panel_bonos`: universo en `bonos_usd:` del yaml (18 tickers verificados; AN29/BPOA8/BPOB8 afuera, PENDIENTES
-  #33), precios en vivo de data912 (MEP `simbolo+"D"`, CCL `+"C"`, pesos = ticker; a las 06:30 es el cierre del hábil
+  `run._panel_bonos`: universo en `bonos_usd:` del yaml (21 tickers verificados: Bonares, Globales y Bopreales; AN29 y
+  BOPREAL Serie 4A/4B desde el 11/12/2026, #33 cerrado), precios en vivo de data912 (MEP `simbolo+"D"`, CCL `+"C"`, pesos = ticker; a las 06:30 es el cierre del hábil
   anterior; 11-17 h "rueda en curso"), MEP cruzado contra el cierre de BYMA (>1% -> warning y nota), flujos del MAE o,
   si el MAE no lo publica, de `fuentes/flujos_bonos_oficiales.yaml` (condiciones transcriptas del llamado oficial, con
   link). TIR/MD con la convención del #28, convexidad, Nelson-Siegel por familia, spread de ley (Bonar − Global con el

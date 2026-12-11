@@ -2,7 +2,7 @@
 Globales y Bopreales en /bonos-en-dolares/.
 
 - Universo: bloque `bonos_usd:` de indicadores.yaml (tickers verificados contra BYMA, data912 y el MAE el
-  02/12/2026; afuera, NO VERIFICADOS: AN29, BPOA8 y BPOB8, sin flujo de fondos oficial verificable).
+  02/12/2026; AN29, BPOA8 y BPOB8 desde el 11/12/2026, con su flujo de las condiciones oficiales).
 - Flujos por 100 de VN original: el MAE (`emisiones/flujofondos/{ticker}`, sólo pagos futuros) o, si el MAE no lo
   publica, las condiciones de emisión transcriptas del llamado oficial (fuentes/flujos_bonos_oficiales.yaml).
 - Precios: data912 en vivo (pesos, MEP = "D", CCL = "C"; a las 06:30 es el cierre del día hábil anterior), con el
@@ -494,22 +494,25 @@ NOTA_ES = ("{momento} (data912: último precio de cada bono en pesos, MEP y CCL;
            "(1 + TIR)^(t+2) / precio. Convención verificada contra el MAE el 02/12/2026: con el mismo precio, la TIR "
            "difiere en menos de 0,013 pp en AL30, GD30 y GD35, y la duración en 0,001 años. En pesos: precio en pesos "
            "dividido por el dólar MEP del monitor ({mep}). Flujos por 100 de valor nominal original: del MAE "
-           "(emisiones/flujofondos) y, para AO27, AO28 y AO29, que el MAE no publica, de las condiciones de emisión de "
-           "su llamado a licitación oficial (cupón 6% anual, mensual, base 30/360, amortización al vencimiento). Curva: "
+           "(emisiones/flujofondos) y, para los que el MAE no publica, de sus condiciones de emisión oficiales: AO27, AO28 y "
+           "AO29 de su llamado a licitación (cupón 6% anual, mensual), AN29 de la Resolución Conjunta 62/2025 (6,50% "
+           "anual, semestral) y BOPREAL Serie 4A y 4B (BPOA8, BPOB8) de la Com. \"B\" 13014 del BCRA (3% anual, "
+           "semestral); todos base 30/360 y amortización al vencimiento. Curva: "
            "ajuste de Nelson-Siegel por familia (λ por grilla, betas por mínimos cuadrados). Spread de ley: TIR del "
            "Bonar menos TIR del Global del mismo vencimiento. Bopreales: TIR al vencimiento, sin las opciones de "
-           "rescate anticipado. Fuera del panel, sin flujo oficial verificable: AN29, BPOA8 y BPOB8.")
+           "rescate anticipado.")
 NOTA_EN = ("{momento} (data912: last price of each bond in pesos, MEP and CCL; the MEP price is cross-checked "
            "against the BYMA close). T+1 settlement ({liq}). Effective annual yield, ACT/365, on the clean price (no "
            "accrued interest); modified duration = Macaulay duration / (1 + yield/2) and convexity = Σ CF·t·(t+1) / "
            "(1 + yield)^(t+2) / price. Convention verified against the MAE on 02/12/2026: with the same price, the yield "
            "differs by less than 0.013 pp for AL30, GD30 and GD35, and the duration by 0.001 years. In pesos: peso price "
            "divided by the monitor's MEP dollar ({mep}). Cash flows per 100 of original face value: from the MAE "
-           "(emisiones/flujofondos) and, for AO27, AO28 and AO29, which the MAE does not publish, from the issuance terms "
-           "in their official auction notice (6% annual coupon, monthly, 30/360, bullet). Curve: Nelson-Siegel fit per "
+           "(emisiones/flujofondos) and, for those the MAE does not publish, from their official issuance terms: AO27, AO28 "
+           "and AO29 from their auction notice (6% annual coupon, monthly), AN29 from Joint Resolution 62/2025 (6.50% "
+           "annual, semiannual) and BOPREAL Series 4A and 4B (BPOA8, BPOB8) from BCRA Communication \"B\" 13014 (3% "
+           "annual, semiannual); all 30/360 and bullet. Curve: Nelson-Siegel fit per "
            "family (λ by grid, betas by least squares). Governing-law spread: Bonar yield minus the Global yield of the "
-           "same maturity. Bopreales: yield to maturity, ignoring their early-redemption options. Left out, with no "
-           "verifiable official cash flow: AN29, BPOA8 and BPOB8.")
+           "same maturity. Bopreales: yield to maturity, ignoring their early-redemption options.")
 
 
 def _encabezado(panel: dict) -> str:

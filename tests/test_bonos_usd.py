@@ -19,13 +19,15 @@ def _ff(pagos):
 class TestFlujosOficiales(unittest.TestCase):
     def test_ao_del_yaml(self):
         of = B.cargar_oficiales()
-        self.assertEqual(sorted(of), ["AO27", "AO28", "AO29"])
+        self.assertEqual(sorted(of), ["AN29", "AO27", "AO28", "AO29", "BPOA8", "BPOB8"])
         for t, c in of.items():
             fl = B.flujos_oficiales(c)
             self.assertEqual(fl[-1][0], pd.Timestamp(c["vencimiento"]), t)
-            self.assertTrue(c["fuente"].startswith("https://www.argentina.gob.ar/noticias/"), t)
-            # Cupón mensual de un 6% anual 30/360: 0,5 por mes completo; el último incluye la amortización.
-            self.assertAlmostEqual(fl[-1][1] - 100, 0.5 * B._dias_30e_360(fl[-2][0], fl[-1][0]) / 30, places=6)
+            oficiales = ("https://www.argentina.gob.ar/noticias/", "https://www.boletinoficial.gob.ar/",
+                         "https://www.bcra.gob.ar/")
+            self.assertTrue(c["fuente"].startswith(oficiales), t)
+            # Último cupón = TNA × días 30E/360 / 360; el último pago incluye la amortización.
+            self.assertAlmostEqual(fl[-1][1] - 100, c["tna"] * B._dias_30e_360(fl[-2][0], fl[-1][0]) / 360, places=6)
 
     def test_primer_cupon_desde_la_emision(self):
         fl = B.flujos_oficiales(B.cargar_oficiales()["AO27"])
@@ -110,12 +112,24 @@ class TestPanel(unittest.TestCase):
 
 
 class TestUniverso(unittest.TestCase):
+    def test_flujos_nuevos(self):
+        of = B.cargar_oficiales()
+        an = B.flujos_oficiales(of["AN29"])
+        self.assertAlmostEqual(an[0][1], 6.5 * 168 / 360)      # período irregular 12/12/2025 -> 30/05/2026
+        self.assertEqual([round(c, 4) for _, c in an[1:-1]], [3.25] * 6)
+        self.assertAlmostEqual(an[-1][1], 103.25)
+        bp = B.flujos_oficiales(of["BPOB8"])
+        self.assertAlmostEqual(bp[0][1], 3.0 * 126 / 360)      # 24/06/2025 -> 31/10/2025
+        self.assertAlmostEqual(bp[-1][1], 101.5)
+
     def test_yaml(self):
         u = CFG["bonos_usd"]
         ts = [b["ticker"] for b in u]
         self.assertEqual(len(ts), len(set(ts)))
-        for no in ("AN29", "BPOA8", "BPOB8"):     # NO VERIFICADOS
-            self.assertNotIn(no, ts)
+        oficiales = B.cargar_oficiales()
+        for t in ("AN29", "BPOA8", "BPOB8"):     # 11/12/2026: con flujo oficial (Res. Conj. 62/2025, Com. "B" 13014)
+            self.assertIn(t, ts)
+            self.assertIn(t, oficiales)
         pares = {}
         for b in u:
             if b.get("par"):

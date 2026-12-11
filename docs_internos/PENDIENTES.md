@@ -508,7 +508,9 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       definir con un listado real (propuesta: informes insignia WEO/GFSR/Fiscal Monitor y declaraciones del IMFC).
     - Fecha anunciada de reuniones del Directorio sobre Argentina: no verificada; sin fuente, va sólo como publicado
       (regla 4).
-33. **Bonos en dólares fuera del panel: AN29, BPOA8 y BPOB8 (NO VERIFICADOS)** — anotado el 02/12/2026 (Bloque 2.2 de
+33. **[CERRADO el 11/12/2026] Bonos en dólares fuera del panel: AN29, BPOA8 y BPOB8** — entraron con las condiciones de la
+    Resolución Conjunta 62/2025 (Boletín Oficial, 12/12/2025) y de la Com. "B" 13014 del BCRA, cruzadas con la ficha técnica
+    de BYMA. Historia: anotado el 02/12/2026 (Bloque 2.2 de
     la ronda Twitter). El MAE no publica su flujo (`emisiones/flujofondos/{ticker}` vacío) y no se encontraron sus
     condiciones en fuente oficial:
     - AN29 (BONAR 2029N): sólo un posteo del Ministerio de Economía en X (cupón 6,5% semestral, vto 30/11/2029,

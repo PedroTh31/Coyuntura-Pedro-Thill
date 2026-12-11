@@ -291,11 +291,12 @@ bonos_pesos:
 # Bonos en dólares (bonos_usd.py, Bloque 2.2 de la ronda Twitter, 02/12/2026): panel del día de /bonos-en-dolares/.
 # Tickers verificados el 02/12/2026 contra BYMA, data912 y el MAE. `simbolo`: raíz del precio en data912/BYMA
 # (MEP = simbolo + "D", CCL = simbolo + "C"; pesos = ticker); `par`: vencimiento para el spread de ley (Bonar vs.
-# Global). NO VERIFICADOS (sin flujo oficial verificable, afuera): AN29, BPOA8, BPOB8.
+# Global). AN29, BPOA8 y BPOB8 entraron el 11/12/2026 (flujo oficial en fuentes/flujos_bonos_oficiales.yaml).
 bonos_usd:
   - {ticker: AO27, familia: Bonares, ley: ARG}
   - {ticker: AO28, familia: Bonares, ley: ARG}
   - {ticker: AO29, familia: Bonares, ley: ARG}
+  - {ticker: AN29, familia: Bonares, ley: ARG}
   - {ticker: AL29, familia: Bonares, ley: ARG, par: "2029"}
   - {ticker: AL30, familia: Bonares, ley: ARG, par: "2030"}
   - {ticker: AL35, familia: Bonares, ley: ARG, par: "2035"}
@@ -311,6 +312,8 @@ bonos_usd:
   - {ticker: BPOB7, familia: Bopreales, simbolo: BPB7}
   - {ticker: BPOC7, familia: Bopreales, simbolo: BPC7}
   - {ticker: BPOD7, familia: Bopreales, simbolo: BPD7}
+  - {ticker: BPOA8, familia: Bopreales, simbolo: BPA8}
+  - {ticker: BPOB8, familia: Bopreales, simbolo: BPB8}
 
 # Bloque 5 (07/12/2026): página /coyuntura/, mapa de calor de indicadores tempranos (coyuntura.py). Cada fila = una serie
 # mensual ya definida en este yaml (nombre exacto). `oficial: true` = la serie YA es la desestacionalizada que publica la
