@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-11",
-  "hora": "15:51:20",
+  "hora": "16:35:50",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "modo": "liviana",
@@ -10,16 +10,9 @@
     "estado": "ok"
   },
   "reintentados": [
-    "Brecha cambiaria (CCL/oficial)",
-    "Canje MEP/CCL",
     "Depósitos: sector privado en dólares",
     "Depósitos: sector privado en pesos",
-    "Dólar CCL",
-    "Dólar MEP",
-    "Dólar blue",
-    "Dólar oficial",
     "Reservas internacionales (BCRA)",
-    "Riesgo país (EMBI)",
     "Tasa BADLAR (bancos privados)",
     "Tasa TAMAR (total bancos)",
     "Tasa TAMAR bancos privados (bonos duales)",
@@ -32,24 +25,12 @@
   ],
   "disparo": "workflow_dispatch",
   "por_fuente": {
-    "argentinadatos": {
-      "ok": 1,
-      "falla": 0
-    },
     "bcra": {
       "ok": 11,
       "falla": 0
     },
-    "calculo:brecha": {
-      "ok": 2,
-      "falla": 0
-    },
     "datos_gob": {
       "ok": 1,
-      "falla": 0
-    },
-    "dolar": {
-      "ok": 4,
       "falla": 0
     }
   },
