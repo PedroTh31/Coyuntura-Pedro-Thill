@@ -95,6 +95,8 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"\bmáx\. ", "g", "max. "),
     (r"\bmín\. ", "g", "min. "),
     (r"\b(\d+) series\b", "g", "$1 series"),
+    (r"\b(\d+) paneles\b", "g", "$1 panels"),
+    (r"\b1 serie\b", "g", "1 series"),
     (r"\b([1-4])T-(\d\d)\b", "g", "Q$1-$2"),
     (r"\b([12])S-(\d\d)\b", "g", "H$1-$2"),
     (r"\b([12])\.(?:er|º) semestre de (\d{4})\b", "g", "H$1 $2"),

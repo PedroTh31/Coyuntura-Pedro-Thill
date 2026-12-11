@@ -180,3 +180,18 @@ class TestRedireccionTemaPartido(unittest.TestCase):
     def test_yaml_dinero_y_credito(self):
         viejos = {t["slug"]: t.get("slug_anterior") for t in CFG["temas"]}
         self.assertEqual([s for s, v in viejos.items() if v == "dinero-y-credito"], ["tasas", "dinero", "credito"])
+
+
+class TestContadorPortada(unittest.TestCase):
+    """Pre-lanzamiento (11/12/2026): los temas que son sólo paneles no dicen "0 series" en la portada."""
+
+    def test_paneles_cuentan_aparte(self):
+        import pagina_home
+        import temas as T
+        tms = [{"slug": "futuros", "titulo": "Futuros", "secciones": [{"items": [T.FUTUROS]}]},
+               {"slug": "bonos-en-dolares", "titulo": "Bonos", "secciones": [{"items": [T.BONOS]}, {"items": ["A", "B"]}]}]
+        cards = {"A": {"nombre": "A"}, "B": {"nombre": "B"}}
+        r = pagina_home.resumen_temas(tms, cards)
+        self.assertEqual(pagina_home.contador_tema(r[0]["n"], r[0]["paneles"]), "1 panel")
+        self.assertEqual(r[0]["titulares"], [T.FUTUROS])
+        self.assertEqual(pagina_home.contador_tema(r[1]["n"], r[1]["paneles"]), "2 series · 1 panel")

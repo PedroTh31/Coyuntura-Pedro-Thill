@@ -26,6 +26,8 @@ CRUCES = "Cruces del día"   # cruces.py (Bloque 2.7)
 DEUDA_PESOS = "Colocaciones del Tesoro en pesos"   # deuda_pesos.py (Bloque 10e post-Twitter)
 COMEX = "Resumen del comercio exterior"   # comex_resumen.py (Bloque 10d.6 post-Twitter)
 EXTRAS = (MURO, ACCIONES, BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS, PANEL_LIDER, PAGOS, CRUCES, DEUDA_PESOS, COMEX)
+# Paneles del día armados por su módulo (no son una serie del yaml): la portada los cuenta aparte.
+PANELES = (BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS, PANEL_LIDER, PAGOS, CRUCES, DEUDA_PESOS, COMEX, ACCIONES)
 SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",

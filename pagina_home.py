@@ -24,6 +24,7 @@ import dashboard
 import frescura as F
 import i18n
 import sitio
+import temas as temas_mod
 import titulares
 from tema import NOMBRE_COLOR, TEMA
 
@@ -203,12 +204,24 @@ def resumen_temas(temas: list[dict], cards: dict[str, dict]) -> list[dict]:
     """Por tema: slug, titulo, cantidad de cards y hasta 2 titulares por reglas (o nombres, si no hay)."""
     out = []
     for t in temas:
-        cs = [cards[it] for s in t["secciones"] for it in s["items"] if it in cards]
+        items = [it for s in t["secciones"] for it in s["items"]]
+        cs = [cards[it] for it in items if it in cards]
+        # Paneles armados fuera del yaml (bonos, futuros, pagos...): cuentan aparte (pre-lanzamiento, 11/12/2026: antes
+        # Bonos en pesos, Futuros y Pagos decían "0 series" teniendo contenido).
+        pan = [it for it in items if it in temas_mod.PANELES and it not in cards]
         con = [c for c in cs if c.get("titular") and c["titular"] != c["nombre"]][:2]
-        tits = [c["titular"] for c in con] or [c["nombre"] for c in cs][:2]
+        tits = [c["titular"] for c in con] or ([c["nombre"] for c in cs] + pan)[:2]
         tits_en = [c.get("titular_en") for c in con] or [None] * len(tits)
-        out.append(dict(slug=t["slug"], titulo=t["titulo"], n=len(cs), titulares=tits, titulares_en=tits_en))
+        out.append(dict(slug=t["slug"], titulo=t["titulo"], n=len(cs), paneles=len(pan), titulares=tits,
+                        titulares_en=tits_en))
     return out
+
+
+def contador_tema(n: int, paneles: int = 0) -> str:
+    """"3 series · 1 panel", "1 panel", "12 series" (sin partes en cero)."""
+    partes = ([f'{n} {"serie" if n == 1 else "series"}'] if n else []) + (
+        [f'{paneles} {"panel" if paneles == 1 else "paneles"}'] if paneles else [])
+    return " · ".join(partes) or "0 series"
 
 
 # ------------------------------------------------------------------------------------------------
@@ -293,7 +306,7 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                   f'<div class="dk-v"><span class="cv">{escape(str(d["valor"]))}</span><span class="uni">{escape(d["unidad"])}</span></div>'
                   f'<div>{_chg(d.get("cambio"))}</div>{canvas}{d.get("frescura", "")}</a>')
     tms = "".join(f'<a class="tm" href="{t["slug"]}/"><div class="tm-h"><b>{escape(t["titulo"])}</b>'
-                  f'<span>{t["n"]} {"serie" if t["n"] == 1 else "series"}</span></div>'
+                  f'<span>{contador_tema(t["n"], t.get("paneles", 0))}</span></div>'
                   + "".join(f"<p{i18n.attr_en(e)}>{escape(x)}</p>"
                           for x, e in zip(t["titulares"], t.get("titulares_en") or [None] * len(t["titulares"]))) + '<span class="ver">Ver tema →</span></a>'
                   for t in temas_res)
