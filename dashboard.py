@@ -1395,7 +1395,10 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
     from fuentes_indec import describir_fuente
     etiquetas = {i["nombre"]: i["etiqueta"] for i in config_indicadores if i.get("etiqueta")}
     if tema is not None:
-        tema = dict(tema, bajada=_bajada_tema(charts, frescura_ctx, tema.get("proximas") or {}))
+        from temas import PANELES
+        nombres = {c["nombre"] for c in charts}
+        paneles = sum(1 for s in tema.get("secciones", []) for it in s.get("items", []) if it in PANELES and it not in nombres)
+        tema = dict(tema, bajada=_bajada_tema(charts, frescura_ctx, tema.get("proximas") or {}, paneles))
         _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, historico, indicadores_por_nombre,
                          frescura_ctx, fuentes_indec, config_indicadores)
         series_js = []   # la página del tema sólo lleva los minis (los datos completos van en cada serie)
@@ -1770,13 +1773,15 @@ def _card_compacta(c):
             f'<span class="cc-ver">Ver serie →</span></div></a>')
 
 
-def _bajada_tema(charts, ctx, proximas):
+def _bajada_tema(charts, ctx, proximas, paneles=0):
     """'N series · X al día con el calendario del INDEC · Y sin datos nuevos hace más de 3 meses · próxima
     publicación del INDEC: …'. Todo de lo que ya calculó la frescura (ctx.registro) y de la caché del
     calendario (agenda.proximas). Nada se estima."""
     charts = [c for c in charts if not c.get("solo_serie")]
     n = len(charts)
-    partes = [f'{n} {"serie" if n == 1 else "series"}']
+    # Pre-lanzamiento: los paneles (bonos, futuros, pagos...) cuentan aparte; un tema que es sólo paneles no dice "0 series".
+    partes = ([f'{n} {"serie" if n == 1 else "series"}'] if n or not paneles else []) + (
+        [f'{paneles} {"panel" if paneles == 1 else "paneles"}'] if paneles else [])
     if ctx is not None:
         al_dia = graves = 0
         pids = set()

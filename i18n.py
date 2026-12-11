@@ -29,7 +29,12 @@ _TESORO = "Llamado a licitación del Tesoro|Licitación del Tesoro|Liquidación 
 PATRONES: list[tuple[str, str, str]] = [
     (r"^También en (.+)$", "", "Also in ⟪$1⟫"),
     (r"^› (.+)$", "", "› ⟪$1⟫"),
-    (r"^⏸ ([^:]+):", "", "⏸ ⟪$1⟫:"),
+    (r"^⏸ ([^·]+):(?= |$)", "", "⏸ ⟪$1⟫:"),   # hasta los últimos dos puntos antes del primer " · ": hay nombres con ":" ("Pasivos remunerados: LEFI")
+    # Pagos de deuda de la agenda (pagos.eventos_agenda; partes separadas por " · ")
+    (r"^Pagos de deuda: ", "", "Debt payments: "),
+    (r"(^|· |: )en dólares: ", "g", "$1in dollars: "),
+    (r"(^|· |: )en pesos: ", "g", "$1in pesos: "),
+    (r"(^|· |: )vencen ", "g", "$1maturing: "),
     (r"^(.+) \(eje derecho\)$", "", "⟪$1⟫ (right axis)"),
     (r"^(.+) \(eje izquierdo\)$", "", "⟪$1⟫ (left axis)"),
     (r"^(.+) \(puntos, eje derecho\)$", "", "⟪$1⟫ (points, right axis)"),

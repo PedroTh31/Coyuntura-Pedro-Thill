@@ -2,6 +2,10 @@
  "ui": {
   "monitor_de_coyuntura_argentina": "radAR",
   "monitor_de_coyuntura_argentina_proyecto_iniciado_el": "radAR. Proyecto iniciado el",
+  "pl_pie_por": "radAR, por Pedro Thill",
+  "pl_pie_proyecto": ". Proyecto iniciado el",
+  "pl_panel_bonos_pesos": "Panel de bonos en pesos",
+  "pl_panel_bonos_usd": "Panel de bonos en dólares",
   "9_de_julio_de_2026": "9 de julio de 2026",
   "acerca_del_monitor": "Acerca del monitor",
   "acerca": "Acerca",

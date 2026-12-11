@@ -108,6 +108,9 @@ class TestBajada(unittest.TestCase):
         self.assertEqual(b, "2 series · 1 al día con el calendario del INDEC · 1 sin datos nuevos de la fuente "
                             "hace más de 3 meses · próxima publicación del INDEC: IPC de octubre, jue 12/11, 16 h")
         self.assertEqual(D._bajada_tema([{"nombre": "X"}], None, {}), "1 serie")
+        # pre-lanzamiento: un tema que es sólo paneles no dice "0 series"
+        self.assertEqual(D._bajada_tema([], None, {}, paneles=2), "2 paneles")
+        self.assertEqual(D._bajada_tema([{"nombre": "X"}], None, {}, paneles=1), "1 serie · 1 panel")
 
 
 class TestRedireccion(unittest.TestCase):
