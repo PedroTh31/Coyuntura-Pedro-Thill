@@ -131,6 +131,72 @@ class TestFiltroInternacional(unittest.TestCase):
             self.assertNotRegex(u, r"economist|ft\.com|foreignpolicy|foreignaffairs|project-syndicate|news/business")
 
 
+# Pre-lanzamiento (11/12/2026, pedido de Pedro): ~6 + ~6; economía, finanzas y mercados, más elecciones en países
+# relevantes para Argentina (EE.UU., Brasil, China, UE y socios comerciales grandes); nada de cultura, sociedad,
+# policiales o deportes; sin notas de "cotización del día". Todos los títulos son REALES, de los feeds del 05 al
+# 11/12/2026 (data/noticias_log.jsonl y la corrida del 11/12).
+INTL_GLOBALES_ENTRAN = [   # económicas sin nombre de país en KW_INTERNACIONAL: antes quedaban afuera
+    ('Philip Lane: el BCE solo ayudará a Francia ante un pánico "injustificado" en los mercados', ''),
+    ('América Latina crece 2.2% pero pierde terreno frente a otras regiones emergentes', ''),
+    ('El acuerdo presupuestario de la UE debe alcanzarse antes de marzo, dice Macron', ''),
+]
+INTL_ELECCIONES_ENTRAN = [   # España y Francia son de la UE
+    ('Elecciones en España: el conservador Partido Popular logra la victoria y podrá gobernar con el apoyo de la extrema derecha de Vox', ''),
+    ('Regla de oro, presupuesto y elecciones: la inverosímil ruta de Francia hacia la estabilidad', ''),
+]
+INTL_NO_ENTRAN = [
+    # elecciones o votaciones de países que no están entre los relevantes
+    ('Gadi Eisenkot se convierte en el nuevo primer ministro de Israel en reemplazo de Netanyahu tras ganar la votación en el Parlamento', ''),
+    ('Asfura cumple un año de su elección, pero la inflación golpea a Honduras', ''),
+    # deportes ("selección" no es "elección")
+    ('Así quedaron los grupos para el Mundial Femenino de Fútbol Brasil 2027: ¿contra quién se enfrenta tu selección?', ''),
+    # mercado local de España (no es relevante para la Argentina)
+    ('El Ibex se deja un 0,51% y pierde los 19.400 puntos', ''),
+    ('Euríbor hoy, 11 de diciembre: rompe la racha bajista y se acerca de nuevo al 3,3%', ''),
+    # cotización del día
+    ('El precio del Bitcoin hoy, 11 de diciembre: el Bitcoin se recupera y asciende de los 47.000 dólares', ''),
+    # cultura (pendiente marcado por Pedro el 05/11: entraba por "ee.uu" en la bajada)
+    ('"Soy morra, cis y hetero, pero creo que es mejor tener menos novios y más amigas"',
+     'La escritora mexicana y ganadora del Premio Biblioteca Breve 2026, conversa con BBC Mundo sobre su obra y cómo es vivir al lado de la frontera con EE.UU.'),
+    ('La crítica de la BBC de "Dune: Parte 3": la última entrega de la trilogía es un éxito de taquilla "sorprendentemente sombrío" y "superficial"', ''),
+]
+AR_COTIZACION_DEL_DIA = [
+    ('Plazo fijo: cuál es la tasa de interés banco por banco este viernes 11 de diciembre', ''),
+]
+
+
+class TestFiltroPreLanzamiento(unittest.TestCase):
+    def test_globales_y_elecciones_entran(self):
+        for titulo, bajada in INTL_GLOBALES_ENTRAN + INTL_ELECCIONES_ENTRAN:
+            with self.subTest(titulo=titulo):
+                entra, regla, detalle = em.evaluar_intl(titulo, bajada)
+                self.assertTrue(entra, f"quedó afuera por {regla}: {detalle}")
+
+    def test_no_entran(self):
+        for titulo, bajada in INTL_NO_ENTRAN:
+            with self.subTest(titulo=titulo):
+                entra, regla, detalle = em.evaluar_intl(titulo, bajada)
+                self.assertFalse(entra, f"entró: {detalle}")
+
+    def test_cotizacion_del_dia_no_entra_en_argentina(self):
+        for titulo, bajada in AR_COTIZACION_DEL_DIA:
+            entra, regla, _ = em.evaluar_ar(titulo, bajada)
+            self.assertEqual((entra, regla), (False, "cotizacion_del_dia"))
+
+    def test_seis_y_seis(self):
+        import inspect
+        self.assertEqual(inspect.signature(em.obtener_noticias).parameters["n_ar"].default, 6)
+        self.assertEqual(inspect.signature(em.obtener_noticias).parameters["n_intl"].default, 6)
+
+    def test_dedup_por_palabras(self):
+        ahora = datetime(2026, 12, 11)
+        items = [dict(titulo="El BCE mantiene las tasas y advierte por la inflación en la eurozona", pub=ahora, rank=0),
+                 dict(titulo="La eurozona: el BCE mantiene tasas, advierte inflación", pub=ahora, rank=1),
+                 dict(titulo="China exporta más acero", pub=ahora, rank=0)]
+        self.assertEqual([x["titulo"] for x in em._deduplicar(items)],
+                         ["El BCE mantiene las tasas y advierte por la inflación en la eurozona", "China exporta más acero"])
+
+
 class TestLogNoticias(unittest.TestCase):
     def test_conserva_solo_14_dias(self):
         with tempfile.TemporaryDirectory() as tmp:

@@ -42,8 +42,11 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   (`INDICADORES_MAIL`: 8 filas, variación contra el dato anterior, verde = mejora / bordó = empeora según el sentido de
   cada fila; una serie con `aviso`/`ocultar_variacion` va "en revisión"; la fecha al lado si no es la rueda); "Dato
   nuevo" en una línea sólo si hay; Agenda de hoy y esta semana, máx. 5 eventos por relevancia del organismo
-  (`mail_agenda.PRIORIDAD`/`seleccion_agenda`) + "Ver agenda completa →"; noticias 3 argentinas + 2 internacionales,
-  éstas SÓLO de feeds en español y económicas (`evaluar_intl` exige `KW_ECONOMICO_INTL`); botón al sitio y pie con la
+  (`mail_agenda.PRIORIDAD`/`seleccion_agenda`) + "Ver agenda completa →"; noticias 6 argentinas + 6 internacionales (pre-lanzamiento, 11/12/2026),
+  éstas SÓLO de feeds en español y económicas (`evaluar_intl` exige `KW_ECONOMICO_INTL`; también entran temas globales,
+  `KW_GLOBAL_ECON`, y elecciones de países relevantes, `KW_ELECCION` + `KW_PAIS_RELEVANTE`); fuera en las dos: cotización
+  del día, cultura/deportes/policiales (`_fuera_de_tema`) y, en internacionales, el mercado local de España; dedup también
+  por palabras en común (`_jaccard`); botón al sitio y pie con la
   baja (mailto a GMAIL_USER, asunto "Baja", hasta Kit). Remitente "radAR", asunto "radAR · dd/mm", botón "Ver el radAR completo →". "El día en 5 datos" se eliminó (dia5.py borrado). "Para" = GMAIL_USER; la
   lista de MAIL_TO va en copia oculta, sólo en el sobre SMTP (`armar_mensaje`, Bloque 2 post-Twitter; sin header Cc/Bcc
   y sin direcciones en el log; `tests/test_mail_bcc.py`).

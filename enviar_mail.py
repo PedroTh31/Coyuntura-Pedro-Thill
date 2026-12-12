@@ -193,11 +193,48 @@ KW_ECONOMICO_INTL = [
     "nikkei", "yuan", "yen", "euro",
     "inflación", "pib", "desempleo", "manufactura", "exportaciones",
     "econom", "mercado", "bolsa", "acciones", "deuda", "endeudamiento", "comercio", "arancel", "petróleo",
-    "crecimiento", "recesión", "salario", "empresa", "compañía", "fusión", "compra", "inversi", "préstamo", "dólar",
+    "crecimiento", "crece", "presupuestari", "recesión", "salario", "empresa", "compañía", "fusión", "compra", "inversi", "préstamo", "dólar",
     "precio", "fiscal", "presupuesto", "impuesto", "subir los tipos", "bajar los tipos", "bitcoin",
 ]
 _RE_ECONOMICO_INTL = re.compile("|".join(rf"\b{re.escape(k)}\b" if len(k) <= 4 else re.escape(k)
                                          for k in KW_ECONOMICO_INTL), re.I)
+
+# Pre-lanzamiento (11/12/2026, pedido de Pedro; ejemplos reales en tests/test_noticias.py, TestFiltroPreLanzamiento).
+# (a) Temas económicos GLOBALES que cuentan como internacionales aunque no nombren un país de KW_INTERNACIONAL.
+KW_GLOBAL_ECON = ["bce", "fmi", "banco mundial", "ocde", "américa latina", "latinoamérica", "eurozona", "zona euro",
+                  "g20", "g7", "opep", "emergentes", "ue", "argentina"]
+# (b) Elecciones: entran aunque no sean economía, sólo en países relevantes para la Argentina (EE.UU., Brasil, China,
+#     la UE y socios comerciales grandes).
+KW_ELECCION = ["elecci", "comicios", "votación", "balotaje", "segunda vuelta", "urnas", "primarias", "candidat"]
+KW_PAIS_RELEVANTE = ["ee.uu", "eeuu", "ee. uu", "estados unidos", "brasil", "china", "unión europea", "ue",
+                     "parlamento europeo", "europa", "españa", "francia", "alemania", "italia", "portugal",
+                     "países bajos", "polonia", "chile", "méxico", "india", "paraguay", "uruguay", "bolivia"]
+# (c) Fuera, por el título: mercado local de España (los feeds internacionales son españoles) y temas que no son
+#     economía (cultura, deportes, policiales, sociedad).
+KW_LOCAL_ESPANA = ["ibex", "euríbor", "euribor", "cnmv", "renta 4", "hipotec"]
+KW_OTROS_TEMAS = ["fútbol", "mundial femenino", "película", "taquilla", "trilogía", "novela", "escritor", "escritora",
+                  "concierto", "festival de", "receta", "horóscopo", "asesin", "homicid", "femicid", "crimen",
+                  "secuestr", "sobredosis", "telescopio", "prehistóric", "cáncer"]
+# (d) "Cotización del día": precio de hoy de un activo o tasas banco por banco (servicio, no noticia).
+_RE_COTIZACION_DIA = re.compile(r"\bhoy,? \d{1,2} de [a-záéíóú]+|\beste (lunes|martes|miércoles|jueves|viernes|sábado|domingo) "
+                                r"\d{1,2} de [a-záéíóú]+", re.I)
+
+
+def _re_kw(lista):
+    return re.compile("|".join(rf"\b{re.escape(k)}\b" if len(k) <= 4 else re.escape(k) for k in lista), re.I)
+
+
+_RE_GLOBAL_ECON, _RE_ELECCION = _re_kw(KW_GLOBAL_ECON), re.compile(r"\b(" + "|".join(map(re.escape, KW_ELECCION)) + ")", re.I)
+_RE_PAIS_RELEVANTE, _RE_LOCAL_ESPANA, _RE_OTROS_TEMAS = _re_kw(KW_PAIS_RELEVANTE), _re_kw(KW_LOCAL_ESPANA), _re_kw(KW_OTROS_TEMAS)
+
+
+def _fuera_de_tema(titulo):
+    """Regla que saca una nota por su título (pre-lanzamiento) o None."""
+    if _RE_COTIZACION_DIA.search(titulo):
+        return "cotizacion_del_dia"
+    if _RE_OTROS_TEMAS.search(titulo):
+        return "otro_tema"
+    return None
 
 
 def _limpiar(texto):
@@ -251,7 +288,7 @@ def evaluar_ar(titulo, bajada):
     intl = _coincidencias(KW_INTERNACIONAL, titulo)
     if intl:
         return False, "KW_INTERNACIONAL", intl
-    motivo = _motivo_tip(titulo)
+    motivo = _motivo_tip(titulo) or _fuera_de_tema(titulo)
     if motivo:
         return False, motivo, None
     econ = _coincidencias(KW_ECONOMICO_AR, texto)
@@ -272,13 +309,21 @@ def evaluar_ar(titulo, bajada):
 def evaluar_intl(titulo, bajada):
     """Decide si una nota de un feed internacional pasa el filtro de relevancia (antes de
     dedup/prioridad/corte). Mismo contrato que evaluar_ar."""
-    motivo = _motivo_tip(titulo)
+    motivo = _motivo_tip(titulo) or _fuera_de_tema(titulo)
     if motivo:
         return False, motivo, None
-    intl = _coincidencias(KW_INTERNACIONAL, titulo + " " + bajada)
+    if _RE_LOCAL_ESPANA.search(titulo):
+        return False, "local_espana", None
+    texto = titulo + " " + bajada
+    # Elecciones en un país relevante: entran aunque no hablen de economía (se mira el título: la bajada de una nota
+    # de cultura puede nombrar a EE.UU. de pasada).
+    if _RE_ELECCION.search(titulo):
+        paises = [m.group(0).lower() for m in _RE_PAIS_RELEVANTE.finditer(titulo)]
+        return (True, "eleccion", {"pais": paises}) if paises else (False, "eleccion_otro_pais", None)
+    intl = _coincidencias(KW_INTERNACIONAL, texto) + [m.group(0).lower() for m in _RE_GLOBAL_ECON.finditer(texto)]
     if not intl:
         return False, "sin_KW_INTERNACIONAL", None
-    if not _es_economico_intl(titulo + " " + bajada):
+    if not _es_economico_intl(texto):
         return False, "sin_KW_ECONOMICO_INTL", {"internacional": intl}
     return True, "entra", {"internacional": intl}
 
@@ -295,6 +340,13 @@ def _normalizar_titulo(texto):
     t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
     t = re.sub(r"[^a-z0-9\s]", " ", t)
     return re.sub(r"\s+", " ", t).strip()
+
+
+def _jaccard(a, b):
+    """Palabras de 4 letras o más en común sobre el total (pre-lanzamiento: la misma noticia con las palabras en otro
+    orden, que SequenceMatcher no ve)."""
+    pa, pb = {w for w in a.split() if len(w) >= 4}, {w for w in b.split() if len(w) >= 4}
+    return len(pa & pb) / len(pa | pb) if pa and pb else 0.0
 
 
 def _deduplicar(items, umbral=0.6, descartes=None):
@@ -317,7 +369,8 @@ def _deduplicar(items, umbral=0.6, descartes=None):
         for j in range(i + 1, len(items)):
             if usados[j]:
                 continue
-            if SequenceMatcher(None, normalizados[i], normalizados[j]).ratio() > umbral:
+            if (SequenceMatcher(None, normalizados[i], normalizados[j]).ratio() > umbral
+                    or _jaccard(normalizados[i], normalizados[j]) >= 0.5):
                 grupo.append(j)
                 usados[j] = True
         if len(grupo) == 1:
@@ -383,8 +436,8 @@ def _recolectar(feeds, es_argentina):
     return items
 
 
-def obtener_noticias(n_ar=3, n_intl=2, registro=None):
-    """Devuelve (argentinas, internacionales): n_ar y n_intl (Bloque 10c post-Twitter: 3 + 2). 'registro' (lista opcional):
+def obtener_noticias(n_ar=6, n_intl=6, registro=None):
+    """Devuelve (argentinas, internacionales): n_ar y n_intl (pre-lanzamiento, 11/12/2026: 6 + 6; antes 3 + 2). 'registro' (lista opcional):
     se le agrega una entrada por CADA nota evaluada con la regla que decidió (ver
     escribir_log_noticias) -- sale de las mismas decisiones que arman el mail, no de un
     cálculo paralelo."""
