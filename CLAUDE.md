@@ -322,6 +322,19 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
     y la plantilla de dashboard.py). Mail: botón "Ver el dashboard completo" = `principal_1`, "Leer nota" =
     `principal_2`, texto = `texto`, gris de variación nula = `texto_3`, desde tema.py; el verde/rojo de la
     variación de los indicadores queda para el Bloque 2 de PROMPT_mail_v3.md. Tests: `tests/test_identidad_e5.py`.
+- **Revisión mobile** (pre-lanzamiento, 12/12/2026, pedido de Pedro): pantalla completa = modal propio (`fsModal` en el JS de
+  dashboard.py: el .cell se muda a un overlay fijo 100vw × 100dvh con ✕ de 48 px, bloquea el scroll del fondo, cierra con
+  ✕/Esc/atrás, sugiere girar el teléfono y redimensiona al rotar; NO usar la Fullscreen API: en el iPhone no existe salvo
+  para <video>). Gráficos en el celular (`CELULAR`/`TACTIL`): 4 marcas por eje, tooltip arriba del área del gráfico
+  (posicionador `arriba`), leyenda en prosa debajo, rótulos de gobierno que no se pisan. Header compacto, menús y botones
+  (vista, transformaciones, escala, gobiernos, PNG, ⛶, chips y pestañas de la Agenda, selectores de los paneles) de 44 px
+  como mínimo (`sitio.CSS_IDENTIDAD`, bloque "Revisión mobile"; ES/EN y la firma con área táctil ampliada por ::after).
+  Tablas: `sitio.JS_TABLAS` mete toda `table.tabla` en un `.tabla-scroll` y le pone `.desborda` si es más ancha que la
+  pantalla (primera columna fija y sombra). Minis con carga diferida (`perezoso`, IntersectionObserver). Prueba con
+  Playwright en iPhone SE/14 (WebKit sin requestFullscreen) y Pixel 7, ES y EN. Tests: `TestRevisionMobile`.
+- **Estado del mercado en el header de la home** (12/12/2026): "mercado: en rueda, cada 30 s" sólo en día hábil de 11 a
+  17 h AR; si no, "mercado: cierre del vie 11/12" (`pagina_home.estado_mercado`; el navegador lo recalcula cada minuto,
+  `JS_MERCADO`, con los feriados en `data-feriados`). Tests: `TestEstadoMercado`.
 - **Escala tipográfica** (ronda post-Twitter, Bloque 10d.1, decisión de Pedro del 09/12/2026): reemplaza la serif del E5. Una sola familia (sans del sistema; `fuente_titulares` de tema.py = `fuente`), la serif SÓLO en la marca "radAR" de la cabecera (`fuente_marca`). Siete tamaños con rol fijo (variables `--t-xs`…`--t-xxl` al final de `sitio.CSS_IDENTIDAD`, con !important porque cada módulo traía los suyos): 36 marca · 28 título de página · 22 sección y valor · 18 titular de card · 15 texto · 13 secundario · 11 rótulos y pies. Un estilo nuevo usa esas variables, no un tamaño suelto (test en `tests/test_identidad_e5.py`).
 - **Compartir y descargas** (ronda Twitter, Bloque 1, 30/11/2026): `descargas.py` escribe en cada corrida
   `docs/datos/<slug>.csv` (`fecha,valor`; mensuales y trimestrales con el PRIMER día del período aunque la serie se
@@ -537,7 +550,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 - **Identidad visual** (09/11/2026, decisiones de Pedro): paleta azul marino (`principal_1..3`, `principal_contexto` en
   tema.py; principal_3 = #7696C2 llega a 3:1 y su etiqueta directa va en principal_2; texto_3 = #677987, 4,5:1). Los
   textos que nombran un color salen de `tema.NOMBRE_COLOR` (nunca "bordó"/"azul" escritos a mano). Firma "por Pedro
-  Thill" en la cabecera de todas las páginas (`sitio.firma`) con el botón chico de LinkedIn al lado (`sitio.boton_linkedin`, también en el pie y en el bloque de autor de Acerca; pre-lanzamiento, 11/12/2026) y bloque de autor en /acerca/. Anclas: `[id] {
+  Thill" en la cabecera de todas las páginas (`sitio.firma`) (el botón chico de LinkedIn, `sitio.boton_linkedin`, va SÓLO en el pie y en el bloque de autor de Acerca: se sacó del header el 12/12/2026) y bloque de autor en /acerca/. Anclas: `[id] {
   scroll-margin-top }` en `sitio.CSS_IDENTIDAD` (la barra de navegación es sticky). **Escala de 5A/Máx**
   (`dashboard.escala_larga`): las series con `nominal_pesos: true` o `escala_log_largo: true` (dólares, depósitos,
   M2/M3) en niveles positivos pasan a escala logarítmica en 5A y Máx, con rótulo "escala logarítmica"; con negativos

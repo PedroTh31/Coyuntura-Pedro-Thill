@@ -2108,7 +2108,14 @@ const esPct = u => !!u && (u.includes('%') || esPP(u));
 function decDe(u, v) { if (esPct(u)) return esPP(u) ? 2 : 1; if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2; }
 const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
-document.querySelectorAll('canvas[data-mini]').forEach(cv => {
+// Carga diferida (revisión mobile, 12/12/2026): cada mini se dibuja cuando está por entrar en pantalla.
+const perezoso = (els, dibujar) => {
+  if (!('IntersectionObserver' in window)) { els.forEach(dibujar); return; }
+  const io = new IntersectionObserver(ents => ents.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); dibujar(e.target); } }), { rootMargin:'300px 0px' });
+  els.forEach(el => io.observe(el));
+};
+perezoso(document.querySelectorAll('canvas[data-mini]'), cv => {
   const m = MINIS[cv.dataset.mini]; if (!m) return;
   const hayBar = m.ds.some(d => d.bar);
   const ds = m.ds.map(d => {
@@ -2335,14 +2342,33 @@ __VARS__
   .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:28px; height:28px; padding:0; border:0;
     background:none; color:var(--texto-3); font-size:16px; line-height:1; cursor:pointer; opacity:.7; }
   .fs-btn:hover { opacity:1; color:var(--texto); }
-  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none;
+  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none; font-family:inherit;
     color:var(--texto-3); font-size:13px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
   .png-btn:hover { opacity:1; color:var(--texto); }
-  .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
-  .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
-  .cell.fs-fallback { position:fixed; inset:12px; z-index:1000; overflow:auto; display:flex; flex-direction:column;
-    padding:16px; box-shadow:0 4px 24px rgba(0,0,0,.25); }
-  .cell.fs-fallback .cbox { flex:1 1 auto; height:auto !important; }
+  /* Pantalla completa = modal propio (revisión mobile, 12/12/2026): la Fullscreen API no existe en el iPhone para
+     elementos que no sean <video>, y el plan B anterior (la card con position:fixed) dejaba el fondo scrolleando y sin
+     botón de cerrar a la vista. El .cell se muda al modal y vuelve a su lugar al cerrar. */
+  .fs-modal { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:3000; background:var(--fondo);
+    display:none; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .fs-modal.abierto { display:flex; }
+  .fs-barra { flex:none; display:flex; align-items:center; gap:10px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--linea); }
+  .fs-tit { flex:1; min-width:0; font-weight:700; font-size:var(--t-m); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fs-cerrar { flex:none; width:48px; height:48px; border:0; border-radius:50%; background:var(--principal-contexto);
+    color:var(--principal-1); font-size:24px; line-height:1; cursor:pointer; }
+  .fs-aviso { display:none; flex:none; margin:8px 16px 0; padding:6px 10px; background:var(--franja-fondo); color:var(--texto-2);
+    font-size:var(--t-s); border-left:3px solid var(--principal-1); }
+  .fs-cuerpo { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:8px 16px 16px; }
+  .fs-modal .cell { display:flex; flex-direction:column; min-height:100%; border-top:0; padding:0; }
+  .fs-modal .cell > .fs-btn { display:none; }
+  .fs-modal .cbox { flex:none; height:max(220px, calc(100vh - 200px)) !important; height:max(220px, calc(100dvh - 200px)) !important; }
+  .fs-modal .png-btn { display:none; }
+  /* Teléfono en horizontal: barra fina y el gráfico ocupa el alto visible (los botones de vista quedan debajo). */
+  @media (max-height:500px) {
+    .fs-barra { padding:2px 8px 2px 16px; } .fs-cerrar { width:44px; height:44px; font-size:20px; }
+    .fs-modal .cbox { height:max(180px, calc(100vh - 64px)) !important; height:max(180px, calc(100dvh - 64px)) !important; }
+  }
+  html.fs-abierto, html.fs-abierto body { overflow:hidden !important; overscroll-behavior:none; }
+  @media (orientation:portrait) and (max-width:760px) { .fs-modal .fs-aviso { display:block; } }
   .cn { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; padding-right:30px; }
   .ct { font-size:18px; line-height:1.28; font-weight:700; margin:5px 0 0; color:var(--texto); padding-right:30px; }
   .csub { font-size:13px; color:var(--texto-2); margin-top:3px; line-height:1.35; }
@@ -2496,9 +2522,20 @@ Object.assign(Chart.defaults.plugins.tooltip, {
   bodyColor:TEMA.texto_2, footerColor:TEMA.texto_2, padding:8, cornerRadius:2, boxWidth:8, boxHeight:8,
   titleFont:{ weight:'700' }, filter: it => it.raw != null,
 });
-const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
+// Celular (revisión mobile, 12/12/2026): menos marcas en los ejes (las fechas no se pisan) y, en pantallas táctiles,
+// el tooltip arriba del área del gráfico, a la altura del dato: no queda debajo del dedo y Chart.js lo mantiene dentro
+// del ancho del canvas.
+const CELULAR = window.matchMedia('(max-width:760px)').matches;
+const TACTIL = window.matchMedia('(pointer:coarse)').matches;
+Chart.Tooltip.positioners.arriba = function (items) {
+  if (!items.length) return false;
+  const p = Chart.Tooltip.positioners.average.call(this, items);
+  return p && { x:p.x, y:this.chart.chartArea.top };
+};
+if (TACTIL || CELULAR) Object.assign(Chart.defaults.plugins.tooltip, { position:'arriba', yAlign:'top', caretSize:0 });
+const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:CELULAR ? 4 : 6, autoSkip:true, autoSkipPadding:10, maxRotation:0 } }, extra || {});
 const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
-  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
+  ticks:{ padding:6, maxTicksLimit:CELULAR ? 4 : 5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
 const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
 
 // Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
@@ -2586,7 +2623,7 @@ const lineasGobierno = {
     const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
     let previo = -Infinity;
     ctx.save();
-    ctx.font = `10px ${FUENTE}`; ctx.textBaseline = 'bottom';
+    ctx.font = `${CELULAR ? 11 : 10}px ${FUENTE}`; ctx.textBaseline = 'bottom';
     GOBIERNOS.forEach(g => {
       const k = s.full_dates.findIndex(d => d.slice(0, 10) >= g.fecha);
       if (k <= 0) return;
@@ -2595,10 +2632,10 @@ const lineasGobierno = {
       const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
       ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      if (px - previo >= 12) {
+      if (px - previo >= (CELULAR ? 16 : 12)) {   // en el celular, sólo rótulos que no se pisan (la línea va igual)
         ctx.save(); ctx.translate(px + 2, a.top + 2); ctx.rotate(Math.PI / 2);
         const txt = en ? g.en : g.es, w = ctx.measureText(txt).width;
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -11, w + 2, 12);   // legible sobre la serie
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -12, w + 2, 13);   // legible sobre la serie
         ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, 0, 0); ctx.restore();
         previo = px;
       }
@@ -3160,6 +3197,11 @@ SERIES.forEach(s => {
   if (s.frenada) extra = (extra ? extra + ' ' : '') + 'El tramo sombreado no tiene datos de la fuente.';
   escribirLeyenda(s.i, ley, extra);
 });
+// En el celular la leyenda en prosa va debajo del gráfico (revisión mobile, 12/12/2026): arriba empujaba el gráfico
+// fuera de la primera pantalla.
+if (CELULAR) document.querySelectorAll('.cell > .cdesc').forEach(d => {
+  const b = d.nextElementSibling; if (b && b.classList.contains('cbox')) b.after(d);
+});
 
 // Redibuja un chart ya creado con los datos ya filtrados (por un botón de rango fijo o por
 // el rango "Personalizado"). Los colores son funciones del valor (tema), no hace falta recolorear.
@@ -3356,19 +3398,11 @@ document.querySelectorAll('.rango-aplicar').forEach(btn => {
   });
 });
 
-// Ícono de pantalla completa (Punto 11): implementado UNA sola vez acá para las ~38
-// tarjetas -- cada botón .fs-btn expande el .cell que lo contiene entero (no sólo el
-// <canvas>) para que título/valor/filtros también se vean grandes. Usa la Fullscreen API
-// nativa del navegador; si no existe (Safari iOS históricamente irregular), cae a un
-// fallback con position:fixed (.fs-fallback en el CSS) controlado a mano.
+// Redimensiona el/los Chart de un .cell (al abrir o cerrar la pantalla completa y al girar el teléfono).
 function redimensionarChartDe(cell) {
-  const canvas = cell.querySelector('canvas');
-  if (!canvas) return;
-  const idx = parseInt(canvas.id.replace('ch', ''));
-  if (charts[idx]) charts[idx].resize();
+  cell.querySelectorAll('canvas').forEach(cv => { const ch = window.Chart && Chart.getChart(cv); if (ch) ch.resize(); });
 }
 
-const tieneFullscreenNativo = !!(document.documentElement.requestFullscreen);
 
 // Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
 // nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
@@ -3443,40 +3477,62 @@ document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click
   const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
 }));
 
-document.querySelectorAll('.fs-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const cell = this.closest('.cell');
-    if (!cell) return;
-    if (tieneFullscreenNativo) {
-      if (document.fullscreenElement === cell) {
-        document.exitFullscreen();
-      } else {
-        cell.requestFullscreen().catch(() => {});
-      }
-    } else {
-      // Fallback sin Fullscreen API: el mismo botón alterna la clase a mano.
-      cell.classList.toggle('fs-fallback');
-      redimensionarChartDe(cell);
-    }
-  });
-});
-
-if (tieneFullscreenNativo) {
-  let cellFullscreenAnterior = null;
-  document.addEventListener('fullscreenchange', () => {
-    // Chart.js no redimensiona solo si el contenedor cambia de tamaño por la Fullscreen
-    // API (no dispara resize del window) -- hay que llamarlo a mano, tanto al entrar como
-    // al salir (document.fullscreenElement es null al salir, por eso se guarda la anterior).
-    const actual = document.fullscreenElement;
-    if (actual && actual.classList.contains('cell')) {
-      redimensionarChartDe(actual);
-      cellFullscreenAnterior = actual;
-    } else if (cellFullscreenAnterior) {
-      redimensionarChartDe(cellFullscreenAnterior);
-      cellFullscreenAnterior = null;
-    }
-  });
-}
+// Pantalla completa (revisión mobile, 12/12/2026): un modal propio para todos los navegadores, en vez de la
+// Fullscreen API (en el iPhone no existe salvo para <video> y la página quedaba trabada). El .cell entero se muda
+// al modal (título, valor, filtros y gráfico, con su Chart vivo) y vuelve a su lugar al cerrar con ✕, Esc o "atrás".
+const fsModal = (() => {
+  let modal = null, cuerpo, titulo, celda = null, marca = null, scrollY = 0;
+  const redim = () => { if (celda) requestAnimationFrame(() => redimensionarChartDe(celda)); };
+  function armar() {
+    modal = document.createElement('div');
+    modal.className = 'fs-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = '<div class="fs-barra"><span class="fs-tit"></span>'
+      + '<button class="fs-cerrar" type="button" aria-label="Cerrar" title="Cerrar">✕</button></div>'
+      + '<div class="fs-aviso" data-en="Turn your phone sideways to see the chart wider.">Girá el teléfono para ver el gráfico más ancho.</div>'
+      + '<div class="fs-cuerpo"></div>';
+    document.body.appendChild(modal);
+    cuerpo = modal.querySelector('.fs-cuerpo'); titulo = modal.querySelector('.fs-tit');
+    modal.querySelector('.fs-cerrar').addEventListener('click', () => cerrar(false));
+    if (window.LANG === 'en') modal.querySelector('.fs-aviso').textContent = modal.querySelector('.fs-aviso').dataset.en;
+  }
+  function abrir(cell) {
+    if (celda) return;
+    if (!modal) armar();
+    celda = cell; marca = document.createComment('fs'); cell.parentNode.insertBefore(marca, cell);
+    const t = cell.querySelector('.ct') || document.querySelector('.s-tit');
+    titulo.textContent = t ? t.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    cuerpo.appendChild(cell);
+    // Bloquear el scroll del fondo (en iOS overflow:hidden no alcanza: se fija el body donde estaba).
+    scrollY = window.scrollY;
+    document.documentElement.classList.add('fs-abierto');
+    Object.assign(document.body.style, { position:'fixed', top:`-${scrollY}px`, left:'0', right:'0' });
+    modal.classList.add('abierto');
+    history.pushState({ fsModal:1 }, '');
+    modal.querySelector('.fs-cerrar').focus({ preventScroll:true });
+    redim();
+  }
+  function cerrar(desdeAtras) {
+    if (!celda) return;
+    modal.classList.remove('abierto');
+    marca.parentNode.replaceChild(celda, marca);
+    const c = celda; celda = null; marca = null;
+    document.documentElement.classList.remove('fs-abierto');
+    Object.assign(document.body.style, { position:'', top:'', left:'', right:'' });
+    window.scrollTo(0, scrollY);
+    if (!desdeAtras && history.state && history.state.fsModal) history.back();
+    requestAnimationFrame(() => redimensionarChartDe(c));
+    const b = c.querySelector('.fs-btn'); if (b) b.focus({ preventScroll:true });
+  }
+  window.addEventListener('popstate', () => { if (celda) cerrar(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && celda) cerrar(false); });
+  window.addEventListener('resize', redim);
+  window.addEventListener('orientationchange', () => setTimeout(redim, 250));
+  return { abrir, cerrar, abierto: () => !!celda };
+})();
+window.fsModal = fsModal;
+document.querySelectorAll('.fs-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) fsModal.abrir(cell);
+}));
 
 // Barra de secciones: resalta la sección que se está leyendo.
 const navLinks = [...document.querySelectorAll('nav.secciones a[href^="#"]')];

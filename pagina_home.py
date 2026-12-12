@@ -95,7 +95,14 @@ function decDe(u, v) {
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
 }
 const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
-document.querySelectorAll('canvas[data-mini]').forEach(cv => {
+// Carga diferida (revisión mobile, 12/12/2026): cada mini se dibuja cuando está por entrar en pantalla.
+const perezoso = (els, dibujar) => {
+  if (!('IntersectionObserver' in window)) { els.forEach(dibujar); return; }
+  const io = new IntersectionObserver(ents => ents.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); dibujar(e.target); } }), { rootMargin:'300px 0px' });
+  els.forEach(el => io.observe(el));
+};
+perezoso(document.querySelectorAll('canvas[data-mini]'), cv => {
   const m = MINIS[cv.dataset.mini]; if (!m) return;
   const n = m.y.length;
   const ds = m.bar

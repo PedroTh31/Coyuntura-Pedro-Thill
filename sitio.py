@@ -210,6 +210,46 @@ CSS_IDENTIDAD = """
     section.bloque > h2, main h2, .s-tit { font-size:24px !important; }
     nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:var(--t-s) !important; }
   }
+  /* --- Revisión mobile (12/12/2026, pre-lanzamiento) --- */
+  /* Tablas: scroll horizontal DENTRO de la tabla con la primera columna fija; sombra a la derecha si hay más. */
+  /* Un canvas todavía sin dibujar (carga diferida) no puede ensanchar la página: su ancho intrínseco es 300 px. */
+  .mbox canvas, .cbox canvas { display:block; max-width:100%; }
+  .tabla-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .tabla-scroll.desborda { box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.28); }
+  .tabla-scroll.desborda .tabla th:first-child, .tabla-scroll.desborda .tabla td:first-child {
+    position:sticky; left:0; z-index:1; background:var(--fondo); box-shadow:1px 0 0 var(--linea); }
+  .tabla-scroll.desborda .tabla td, .tabla-scroll.desborda .tabla th { white-space:nowrap; }
+  @media (max-width:760px) {
+    /* Header compacto: marca, bajada y firma en ~100 px (antes 150-170, un cuarto de la pantalla). */
+    header.masthead { padding:10px 0 6px !important; }
+    header.masthead .wrap { padding-bottom:6px; }
+    header.masthead h1 { font-size:var(--t-xxl) !important; line-height:1.1; }
+    header.masthead .bajada-sitio { font-size:var(--t-xs) !important; letter-spacing:.14em; margin-top:1px; }
+    header.masthead .firma { font-size:var(--t-s) !important; margin-top:2px; }
+    header.masthead .sub { font-size:var(--t-xs) !important; line-height:1.3; margin-top:3px; }
+    /* El botón ES/EN se ve chico pero el área táctil es de 44 px. */
+    header.masthead .firma .idioma { position:relative; padding:2px 8px !important; }
+    header.masthead .firma .idioma::after { content:""; position:absolute; inset:-12px -10px; }
+    /* Menú: cada renglón de los desplegables y cada título, de 44 px o más para el dedo. */
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { padding:13px 0 11px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .menu-l a { padding:13px 18px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .wrap > a, nav.secciones details.menu > summary { min-width:44px; text-align:center; }
+    header.masthead .firma > a { position:relative; }
+    header.masthead .firma > a::after { content:""; position:absolute; inset:-14px -4px; }
+    nav.secciones .menu-l { max-height:calc(100dvh - 160px); }
+  }
+  /* Objetivos táctiles de 44 px (botones de vista, transformaciones, escala, gobiernos, PNG, pantalla completa, filtros
+     de la Agenda) en pantallas táctiles y angostas. */
+  @media (pointer:coarse), (max-width:760px) {
+    .filtros, .rezago-btns { gap:6px 6px !important; align-items:center !important; }
+    .filtro, .rezago-btn, .btn-vista, .tab, .chip, .chip-t, .sem-nav button, .mh-sel button, .al-sel button, .bu-sel button, .ce-sel button, .cp-sel button,
+    .dp-sel button, .fu-sel button, .pg-sel select, .pg-sel button {
+      min-height:44px; min-width:44px; box-sizing:border-box; }
+    .filtro, .rezago-btn { padding:0 10px !important; }
+    .chip { padding:0 12px; }
+    .fs-btn, .png-btn { min-height:44px; min-width:44px; height:44px !important; }
+    .fs-btn { width:44px !important; font-size:var(--t-l) !important; }
+  }
 """
 
 
@@ -327,11 +367,23 @@ ORDEN_MERCADOS = ["mercados", "dolar-y-reservas", "tasas", "bonos-en-dolares", "
 ROTULO_MENU = {"mercados": "Hoy en el mercado", "cruces": "Cruces macro-finanzas", "pagos": "Calendario de pagos de deuda"}
 NAV_MACRO, NAV_MERCADOS = "Macro", "Mercados"
 
+# Revisión mobile (12/12/2026): toda tabla .tabla va dentro de un .tabla-scroll (scroll propio, nunca rompe el ancho de
+# la página) y el contenedor lleva .desborda cuando la tabla es más ancha que la pantalla (primera columna fija y sombra
+# a la derecha, en sitio.CSS_IDENTIDAD). Las tablas que arman los paneles en el navegador se revisan al cambiar.
+JS_TABLAS = ("<script>(function(){function rev(){document.querySelectorAll('table.tabla').forEach(function(t){"
+             "var w=t.parentElement;if(!w.classList.contains('tabla-scroll')){w=document.createElement('div');w.className='tabla-scroll';"
+             "t.parentNode.insertBefore(w,t);w.appendChild(t);}w.classList.toggle('desborda',t.scrollWidth>w.clientWidth+1);});}"
+             "function ini(){rev();window.addEventListener('resize',rev);"
+             "if(window.MutationObserver){var p=null;new MutationObserver(function(){clearTimeout(p);p=setTimeout(rev,150);})"
+             ".observe(document.body,{childList:true,subtree:true});}}"
+             "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();</script>")
+
+
 JS_MENU = ("<script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');"
            "ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});"
            "document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});"
            "document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});"
-           "})();</script>")
+           "})();</script>" + JS_TABLAS)
 
 
 def menu_temas(temas_nav=None) -> dict[str, list[tuple[str, str]]]:

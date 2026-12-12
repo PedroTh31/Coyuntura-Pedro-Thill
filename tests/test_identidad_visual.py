@@ -193,3 +193,22 @@ class TestNombreRadar(unittest.TestCase):
         self.assertTrue(msg["Subject"].startswith("radAR · "))
         self.assertEqual(msg["From"], "radAR <cuenta@ejemplo.com>")
         self.assertIn("Ver el radAR completo →", M.armar_html([], [], []))
+
+
+class TestRevisionMobile(unittest.TestCase):
+    # 12/12/2026, pre-lanzamiento: revisión mobile completa.
+    def test_pantalla_completa_es_un_modal_propio(self):
+        d = (RAIZ / "dashboard.py").read_text(encoding="utf-8")
+        self.assertIn("fs-modal", d)
+        self.assertNotIn("requestFullscreen", d)   # en el iPhone no existe para elementos que no son <video>
+        for k in ("popstate", "Escape", "orientationchange", "100dvh"):
+            self.assertIn(k, d)
+
+    def test_tablas_con_scroll_propio_y_botones_de_44(self):
+        self.assertIn(sitio.JS_TABLAS, sitio.nav_sitio("", sitio.NAV_HOME))
+        self.assertIn("position:sticky; left:0", sitio.CSS_IDENTIDAD)
+        self.assertIn("min-height:44px", sitio.CSS_IDENTIDAD)
+
+    def test_minis_con_carga_diferida(self):
+        for f in ("dashboard.py", "pagina_home.py"):
+            self.assertIn("IntersectionObserver", (RAIZ / f).read_text(encoding="utf-8"))
