@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -86,7 +86,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -176,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -446,15 +446,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -949,11 +949,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1038,7 +1038,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1123,7 +1123,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1303,7 +1303,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2038,7 +2038,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2115,7 +2115,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2240,7 +2240,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2389,7 +2389,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2808,13 +2808,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -2969,7 +2969,7 @@
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3290,11 +3290,41 @@
      "titulo_en": "BCRA Communication “C” 102632 (in Spanish): Tipo de Cambio de Referencia",
      "titulo_fuente": "Tipo de Cambio de Referencia",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102632.pdf"
+    },
+    {
+     "fecha": "2026-12-11",
+     "hora": null,
+     "numero": 102633,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102633: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102633 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102633.pdf"
+    },
+    {
+     "fecha": "2026-12-11",
+     "hora": null,
+     "numero": 102634,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102634: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061461-GDEBCRAGFC#BCRA",
+     "titulo_en": "BCRA Communication “C” 102634 (in Spanish): Suspensión de Operaciones de Cambio. Expediente EX-2026-00061461-GDEBCRAGFC#BCRA",
+     "titulo_fuente": "Suspensión de Operaciones de Cambio. Expediente EX-2026-00061461-GDEBCRAGFC#BCRA",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102634.pdf"
+    },
+    {
+     "fecha": "2026-12-11",
+     "hora": null,
+     "numero": 102635,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102635: Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA",
+     "titulo_en": "BCRA Communication “C” 102635 (in Spanish): Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA",
+     "titulo_fuente": "Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102635.pdf"
     }
    ]
   },
   "bls": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3309,7 +3339,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3384,7 +3414,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3505,11 +3535,19 @@
      "tipo": "llamado",
      "titulo_fuente": "Llamado a licitación de instrumentos del Tesoro Nacional denominados en pesos y en dólares estadounidenses",
      "url": "https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18"
+    },
+    {
+     "ciclo": "2026-12-11",
+     "fecha": "2026-12-11",
+     "hora": null,
+     "tipo": "licitacion",
+     "titulo_fuente": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+     "url": "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19"
     }
    ]
   },
   "utdt": {
-   "bajado": "2026-12-11T16:48:12-03:00",
+   "bajado": "2026-12-11T23:57:52-03:00",
    "items": []
   }
  }

@@ -2336,7 +2336,7 @@
 2026-08-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26383.004225806453
 2026-09-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26514.5429
 2026-10-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26654.49835483871
-2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27257.758066666665
+2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27257.749966666666
 2004-01-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.6282727000000001
 2004-02-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,0.5419791
 2004-03-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.3166270000000004
@@ -3161,7 +3161,7 @@
 2026-08-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2237.4667419354837
 2026-09-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2109.2521
 2026-10-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2195.3987741935484
-2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2664.545966666667
+2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2664.554066666667
 2004-01-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.07444419999999999
 2004-02-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.08893140000000001
 2004-03-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-2.582609500000001
@@ -10733,6 +10733,7 @@
 2026-12-09,CER (Coeficiente de Estabilización de Referencia),mercados,índice,885.98411158462
 2026-12-10,CER (Coeficiente de Estabilización de Referencia),mercados,índice,886.62702260024
 2026-12-11,CER (Coeficiente de Estabilización de Referencia),mercados,índice,887.2704001418
+2026-12-12,CER (Coeficiente de Estabilización de Referencia),mercados,índice,887.91424454784
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -15171,6 +15172,7 @@
 2026-12-04,Caución en dólares (1 día),mercados,% TNA,0.8803
 2026-12-09,Caución en dólares (1 día),mercados,% TNA,0.9238
 2026-12-10,Caución en dólares (1 día),mercados,% TNA,0.8602
+2026-12-11,Caución en dólares (1 día),mercados,% TNA,0.8341
 2024-01-02,Caución en pesos (1 día),mercados,% TNA,87.1355
 2024-01-03,Caución en pesos (1 día),mercados,% TNA,87.1638
 2024-01-04,Caución en pesos (1 día),mercados,% TNA,87.0258
@@ -15879,6 +15881,7 @@
 2026-12-04,Caución en pesos (1 día),mercados,% TNA,25.5275
 2026-12-09,Caución en pesos (1 día),mercados,% TNA,23.8267
 2026-12-10,Caución en pesos (1 día),mercados,% TNA,24.1692
+2026-12-11,Caución en pesos (1 día),mercados,% TNA,24.7511
 2004-01-01,Combustibles y energía,externo,millones de USD,441.656186
 2004-02-01,Combustibles y energía,externo,millones de USD,410.790303
 2004-03-01,Combustibles y energía,externo,millones de USD,513.388286
@@ -19843,6 +19846,7 @@
 2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71573924.9526
 2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71494043.929
 2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71626876.0688
+2026-12-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71717303.6325
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -20381,12 +20385,13 @@
 2026-11-20,Depósitos: sector privado en pesos,mercados,miles de millones de $,126848.841
 2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126677.503
 2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127261.198
-2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.883
+2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.262
 2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129902.613
-2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132460.604
-2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132568.23500000002
+2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132460.625
+2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132550.953
 2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132518.211
-2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133268.293
+2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133279.339
+2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134926.569
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -40535,6 +40540,7 @@
 2026-12-04,Dólar mayorista (A3500),monetario_financiero,$/USD,1619.0835
 2026-12-09,Dólar mayorista (A3500),monetario_financiero,$/USD,1624.4364
 2026-12-10,Dólar mayorista (A3500),monetario_financiero,$/USD,1628.0915
+2026-12-11,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.1393
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -69470,7 +69476,7 @@
 2026-08-01,M2 (agregado total),monetario_financiero,millones de $,91472048.74193548
 2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806243.23333333
 2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92564499.87096775
-2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96738095.33333333
+2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96737812.43333334
 2021-01-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,12.32832612763838
 2021-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,10.97873646052826
 2021-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,11.166689191931646
@@ -75176,7 +75182,7 @@
 2026-08-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,77125738.44068389
 2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,78925936.94883333
 2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,80850098.85160644
-2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83560877.12016329
+2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83560844.55349663
 2004-01-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15448.187840000002
 2004-02-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15354.979072413797
 2004-03-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15329.782274193547
@@ -75726,7 +75732,7 @@
 2026-08-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,141247310.5203839
 2026-09-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,144168808.11451334
 2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,147899193.18954518
-2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,151936443.05326
+2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,151936410.48659334
 2017-03-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.1673987522748536
 2017-04-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),-0.38107108018772634
 2017-05-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.21691115591637722
@@ -78624,6 +78630,7 @@
 2026-12-02,Reservas internacionales (BCRA),monetario_financiero,millones de USD,48805.0
 2026-12-03,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49167.0
 2026-12-04,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49259.0
+2026-12-09,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49321.0
 2004-01-01,Resto (importaciones por uso),externo,millones de USD,7.012686
 2004-02-01,Resto (importaciones por uso),externo,millones de USD,8.426854
 2004-03-01,Resto (importaciones por uso),externo,millones de USD,11.993789
@@ -86357,6 +86364,7 @@
 2026-12-04,S&P MERVAL,mercados,puntos,83318.27
 2026-12-09,S&P MERVAL,mercados,puntos,83701.21
 2026-12-10,S&P MERVAL,mercados,puntos,84848.76
+2026-12-11,S&P MERVAL,mercados,puntos,85533.71
 2016-12-01,Salario mínimo (pesos constantes),social,$ de oct-2026,966616.46676
 2017-01-01,Salario mínimo (pesos constantes),social,$ de oct-2026,1014457.8403695788
 2017-02-01,Salario mínimo (pesos constantes),social,$ de oct-2026,993911.5417428984
@@ -86879,478 +86887,478 @@
 2026-10-01,"Salario mínimo, vital y móvil",social,$ por mes,391200.0
 2026-11-01,"Salario mínimo, vital y móvil",social,$ por mes,398800.0
 2026-12-01,"Salario mínimo, vital y móvil",social,$ por mes,406400.0
-2016-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,100.0
-2017-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.96155281207378
-2017-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.23180116781083
-2017-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.7350193593408
-2017-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,100.55633111149889
-2017-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,100.71831904664867
-2017-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,101.28883335990821
-2017-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,103.53984246671007
-2017-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,104.51003154191925
-2017-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,104.01965852359143
-2017-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,104.02441024258049
-2017-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,104.21345876560966
-2017-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,102.14582055703083
-2018-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,101.49259949722551
-2018-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.92573022158291
-2018-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.50369432739447
-2018-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,99.46177918262994
-2018-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,98.91706170250195
-2018-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,96.16691607428253
-2018-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,95.72403839191196
-2018-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,94.74330828430698
-2018-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,91.51687949386135
-2018-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,90.00815128890191
-2018-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,89.80739297244749
-2018-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,89.72738162903302
-2019-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,89.88701931225236
-2019-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,88.92430223187787
-2019-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,88.30282630050768
-2019-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,87.26649687931247
-2019-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,87.06880178209987
-2019-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,86.46009903978464
-2019-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,88.59351803410709
-2019-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,87.30260869769168
-2019-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,84.65473682615058
-2019-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,84.60981091267931
-2019-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,83.07977100817433
-2019-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,82.1822946325917
-2020-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,85.18504163460415
-2020-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,86.71830262122688
-2020-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,86.46941042712139
-2020-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,85.33557879148854
-2020-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,83.9803801846387
-2020-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,82.63010246917523
-2020-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,82.51466372321914
-2020-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.94713616291881
-2020-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.68032842820185
-2020-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.94401470279362
-2020-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,82.05099403574548
-2020-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.2775807156009
-2021-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.67838889005905
-2021-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.25509074745605
-2021-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.41491255222559
-2021-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.74143336357956
-2021-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.37278398208154
-2021-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.68879210348466
-2021-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.15107101210039
-2021-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.70575678612731
-2021-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.05781822784857
-2021-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.45729549176924
-2021-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,82.5765531056384
-2021-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.56395899088643
-2022-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.47132250443188
-2022-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.25717295557887
-2022-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.75190631605594
-2022-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.92617896906934
-2022-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.81406435072152
-2022-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.46830205044525
-2022-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.0748288969819
-2022-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.74200950371308
-2022-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.15956717264217
-2022-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.2612636663136
-2022-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.59865707520812
-2022-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.70555068729149
-2023-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.71547510603301
-2023-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.25123965848945
-2023-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,80.02003435067567
-2023-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.00520782171091
-2023-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.80376656634529
-2023-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.8866713415758
-2023-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,81.30849852745777
-2023-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.82398733727791
-2023-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.08364228401292
-2023-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.1033687004047
-2023-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,74.54249041383666
-2023-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,64.6734546455002
-2024-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,62.43611992965413
-2024-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,62.47848486899932
-2024-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,62.05948199091367
-2024-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,62.8112601113382
-2024-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,65.30845574334323
-2024-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,66.31717245629947
-2024-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,68.5098454691302
-2024-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,69.48198003627944
-2024-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,70.31339011286481
-2024-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,71.61413030338382
-2024-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,72.60621865601405
-2024-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,72.90150903441518
-2025-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,73.4142938908233
-2025-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,74.43542820028634
-2025-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,73.89394532852043
-2025-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,74.32522712398583
-2025-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,75.41310110389952
-2025-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.42245749096672
-2025-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.8587582300637
-2025-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.82693932636359
-2025-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.94009345482748
-2025-10-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.05944355283197
-2025-11-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.53254971450662
-2025-12-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.60309073060108
-2026-01-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.34529285507195
-2026-02-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,75.99756392106201
-2026-03-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.01357614399204
-2026-04-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.8665007017683
-2026-05-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,76.91899594786562
-2026-06-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,77.67534400310426
-2026-07-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.21143758116786
-2026-08-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,79.03417515054831
-2026-09-01,Salario real (deflactado por IPC),social,índice base 100 al inicio,78.50523153843575
-2016-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,100.0
-2017-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,97.29422026317194
-2017-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,98.07123872351777
-2017-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,100.48900461872587
-2017-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,101.91755972272958
-2017-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,101.51045950659665
-2017-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,100.70449272960344
-2017-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,102.82191711312873
-2017-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,105.86683248472912
-2017-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,105.2465002926034
-2017-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,104.32558253846496
-2017-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,105.67344424664276
-2017-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,105.37385771974022
-2018-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,104.21027329032381
-2018-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,102.95588268829295
-2018-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,102.42800765583182
-2018-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,102.03558266467148
-2018-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,99.07941623454766
-2018-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,94.36621920724272
-2018-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,94.16897991737106
-2018-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,92.96748906478423
-2018-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,90.32057703723146
-2018-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,87.15223021772573
-2018-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,88.96512973414886
-2018-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,90.77505109108698
-2019-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,90.53666796582391
-2019-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,89.49691579207808
-2019-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,87.7873419104714
-2019-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,85.89191545831908
-2019-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,83.16147364306097
-2019-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,81.10702748956813
-2019-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,82.1836119697881
-2019-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,81.09185371813817
-2019-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,77.62702264970216
-2019-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.72335012917283
-2019-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,75.26279408483708
-2019-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.42016563816895
-2020-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,77.81896749055728
-2020-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.7277934660926
-2020-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.81605667484949
-2020-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.18507941253172
-2020-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.612583241581
-2020-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.06305257607725
-2020-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,77.79362532940459
-2020-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.57427367933077
-2020-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.1884757201359
-2020-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.98441708662429
-2020-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,80.16844876615272
-2020-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.04016321355593
-2021-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.84708729382544
-2021-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.29430896323053
-2021-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,75.88924611375697
-2021-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,73.97785809770177
-2021-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,72.24571356984
-2021-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,70.83830610067122
-2021-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,70.42866475377097
-2021-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,70.48055839399089
-2021-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,68.634769054332
-2021-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,70.05300576241065
-2021-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,71.29434526932862
-2021-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,72.66724421154991
-2022-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,71.74010677405815
-2022-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,70.00263210263846
-2022-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,69.27857861320712
-2022-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,69.94088465813269
-2022-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,68.72583826892847
-2022-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,68.26818163432968
-2022-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,65.44921993758321
-2022-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,64.49514635588632
-2022-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,65.58802851296981
-2022-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,63.60157866425914
-2022-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,64.52324676793201
-2022-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,61.709242243300686
-2023-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,62.120495173058465
-2023-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,62.38839561573055
-2023-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,61.461083982389006
-2023-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,59.44565397116671
-2023-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,56.91965722403999
-2023-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,57.7491916558485
-2023-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,58.11073933910505
-2023-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,56.09422443042874
-2023-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,53.45944185076025
-2023-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,51.78378841906195
-2023-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,49.73338150747041
-2023-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,42.664330310071286
-2024-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,39.34763033841713
-2024-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,36.733767867876594
-2024-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,36.315687493100405
-2024-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,35.9620068087342
-2024-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,38.596217097086274
-2024-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,40.30728220501871
-2024-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,44.587075581191534
-2024-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,47.3280775260621
-2024-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,50.47758287962056
-2024-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,52.919443711706485
-2024-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,55.87442973372766
-2024-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,58.1223502121115
-2025-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,61.74183388697093
-2025-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,65.07415146007355
-2025-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,65.9374701993078
-2025-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,69.08307121119132
-2025-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,71.84774868388611
-2025-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,76.9919177226626
-2025-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,78.25698874413433
-2025-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,81.45305632180096
-2025-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,84.36686026474007
-2025-10-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,85.93179556343136
-2025-11-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,85.27107041607233
-2025-12-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,83.02630886328693
-2026-01-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,84.22381554619697
-2026-02-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,85.63866654136231
-2026-03-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,86.74274417296607
-2026-04-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,88.52270266794824
-2026-05-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,89.6878888202883
-2026-06-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,91.9307898788255
-2026-07-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,93.52636791810436
-2026-08-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,94.75846647071754
-2026-09-01,Salario real no registrado - sector privado,social,índice base 100 al inicio,92.22218772855807
-2016-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.0
-2017-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,101.73960710977124
-2017-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.9444643890661
-2017-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.04095980514983
-2017-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.72617962565367
-2017-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,101.27991869416255
-2017-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,101.86817833618692
-2017-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,104.89128898198017
-2017-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,104.91386301833039
-2017-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,104.1582899928009
-2017-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,104.42004188880946
-2017-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,104.45757973429643
-2017-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,102.03096777579925
-2018-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,101.98327941190091
-2018-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.36665000621127
-2018-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,99.47270190298177
-2018-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.21796951379287
-2018-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,100.5894367133979
-2018-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,98.30849705294025
-2018-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,97.6100245129056
-2018-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,96.62508488769056
-2018-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,92.82782045699425
-2018-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,91.44985849489738
-2018-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,90.92661984739337
-2018-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,90.12018252840176
-2019-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,90.68130219095654
-2019-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.78632272871944
-2019-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,88.83991187133785
-2019-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,88.25828019791216
-2019-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.26380059320651
-2019-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.19867392844625
-2019-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,91.02053434977209
-2019-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.99629814239951
-2019-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,87.2348623760742
-2019-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,87.6391359813844
-2019-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.38913583614573
-2019-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.53696457603874
-2020-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.73662979924968
-2020-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,92.03159401593189
-2020-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,91.09938105959262
-2020-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,89.54927542376669
-2020-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,87.97888517298748
-2020-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.16306359023766
-2020-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.6386228401078
-2020-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.09986106445531
-2020-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.55071183560443
-2020-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.84220149648513
-2020-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.40810943223309
-2020-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.43353300766375
-2021-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.41832767337004
-2021-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.68071176134366
-2021-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.99369763337478
-2021-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.52723650970135
-2021-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.67850458876451
-2021-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.51402723259177
-2021-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.26933214852967
-2021-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.00298023695323
-2021-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.04919218730863
-2021-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.2138774823061
-2021-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,87.84865275580596
-2021-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.82481806955093
-2022-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.45063501958622
-2022-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.77188812512718
-2022-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.72031981285618
-2022-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.36006465319404
-2022-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.90126174305402
-2022-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.7115225681722
-2022-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.09737933198764
-2022-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.02092799209547
-2022-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.74143801810065
-2022-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.90685244781706
-2022-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.8501467821786
-2022-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,85.37258595715768
-2023-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.2152399400209
-2023-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.43153499127585
-2023-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.58944599808046
-2023-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.3874177984031
-2023-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.67795403625537
-2023-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.48288293840876
-2023-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,86.96605484793794
-2023-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,83.79247961500667
-2023-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.14713381417486
-2023-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,84.48049693137598
-2023-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.33282568122704
-2023-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,72.86520892683531
-2024-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,72.48584284148183
-2024-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,73.01581058195501
-2024-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,72.34312448930244
-2024-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,74.42586929236701
-2024-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,76.9267092764493
-2024-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,78.48234117479012
-2024-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,80.17371744640126
-2024-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,80.83985808696876
-2024-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.07217903413472
-2024-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.06646181689898
-2024-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.75019210630626
-2024-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.82173151287847
-2025-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.89419488228087
-2025-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.81871135760484
-2025-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.56792303651194
-2025-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.36934774008165
-2025-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.75011712864023
-2025-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.8419019448929
-2025-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.05925866039968
-2025-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,82.35541380885049
-2025-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.78830448657479
-2025-10-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.5785075382874
-2025-11-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.30420972477988
-2025-12-01,Salario real registrado - sector privado,social,índice base 100 al inicio,81.05529063167637
-2026-01-01,Salario real registrado - sector privado,social,índice base 100 al inicio,80.46486985913009
-2026-02-01,Salario real registrado - sector privado,social,índice base 100 al inicio,79.41798872878451
-2026-03-01,Salario real registrado - sector privado,social,índice base 100 al inicio,78.4007433414188
-2026-04-01,Salario real registrado - sector privado,social,índice base 100 al inicio,79.48460801443649
-2026-05-01,Salario real registrado - sector privado,social,índice base 100 al inicio,79.36834240649003
-2026-06-01,Salario real registrado - sector privado,social,índice base 100 al inicio,79.40636343600511
-2026-07-01,Salario real registrado - sector privado,social,índice base 100 al inicio,79.51348708972202
-2026-08-01,Salario real registrado - sector privado,social,índice base 100 al inicio,80.43065425441905
-2026-09-01,Salario real registrado - sector privado,social,índice base 100 al inicio,80.4387467240138
-2016-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,100.0
-2017-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,98.73695374328815
-2017-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,97.11403630306371
-2017-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,98.69017585088554
-2017-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,99.33732315561457
-2017-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,99.23140436825145
-2017-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,100.70001753435342
-2017-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,101.72395076033868
-2017-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,102.898452281749
-2017-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,102.93427572889516
-2017-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,103.14985481198373
-2017-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,102.79218367783196
-2017-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,100.1461757502363
-2018-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,98.80895995824235
-2018-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,97.1286247268066
-2018-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,97.58549975871648
-2018-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,96.44108506218679
-2018-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,95.98483966232297
-2018-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,93.74840693860634
-2018-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,93.57154188686769
-2018-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,92.74505750406375
-2018-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,90.10108930821205
-2018-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,89.48555096730045
-2018-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,88.46836693847618
-2018-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,88.35658479752281
-2019-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,88.08686264917516
-2019-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,87.06981805249997
-2019-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,87.74023252840728
-2019-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,86.49661309439504
-2019-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,85.96677384137644
-2019-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,85.42450523288849
-2019-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,88.79594988144684
-2019-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,86.9228778422368
-2019-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,85.01360603530507
-2019-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,84.78175302422011
-2019-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.73058054680274
-2019-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.06799702733909
-2020-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.43711920082086
-2020-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,83.11602415288425
-2020-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,83.78702237206576
-2020-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,83.01145790411934
-2020-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.17834373322044
-2020-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.06380098298384
-2020-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,80.40364973259072
-2020-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.88675250424976
-2020-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.17187328884097
-2020-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.6895851736658
-2020-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,77.63530755573322
-2020-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,76.44267913433983
-2021-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,75.25616249285906
-2021-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,75.43537831082934
-2021-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,77.4032530505749
-2021-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,75.52511442761605
-2021-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,75.19895704717288
-2021-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,75.81206246700731
-2021-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.04023533390071
-2021-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.6272605055907
-2021-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,80.9708032171056
-2021-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.0861963838617
-2021-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.24871390046462
-2021-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,80.34223322639963
-2022-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.60173123604484
-2022-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,77.83217415893928
-2022-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.75654576715851
-2022-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.14500173826013
-2022-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,80.34276842922338
-2022-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.80808034083361
-2022-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.74560533055124
-2022-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,77.7120452918813
-2022-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.8511557878606
-2022-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.57855284013343
-2022-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,79.17400359022457
-2022-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.22632183147877
-2023-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,80.57721300664853
-2023-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.47556905966891
-2023-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,84.7694624809477
-2023-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.38520698483156
-2023-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.91392050086498
-2023-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.96480146389057
-2023-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,87.33796031871694
-2023-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,82.34448624281605
-2023-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.03109778778239
-2023-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,81.662036772724
-2023-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,78.0608185430009
-2023-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.63634771599922
-2024-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,60.99326680026353
-2024-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,61.99860829707037
-2024-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,62.0068430907212
-2024-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,61.25708509588671
-2024-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,63.65558297593862
-2024-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,63.270251304384004
-2024-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.90540865039857
-2024-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.20511809792504
-2024-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.48901801631786
-2024-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.53965226246311
-2024-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.7324874796436
-2024-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.0930047495405
-2025-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.26149213420422
-2025-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.57788429096853
-2025-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.28836594281573
-2025-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.95827524143581
-2025-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,67.11149287686575
-2025-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.889490336225
-2025-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,67.1381970366425
-2025-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,67.74228041247974
-2025-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,67.1206290716111
-2025-10-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.82375510783181
-2025-11-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.9611411860931
-2025-12-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.76816303454032
-2026-01-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.0936729847177
-2026-02-01,Salario real registrado - sector público,social,índice base 100 al inicio,63.740533360149186
-2026-03-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.76717281417915
-2026-04-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.60792970757073
-2026-05-01,Salario real registrado - sector público,social,índice base 100 al inicio,64.19740884670901
-2026-06-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.1657550000184
-2026-07-01,Salario real registrado - sector público,social,índice base 100 al inicio,65.71333877883573
-2026-08-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.1016991211041
-2026-09-01,Salario real registrado - sector público,social,índice base 100 al inicio,66.01603440394453
+2016-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,100.0
+2017-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.96155281207378
+2017-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.23180116781083
+2017-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.7350193593408
+2017-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,100.55633111149889
+2017-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,100.71831904664867
+2017-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,101.28883335990821
+2017-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,103.53984246671007
+2017-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,104.51003154191925
+2017-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,104.01965852359143
+2017-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,104.02441024258049
+2017-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,104.21345876560966
+2017-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,102.14582055703083
+2018-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,101.49259949722551
+2018-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.92573022158291
+2018-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.50369432739447
+2018-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,99.46177918262994
+2018-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,98.91706170250195
+2018-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,96.16691607428253
+2018-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,95.72403839191196
+2018-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,94.74330828430698
+2018-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,91.51687949386135
+2018-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,90.00815128890191
+2018-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,89.80739297244749
+2018-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,89.72738162903302
+2019-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,89.88701931225236
+2019-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,88.92430223187787
+2019-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,88.30282630050768
+2019-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,87.26649687931247
+2019-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,87.06880178209987
+2019-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,86.46009903978464
+2019-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,88.59351803410709
+2019-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,87.30260869769168
+2019-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,84.65473682615058
+2019-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,84.60981091267931
+2019-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,83.07977100817433
+2019-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,82.1822946325917
+2020-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,85.18504163460415
+2020-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,86.71830262122688
+2020-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,86.46941042712139
+2020-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,85.33557879148854
+2020-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,83.9803801846387
+2020-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,82.63010246917523
+2020-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,82.51466372321914
+2020-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.94713616291881
+2020-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.68032842820185
+2020-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.94401470279362
+2020-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,82.05099403574548
+2020-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.2775807156009
+2021-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.67838889005905
+2021-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.25509074745605
+2021-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.41491255222559
+2021-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.74143336357956
+2021-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.37278398208154
+2021-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.68879210348466
+2021-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.15107101210039
+2021-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.70575678612731
+2021-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.05781822784857
+2021-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.45729549176924
+2021-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,82.5765531056384
+2021-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.56395899088643
+2022-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.47132250443188
+2022-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.25717295557887
+2022-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.75190631605594
+2022-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.92617896906934
+2022-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.81406435072152
+2022-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.46830205044525
+2022-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.0748288969819
+2022-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.74200950371308
+2022-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.15956717264217
+2022-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.2612636663136
+2022-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.59865707520812
+2022-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.70555068729149
+2023-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.71547510603301
+2023-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.25123965848945
+2023-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,80.02003435067567
+2023-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.00520782171091
+2023-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.80376656634529
+2023-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.8866713415758
+2023-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,81.30849852745777
+2023-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.82398733727791
+2023-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.08364228401292
+2023-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.1033687004047
+2023-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,74.54249041383666
+2023-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,64.6734546455002
+2024-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,62.43611992965413
+2024-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,62.47848486899932
+2024-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,62.05948199091367
+2024-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,62.8112601113382
+2024-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,65.30845574334323
+2024-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,66.31717245629947
+2024-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,68.5098454691302
+2024-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,69.48198003627944
+2024-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,70.31339011286481
+2024-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,71.61413030338382
+2024-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,72.60621865601405
+2024-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,72.90150903441518
+2025-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,73.4142938908233
+2025-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,74.43542820028634
+2025-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,73.89394532852043
+2025-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,74.32522712398583
+2025-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,75.41310110389952
+2025-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.42245749096672
+2025-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.8587582300637
+2025-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.82693932636359
+2025-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.94009345482748
+2025-10-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.05944355283197
+2025-11-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.53254971450662
+2025-12-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.60309073060108
+2026-01-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.34529285507195
+2026-02-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,75.99756392106201
+2026-03-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.01357614399204
+2026-04-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.8665007017683
+2026-05-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,76.91899594786562
+2026-06-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,77.67534400310426
+2026-07-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.21143758116786
+2026-08-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,79.03417515054831
+2026-09-01,Salario real (deflactado por IPC),social,índice dic-2016 = 100,78.50523153843575
+2016-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,100.0
+2017-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,97.29422026317194
+2017-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,98.07123872351777
+2017-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,100.48900461872587
+2017-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,101.91755972272958
+2017-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,101.51045950659665
+2017-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,100.70449272960344
+2017-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,102.82191711312873
+2017-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,105.86683248472912
+2017-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,105.2465002926034
+2017-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,104.32558253846496
+2017-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,105.67344424664276
+2017-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,105.37385771974022
+2018-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,104.21027329032381
+2018-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,102.95588268829295
+2018-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,102.42800765583182
+2018-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,102.03558266467148
+2018-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,99.07941623454766
+2018-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,94.36621920724272
+2018-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,94.16897991737106
+2018-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,92.96748906478423
+2018-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,90.32057703723146
+2018-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,87.15223021772573
+2018-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,88.96512973414886
+2018-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,90.77505109108698
+2019-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,90.53666796582391
+2019-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,89.49691579207808
+2019-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,87.7873419104714
+2019-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,85.89191545831908
+2019-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,83.16147364306097
+2019-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,81.10702748956813
+2019-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,82.1836119697881
+2019-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,81.09185371813817
+2019-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,77.62702264970216
+2019-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.72335012917283
+2019-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,75.26279408483708
+2019-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.42016563816895
+2020-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,77.81896749055728
+2020-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.7277934660926
+2020-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.81605667484949
+2020-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.18507941253172
+2020-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.612583241581
+2020-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.06305257607725
+2020-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,77.79362532940459
+2020-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.57427367933077
+2020-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.1884757201359
+2020-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.98441708662429
+2020-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,80.16844876615272
+2020-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.04016321355593
+2021-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.84708729382544
+2021-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.29430896323053
+2021-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,75.88924611375697
+2021-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,73.97785809770177
+2021-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,72.24571356984
+2021-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,70.83830610067122
+2021-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,70.42866475377097
+2021-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,70.48055839399089
+2021-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,68.634769054332
+2021-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,70.05300576241065
+2021-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,71.29434526932862
+2021-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,72.66724421154991
+2022-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,71.74010677405815
+2022-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,70.00263210263846
+2022-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,69.27857861320712
+2022-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,69.94088465813269
+2022-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,68.72583826892847
+2022-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,68.26818163432968
+2022-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,65.44921993758321
+2022-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,64.49514635588632
+2022-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,65.58802851296981
+2022-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,63.60157866425914
+2022-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,64.52324676793201
+2022-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,61.709242243300686
+2023-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,62.120495173058465
+2023-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,62.38839561573055
+2023-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,61.461083982389006
+2023-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,59.44565397116671
+2023-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,56.91965722403999
+2023-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,57.7491916558485
+2023-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,58.11073933910505
+2023-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,56.09422443042874
+2023-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,53.45944185076025
+2023-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,51.78378841906195
+2023-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,49.73338150747041
+2023-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,42.664330310071286
+2024-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,39.34763033841713
+2024-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,36.733767867876594
+2024-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,36.315687493100405
+2024-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,35.9620068087342
+2024-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,38.596217097086274
+2024-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,40.30728220501871
+2024-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,44.587075581191534
+2024-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,47.3280775260621
+2024-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,50.47758287962056
+2024-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,52.919443711706485
+2024-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,55.87442973372766
+2024-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,58.1223502121115
+2025-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,61.74183388697093
+2025-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,65.07415146007355
+2025-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,65.9374701993078
+2025-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,69.08307121119132
+2025-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,71.84774868388611
+2025-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,76.9919177226626
+2025-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,78.25698874413433
+2025-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,81.45305632180096
+2025-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,84.36686026474007
+2025-10-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,85.93179556343136
+2025-11-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,85.27107041607233
+2025-12-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,83.02630886328693
+2026-01-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,84.22381554619697
+2026-02-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,85.63866654136231
+2026-03-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,86.74274417296607
+2026-04-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,88.52270266794824
+2026-05-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,89.6878888202883
+2026-06-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,91.9307898788255
+2026-07-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,93.52636791810436
+2026-08-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,94.75846647071754
+2026-09-01,Salario real no registrado - sector privado,social,índice dic-2016 = 100,92.22218772855807
+2016-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.0
+2017-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,101.73960710977124
+2017-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.9444643890661
+2017-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.04095980514983
+2017-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.72617962565367
+2017-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,101.27991869416255
+2017-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,101.86817833618692
+2017-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,104.89128898198017
+2017-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,104.91386301833039
+2017-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,104.1582899928009
+2017-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,104.42004188880946
+2017-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,104.45757973429643
+2017-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,102.03096777579925
+2018-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,101.98327941190091
+2018-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.36665000621127
+2018-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,99.47270190298177
+2018-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.21796951379287
+2018-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,100.5894367133979
+2018-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,98.30849705294025
+2018-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,97.6100245129056
+2018-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,96.62508488769056
+2018-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,92.82782045699425
+2018-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,91.44985849489738
+2018-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,90.92661984739337
+2018-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,90.12018252840176
+2019-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,90.68130219095654
+2019-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.78632272871944
+2019-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,88.83991187133785
+2019-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,88.25828019791216
+2019-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.26380059320651
+2019-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.19867392844625
+2019-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,91.02053434977209
+2019-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.99629814239951
+2019-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,87.2348623760742
+2019-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,87.6391359813844
+2019-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.38913583614573
+2019-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.53696457603874
+2020-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.73662979924968
+2020-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,92.03159401593189
+2020-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,91.09938105959262
+2020-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,89.54927542376669
+2020-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,87.97888517298748
+2020-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.16306359023766
+2020-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.6386228401078
+2020-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.09986106445531
+2020-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.55071183560443
+2020-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.84220149648513
+2020-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.40810943223309
+2020-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.43353300766375
+2021-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.41832767337004
+2021-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.68071176134366
+2021-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.99369763337478
+2021-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.52723650970135
+2021-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.67850458876451
+2021-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.51402723259177
+2021-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.26933214852967
+2021-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.00298023695323
+2021-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.04919218730863
+2021-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.2138774823061
+2021-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,87.84865275580596
+2021-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.82481806955093
+2022-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.45063501958622
+2022-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.77188812512718
+2022-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.72031981285618
+2022-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.36006465319404
+2022-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.90126174305402
+2022-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.7115225681722
+2022-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.09737933198764
+2022-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.02092799209547
+2022-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.74143801810065
+2022-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.90685244781706
+2022-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.8501467821786
+2022-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,85.37258595715768
+2023-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.2152399400209
+2023-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.43153499127585
+2023-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.58944599808046
+2023-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.3874177984031
+2023-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.67795403625537
+2023-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.48288293840876
+2023-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,86.96605484793794
+2023-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,83.79247961500667
+2023-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.14713381417486
+2023-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,84.48049693137598
+2023-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.33282568122704
+2023-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,72.86520892683531
+2024-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,72.48584284148183
+2024-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,73.01581058195501
+2024-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,72.34312448930244
+2024-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,74.42586929236701
+2024-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,76.9267092764493
+2024-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,78.48234117479012
+2024-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,80.17371744640126
+2024-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,80.83985808696876
+2024-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.07217903413472
+2024-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.06646181689898
+2024-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.75019210630626
+2024-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.82173151287847
+2025-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.89419488228087
+2025-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.81871135760484
+2025-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.56792303651194
+2025-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.36934774008165
+2025-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.75011712864023
+2025-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.8419019448929
+2025-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.05925866039968
+2025-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,82.35541380885049
+2025-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.78830448657479
+2025-10-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.5785075382874
+2025-11-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.30420972477988
+2025-12-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,81.05529063167637
+2026-01-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,80.46486985913009
+2026-02-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,79.41798872878451
+2026-03-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,78.4007433414188
+2026-04-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,79.48460801443649
+2026-05-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,79.36834240649003
+2026-06-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,79.40636343600511
+2026-07-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,79.51348708972202
+2026-08-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,80.43065425441905
+2026-09-01,Salario real registrado - sector privado,social,índice dic-2016 = 100,80.4387467240138
+2016-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,100.0
+2017-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,98.73695374328815
+2017-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,97.11403630306371
+2017-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,98.69017585088554
+2017-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,99.33732315561457
+2017-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,99.23140436825145
+2017-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,100.70001753435342
+2017-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,101.72395076033868
+2017-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,102.898452281749
+2017-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,102.93427572889516
+2017-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,103.14985481198373
+2017-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,102.79218367783196
+2017-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,100.1461757502363
+2018-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,98.80895995824235
+2018-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,97.1286247268066
+2018-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,97.58549975871648
+2018-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,96.44108506218679
+2018-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,95.98483966232297
+2018-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,93.74840693860634
+2018-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,93.57154188686769
+2018-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,92.74505750406375
+2018-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,90.10108930821205
+2018-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,89.48555096730045
+2018-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,88.46836693847618
+2018-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,88.35658479752281
+2019-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,88.08686264917516
+2019-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,87.06981805249997
+2019-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,87.74023252840728
+2019-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,86.49661309439504
+2019-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,85.96677384137644
+2019-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,85.42450523288849
+2019-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,88.79594988144684
+2019-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,86.9228778422368
+2019-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,85.01360603530507
+2019-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,84.78175302422011
+2019-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.73058054680274
+2019-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.06799702733909
+2020-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.43711920082086
+2020-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,83.11602415288425
+2020-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,83.78702237206576
+2020-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,83.01145790411934
+2020-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.17834373322044
+2020-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.06380098298384
+2020-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,80.40364973259072
+2020-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.88675250424976
+2020-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.17187328884097
+2020-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.6895851736658
+2020-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,77.63530755573322
+2020-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,76.44267913433983
+2021-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,75.25616249285906
+2021-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,75.43537831082934
+2021-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,77.4032530505749
+2021-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,75.52511442761605
+2021-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,75.19895704717288
+2021-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,75.81206246700731
+2021-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.04023533390071
+2021-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.6272605055907
+2021-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,80.9708032171056
+2021-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.0861963838617
+2021-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.24871390046462
+2021-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,80.34223322639963
+2022-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.60173123604484
+2022-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,77.83217415893928
+2022-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.75654576715851
+2022-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.14500173826013
+2022-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,80.34276842922338
+2022-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.80808034083361
+2022-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.74560533055124
+2022-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,77.7120452918813
+2022-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.8511557878606
+2022-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.57855284013343
+2022-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,79.17400359022457
+2022-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.22632183147877
+2023-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,80.57721300664853
+2023-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.47556905966891
+2023-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,84.7694624809477
+2023-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.38520698483156
+2023-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.91392050086498
+2023-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.96480146389057
+2023-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,87.33796031871694
+2023-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,82.34448624281605
+2023-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.03109778778239
+2023-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,81.662036772724
+2023-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,78.0608185430009
+2023-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.63634771599922
+2024-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,60.99326680026353
+2024-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,61.99860829707037
+2024-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,62.0068430907212
+2024-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,61.25708509588671
+2024-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,63.65558297593862
+2024-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,63.270251304384004
+2024-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.90540865039857
+2024-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.20511809792504
+2024-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.48901801631786
+2024-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.53965226246311
+2024-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.7324874796436
+2024-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.0930047495405
+2025-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.26149213420422
+2025-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.57788429096853
+2025-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.28836594281573
+2025-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.95827524143581
+2025-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,67.11149287686575
+2025-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.889490336225
+2025-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,67.1381970366425
+2025-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,67.74228041247974
+2025-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,67.1206290716111
+2025-10-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.82375510783181
+2025-11-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.9611411860931
+2025-12-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.76816303454032
+2026-01-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.0936729847177
+2026-02-01,Salario real registrado - sector público,social,índice dic-2016 = 100,63.740533360149186
+2026-03-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.76717281417915
+2026-04-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.60792970757073
+2026-05-01,Salario real registrado - sector público,social,índice dic-2016 = 100,64.19740884670901
+2026-06-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.1657550000184
+2026-07-01,Salario real registrado - sector público,social,índice dic-2016 = 100,65.71333877883573
+2026-08-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.1016991211041
+2026-09-01,Salario real registrado - sector público,social,índice dic-2016 = 100,66.01603440394453
 2004-01-01,Saldo comercial,externo,millones de USD,713.875612
 2004-02-01,Saldo comercial,externo,millones de USD,1031.3037080000001
 2004-03-01,Saldo comercial,externo,millones de USD,967.51558
@@ -88892,6 +88900,7 @@
 2026-12-04,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,865.8580000000001
 2026-12-09,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,924.8376000000001
 2026-12-10,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,868.5676000000001
+2026-12-11,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,937.5035
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -90279,6 +90288,7 @@
 2026-12-04,TIR AL30 (USD),mercados,% anual,16.1607
 2026-12-09,TIR AL30 (USD),mercados,% anual,15.7304
 2026-12-10,TIR AL30 (USD),mercados,% anual,15.6205
+2026-12-11,TIR AL30 (USD),mercados,% anual,16.4214
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -91546,6 +91556,7 @@
 2026-12-04,TIR GD30 (USD),mercados,% anual,13.3956
 2026-12-09,TIR GD30 (USD),mercados,% anual,13.992
 2026-12-10,TIR GD30 (USD),mercados,% anual,13.4299
+2026-12-11,TIR GD30 (USD),mercados,% anual,14.0917
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -92812,6 +92823,7 @@
 2026-12-04,TIR GD35 (USD),mercados,% anual,13.1998
 2026-12-09,TIR GD35 (USD),mercados,% anual,13.1029
 2026-12-10,TIR GD35 (USD),mercados,% anual,13.1823
+2026-12-11,TIR GD35 (USD),mercados,% anual,13.1396
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
@@ -93358,6 +93370,7 @@
 2026-12-03,Tasa BADLAR (bancos privados),mercados,% TNA,23.5625
 2026-12-04,Tasa BADLAR (bancos privados),mercados,% TNA,22.0625
 2026-12-09,Tasa BADLAR (bancos privados),mercados,% TNA,22.375
+2026-12-10,Tasa BADLAR (bancos privados),mercados,% TNA,23.5
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -102088,6 +102101,7 @@
 2026-12-03,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.5625
 2026-12-04,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.625
 2026-12-09,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.6875
+2026-12-10,Tasa TAMAR (total bancos),monetario_financiero,% TNA,25.125
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -102613,6 +102627,7 @@
 2026-12-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.75
 2026-12-04,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.5625
 2026-12-09,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.75
+2026-12-10,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.0625
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -103092,6 +103107,7 @@
 2026-12-03,Tasa TM20,mercados,% TNA,23.6875
 2026-12-04,Tasa TM20,mercados,% TNA,22.5
 2026-12-09,Tasa TM20,mercados,% TNA,22.1875
+2026-12-10,Tasa TM20,mercados,% TNA,24.1875
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -105214,7 +105230,8 @@
 2026-12-02,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.93
 2026-12-03,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.48
 2026-12-04,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.6
-2026-12-09,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.1
+2026-12-09,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.08
+2026-12-10,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.47
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -105977,6 +105994,7 @@
 2026-12-03,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.24
 2026-12-04,Tasa de pases entre terceros a 1 día,mercados,% TNA,25.98
 2026-12-09,Tasa de pases entre terceros a 1 día,mercados,% TNA,23.99
+2026-12-10,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.51
 2024-09-02,Tasa de plazo fijo a 30 días,mercados,% TNA,37.43
 2024-09-03,Tasa de plazo fijo a 30 días,mercados,% TNA,37.3
 2024-09-04,Tasa de plazo fijo a 30 días,mercados,% TNA,37.24
@@ -106523,6 +106541,7 @@
 2026-12-03,Tasa de plazo fijo a 30 días,mercados,% TNA,21.67
 2026-12-04,Tasa de plazo fijo a 30 días,mercados,% TNA,20.72
 2026-12-09,Tasa de plazo fijo a 30 días,mercados,% TNA,21.17
+2026-12-10,Tasa de plazo fijo a 30 días,mercados,% TNA,22.46
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0
@@ -132318,3 +132337,4 @@
 2026-12-09,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.09
 2026-12-10,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.12
 2026-12-11,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.14
+2026-12-12,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.17

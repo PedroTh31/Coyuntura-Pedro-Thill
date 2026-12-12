@@ -6,7 +6,7 @@ X-WR-CALNAME:Agenda · radAR
 X-WR-TIMEZONE:America/Argentina/Buenos_Aires
 BEGIN:VEVENT
 UID:20261102-hacienda-0@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261102
 DTEND;VALUE=DATE:20261103
 SUMMARY:Hacienda: Recaudación de octubre
@@ -15,7 +15,7 @@ DESCRIPTION:https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion
 END:VEVENT
 BEGIN:VEVENT
 UID:20261103-indec-1@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261103T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índices de precios y cantidades del comercio exterior. Tercer trimestre de 2026
@@ -24,7 +24,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipcext_11_260C47AF
 END:VEVENT
 BEGIN:VEVENT
 UID:20261104-copom-2@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261104
 DTEND;VALUE=DATE:20261105
 SUMMARY:Copom: Decisión de tasa (Copom)
@@ -33,7 +33,7 @@ DESCRIPTION:https://www.bcb.gov.br/controleinflacao/comunicadoscopom
 END:VEVENT
 BEGIN:VEVENT
 UID:20261104-indec_otras-3@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261104T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores de condiciones de vida de los hogares (EPH). Primer semestre de 2026
@@ -42,7 +42,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/eph_indicadores_ho
 END:VEVENT
 BEGIN:VEVENT
 UID:20261104-indec_otras-4@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261104T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Bases de microdatos de la Encuesta Permanente de Hogares. Segundo trimestre de 2026
@@ -51,7 +51,7 @@ DESCRIPTION:https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-banxico-5@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261105T190000Z
 DURATION:PT30M
 SUMMARY:Banxico: Decisión de tasa (Banxico)
@@ -60,7 +60,7 @@ DESCRIPTION:https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-de
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-bcra-6@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:BCRA: Relevamiento de Expectativas de Mercado (REM)
@@ -69,7 +69,7 @@ DESCRIPTION:https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-boe-7@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:BoE: Decisión de tasa (BoE)
@@ -78,7 +78,7 @@ DESCRIPTION:https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-tesoro-8@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261105
 DTEND;VALUE=DATE:20261106
 SUMMARY:Finanzas: Llamado a licitación del Tesoro — 11/11
@@ -87,7 +87,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrume
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-indec_otras-9@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261105T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial pesquero (IPI pesquero). Septiembre de 2026
@@ -96,7 +96,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_11_26
 END:VEVENT
 BEGIN:VEVENT
 UID:20261105-indec_otras-10@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261105T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Argentine Foreign Trade Statistics. Preliminary data for the nine months of 2026
@@ -105,7 +105,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/i_argent_11_266177
 END:VEVENT
 BEGIN:VEVENT
 UID:20261106-indec-11@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261106T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial manufacturero (IPI manufacturero). Septiembre de 2026
@@ -114,7 +114,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_
 END:VEVENT
 BEGIN:VEVENT
 UID:20261106-indec-12@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261106T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial minero (IPI minero). Septiembre de 2026
@@ -123,7 +123,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_11_2614
 END:VEVENT
 BEGIN:VEVENT
 UID:20261106-indec-13@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261106T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores de coyuntura de la actividad de la construcción. Septiembre de 2026
@@ -132,7 +132,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/isac_11_26F4E69BED
 END:VEVENT
 BEGIN:VEVENT
 UID:20261110-copom-14@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261110T110000Z
 DURATION:PT30M
 SUMMARY:Copom: Minutas del Copom
@@ -141,7 +141,7 @@ DESCRIPTION:https://www.bcb.gov.br/publicacoes/atascopom
 END:VEVENT
 BEGIN:VEVENT
 UID:20261111-bcra-15@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:BCRA: Informe Monetario Mensual
@@ -150,7 +150,7 @@ DESCRIPTION:https://www.bcra.gob.ar/informe-monetario-mensual/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261111-tesoro-16@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261112
 SUMMARY:Finanzas: Licitación del Tesoro — 11/11 (resultados el mismo día por la tarde)
@@ -159,7 +159,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por
 END:VEVENT
 BEGIN:VEVENT
 UID:20261111-indec_otras-17@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261111T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicador sintético de servicios públicos (ISSP). Agosto de 2026
@@ -168,7 +168,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/issp_11_26413980E8
 END:VEVENT
 BEGIN:VEVENT
 UID:20261112-indec-18@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261112T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de precios al consumidor (IPC). Cobertura nacional. Octubre de 2026
@@ -177,7 +177,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipc_11_269335F5BA6
 END:VEVENT
 BEGIN:VEVENT
 UID:20261112-indec-19@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261112T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Octubre de 2026
@@ -186,7 +186,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/canasta_11_26E40C7
 END:VEVENT
 BEGIN:VEVENT
 UID:20261113-indec-20@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261113T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de salarios. Septiembre de 2026
@@ -195,7 +195,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/salarios_11_2682D4
 END:VEVENT
 BEGIN:VEVENT
 UID:20261113-tesoro-21@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261114
 SUMMARY:Finanzas: Liquidación de la licitación del Tesoro — 11/11
@@ -204,7 +204,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por
 END:VEVENT
 BEGIN:VEVENT
 UID:20261113-indec_otras-22@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261113T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Utilización de la capacidad instalada en la industria (UCII). Septiembre de 2026
@@ -213,7 +213,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/capacidad_11_263FB
 END:VEVENT
 BEGIN:VEVENT
 UID:20261116-deuda-23@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261116T190000Z
 DURATION:PT30M
 SUMMARY:Finanzas: Reporte mensual de la deuda pública de octubre
@@ -222,7 +222,7 @@ DESCRIPTION:https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la
 END:VEVENT
 BEGIN:VEVENT
 UID:20261116-hacienda-24@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261116
 DTEND;VALUE=DATE:20261117
 SUMMARY:Hacienda: Resultado fiscal de octubre
@@ -231,7 +231,7 @@ DESCRIPTION:https://www.argentina.gob.ar/economia/sechacienda/noticias
 END:VEVENT
 BEGIN:VEVENT
 UID:20261116-indec_otras-25@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261116T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta de crianza de la primera infancia\, la niñez y la adolescencia. Octubre de 2026
@@ -240,7 +240,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/canasta_crianza_11
 END:VEVENT
 BEGIN:VEVENT
 UID:20261117-indec-26@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261117T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice del costo de la construcción (ICC). Octubre de 2026
@@ -249,7 +249,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/icc_11_266E108A19A
 END:VEVENT
 BEGIN:VEVENT
 UID:20261117-indec-27@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261117T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Sistema de índices de precios mayoristas (SIPM). Octubre de 2026
@@ -258,7 +258,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipm_11_26113053ADA
 END:VEVENT
 BEGIN:VEVENT
 UID:20261117-census-28@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261117T133000Z
 DURATION:PT30M
 SUMMARY:Census: Ventas minoristas de EE.UU.: octubre de 2026
@@ -267,7 +267,7 @@ DESCRIPTION:https://www.census.gov/retail/index.html
 END:VEVENT
 BEGIN:VEVENT
 UID:20261118-fed-29@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261118T190000Z
 DURATION:PT30M
 SUMMARY:FED: Minutas del FOMC
@@ -276,7 +276,7 @@ DESCRIPTION:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026
 END:VEVENT
 BEGIN:VEVENT
 UID:20261118-indec_otras-30@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261118T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Dosier estadístico en conmemoración del Día Mundial del Niño. Sexta edición
@@ -285,7 +285,7 @@ DESCRIPTION:https://www.indec.gob.ar/ftp/cuadros/poblacion/dosier_nnya_11_26.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261119-indec-31@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261119T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Intercambio comercial argentino (ICA). Bienes. Octubre de 2026
@@ -294,7 +294,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ica_11_262BEEC7410
 END:VEVENT
 BEGIN:VEVENT
 UID:20261119-banxico-32@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261120
 SUMMARY:Banxico: Minutas de Banxico
@@ -303,7 +303,7 @@ DESCRIPTION:https://www.banxico.org.mx/publicaciones-y-prensa/minutas-de-las-dec
 END:VEVENT
 BEGIN:VEVENT
 UID:20261119-indec_otras-33@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261119T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas noviembre de 2026-enero de 2027
@@ -312,7 +312,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayorist
 END:VEVENT
 BEGIN:VEVENT
 UID:20261119-indec_otras-34@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261119T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de tendencia de negocios. Industria manufacturera. Expectativas noviembre de 2026- enero de 2027
@@ -321,7 +321,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manu
 END:VEVENT
 BEGIN:VEVENT
 UID:20261120-bcra-35@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:BCRA: Informe sobre Bancos
@@ -330,7 +330,7 @@ DESCRIPTION:https://www.bcra.gob.ar/informe-sobre-bancos/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261120-bcra_com-36@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:BCRA: Comunicación “B” 13263: Acondicionamiento Billetes Buen Uso Prorroga de Disposicion transitoria
@@ -339,7 +339,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13263.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261120-bcra_com-37@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:BCRA: Comunicación “B” 13264: OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…
@@ -348,7 +348,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13264.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261120-bcra_com-38@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261120
 DTEND;VALUE=DATE:20261121
 SUMMARY:BCRA: Comunicación “B” 13265: OPASI 2 – Garantía de los depósitos – Tasas de referencia
@@ -357,7 +357,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13265.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261124-indec-39@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261124T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estimador mensual de actividad económica (EMAE). Septiembre de 2026
@@ -366,7 +366,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/emae_11_26C3D902DB
 END:VEVENT
 BEGIN:VEVENT
 UID:20261124-tesoro-40@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261124
 DTEND;VALUE=DATE:20261125
 SUMMARY:Finanzas: Llamado a licitación del Tesoro — 26/11
@@ -375,7 +375,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrume
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-indec-41@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de supermercados. Septiembre de 2026
@@ -384,7 +384,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/super_11_261C1C518
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-indec-42@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta nacional de centros de compras. Septiembre de 2026
@@ -393,7 +393,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/com_11_26E8D320D60
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-indec-43@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de autoservicios mayoristas. Septiembre de 2026
@@ -402,7 +402,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayo
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-bea-44@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T133000Z
 DURATION:PT30M
 SUMMARY:BEA: PBI de EE.UU.: 3T-2026\, segunda estimación
@@ -411,7 +411,7 @@ DESCRIPTION:https://www.bea.gov/data/gdp/gross-domestic-product
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-bea-45@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T133000Z
 DURATION:PT30M
 SUMMARY:BEA: Ingresos y gastos personales (PCE) de EE.UU.: octubre de 2026
@@ -420,7 +420,7 @@ DESCRIPTION:https://www.bea.gov/data/income-saving/personal-income
 END:VEVENT
 BEGIN:VEVENT
 UID:20261125-indec_otras-46@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261125T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de comercios de electrodomésticos y artículos para el hogar. Tercer trimestre de 2026
@@ -429,7 +429,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/electro_11_265443C
 END:VEVENT
 BEGIN:VEVENT
 UID:20261126-bcra_com-47@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:BCRA: Comunicación “A” 8513: Proveedores no Financieros de Crédito. Adecuaciones
@@ -438,7 +438,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8513.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261126-bcra_com-48@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:BCRA: Comunicación “B” 13266: OPASI 2 – Garantía de los depósitos – Tasas de referencia
@@ -447,7 +447,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13266.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261126-tesoro-49@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261126
 DTEND;VALUE=DATE:20261127
 SUMMARY:Finanzas: Licitación del Tesoro — 26/11 (resultados el mismo día por la tarde)
@@ -456,7 +456,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por
 END:VEVENT
 BEGIN:VEVENT
 UID:20261127-bcra-50@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:BCRA: Informe del Mercado de Cambios y Balance Cambiario
@@ -465,7 +465,7 @@ DESCRIPTION:https://www.bcra.gob.ar/informe-de-la-evolucion-del-mercado-de-cambi
 END:VEVENT
 BEGIN:VEVENT
 UID:20261127-bcra_com-51@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261127
 DTEND;VALUE=DATE:20261128
 SUMMARY:BCRA: Comunicación “A” 8514: Fondo de Asistencia Laboral. Adecuaciones al Plan de Cuentas
@@ -474,7 +474,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8514.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261127-indec_otras-52@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261127T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Informe de la industria de maquinaria agrícola. Tercer trimestre de 2026
@@ -483,7 +483,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/maq_agricola_11_26
 END:VEVENT
 BEGIN:VEVENT
 UID:20261127-indec_otras-53@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261127T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estadísticas de turismo internacional. Octubre de 2026
@@ -492,7 +492,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/eti_11_26A0994DC2F
 END:VEVENT
 BEGIN:VEVENT
 UID:20261130-bcra_com-54@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:BCRA: Comunicación “A” 8515: Comunicación A 8471. Actualización de textos ordenados
@@ -501,7 +501,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8515.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261130-bcra_com-55@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:BCRA: Comunicación “A” 8516: Operaciones al Contado a Liquidar y a Término\, Pases\, Cauciones\, otros Derivados y con Fondos Comunes de Inversión. P…
@@ -510,7 +510,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8516.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261130-tesoro-56@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261130
 DTEND;VALUE=DATE:20261201
 SUMMARY:Finanzas: Liquidación de la licitación del Tesoro — 26/11
@@ -519,7 +519,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por
 END:VEVENT
 BEGIN:VEVENT
 UID:20261130-indec_otras-57@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261130T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Dotación de personal de la administración pública nacional\, empresas y sociedades. Octubre 2026
@@ -528,7 +528,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_
 END:VEVENT
 BEGIN:VEVENT
 UID:20261130-indec_otras-58@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261130T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: INDEC Informa
@@ -537,7 +537,7 @@ DESCRIPTION:https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/inde
 END:VEVENT
 BEGIN:VEVENT
 UID:20261201-bcra_com-59@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:BCRA: Comunicación “B” 13267: Series estadísticas vinculadas con la tasa de interés - Comunicación “A” 1828 y Comunicado 14290
@@ -546,7 +546,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13267.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261201-hacienda-60@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261201
 DTEND;VALUE=DATE:20261202
 SUMMARY:Hacienda: Recaudación de noviembre
@@ -555,7 +555,7 @@ DESCRIPTION:https://www.argentina.gob.ar/economia/ingresospublicos/recaudacion
 END:VEVENT
 BEGIN:VEVENT
 UID:20261202-indec_otras-61@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261202T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Sistema integrado de estadísticas sociales (SIES). Actualización de fuentes a diciembre de 2026
@@ -564,7 +564,7 @@ DESCRIPTION:https://shiny.indec.gob.ar/sies/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-bcra_com-62@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:BCRA: Comunicación “A” 8517: Financiamiento al sector público no financiero. Programa de Títulos Públicos en el Mercado Local de Capitales de la P…
@@ -573,7 +573,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8517.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-bcra_com-63@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:BCRA: Comunicación “B” 13268: Llamado a licitación de depósitos a plazo fijo UVA del Fondo de Garantía de Sustentabilidad con destino a créditos hi…
@@ -582,7 +582,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13268.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-bcra_com-64@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:BCRA: Comunicación “B” 13269: OPASI 2 – Garantía de los depósitos – Tasas de referencia
@@ -591,7 +591,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13269.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-bcra_com_c-65@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:BCRA: Comunicación “C” 102601: Suspensión de Operaciones de Cambio. EX2025-00083001-GDEBCRA-GFANA#BCRA
@@ -600,7 +600,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102601.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-bcra_com_c-66@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261203
 DTEND;VALUE=DATE:20261204
 SUMMARY:BCRA: Comunicación “C” 102602: Tasas de interés por depósitos\, TIM y series Com. A 1828\, Ley 27.802 (art. 55a)\, Comunicado 14290 y Com. A 7847
@@ -609,7 +609,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102602.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-indec_otras-67@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261203T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Formación bruta de capital fijo del sector gobierno general. Año 2025
@@ -618,7 +618,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/formacion_capital_
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-indec_otras-68@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261203T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Cuentas por sectores institucionales. Sector gobierno general. Año 2025
@@ -627,7 +627,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_sectores_i
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-indec_otras-69@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261203T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Cuentas por sectores institucionales. Sector sociedades financieras. Subsectores banco central\, sociedades de depósito excepto el banco central y fondos del mercado monetario. Año 2025
@@ -636,7 +636,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_sociedades
 END:VEVENT
 BEGIN:VEVENT
 UID:20261203-indec_otras-70@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261203T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Cuentas por sectores institucionales. El resto del mundo. Año 2025
@@ -645,7 +645,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/cuentas_resto_del_
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra-71@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Relevamiento de Expectativas de Mercado (REM)
@@ -654,7 +654,7 @@ DESCRIPTION:https://www.bcra.gob.ar/relevamiento-expectativas-mercado-rem/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com-72@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “A” 8518: Proveedores de Servicios de Pago. Actualización
@@ -663,7 +663,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8518.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-73@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102603: Agroganadera WS S.A. - EX-2023-00150250GDEBCRA-GFC#BCRA
@@ -672,7 +672,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102603.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-74@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102604: Cheques rechazados y denunciados. Resultados de validación diaria de los días 30/11\, 01/12 y 02/12/2026
@@ -681,7 +681,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102604.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-75@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102605: Cobro de multas por cheques rechazados
@@ -690,7 +690,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102605.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-76@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102606: Sistema Nacional de Pagos – Transferencias – Normas Complementarias. Equivalencia aproximada en pesos de parámetros d…
@@ -699,7 +699,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102606.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-77@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102607: Helitours SA -EX-2024-00172146- - GDEBCRA-GFC#BCRA-
@@ -708,7 +708,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102607.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-78@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102608: Reservas Internacionales del B.C.R.A. al 02/12/2026
@@ -717,7 +717,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102608.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-79@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102609: Pasivos Monetarios del B.C.R.A. al 02/12/2026
@@ -726,7 +726,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102609.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-80@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102610: Compensación de gastos operativos
@@ -735,7 +735,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102610.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-81@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102611: Sanciones impuestas por infracciones a las normas legales y reglamentarias de orden financiero
@@ -744,7 +744,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102611.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-82@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102612: Tipo de Cambio de Referencia
@@ -753,7 +753,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102612.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-bcra_com_c-83@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261205
 SUMMARY:BCRA: Comunicación “C” 102613: Tasas de interés por depósitos\, TIM y series Com. A 1828\, Ley 27.802 (art. 55a)\, Comunicado 14290 y Com. A 7847
@@ -762,7 +762,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102613.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-indec_otras-84@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261204T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Accesos a internet. Tercer trimestre de 2026
@@ -771,7 +771,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/internet_12_261AD2
 END:VEVENT
 BEGIN:VEVENT
 UID:20261204-indec_otras-85@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261204T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial pesquero (IPI pesquero). Octubre de 2026
@@ -780,7 +780,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_pesquero_12_26
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-indec-86@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261209T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial manufacturero (IPI manufacturero). Octubre de 2026
@@ -789,7 +789,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_manufacturero_
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-indec-87@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261209T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial minero (IPI minero). Octubre de 2026
@@ -798,7 +798,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/ipi_minero_12_2667
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-indec-88@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261209T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores de coyuntura de la actividad de la construcción. Octubre de 2026
@@ -807,7 +807,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/isac_12_26844EEEE4
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-fed-89@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261209T190000Z
 DURATION:PT30M
 SUMMARY:FED: Decisión de tasa (FOMC)
@@ -816,7 +816,7 @@ DESCRIPTION:https://www.federalreserve.gov/newsevents/pressreleases/monetary2026
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra-90@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Informe Monetario Mensual
@@ -825,7 +825,7 @@ DESCRIPTION:https://www.bcra.gob.ar/informe-monetario-mensual/
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com-91@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “B” 13270: Tasas continuas de descuento para la medición de riesgo de tasa de interés en la cartera de inversión. Comunicación "…
@@ -834,7 +834,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13270.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-92@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102614: Suspensión de Operaciones de Cambio. Expediente EX-2025-00000870-GDEBCRAGFC#BCRA
@@ -843,7 +843,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102614.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-93@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102615: Reservas Internacionales del B.C.R.A. al 03/12/2026
@@ -852,7 +852,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102615.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-94@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102616: Pasivos Monetarios del B.C.R.A. al 03/12/2026
@@ -861,7 +861,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102616.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-95@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102617: Tipo de Cambio de Referencia
@@ -870,7 +870,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102617.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-96@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102618: Levantamiento de Suspensión de Operaciones de Cambio. Expediente EX 201900209497-GDEBCRA-GEEYC#BCRA
@@ -879,7 +879,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102618.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-bcra_com_c-97@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:BCRA: Comunicación “C” 102619: Tasas de interés por depósitos\, TIM y series Com. A 1828\, Ley 27.802 (art. 55a)\, Comunicado 14290 y Com. A 7847
@@ -888,7 +888,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102619.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-copom-98@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Copom: Decisión de tasa (Copom)
@@ -897,7 +897,7 @@ DESCRIPTION:https://www.bcb.gov.br/controleinflacao/comunicadoscopom
 END:VEVENT
 BEGIN:VEVENT
 UID:20261209-tesoro-99@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261209
 DTEND;VALUE=DATE:20261210
 SUMMARY:Finanzas: Llamado a licitación del Tesoro — 11/12
@@ -906,7 +906,7 @@ DESCRIPTION:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrume
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com-100@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “A” 8519: Financiamiento al sector público no financiero. Programa Global de Emisión de Títulos de Deuda para 2026 de la provin…
@@ -915,7 +915,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8519.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com_c-101@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “C” 102620: Rectifica - Deja sin efecto lo dado a conocer por la Comunicación C 102603
@@ -924,7 +924,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102620.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com_c-102@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “C” 102621: Reservas Internacionales del B.C.R.A. al 04/12/2026
@@ -933,7 +933,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102621.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com_c-103@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “C” 102622: Pasivos Monetarios del B.C.R.A. al 04/12/2026
@@ -942,7 +942,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102622.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com_c-104@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “C” 102623: Tipo de Cambio de Referencia
@@ -951,7 +951,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102623.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bcra_com_c-105@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BCRA: Comunicación “C” 102624: Tasas de interés por depósitos\, TIM y series Com. A 1828\, Ley 27.802 (art. 55a)\, Comunicado 14290 y Com. A 7847
@@ -960,7 +960,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102624.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-bls-106@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261210
 DTEND;VALUE=DATE:20261211
 SUMMARY:BLS: CPI de EE.UU. de noviembre de 2026: ya publicado (detectado el 10/12)
@@ -969,7 +969,7 @@ DESCRIPTION:https://www.bls.gov/news.release/cpi.nr0.htm#2026-11
 END:VEVENT
 BEGIN:VEVENT
 UID:20261210-indec_otras-107@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART:20261210T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicador sintético de servicios públicos (ISSP). Septiembre de 2026
@@ -978,7 +978,7 @@ DESCRIPTION:https://www.indec.gob.ar/uploads/informesdeprensa/issp_12_26E9CA9F2B
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-108@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102625: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061506-GDEBCRAGFC#BCRA
@@ -987,7 +987,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102625.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-109@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102626: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061508-GDEBCRAGFC#BCRA
@@ -996,7 +996,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102626.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-110@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102627: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061467-GDEBCRAGFC#BCRA
@@ -1005,7 +1005,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102627.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-111@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102628: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061457-GDEBCRAGFC#BCRA
@@ -1014,7 +1014,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102628.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-112@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102629: Estado Resumido de Activos y Pasivos al 07/12/26
@@ -1023,7 +1023,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102629.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-113@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102630: Reservas Internacionales del B.C.R.A. al 09/12/2026
@@ -1032,7 +1032,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102630.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-114@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102631: Pasivos Monetarios del B.C.R.A. al 09/12/2026
@@ -1041,7 +1041,7 @@ DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102631.pdf
 END:VEVENT
 BEGIN:VEVENT
 UID:20261211-bcra_com_c-115@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:BCRA: Comunicación “C” 102632: Tipo de Cambio de Referencia
@@ -1049,17 +1049,44 @@ URL:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102632.pdf
 DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102632.pdf
 END:VEVENT
 BEGIN:VEVENT
-UID:20261211-tesoro-116@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261211-bcra_com_c-116@monitor-coyuntura
+DTSTAMP:20261212T031003Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:BCRA: Comunicación “C” 102633: Tasas de interés por depósitos\, TIM y series Com. A 1828\, Ley 27.802 (art. 55a)\, Comunicado 14290 y Com. A 7847
+URL:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102633.pdf
+DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102633.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:20261211-bcra_com_c-117@monitor-coyuntura
+DTSTAMP:20261212T031003Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:BCRA: Comunicación “C” 102634: Suspensión de Operaciones de Cambio. Expediente EX-2026-00061461-GDEBCRAGFC#BCRA
+URL:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102634.pdf
+DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102634.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:20261211-bcra_com_c-118@monitor-coyuntura
+DTSTAMP:20261212T031003Z
+DTSTART;VALUE=DATE:20261211
+DTEND;VALUE=DATE:20261212
+SUMMARY:BCRA: Comunicación “C” 102635: Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA
+URL:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102635.pdf
+DESCRIPTION:https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102635.pdf
+END:VEVENT
+BEGIN:VEVENT
+UID:20261211-tesoro-119@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261211
 DTEND;VALUE=DATE:20261212
 SUMMARY:Finanzas: Licitación del Tesoro — 11/12 (resultados el mismo día por la tarde)
-URL:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18
-DESCRIPTION:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18
+URL:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19
+DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-indec-117@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-indec-120@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261215T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de precios al consumidor (IPC). Cobertura nacional. Noviembre de 2026
@@ -1067,8 +1094,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-indec-118@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-indec-121@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261215T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Noviembre de 2026
@@ -1076,8 +1103,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-copom-119@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-copom-122@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261215T110000Z
 DURATION:PT30M
 SUMMARY:Copom: Minutas del Copom
@@ -1085,8 +1112,8 @@ URL:https://www.bcb.gov.br/publicacoes/atascopom
 DESCRIPTION:https://www.bcb.gov.br/publicacoes/atascopom
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-deuda-120@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-deuda-123@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261215T190000Z
 DURATION:PT30M
 SUMMARY:Finanzas: Reporte mensual de la deuda pública de noviembre
@@ -1094,8 +1121,8 @@ URL:https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda
 DESCRIPTION:https://www.argentina.gob.ar/economia/finanzas/datos-mensuales-de-la-deuda
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-pagos-121@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-pagos-124@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Deuda: Pagos de deuda: vencen TTD26\, TZXD6
@@ -1103,17 +1130,17 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20261215-tesoro-122@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261215-tesoro-125@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261215
 DTEND;VALUE=DATE:20261216
 SUMMARY:Finanzas: Liquidación de la licitación del Tesoro — 11/12
-URL:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18
-DESCRIPTION:https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-18
+URL:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19
+DESCRIPTION:https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19
 END:VEVENT
 BEGIN:VEVENT
-UID:20261216-indec-123@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261216-indec-126@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261216T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Informe de avance del nivel de actividad. Tercer trimestre de 2026
@@ -1121,8 +1148,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261216-indec-124@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261216-indec-127@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261216T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de salarios. Octubre de 2026
@@ -1130,8 +1157,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261216-census-125@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261216-census-128@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261216T133000Z
 DURATION:PT30M
 SUMMARY:Census: Ventas minoristas de EE.UU.: noviembre de 2026
@@ -1139,8 +1166,8 @@ URL:https://www.census.gov/retail/index.html
 DESCRIPTION:https://www.census.gov/retail/index.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20261216-indec_otras-126@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261216-indec_otras-129@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261216T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Utilización de la capacidad instalada en la industria (UCII). Octubre de 2026
@@ -1148,8 +1175,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-indec-127@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-indec-130@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261217T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice del costo de la construcción (ICC). Noviembre de 2026
@@ -1157,8 +1184,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-indec-128@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-indec-131@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261217T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Sistema de índices de precios mayoristas (SIPM). Noviembre de 2026
@@ -1166,8 +1193,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-banxico-129@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-banxico-132@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261217T190000Z
 DURATION:PT30M
 SUMMARY:Banxico: Decisión de tasa (Banxico)
@@ -1175,8 +1202,8 @@ URL:https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones
 DESCRIPTION:https://www.banxico.org.mx/publicaciones-y-prensa/anuncios-de-las-decisiones-de-politica-monetaria/anuncios-politica-monetaria-t.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-bce-130@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-bce-133@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:BCE: Decisión de tasa (BCE)
@@ -1184,8 +1211,8 @@ URL:https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 DESCRIPTION:https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-boe-131@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-boe-134@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:BoE: Decisión de tasa (BoE)
@@ -1193,8 +1220,8 @@ URL:https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 DESCRIPTION:https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-hacienda-132@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-hacienda-135@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:Hacienda: Resultado fiscal de noviembre
@@ -1202,8 +1229,8 @@ URL:https://www.argentina.gob.ar/economia/sechacienda/noticias
 DESCRIPTION:https://www.argentina.gob.ar/economia/sechacienda/noticias
 END:VEVENT
 BEGIN:VEVENT
-UID:20261217-indec_otras-133@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261217-indec_otras-136@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261217T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta de crianza de la primera infancia\, la niñez y la adolescencia. Noviembre de 2026
@@ -1211,8 +1238,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261218-indec-134@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261218-indec-137@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261218T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Intercambio comercial argentino (ICA). Bienes. Noviembre de 2026
@@ -1220,8 +1247,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261218-indec-135@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261218-indec-138@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261218T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Mercado de trabajo. Tasas e indicadores socioeconómicos. Tercer trimestre de 2026
@@ -1229,8 +1256,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261218-bcra-136@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261218-bcra-139@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:BCRA: Informe sobre Bancos
@@ -1238,8 +1265,8 @@ URL:https://www.bcra.gob.ar/informe-sobre-bancos/
 DESCRIPTION:https://www.bcra.gob.ar/informe-sobre-bancos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20261218-boj-137@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261218-boj-140@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261218
 DTEND;VALUE=DATE:20261219
 SUMMARY:BoJ: Decisión de tasa (BoJ)
@@ -1247,8 +1274,8 @@ URL:https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
 DESCRIPTION:https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
 END:VEVENT
 BEGIN:VEVENT
-UID:20261221-indec-138@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261221-indec-141@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261221T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estimador mensual de actividad económica (EMAE). Octubre de 2026
@@ -1256,8 +1283,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261221-indec_otras-139@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261221-indec_otras-142@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261221T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Industria farmacéutica en la Argentina. Tercer trimestre de 2026
@@ -1265,8 +1292,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261221-indec_otras-140@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261221-indec_otras-143@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261221T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores del sector energético. Tercer trimestre de 2026
@@ -1274,8 +1301,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261222-indec_otras-141@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261222-indec_otras-144@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261222T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Balanza de pagos\, posición de inversión internacional y deuda externa. Tercer trimestre de 2026
@@ -1283,8 +1310,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261222-indec_otras-142@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261222-indec_otras-145@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261222T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas diciembre de 2026-febrero de 2027
@@ -1292,8 +1319,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261222-indec_otras-143@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261222-indec_otras-146@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261222T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de tendencia de negocios. Industria manufacturera. Expectativas diciembre de 2026-febrero de 2027
@@ -1301,8 +1328,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261223-bea-144@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261223-bea-147@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261223T133000Z
 DURATION:PT30M
 SUMMARY:BEA: PBI de EE.UU.: 3T-2026\, tercera estimación
@@ -1310,8 +1337,8 @@ URL:https://www.bea.gov/data/gdp/gross-domestic-product
 DESCRIPTION:https://www.bea.gov/data/gdp/gross-domestic-product
 END:VEVENT
 BEGIN:VEVENT
-UID:20261223-bea-145@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261223-bea-148@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261223T133000Z
 DURATION:PT30M
 SUMMARY:BEA: Ingresos y gastos personales (PCE) de EE.UU.: noviembre de 2026
@@ -1319,8 +1346,8 @@ URL:https://www.bea.gov/data/income-saving/personal-income
 DESCRIPTION:https://www.bea.gov/data/income-saving/personal-income
 END:VEVENT
 BEGIN:VEVENT
-UID:20261223-indec_otras-146@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261223-indec_otras-149@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261223T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Evolución de la distribución del ingreso (EPH). Tercer trimestre de 2026
@@ -1328,8 +1355,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261223-indec_otras-147@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261223-indec_otras-150@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261223T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estadísticas de turismo internacional. Noviembre de 2026
@@ -1337,8 +1364,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261228-indec-148@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261228-indec-151@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261228T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de supermercados. Octubre de 2026
@@ -1346,8 +1373,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261228-indec-149@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261228-indec-152@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261228T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de autoservicios mayoristas. Octubre de 2026
@@ -1355,8 +1382,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261228-indec-150@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261228-indec-153@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261228T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta nacional de centros de compras. Octubre de 2026
@@ -1364,8 +1391,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261229-indec_otras-151@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261229-indec_otras-154@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261229T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estadísticas de productos industriales (EPI)
@@ -1373,8 +1400,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261230-pagos-152@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261230-pagos-155@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261230
 DTEND;VALUE=DATE:20261231
 SUMMARY:Deuda: Pagos de deuda: en dólares: AO27\, AO28\, AO29
@@ -1382,8 +1409,8 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20261230-indec_otras-153@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261230-indec_otras-156@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261230T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Dotación de personal de la administración pública nacional\, empresas y sociedades. Noviembre de 2026
@@ -1391,8 +1418,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261230-indec_otras-154@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261230-indec_otras-157@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20261230T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: INDEC Informa
@@ -1400,8 +1427,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20261231-bcra-155@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20261231-bcra-158@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20261231
 DTEND;VALUE=DATE:20270101
 SUMMARY:BCRA: Informe del Mercado de Cambios y Balance Cambiario
@@ -1409,8 +1436,8 @@ URL:https://www.bcra.gob.ar/informe-de-la-evolucion-del-mercado-de-cambios-y-bal
 DESCRIPTION:https://www.bcra.gob.ar/informe-de-la-evolucion-del-mercado-de-cambios-y-balance-cambiario/
 END:VEVENT
 BEGIN:VEVENT
-UID:20270106-indec_otras-156@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270106-indec_otras-159@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270106T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta Nacional a Grandes Empresas. Año 2025
@@ -1418,8 +1445,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270107-indec-157@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270107-indec-160@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270107T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial minero (IPI minero). Noviembre de 2026
@@ -1427,8 +1454,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270107-indec_otras-158@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270107-indec_otras-161@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270107T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial pesquero (IPI pesquero). Noviembre de 2026
@@ -1436,8 +1463,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270108-indec-159@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270108-indec-162@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270108T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial manufacturero (IPI manufacturero). Noviembre de 2026
@@ -1445,8 +1472,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270108-indec-160@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270108-indec-163@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270108T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores de coyuntura de la actividad de la construcción. Noviembre de 2026
@@ -1454,8 +1481,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270109-pagos-161@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270109-pagos-164@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270109
 DTEND;VALUE=DATE:20270110
 SUMMARY:Deuda: Pagos de deuda: en dólares: AE38\, AL29\, AL30\, AL35\, AL41\, GD29\, GD30\, GD35\, GD38\, GD41\, GD46
@@ -1463,8 +1490,8 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20270111-indec_otras-162@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270111-indec_otras-165@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270111T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicador sintético de servicios públicos (ISSP). Octubre de 2026
@@ -1472,8 +1499,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270113-indec_otras-163@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270113-indec_otras-166@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270113T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índices de patentamientos. Cuarto trimestre de 2026
@@ -1481,8 +1508,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270114-indec-164@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270114-indec-167@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270114T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de precios al consumidor (IPC). Cobertura nacional. Diciembre de 2026
@@ -1490,8 +1517,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270114-indec-165@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270114-indec-168@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270114T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Diciembre de 2026
@@ -1499,8 +1526,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270115-census-166@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270115-census-169@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270115T133000Z
 DURATION:PT30M
 SUMMARY:Census: Ventas minoristas de EE.UU.: diciembre de 2026
@@ -1508,8 +1535,8 @@ URL:https://www.census.gov/retail/index.html
 DESCRIPTION:https://www.census.gov/retail/index.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20270115-pagos-167@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270115-pagos-170@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270115
 DTEND;VALUE=DATE:20270116
 SUMMARY:Deuda: Pagos de deuda: vencen D15E7\, T15E7
@@ -1517,8 +1544,8 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20270115-indec_otras-168@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270115-indec_otras-171@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270115T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Utilización de la capacidad instalada en la industria (UCII). Noviembre de 2026
@@ -1526,8 +1553,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270118-indec_otras-169@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270118-indec_otras-172@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270118T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta de crianza de la primera infancia\, la niñez y la adolescencia. Diciembre de 2026
@@ -1535,8 +1562,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270119-indec-170@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270119-indec-173@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270119T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice del costo de la construcción (ICC). Diciembre de 2026
@@ -1544,8 +1571,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270119-indec-171@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270119-indec-174@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270119T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Sistema de índices de precios mayoristas (SIPM). Diciembre de 2026
@@ -1553,8 +1580,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270120-indec-172@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270120-indec-175@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270120T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Intercambio comercial argentino (ICA). Bienes. Diciembre de 2026
@@ -1562,8 +1589,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270120-indec-173@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270120-indec-176@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270120T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de salarios. Noviembre de 2026
@@ -1571,8 +1598,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270121-indec-174@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270121-indec-177@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270121T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estimador mensual de actividad económica (EMAE). Noviembre de 2026
@@ -1580,8 +1607,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270121-indec_otras-175@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270121-indec_otras-178@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270121T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Cuenta de generación del ingreso e insumo de mano de obra. Tercer trimestre de 2026
@@ -1589,8 +1616,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270122-indec-176@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270122-indec-179@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270122T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de supermercados. Noviembre de 2026
@@ -1598,8 +1625,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270122-indec-177@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270122-indec-180@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270122T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de autoservicios mayoristas. Noviembre de 2026
@@ -1607,8 +1634,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270122-indec-178@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270122-indec-181@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270122T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta nacional de centros de compras. Noviembre de 2026
@@ -1616,8 +1643,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270122-boj-179@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270122-boj-182@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270122
 DTEND;VALUE=DATE:20270123
 SUMMARY:BoJ: Decisión de tasa (BoJ)
@@ -1625,8 +1652,8 @@ URL:https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
 DESCRIPTION:https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm
 END:VEVENT
 BEGIN:VEVENT
-UID:20270126-indec_otras-180@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270126-indec_otras-183@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270126T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estadísticas de turismo internacional. Diciembre\, cuarto trimestre y año 2026
@@ -1634,8 +1661,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270127-copom-181@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270127-copom-184@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:Copom: Decisión de tasa (Copom)
@@ -1643,8 +1670,8 @@ URL:https://www.bcb.gov.br/controleinflacao/comunicadoscopom
 DESCRIPTION:https://www.bcb.gov.br/controleinflacao/comunicadoscopom
 END:VEVENT
 BEGIN:VEVENT
-UID:20270127-fed-182@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270127-fed-185@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270127
 DTEND;VALUE=DATE:20270128
 SUMMARY:FED: Decisión de tasa (FOMC)
@@ -1652,8 +1679,8 @@ URL:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 DESCRIPTION:https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm
 END:VEVENT
 BEGIN:VEVENT
-UID:20270127-indec_otras-183@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270127-indec_otras-186@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270127T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de Tendencia de Negocios. Supermercados y autoservicios mayoristas. Expectativas enero-marzo 2027
@@ -1661,8 +1688,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270127-indec_otras-184@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270127-indec_otras-187@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270127T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de Tendencia de Negocios. Industria manufacturera. Expectativas enero-marzo 2027
@@ -1670,8 +1697,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270128-bea-185@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270128-bea-188@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270128T133000Z
 DURATION:PT30M
 SUMMARY:BEA: PBI de EE.UU.: 4T-2026\, estimación adelantada
@@ -1679,8 +1706,8 @@ URL:https://www.bea.gov/data/gdp/gross-domestic-product
 DESCRIPTION:https://www.bea.gov/data/gdp/gross-domestic-product
 END:VEVENT
 BEGIN:VEVENT
-UID:20270128-bea-186@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270128-bea-189@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270128T133000Z
 DURATION:PT30M
 SUMMARY:BEA: Ingresos y gastos personales (PCE) de EE.UU.: diciembre de 2026
@@ -1688,8 +1715,8 @@ URL:https://www.bea.gov/data/income-saving/personal-income
 DESCRIPTION:https://www.bea.gov/data/income-saving/personal-income
 END:VEVENT
 BEGIN:VEVENT
-UID:20270128-indec_otras-187@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270128-indec_otras-190@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270128T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: INDEC Informa
@@ -1697,8 +1724,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270129-pagos-188@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270129-pagos-191@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270129
 DTEND;VALUE=DATE:20270130
 SUMMARY:Deuda: Pagos de deuda: en dólares: AO27\, AO28\, AO29 · vencen D29E7\, S29E7\, X29E7
@@ -1706,8 +1733,8 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20270129-indec_otras-189@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270129-indec_otras-192@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270129T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Dotación de personal de la administración pública nacional\, empresas y sociedades. Diciembre de 2026
@@ -1715,8 +1742,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270202-indec-190@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270202-indec-193@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270202T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índices de precios y cantidades del comercio exterior. Cuarto trimestre de 2026
@@ -1724,8 +1751,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270202-copom-191@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270202-copom-194@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270202T110000Z
 DURATION:PT30M
 SUMMARY:Copom: Minutas del Copom
@@ -1733,8 +1760,8 @@ URL:https://www.bcb.gov.br/publicacoes/atascopom
 DESCRIPTION:https://www.bcb.gov.br/publicacoes/atascopom
 END:VEVENT
 BEGIN:VEVENT
-UID:20270204-bce-192@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270204-bce-195@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:BCE: Decisión de tasa (BCE)
@@ -1742,8 +1769,8 @@ URL:https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 DESCRIPTION:https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20270204-boe-193@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270204-boe-196@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270204
 DTEND;VALUE=DATE:20270205
 SUMMARY:BoE: Decisión de tasa (BoE)
@@ -1751,8 +1778,8 @@ URL:https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 DESCRIPTION:https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates
 END:VEVENT
 BEGIN:VEVENT
-UID:20270204-indec_otras-194@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270204-indec_otras-197@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270204T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Argentine Foreign Trade Statistics. Preliminary data for 2026
@@ -1760,8 +1787,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270204-indec_otras-195@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270204-indec_otras-198@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270204T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Bases de microdatos de la Encuesta Permanente de Hogares. Tercer trimestre de 2026
@@ -1769,8 +1796,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270205-indec-196@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270205-indec-199@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270205T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial manufacturero (IPI manufacturero). Diciembre de 2026
@@ -1778,8 +1805,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270205-indec-197@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270205-indec-200@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270205T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicadores de coyuntura de la actividad de la construcción. Diciembre de 2026
@@ -1787,8 +1814,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270210-indec-198@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270210-indec-201@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270210T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial minero (IPI minero). Diciembre de 2026
@@ -1796,8 +1823,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270211-indec_otras-199@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270211-indec_otras-202@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270211T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de producción industrial pesquero (IPI pesquero). Diciembre de 2026
@@ -1805,8 +1832,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270211-indec_otras-200@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270211-indec_otras-203@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270211T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Indicador sintético de servicios públicos (ISSP). Noviembre de 2026
@@ -1814,8 +1841,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270212-indec-201@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270212-indec-204@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270212T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de precios al consumidor (IPC). Cobertura nacional. Enero de 2027
@@ -1823,8 +1850,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270212-indec-202@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270212-indec-205@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270212T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Enero de 2027
@@ -1832,8 +1859,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270216-indec_otras-203@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270216-indec_otras-206@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270216T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Valorización mensual de la canasta de crianza de la primera infancia\, la niñez y la adolescencia. Enero de 2027
@@ -1841,8 +1868,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270216-indec_otras-204@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270216-indec_otras-207@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270216T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Utilización de la capacidad instalada en la industria (UCII). Diciembre de 2026
@@ -1850,8 +1877,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270217-indec-205@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270217-indec-208@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270217T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice de salarios. Diciembre de 2026
@@ -1859,8 +1886,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270217-census-206@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270217-census-209@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270217T133000Z
 DURATION:PT30M
 SUMMARY:Census: Ventas minoristas de EE.UU.: enero de 2027
@@ -1868,8 +1895,8 @@ URL:https://www.census.gov/retail/index.html
 DESCRIPTION:https://www.census.gov/retail/index.html
 END:VEVENT
 BEGIN:VEVENT
-UID:20270217-indec_otras-207@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270217-indec_otras-210@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270217T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta permanente de hogares (EPH) total urbano. Principales tasas del tercer trimestre de 2026
@@ -1877,8 +1904,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270218-indec-208@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270218-indec-211@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270218T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Índice del costo de la construcción (ICC). Enero de 2027
@@ -1886,8 +1913,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270218-indec-209@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270218-indec-212@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270218T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Sistema de índices de precios mayoristas (SIPM). Enero de 2027
@@ -1895,8 +1922,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270219-indec-210@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270219-indec-213@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270219T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Intercambio comercial argentino (ICA). Bienes. Enero de 2027
@@ -1904,8 +1931,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270219-indec_otras-211@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270219-indec_otras-214@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270219T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta permanente de hogares (EPH) total urbano. Evolución de la distribución del ingreso. Tercer trimestre de 2026
@@ -1913,8 +1940,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270222-indec_otras-212@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270222-indec_otras-215@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270222T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: EPH Total urbano. Bases de microdatos del tercer trimestre de 2026
@@ -1922,8 +1949,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270223-indec-213@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270223-indec-216@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270223T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estimador mensual de actividad económica (EMAE). Diciembre de 2026
@@ -1931,8 +1958,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270224-indec-214@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270224-indec-217@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270224T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de supermercados. Diciembre de 2026
@@ -1940,8 +1967,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270224-indec-215@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270224-indec-218@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270224T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de autoservicios mayoristas. Diciembre de 2026
@@ -1949,8 +1976,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270224-indec-216@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270224-indec-219@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270224T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta nacional de centros de compras. Diciembre de 2026
@@ -1958,8 +1985,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270224-indec_otras-217@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270224-indec_otras-220@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270224T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de comercios de electrodomésticos y artículos para el hogar. Cuarto trimestre de 2026
@@ -1967,8 +1994,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270225-bea-218@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270225-bea-221@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270225T133000Z
 DURATION:PT30M
 SUMMARY:BEA: PBI de EE.UU.: 4T-2026\, segunda estimación
@@ -1976,8 +2003,8 @@ URL:https://www.bea.gov/data/gdp/gross-domestic-product
 DESCRIPTION:https://www.bea.gov/data/gdp/gross-domestic-product
 END:VEVENT
 BEGIN:VEVENT
-UID:20270225-bea-219@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270225-bea-222@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270225T133000Z
 DURATION:PT30M
 SUMMARY:BEA: Ingresos y gastos personales (PCE) de EE.UU.: enero de 2027
@@ -1985,8 +2012,8 @@ URL:https://www.bea.gov/data/income-saving/personal-income
 DESCRIPTION:https://www.bea.gov/data/income-saving/personal-income
 END:VEVENT
 BEGIN:VEVENT
-UID:20270225-indec_otras-220@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270225-indec_otras-223@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270225T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Estadísticas de turismo internacional. Enero de 2027
@@ -1994,8 +2021,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270225-indec_otras-221@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270225-indec_otras-224@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270225T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de Tendencia de Negocios. Supermercados y autoservicios mayoristas. Expectativas febrero-abril de 2027
@@ -2003,8 +2030,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270225-indec_otras-222@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270225-indec_otras-225@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270225T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Encuesta de Tendencia de Negocios. Industria manufacturera. Expectativas febrero-abril de 2027
@@ -2012,8 +2039,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270226-pagos-223@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270226-pagos-226@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART;VALUE=DATE:20270226
 DTEND;VALUE=DATE:20270227
 SUMMARY:Deuda: Pagos de deuda: en dólares: AO27\, AO28\, AO29 · vencen S26F7\, TMF27
@@ -2021,8 +2048,8 @@ URL:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 DESCRIPTION:https://pedroth31.github.io/Coyuntura-Pedro-Thill/pagos/
 END:VEVENT
 BEGIN:VEVENT
-UID:20270226-indec_otras-224@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270226-indec_otras-227@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270226T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: Dotación de personal de la administración pública nacional\, empresas y sociedades. Enero de 2027
@@ -2030,8 +2057,8 @@ URL:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 DESCRIPTION:https://www.indec.gob.ar/indec/web/Calendario-Fecha-0
 END:VEVENT
 BEGIN:VEVENT
-UID:20270226-indec_otras-225@monitor-coyuntura
-DTSTAMP:20261211T195020Z
+UID:20270226-indec_otras-228@monitor-coyuntura
+DTSTAMP:20261212T031003Z
 DTSTART:20270226T190000Z
 DURATION:PT30M
 SUMMARY:INDEC: INDEC Informa

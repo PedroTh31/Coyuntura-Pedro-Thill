@@ -1138,5 +1138,67 @@
     "ve": 998818.0
    }
   ]
+ },
+ "https://www.argentina.gob.ar/noticias/resultado-de-la-licitacion-por-efectivo-de-instrumentos-del-tesoro-nacional-denominados-19": {
+  "fecha": "2026-12-11",
+  "titulo": "Resultado de la licitación por efectivo de instrumentos del Tesoro Nacional denominados en pesos y dólares estadounidenses",
+  "titulos": [
+   {
+    "ticker": "S16A7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE ABRIL DE 2027 (S16A7 - nueva)",
+    "tipo": "fija",
+    "vencimiento": "2027-04-16",
+    "ve": 3723549.0
+   },
+   {
+    "ticker": "S31G7",
+    "nombre": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE AGOSTO DE 2027 (S31G7 - nueva)",
+    "tipo": "fija",
+    "vencimiento": "2027-08-31",
+    "ve": 1863839.0
+   },
+   {
+    "ticker": "TZXY7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 31 DE MAYO DE 2027 (TZXY7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-05-31",
+    "ve": 1084712.0
+   },
+   {
+    "ticker": "TZXO7",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE OCTUBRE DE 2027 (TZXO7 - reapertura)",
+    "tipo": "cer",
+    "vencimiento": "2027-10-29",
+    "ve": 2382620.0
+   },
+   {
+    "ticker": "TXMD8",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 15 DE DICIEMBRE DE 2028 (TXMD8 – reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2028-12-15",
+    "ve": 2600680.0
+   },
+   {
+    "ticker": "TXMJ9",
+    "nombre": "BONO DEL TESORO NACIONAL EN PESOS DUAL CER / TAMAR CON VENCIMIENTO 29 DE JUNIO DE 2029 (TXMJ9 – reapertura)",
+    "tipo": "dual_tamar_cer",
+    "vencimiento": "2029-06-29",
+    "ve": 1208851.0
+   },
+   {
+    "ticker": "D31M7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE MARZO DE 2027 (D31M7 – reapertura)",
+    "tipo": "dl",
+    "vencimiento": "2027-03-31",
+    "ve": 409805.0
+   },
+   {
+    "ticker": "D30N7",
+    "nombre": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE NOVIEMBRE DE 2027 (D30N7 - nueva)",
+    "tipo": "dl",
+    "vencimiento": "2027-11-30",
+    "ve": 314718.0
+   }
+  ]
  }
 }
