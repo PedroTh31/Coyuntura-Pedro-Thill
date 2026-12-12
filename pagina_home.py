@@ -15,8 +15,10 @@ from __future__ import annotations
 
 import dataclasses
 import json
+from datetime import datetime, timedelta
 from html import escape
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 
@@ -296,15 +298,60 @@ def html_agenda(agenda: dict | None) -> str:
     return f'<section class="h-sec ag" id="agenda">{tit}{cuerpo or "<p class=h-nada>Sin eventos en lo que queda de la semana.</p>"}</section>'
 
 
-def linea_actualizacion(ahora_txt: str, completa_txt: str | None = None) -> str:
+DIAS_CORTOS = ("lun", "mar", "mié", "jue", "vie", "sáb", "dom")
+RUEDA_DESDE, RUEDA_HASTA = 11, 17   # horario de rueda para el encabezado (12/12/2026, pedido de Pedro: 11 a 17 h)
+
+
+def _habil(d, no_habiles) -> bool:
+    return d.weekday() < 5 and d not in no_habiles
+
+
+def estado_mercado(ahora, no_habiles=frozenset()) -> str:
+    """"mercado: en rueda, cada 30 s" sólo en horario de rueda (día hábil, de 11 a 17 h AR); fuera de él, "mercado:
+    cierre del vie 11/12" (la última rueda terminada). El navegador lo recalcula con la misma regla (JS_MERCADO): la
+    página puede haberse armado horas antes (el 12/12/2026 decía "en rueda" un sábado a las 00:12)."""
+    hoy = ahora.date()
+    if _habil(hoy, no_habiles) and RUEDA_DESDE <= ahora.hour < RUEDA_HASTA:
+        return "mercado: en rueda, cada 30 s"
+    d = hoy if (_habil(hoy, no_habiles) and ahora.hour >= RUEDA_HASTA) else hoy - timedelta(days=1)
+    while not _habil(d, no_habiles):
+        d -= timedelta(days=1)
+    return f"mercado: cierre del {DIAS_CORTOS[d.weekday()]} {d:%d/%m}"
+
+
+def linea_actualizacion(ahora_txt: str, completa_txt: str | None = None, mercado_txt: str = "") -> str:
     """Encabezado de la home (pre-lanzamiento, 11/12/2026): lo que pasó, no el horario previsto. `completa_txt`: fecha
-    y hora de la última corrida COMPLETA (macro y cierres de mercado) si ésta fue una liviana; None si fue completa."""
+    y hora de la última corrida COMPLETA (macro y cierres de mercado) si ésta fue una liviana; None si fue completa.
+    `mercado_txt`: estado_mercado() (sin él, la línea termina en la parte macro)."""
     medio = f" · macro y cierres: corrida completa del {completa_txt}" if completa_txt else ""
-    return f"Actualizado {ahora_txt}{medio} · mercado: en rueda, cada 30 s"
+    return f"Actualizado {ahora_txt}{medio}" + (f" · {mercado_txt}" if mercado_txt else "")
+
+
+# Recalcula el estado del mercado en el navegador (misma regla que estado_mercado; hora AR = UTC-3, sin horario de
+# verano). `data-feriados`: días no hábiles de lunes a viernes de las últimas semanas y las próximas.
+JS_MERCADO = """
+(function(){
+const el = document.querySelector('.mercado-estado'); if (!el) return;
+const fer = new Set(JSON.parse(el.dataset.feriados || '[]'));
+const ES = ['dom','lun','mar','mié','jue','vie','sáb'], EN = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const iso = d => d.toISOString().slice(0, 10);
+const habil = d => d.getUTCDay() % 6 !== 0 && !fer.has(iso(d));
+function texto() {
+  const ar = new Date(Date.now() - 3 * 3600e3), h = ar.getUTCHours(), en = window.LANG === 'en';
+  const hoy = new Date(Date.UTC(ar.getUTCFullYear(), ar.getUTCMonth(), ar.getUTCDate()));
+  if (habil(hoy) && h >= __DESDE__ && h < __HASTA__) return en ? 'markets: live during trading, every 30 s' : 'mercado: en rueda, cada 30 s';
+  const d = new Date(hoy); if (!(habil(hoy) && h >= __HASTA__)) d.setUTCDate(d.getUTCDate() - 1);
+  while (!habil(d)) d.setUTCDate(d.getUTCDate() - 1);
+  const dm = String(d.getUTCDate()).padStart(2, '0') + '/' + String(d.getUTCMonth() + 1).padStart(2, '0');
+  return en ? `markets: close of ${EN[d.getUTCDay()]} ${dm}` : `mercado: cierre del ${ES[d.getUTCDay()]} ${dm}`;
+}
+const poner = () => { el.textContent = texto(); };
+poner(); setInterval(poner, 60000);
+})();""".replace("__DESDE__", str(RUEDA_DESDE)).replace("__HASTA__", str(RUEDA_HASTA))
 
 
 def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_txt: str, temas_nav=None,
-         completa_txt: str | None = None) -> str:
+         completa_txt: str | None = None, no_habiles=frozenset(), ahora=None) -> str:
     minis, tiles = {}, ""
     for k, d in enumerate(datos):
         if d.get("mini"):
@@ -330,8 +377,16 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 """ + html_agenda(agenda)   # pre-lanzamiento (11/12/2026): "Datos demorados" va sólo en /estado/
     js = (JS_MINIS.replace("__TEMA__", json.dumps(TEMA, ensure_ascii=False))
           .replace("__MINIS__", json.dumps(minis, ensure_ascii=False)))
+    # 12/12/2026: el estado del mercado se arma con la hora real (y el navegador lo recalcula, JS_MERCADO).
+    ahora = ahora or datetime.now(ZoneInfo("America/Argentina/Buenos_Aires"))
+    fer = sorted(d.isoformat() for d in no_habiles
+                 if ahora.date() - timedelta(days=21) <= d <= ahora.date() + timedelta(days=60) and d.weekday() < 5)
+    sub = (escape(linea_actualizacion(ahora_txt, completa_txt)) + " · "
+           + f'<span class="mercado-estado" data-no-i18n data-feriados="{escape(json.dumps(fer))}">'
+           + escape(estado_mercado(ahora, no_habiles)) + "</span>")
+    js += JS_MERCADO
     pagina = sitio.pagina(sitio.TITULO_HOME, TITULO_SITIO,
-                          escape(linea_actualizacion(ahora_txt, completa_txt)),
+                          sub,
                           sitio.nav_sitio("", sitio.NAV_HOME, temas_nav), cuerpo, css=CSS, js=js,
                           pie=sitio.pie_sitio("", "Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor."),
                           inicio="./", ruta="",
@@ -341,9 +396,9 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
 
 
 def generar(datos, temas_res, agenda, ahora_txt, temas_nav=None, ruta: Path = DOCS / "index.html",
-            completa_txt: str | None = None) -> Path:
+            completa_txt: str | None = None, no_habiles=frozenset()) -> Path:
     ruta.parent.mkdir(parents=True, exist_ok=True)
-    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav, completa_txt), encoding="utf-8")
+    ruta.write_text(html(datos, temas_res, agenda, ahora_txt, temas_nav, completa_txt, no_habiles), encoding="utf-8")
     return ruta
 
 

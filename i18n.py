@@ -82,6 +82,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"\bFuente:", "g", "Source:"),
     (r"macro y cierres: corrida completa del (\d\d/\d\d) (\d\d:\d\d)", "g", "macro and closing prices: full run of $1 $2"),
     (r"mercado: en rueda, cada 30 s", "g", "markets: live during trading, every 30 s"),
+    (r"mercado: cierre del (lun|mar|mié|jue|vie|sáb|dom) (\d\d/\d\d)", "g", "markets: close of ⟪$1⟫ $2"),
     (r"próximo: sin calendario oficial", "g", "next: no official calendar"),
     (r"sin calendario oficial", "g", "no official calendar"),
     (r"próximo (\d\d/\d\d) \(estimado\)", "g", "next $1 (estimated)"),

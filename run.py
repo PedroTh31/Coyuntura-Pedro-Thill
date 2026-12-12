@@ -989,7 +989,7 @@ def main(modo: str = "completa"):
         if uc_comp and uc_comp.get("fecha") and uc_comp.get("hora"):
             completa_txt = f'{date.fromisoformat(uc_comp["fecha"]):%d/%m} {uc_comp["hora"][:5]}'
         pagina_home.generar(datos, pagina_home.resumen_temas(temas_cfg, cards_sitio), agenda_mail, ahora_txt, temas_nav,
-                            completa_txt=completa_txt)
+                            completa_txt=completa_txt, no_habiles=no_habiles)
         pagina_home.generar_acerca(ahora_txt, temas_nav)
     except Exception as e:
         print(f"::warning title=Home::no se pudo generar: {type(e).__name__}: {e}")

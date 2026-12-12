@@ -188,9 +188,42 @@ class TestLineaActualizacion(unittest.TestCase):
     def test_dice_lo_que_paso(self):
         # Pre-lanzamiento (11/12/2026): sin horario prometido; en una liviana, de cuándo es la última completa.
         import pagina_home
-        self.assertEqual(pagina_home.linea_actualizacion("11/12/2026 06:38", "11/12 00:12"),
-                         "Actualizado 11/12/2026 06:38 · macro y cierres: corrida completa del 11/12 00:12 · mercado: en rueda, cada 30 s")
+        self.assertEqual(pagina_home.linea_actualizacion("11/12/2026 06:38", "11/12 00:12", "mercado: cierre del jue 10/12"),
+                         "Actualizado 11/12/2026 06:38 · macro y cierres: corrida completa del 11/12 00:12 · mercado: cierre del jue 10/12")
         self.assertNotIn("17:30", pagina_home.linea_actualizacion("11/12/2026 17:41"))
+
+
+class TestEstadoMercado(unittest.TestCase):
+    # 12/12/2026 (pedido de Pedro): "en rueda" sólo en horario de rueda (día hábil, 11 a 17 h); si no, la última rueda.
+    def _e(self, *dt, fer=()):
+        import pagina_home
+        from datetime import date, datetime
+        return pagina_home.estado_mercado(datetime(*dt), {date.fromisoformat(f) for f in fer})
+
+    def test_sabado_a_la_madrugada(self):
+        self.assertEqual(self._e(2026, 12, 12, 0, 12), "mercado: cierre del vie 11/12")
+
+    def test_en_rueda(self):
+        self.assertEqual(self._e(2026, 12, 11, 11, 0), "mercado: en rueda, cada 30 s")
+        self.assertEqual(self._e(2026, 12, 11, 16, 59), "mercado: en rueda, cada 30 s")
+
+    def test_antes_y_despues_de_la_rueda(self):
+        self.assertEqual(self._e(2026, 12, 11, 17, 30), "mercado: cierre del vie 11/12")
+        self.assertEqual(self._e(2026, 12, 14, 10, 0), "mercado: cierre del vie 11/12")   # lunes antes de las 11
+        self.assertEqual(self._e(2026, 12, 14, 6, 30), "mercado: cierre del vie 11/12")
+
+    def test_feriado(self):
+        self.assertEqual(self._e(2026, 12, 8, 12, 0, fer=["2026-12-08"]), "mercado: cierre del lun 07/12")
+        self.assertEqual(self._e(2026, 12, 9, 9, 0, fer=["2026-12-08"]), "mercado: cierre del lun 07/12")
+
+    def test_home_lo_recalcula_en_el_navegador(self):
+        import pagina_home
+        from datetime import date, datetime
+        h = pagina_home.html([], [], None, "12/12/2026 00:12", no_habiles={date(2026, 12, 8)}, ahora=datetime(2026, 12, 12, 0, 12))
+        self.assertIn('class="mercado-estado"', h)
+        self.assertIn("mercado: cierre del vie 11/12", h)
+        self.assertNotIn("en rueda, cada 30 s</span>", h)
+        self.assertIn("2026-12-08", h)   # feriados para el JS
 
 
 class TestContadorPortada(unittest.TestCase):
@@ -206,3 +239,11 @@ class TestContadorPortada(unittest.TestCase):
         self.assertEqual(pagina_home.contador_tema(r[0]["n"], r[0]["paneles"]), "1 panel")
         self.assertEqual(r[0]["titulares"], [T.FUTUROS])
         self.assertEqual(pagina_home.contador_tema(r[1]["n"], r[1]["paneles"]), "2 series · 1 panel")
+
+
+class TestHomeSinScriptAnidado(unittest.TestCase):
+    def test_un_solo_script_por_bloque(self):
+        # 12/12/2026: JS_MERCADO traía su propio <script> dentro del <script> de la página y rompía todo el JS de la home.
+        import pagina_home
+        self.assertNotIn("<script>", pagina_home.JS_MERCADO)
+        self.assertNotIn("<script>", pagina_home.JS_MINIS)
