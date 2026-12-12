@@ -12,7 +12,7 @@ eso ahora los dos workflows se disparan desde afuera, a la hora exacta, con la A
 |---|---|---|---|
 | `coyuntura.yml` (datos, principal) | **17:30** | lun a vie | 20:53 UTC (17:53 AR) |
 | `coyuntura.yml` (datos, respaldo) | **06:30** | todos | 09:53 UTC (06:53 AR) |
-| `email_diario.yml` (mail) | **07:00** | lun a vie | 11:47 UTC (08:47 AR) |
+| `email_diario.yml` (mail) | **07:00** | lun a vie | 10:32 y 11:32 UTC (07:32 y 08:32 AR) |
 
 > ⚠️ **El token (PAT) NO va al repo.** Ni en un archivo, ni en un commit, ni en un secret de
 > GitHub. Vive sólo en el job de cron-job.org (y en tu gestor de contraseñas).
@@ -105,7 +105,9 @@ el input `modo` de *Run workflow*: auto, completa o liviana):
    - si no (fallaron la de la tarde y la de la mañana), corre `run.py` como **fallback**, deja un warning
      en el log y manda el mail con la línea "Datos actualizados al momento del envío".
 3. Después de mandar, commitea `data/mail_enviado.json`. Cualquier disparo posterior del
-   mismo día (el respaldo de las 08:47, uno manual) **no reenvía**.
+   mismo día (los respaldos de las 07:32 y 08:32, uno manual) **no reenvía**. Y nunca sale antes de las 07:00 ni desde
+   las 12:00 AR, ni sábados y domingos (`enviar_mail.decidir_envio`), aunque el cron de GitHub llegue horas tarde; sólo un
+   disparo manual con `force=true` saltea esa ventana (nunca la guardia anti-duplicado).
 
 Cada corrida deja en el log qué la disparó (`schedule` o `workflow_dispatch`) y la hora real
 de envío.

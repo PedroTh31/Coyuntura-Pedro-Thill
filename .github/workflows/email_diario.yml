@@ -6,11 +6,18 @@ on:
   # es best effort: entre el 08/10 y el 04/11/2026 arrancó con 4 a 9,5 horas de demora
   # todos los días, así que queda sólo como RESPALDO.
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Mandar aunque esté fuera de la ventana de 07:00 a 12:00 AR (nunca duplica)"
+        type: boolean
+        default: false
   schedule:
-    # 11:47 UTC = 08:47 AR (UTC-3, sin horario de verano). Fuera del :00 a propósito: a las
-    # horas en punto se encola todo GitHub. Si el disparo externo ya mandó el mail, la
-    # guardia de data/mail_enviado.json hace que esta corrida salga sin enviar.
-    - cron: "47 11 * * 1-5"
+    # RESPALDO, 07:32 y 08:32 AR (10:32 y 11:32 UTC; UTC-3, sin horario de verano), fuera del :00 a propósito: a las
+    # horas en punto se encola todo GitHub. Sólo manda si a esa hora el mail todavía no salió (data/mail_enviado.json)
+    # y si la corrida arranca dentro de la ventana de 07:00 a 12:00 AR: el cron de GitHub llegó a arrancar 14-18 h
+    # tarde y mandó el mail a la 01:47 (11/12/2026). La ventana la decide enviar_mail.decidir_envio.
+    - cron: "32 10 * * 1-5"
+    - cron: "32 11 * * 1-5"
 
 permissions:
   contents: write   # para commitear data/mail_enviado.json (guardia anti-duplicado)
@@ -23,6 +30,8 @@ concurrency:
 
 env:
   PYTHONUNBUFFERED: "1"   # log en vivo: si un paso se corta por timeout, se ve en qué fuente estaba
+  # force=true (sólo workflow_dispatch manual): saltea la ventana de 07:00 a 12:00 AR; la guardia anti-duplicado sigue.
+  FORZAR_ENVIO: ${{ github.event_name == 'workflow_dispatch' && inputs.force && '1' || '0' }}
 
 jobs:
   enviar:
@@ -41,11 +50,11 @@ jobs:
           python-version: "3.12"
       - name: Instalar dependencias
         run: pip install -r requirements.txt
-      - name: Chequear envío previo y frescura de datos
+      - name: Chequear ventana de envío, envío previo y frescura de datos
         id: estado
         run: python enviar_mail.py --estado
       - name: Fallback - actualizar datos (sólo si los commiteados no son de hoy)
-        if: steps.estado.outputs.ya_enviado == 'false' && steps.estado.outputs.datos_frescos == 'false'
+        if: steps.estado.outputs.enviar == 'true' && steps.estado.outputs.datos_frescos == 'false'
         # Token de la API del INDEC (sin él, todas las series del INDEC irían al fallback). Sin
         # credenciales de Gmail a propósito: las alertas las manda coyuntura.yml, cuyo estado
         # (data/indec_estado.json) sí se commitea; acá sólo quedan en el log.
@@ -53,7 +62,7 @@ jobs:
           INDEC_API_TOKEN: ${{ secrets.INDEC_API_TOKEN }}
         run: python run.py
       - name: Enviar el mail
-        if: steps.estado.outputs.ya_enviado == 'false'
+        if: steps.estado.outputs.enviar == 'true'
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
@@ -62,9 +71,11 @@ jobs:
           SUSCRIPTORES_URL: ${{ secrets.SUSCRIPTORES_URL }}
           SUSCRIPTORES_TOKEN: ${{ secrets.SUSCRIPTORES_TOKEN }}
           DATOS_AL_ENVIO: ${{ steps.estado.outputs.datos_frescos == 'false' && '1' || '0' }}
+          # La ventana se evaluó en el paso "Chequear..." (al arrancar): si el fallback de run.py tardó, no se pierde el mail.
+          VENTANA_VERIFICADA: "1"
         run: python enviar_mail.py
       - name: Registrar envío (commit de data/mail_enviado.json + log de noticias)
-        if: steps.estado.outputs.ya_enviado == 'false'
+        if: steps.estado.outputs.enviar == 'true'
         run: |
           git config user.name  "coyuntura-bot"
           git config user.email "actions@github.com"

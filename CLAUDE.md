@@ -62,7 +62,10 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   los dos es externo** (cron-job.org → API `workflow_dispatch`, configurado por Pedro el
   05/11/2026; paso a paso en `docs_internos/DISPARO_EXTERNO.md`; el PAT nunca va al repo): el
   `schedule` de GitHub arrancaba con 4-9,5 h de demora (medido oct-nov 2026) y quedó sólo como
-  respaldo (09:53 y 11:47 UTC = 06:53 y 08:47 AR). **Vencimientos:** PAT de GitHub
+  respaldo (datos 09:53 UTC = 06:53 AR; mail 10:32 y 11:32 UTC = 07:32 y 08:32 AR). **Ventana del mail** (12/12/2026,
+  decisión de Pedro; antes el respaldo demorado lo mandó a la 01:47, las 22:46 y las 19:38): nunca antes de las 07:00 ni
+  desde las 12:00 AR, sólo lun-vie, venga de donde venga (`enviar_mail.decidir_envio`, salida `enviar` de `--estado`);
+  `force=true` en workflow_dispatch la saltea, nunca la guardia anti-duplicado; tests en `tests/test_mail_ventana.py`. **Vencimientos:** PAT de GitHub
   05/11/2027; token de la API del INDEC 04/05/2027 (campo `exp` del token, 180 días; lo lee
   `fuentes_indec.py` para avisar 30 días antes). Secrets de Actions que necesita la API del
   INDEC: `INDEC_API_TOKEN` (secret) e `INDEC_TOKEN_FECHA` (variable, informativa).

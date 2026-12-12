@@ -847,17 +847,44 @@ def registrar_envio(datos_al_envio, estado_agenda=None):
     MAIL_ENVIADO.write_text(json.dumps(datos, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# Ventana de envío (12/12/2026, pedido de Pedro): el cron de GitHub llegó a disparar con 14 a 18 horas de demora y el
+# mail salió a la 01:47 (11/12), las 22:46 (09/12) y las 19:38 (08/12). Nunca antes de las 07:00 ni desde las 12:00 AR,
+# sólo de lunes a viernes, venga de donde venga; sólo `force` (workflow_dispatch) la saltea.
+VENTANA_DESDE, VENTANA_HASTA = 7, 12
+
+
+def decidir_envio(ahora, ya_enviado, forzar=False):
+    """(enviar, motivo) para un disparo a la hora `ahora` (datetime con hora AR). La guardia anti-duplicado vale
+    siempre, también con `forzar`."""
+    if ya_enviado:
+        return False, "ya se envió el mail de hoy"
+    if forzar:
+        return True, "envío forzado (force=true)"
+    if ahora.weekday() >= 5:
+        return False, "fin de semana: el mail sale de lunes a viernes"
+    if not (VENTANA_DESDE <= ahora.hour < VENTANA_HASTA):
+        return False, (f"fuera de la ventana de envío ({VENTANA_DESDE:02d}:00 a {VENTANA_HASTA:02d}:00 AR): "
+                       f"disparo a las {ahora:%H:%M}")
+    return True, "dentro de la ventana de envío"
+
+
+def _forzado():
+    return os.environ.get("FORZAR_ENVIO", "").lower() in ("1", "true")
+
+
 def estado():
     """Para el workflow: imprime y exporta a $GITHUB_OUTPUT si ya se mandó hoy y si los datos
     commiteados están frescos. No manda nada."""
     enviado = ya_enviado_hoy()
+    enviar_ahora, motivo_envio = decidir_envio(datetime.now(ZONA_AR), enviado, _forzado())
     frescos, motivo = datos_frescos()
     print(f"Disparo: {os.environ.get('GITHUB_EVENT_NAME', 'local')} · "
           f"hora real: {datetime.now(ZONA_AR):%Y-%m-%d %H:%M:%S} AR")
     if enviado:
         print(f"Ya se envió el mail de hoy ({_leer_json(MAIL_ENVIADO).get('hora_envio')}): no se reenvía.")
+    print(f"Envío: {'sí' if enviar_ahora else 'no'} -- {motivo_envio}")
     print(f"Datos: {'frescos' if frescos else 'VIEJOS'} -- {motivo}")
-    if not enviado and not frescos:
+    if enviar_ahora and not frescos:
         # Sin fallback silencioso: queda como warning visible en el resumen del run.
         print(f"::warning::Datos commiteados viejos ({motivo}): se corre run.py como fallback antes de mandar.")
     salida = os.environ.get("GITHUB_OUTPUT")
@@ -865,14 +892,19 @@ def estado():
         with open(salida, "a", encoding="utf-8") as f:
             f.write(f"ya_enviado={'true' if enviado else 'false'}\n")
             f.write(f"datos_frescos={'true' if frescos else 'false'}\n")
+            f.write(f"enviar={'true' if enviar_ahora else 'false'}\n")
 
 
 def main(dry_run=False):
     print(f"Disparo: {os.environ.get('GITHUB_EVENT_NAME', 'local')} · "
           f"inicio: {datetime.now(ZONA_AR):%Y-%m-%d %H:%M:%S} AR")
-    if ya_enviado_hoy() and not dry_run:
-        print("Ya se envió el mail de hoy (data/mail_enviado.json): salgo sin enviar.")
-        return
+    if not dry_run:
+        # VENTANA_VERIFICADA: el workflow ya evaluó la ventana al arrancar (el fallback de run.py puede tardar)
+        verificada = os.environ.get("VENTANA_VERIFICADA") == "1"
+        enviar_ahora, motivo = decidir_envio(datetime.now(ZONA_AR), ya_enviado_hoy(), _forzado() or verificada)
+        if not enviar_ahora:
+            print(f"No se envía: {motivo}.")
+            return
     datos_al_envio = os.environ.get("DATOS_AL_ENVIO") == "1"
     df = pd.read_csv(CSV, parse_dates=["fecha"])
     indicadores = resumen_indicadores(df)
