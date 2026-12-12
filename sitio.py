@@ -253,7 +253,11 @@ CSS_IDENTIDAD = """
     .acciones button, .acciones a { min-height:44px; display:inline-flex; align-items:center; }
     .acciones { gap:0 16px !important; }
     details.dic summary { min-height:44px; display:flex; align-items:center; }
+    /* Coyuntura: el link a la serie ocupa toda la celda del nombre de la fila (antes sólo el texto, 14 px de alto). */
+    .hm th.hm-fila a::after { content:""; position:absolute; inset:0; }   /* th.hm-fila es sticky: es la referencia */
   }
+  /* Flechas de variación y día de la semana de la agenda de la home: el mínimo de la escala (antes 10-10,5 px). */
+  .chg .tri, .ag-d .dn { font-size:var(--t-xs) !important; }
   /* Segunda pasada mobile (12/12/2026). iOS agranda la página al tocar un campo con letra de menos de 16 px. */
   @media (pointer:coarse), (max-width:760px) {
     input, select, textarea { font-size:16px !important; }
