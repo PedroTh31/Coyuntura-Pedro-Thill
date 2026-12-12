@@ -155,6 +155,8 @@ CSS = """
 .hm th.hm-fila { text-align:left; font-weight:400; padding-right:12px; max-width:260px; white-space:normal;
   position:sticky; left:0; background:#fff; z-index:1; }
 .hm thead th:first-child { position:sticky; left:0; background:#fff; z-index:1; }
+/* La tabla arranca corrida a los meses recientes: la sombra muestra que las celdas pasan por debajo de los nombres. */
+.tabla-scroll .hm th.hm-fila, .tabla-scroll .hm thead th:first-child { box-shadow:1px 0 0 var(--linea, #e3e8ec), 6px 0 6px -5px rgba(0,0,0,.22); }
 main h2 { font-family:var(--fuente-titulares, inherit); font-size:24px; margin:22px 0 4px; }
 .hm tr.hm-grupo th { text-align:left; padding-top:14px; font-size:11px; letter-spacing:.06em; text-transform:uppercase;
   color:var(--texto-3, #677987); }
