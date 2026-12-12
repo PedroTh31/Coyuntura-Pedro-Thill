@@ -25,6 +25,9 @@ class TestTema(unittest.TestCase):
         css = sitio.CSS_IDENTIDAD
         self.assertIn("header.masthead h1 { font-family:var(--fuente-marca)", css)
         escala = css[css.index("10d.1 post-Twitter"):]
+        # Única excepción: 16 px en los campos de formulario del celular (umbral de iOS para no hacer zoom al tocarlos).
+        self.assertIn("input, select, textarea { font-size:16px !important; }", css)
+        escala = escala.replace("input, select, textarea { font-size:16px !important; }", "")
         tamanos = {int(x) for x in re.findall(r"font-size:(\d+)px", escala)} |                   {int(x) for x in re.findall(r"--t-[a-z]+:(\d+)px", escala)}
         self.assertLessEqual(tamanos, {11, 13, 15, 18, 22, 24, 28})   # 24 = título de página en el celular
 

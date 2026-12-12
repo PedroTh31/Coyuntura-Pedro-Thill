@@ -249,7 +249,19 @@ CSS_IDENTIDAD = """
     .chip { padding:0 12px; }
     .fs-btn, .png-btn { min-height:44px; min-width:44px; height:44px !important; }
     .fs-btn { width:44px !important; font-size:var(--t-l) !important; }
+    /* Agenda: copiar enlace / descargar .ics / suscribirse, y las filas del diccionario de Descargas. */
+    .acciones button, .acciones a { min-height:44px; display:inline-flex; align-items:center; }
+    .acciones { gap:0 16px !important; }
+    details.dic summary { min-height:44px; display:flex; align-items:center; }
   }
+  /* Segunda pasada mobile (12/12/2026). iOS agranda la página al tocar un campo con letra de menos de 16 px. */
+  @media (pointer:coarse), (max-width:760px) {
+    input, select, textarea { font-size:16px !important; }
+  }
+  /* Una palabra larga de una nota (fórmulas, links) no puede ensanchar la página. */
+  .nota, .notas-list, .cdesc, .csub, .trans-nota, .gob-nota, .avisos, main p, main li { overflow-wrap:anywhere; }
+  /* Rótulos de organismo de la Agenda: el mínimo de la escala (antes 9-10 px). */
+  .org { font-size:var(--t-xs) !important; }
 """
 
 
