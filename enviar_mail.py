@@ -624,9 +624,14 @@ def resumen_indicadores(df):
 
 
 def _referencia(indicadores):
-    """Rueda de referencia del mail: el dato diario más reciente de la tabla."""
+    """Rueda de referencia del mail: la fecha que tienen MÁS filas diarias de la tabla (empate: la más nueva). Sale de los
+    datos usados, no del calendario: el 11/12/2026 el encabezado decía "cierre del jueves 10/12" porque el S&P Merval
+    traía el 10/12 y todo lo demás era del 09/12. Las filas con otra fecha la muestran al lado."""
     fechas = [pd.Timestamp(f["fecha"]) for f in indicadores if not f.get("mensual")]
-    return max(fechas) if fechas else None
+    if not fechas:
+        return None
+    cuenta = pd.Series(fechas).value_counts()
+    return max(cuenta[cuenta == cuenta.max()].index)
 
 
 def _html_indicadores(indicadores):

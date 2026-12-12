@@ -1,4 +1,4 @@
-"""Ventana de envío del mail diario (12/12/2026, pedido de Pedro).
+"""Ventana de envío del mail diario y fecha del encabezado (12/12/2026, pedido de Pedro).
 
 El cron de GitHub llegó a arrancar 14-18 h tarde: el mail salió a la 01:47 (11/12), las 22:46 (09/12) y las 19:38
 (08/12), y el disparo de cron-job.org de las 07:10 ya no lo mandó. Correr con: python -m unittest discover tests
@@ -62,6 +62,19 @@ class TestWorkflow(unittest.TestCase):
         self.assertIn('cron: "32 11 * * 1-5"', y)
         self.assertNotIn("ya_enviado == 'false'", y)   # los pasos dependen de `enviar` (ventana + duplicado)
         self.assertIn("force:", y)
+
+
+class TestReferencia(unittest.TestCase):
+    def test_fecha_de_los_datos_usados(self):
+        # 11/12/2026: S&P Merval del 10/12, todo lo demás del 09/12 -> "cierre del miércoles 09/12".
+        filas = [dict(fecha=pd.Timestamp("2026-12-09")) for _ in range(6)] + [
+            dict(fecha=pd.Timestamp("2026-12-04")), dict(fecha=pd.Timestamp("2026-12-10")),
+            dict(fecha=pd.Timestamp("2026-10-31"), mensual=True)]
+        self.assertEqual(em._referencia(filas), pd.Timestamp("2026-12-09"))
+
+    def test_empate_la_mas_nueva(self):
+        filas = [dict(fecha=pd.Timestamp("2026-12-09")), dict(fecha=pd.Timestamp("2026-12-10"))]
+        self.assertEqual(em._referencia(filas), pd.Timestamp("2026-12-10"))
 
 
 if __name__ == "__main__":
