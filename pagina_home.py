@@ -327,11 +327,16 @@ def estado_mercado(ahora, no_habiles=frozenset()) -> str:
 
 
 def linea_actualizacion(ahora_txt: str, completa_txt: str | None = None, mercado_txt: str = "") -> str:
-    """Encabezado de la home (pre-lanzamiento, 11/12/2026): lo que pasó, no el horario previsto. `completa_txt`: fecha
-    y hora de la última corrida COMPLETA (macro y cierres de mercado) si ésta fue una liviana; None si fue completa.
-    `mercado_txt`: estado_mercado() (sin él, la línea termina en la parte macro)."""
-    medio = f" · macro y cierres: corrida completa del {completa_txt}" if completa_txt else ""
-    return f"Actualizado {ahora_txt}{medio}" + (f" · {mercado_txt}" if mercado_txt else "")
+    """Encabezado de la home: cuándo se armó la página, cuándo se actualiza lo macro (infra de lanzamiento, Bloque 3:
+    corridas completas a las 11:30, 14:30 y 17:30 de los días hábiles, `corridas.DISPAROS_HABILES`) y el estado del
+    mercado. `completa_txt`: fecha y hora de la última corrida COMPLETA si la página la armó una liviana (la de las
+    06:30); None si fue completa. `mercado_txt`: estado_mercado() (sin él, la línea termina en la parte macro)."""
+    import corridas
+    h = corridas.DISPAROS_HABILES
+    macro = f" · macro: días hábiles a las {', '.join(h[:-1])} y {h[-1]}"
+    if completa_txt:
+        macro += f" (última, {completa_txt})"
+    return f"Actualizado {ahora_txt}{macro}" + (f" · {mercado_txt}" if mercado_txt else "")
 
 
 # Recalcula el estado del mercado en el navegador (misma regla que estado_mercado; hora AR = UTC-3, sin horario de
@@ -373,8 +378,8 @@ def html(datos: list[dict], temas_res: list[dict], agenda: dict | None, ahora_tx
                           for x, e in zip(t["titulares"], t.get("titulares_en") or [None] * len(t["titulares"]))) + '<span class="ver">Ver tema →</span></a>'
                   for t in temas_res)
     # Bloque 4 post-Twitter: invitación al mail diario (sólo si está el link del Google Form).
-    suscribite = (f'<p class="h-suscribite">Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias. '
-                  f'<a href="{escape(sitio.URL_SUSCRIBIRSE)}" rel="noopener">Suscribite →</a></p>'
+    suscribite = (f'<p class="h-suscribite"><span>Recibí el resumen de cada mañana por mail: indicadores, agenda y noticias.</span>'
+                  f'<a class="btn-suscribite" href="{escape(sitio.URL_SUSCRIBIRSE)}" target="_blank" rel="noopener">Suscribite al mail →</a></p>'
                   if sitio.URL_SUSCRIBIRSE else "")
     # Orden (decisiones de Pedro del 09/12/2026): datos clave (lo más visual al abrir), temas y después la agenda.
     cuerpo = suscribite + f"""

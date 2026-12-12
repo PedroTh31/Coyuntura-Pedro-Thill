@@ -185,12 +185,33 @@ class TestRedireccionTemaPartido(unittest.TestCase):
 
 
 class TestLineaActualizacion(unittest.TestCase):
-    def test_dice_lo_que_paso(self):
-        # Pre-lanzamiento (11/12/2026): sin horario prometido; en una liviana, de cuándo es la última completa.
+    def test_dice_cuando_se_actualiza(self):
+        # Infra de lanzamiento, Bloque 3 (12/12/2026): macro a las 11:30, 14:30 y 17:30 de los días hábiles; en una
+        # liviana, además, de cuándo es la última completa.
         import pagina_home
-        self.assertEqual(pagina_home.linea_actualizacion("11/12/2026 06:38", "11/12 00:12", "mercado: cierre del jue 10/12"),
-                         "Actualizado 11/12/2026 06:38 · macro y cierres: corrida completa del 11/12 00:12 · mercado: cierre del jue 10/12")
-        self.assertNotIn("17:30", pagina_home.linea_actualizacion("11/12/2026 17:41"))
+        self.assertEqual(pagina_home.linea_actualizacion("14/12/2026 06:38", "11/12 17:42", "mercado: cierre del vie 11/12"),
+                         "Actualizado 14/12/2026 06:38 · macro: días hábiles a las 11:30, 14:30 y 17:30 (última, 11/12 17:42)"
+                         " · mercado: cierre del vie 11/12")
+        self.assertEqual(pagina_home.linea_actualizacion("14/12/2026 17:41"),
+                         "Actualizado 14/12/2026 17:41 · macro: días hábiles a las 11:30, 14:30 y 17:30")
+
+    def test_sabado_y_feriado(self):
+        # Fin de semana o feriado: la parte macro no cambia y el mercado dice la última rueda.
+        import pagina_home
+        from datetime import date, datetime
+        sab = pagina_home.estado_mercado(datetime(2026, 12, 12, 13, 0))
+        fer = pagina_home.estado_mercado(datetime(2026, 12, 8, 13, 0), {date(2026, 12, 7), date(2026, 12, 8)})
+        self.assertEqual(pagina_home.linea_actualizacion("12/12/2026 06:40", None, sab),
+                         "Actualizado 12/12/2026 06:40 · macro: días hábiles a las 11:30, 14:30 y 17:30 · mercado: cierre del vie 11/12")
+        self.assertEqual(fer, "mercado: cierre del vie 04/12")
+
+    def test_traduccion(self):
+        import re
+        import i18n
+        txt = "macro: días hábiles a las 11:30, 14:30 y 17:30 (última, 11/12 17:42)"
+        for pat, _, rep in i18n.PATRONES:
+            txt = re.sub(pat, rep.replace("$", "\\"), txt)
+        self.assertEqual(txt, "macro: business days at 11:30, 14:30 and 17:30 (latest, 11/12 17:42)")
 
 
 class TestEstadoMercado(unittest.TestCase):

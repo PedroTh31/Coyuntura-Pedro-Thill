@@ -24,6 +24,35 @@ def dec(ahora, ultima):
     return corridas.decidir(datetime.fromisoformat(ahora), FER, ultima)[0]
 
 
+class TestFranjas(unittest.TestCase):
+    """Infra de lanzamiento, Bloque 3: cron-job.org dispara a las 11:30, 14:30 y 17:30 de lunes a viernes."""
+
+    def test_tres_completas_en_dia_habil(self):
+        manana = uc("2026-12-14", "06:36:00", modo="liviana", completa={"fecha": "2026-12-13", "hora": "06:47:00", "estado": "ok"})
+        self.assertEqual(dec("2026-12-14T11:30", manana), "completa")
+        self.assertEqual(dec("2026-12-14T14:30", uc("2026-12-14", "11:41:00")), "completa")
+        self.assertEqual(dec("2026-12-14T17:30", uc("2026-12-14", "14:39:00")), "completa")
+
+    def test_disparo_repetido_en_la_franja_no_hace_nada(self):
+        self.assertEqual(dec("2026-12-14T11:45", uc("2026-12-14", "11:41:00")), "nada")
+        self.assertEqual(dec("2026-12-14T16:59", uc("2026-12-14", "14:39:00")), "nada")
+        self.assertEqual(dec("2026-12-14T17:53", uc("2026-12-14", "17:42:00")), "nada")
+
+    def test_franja_fallida_reintenta_en_la_siguiente(self):
+        fallida = uc("2026-12-14", "11:40:00", estado="sin_datos", completa={"fecha": "2026-12-14", "hora": "11:40:00", "estado": "sin_datos"})
+        self.assertEqual(dec("2026-12-14T11:50", fallida), "completa")
+        self.assertEqual(dec("2026-12-14T14:30", fallida), "completa")
+
+    def test_feriado_y_fin_de_semana_no_cambian(self):
+        # Martes 08/12 feriado y sábado 12/12: la completa de las 06:30 es la única del día.
+        self.assertEqual(dec("2026-12-08T11:30", uc("2026-12-08", "06:45:00")), "nada")
+        self.assertEqual(dec("2026-12-12T14:30", uc("2026-12-12", "06:45:00")), "nada")
+
+    def test_motivo(self):
+        m = corridas.decidir(datetime.fromisoformat("2026-12-14T14:30"), FER, uc("2026-12-14", "11:41:00"))[1]
+        self.assertIn("14:00", m)
+
+
 class TestDecidir(unittest.TestCase):
     def test_dia_habil_normal(self):
         # Jueves 10/12: la de las 17:30 es completa; a las 06:30 del viernes, liviana.

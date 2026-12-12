@@ -80,8 +80,10 @@ CSS_IDENTIDAD = """
   /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
   header.masthead .firma { font-family:var(--fuente-titulares); font-size:15px; color:#fff; margin-top:4px; }
   header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
-  .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:14px; }
-  .h-suscribite a { font-weight:700; }
+  .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:var(--t-m);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+  .h-suscribite a.btn-suscribite { font-weight:700; background:var(--principal-1); color:#fff; text-decoration:none;
+    padding:0 16px; min-height:44px; display:inline-flex; align-items:center; border-radius:4px; white-space:nowrap; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
     letter-spacing:.14em; font-weight:700; }
   /* Botón de LinkedIn (pre-lanzamiento, 11/12/2026): en el pie y en Acerca; fuera del header desde el 12/12/2026. */
@@ -290,7 +292,7 @@ def marca_html(texto: str) -> str:
 IMAGEN_COMPARTIR = "img/compartir.png"
 # Newsletter (ronda post-Twitter, Bloque 4, Google Forms: decisión de Pedro del 09/12/2026). Links PÚBLICOS de los dos
 # formularios; vacíos = el sitio no muestra "Suscribite" y el mail usa la baja por respuesta. Ver docs_internos/NEWSLETTER.md.
-URL_SUSCRIBIRSE = ""
+URL_SUSCRIBIRSE = "https://docs.google.com/forms/d/e/1FAIpQLSfru-d7NkUjgkyUdtMt-o9hNBpc9q88bI8Hit_B9gnEoGSYCQ/viewform"   # infra de lanzamiento, Bloque 1 (12/12/2026)
 URL_BAJA = ""   # 1200 × 630, versionada en docs/ (og_imagen.py)
 
 
@@ -451,7 +453,7 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     return (f'{extra}{"<br>" if extra else ""}'
             f'{NOMBRE_SITIO}, por {AUTOR}{boton_linkedin()}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
-            + (f'<a href="{escape(URL_SUSCRIBIRSE)}" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")
+            + (f'<a href="{escape(URL_SUSCRIBIRSE)}" target="_blank" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")
             + f'<a href="{raiz}acerca/">Acerca del monitor</a> · <a href="{raiz}descargas/">Descargas (CSV)</a> · Contacto: '
             f'<a href="mailto:{MAIL_CONTACTO}">mail</a> · <a href="{LINKEDIN}" rel="noopener">LinkedIn</a>')
 

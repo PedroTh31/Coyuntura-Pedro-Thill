@@ -1,11 +1,13 @@
-"""Horarios de actualización (ronda post-Twitter, Bloque 7, plan aprobado por Pedro el 08/12/2026).
+"""Horarios de actualización (ronda post-Twitter, Bloque 7, plan aprobado por Pedro el 08/12/2026; infra de lanzamiento,
+Bloque 3: corridas completas también a las 11:30 y 14:30, decisión de Pedro del 12/12/2026).
 
-Un solo disparo (cron-job.org a las 17:30 de lunes a viernes y a las 06:30 todos los días; el cron de GitHub de
-respaldo) y este módulo decide qué hace cada corrida:
+Un solo disparo (cron-job.org a las 11:30, 14:30 y 17:30 de lunes a viernes y a las 06:30 todos los días; el cron de
+GitHub de respaldo) y este módulo decide qué hace cada corrida:
 
-- Día hábil, desde las 17:00: corrida COMPLETA (publicaciones del INDEC de las 16 h + cierre de mercado). Si ya hubo
-  una completa exitosa hoy desde las 17:00, NADA (disparo repetido o respaldo de GitHub demorado).
-- Día hábil, antes de las 17:00: si hubo una completa exitosa desde las 17:00 del día hábil anterior, LIVIANA (sólo
+- Día hábil, en cada franja (desde las 11:00, desde las 14:00 y desde las 17:00, `FRANJAS_COMPLETAS`): corrida
+  COMPLETA (a la mañana entra lo que publican el BCRA, Hacienda o datos.gob.ar; a las 17:30, el INDEC de las 16 h y el
+  cierre de mercado). Si ya hubo una completa exitosa en esa franja, NADA (disparo repetido o respaldo demorado).
+- Día hábil, antes de las 11:00: si hubo una completa exitosa desde las 17:00 del día hábil anterior, LIVIANA (sólo
   reintenta las series que fallaron y las diarias que quedaron sin el cierre, y regenera las páginas para que "Hoy"
   diga el día correcto); si no, COMPLETA. Si ya corrió algo exitoso hoy desde las 05:00, NADA.
 - Fin de semana y feriado: una sola corrida COMPLETA (la de las 06:30); un disparo posterior el mismo día, NADA.
@@ -27,6 +29,8 @@ RAIZ = Path(__file__).resolve().parent
 ULTIMA_CORRIDA = RAIZ / "data" / "ultima_corrida.json"
 HORA_PRINCIPAL = time(17, 0)      # desde acá, la corrida del día hábil es la principal (cron-job.org: 17:30)
 HORA_MANANA = time(5, 0)          # una corrida exitosa desde esta hora cuenta como "la de la mañana"
+FRANJAS_COMPLETAS = (time(11, 0), time(14, 0), HORA_PRINCIPAL)   # cron-job.org: 11:30, 14:30 y 17:30
+DISPAROS_HABILES = ("11:30", "14:30", "17:30")   # los horarios de cron-job.org (externo); los muestra el header del sitio
 MODOS = ("completa", "liviana", "nada")
 EXITOSOS = ("ok", "parcial")
 
@@ -78,10 +82,13 @@ def decidir(ahora: datetime, no_habiles, uc: dict | None) -> tuple[str, str]:
         if t_comp and t_comp.date() == hoy:
             return "nada", f"día no hábil: ya hubo una corrida completa hoy ({comp['hora']})"
         return "completa", "día no hábil: única corrida completa del día"
-    if hora >= HORA_PRINCIPAL:
-        if t_comp and t_comp >= datetime.combine(hoy, HORA_PRINCIPAL):
-            return "nada", f"ya hubo una corrida completa hoy a la tarde ({comp['hora']})"
-        return "completa", "corrida principal del día hábil"
+    franja = max((f for f in FRANJAS_COMPLETAS if hora >= f), default=None)
+    if franja is not None:
+        if t_comp and t_comp >= datetime.combine(hoy, franja):
+            return "nada", f"ya hubo una corrida completa desde las {franja:%H:%M} ({comp['hora']})"
+        if franja == HORA_PRINCIPAL:
+            return "completa", "corrida principal del día hábil"
+        return "completa", f"corrida del día hábil (franja de las {franja:%H:%M})"
     if t_ult and t_ult >= datetime.combine(hoy, HORA_MANANA):
         return "nada", f"ya hubo una corrida exitosa esta mañana ({ult['hora']}, {ult.get('modo') or 'completa'})"
     limite = datetime.combine(habil_anterior(hoy, no_habiles), HORA_PRINCIPAL)

@@ -10,7 +10,7 @@ eso ahora los dos workflows se disparan desde afuera, a la hora exacta, con la A
 
 | Workflow | Hora (AR) | Días | Respaldo de GitHub |
 |---|---|---|---|
-| `coyuntura.yml` (datos, principal) | **17:30** | lun a vie | 20:53 UTC (17:53 AR) |
+| `coyuntura.yml` (datos, "radAR datos rueda") | **11:30, 14:30 y 17:30** | lun a vie | 20:53 UTC (17:53 AR) |
 | `coyuntura.yml` (datos, respaldo) | **06:30** | todos | 09:53 UTC (06:53 AR) |
 | `email_diario.yml` (mail) | **07:00** | lun a vie | 10:32 y 11:32 UTC (07:32 y 08:32 AR) |
 
@@ -71,9 +71,9 @@ curl -i -X POST \
   - `X-GitHub-Api-Version: 2022-11-28`
 - **Body:** `{"ref":"main"}`
 
-**Job 3: Datos 17:30** (Bloque 7 de la ronda post-Twitter, desde dic-2026)
+**Job 3: "radAR datos rueda"** (infra de lanzamiento, Bloque 3, desde el 12/12/2026; antes sólo 17:30)
 - **URL, método, headers y body:** iguales al Job 1.
-- **Horario:** lunes a viernes, 17:30.
+- **Horario:** lunes a viernes, 11:30, 14:30 y 17:30 (`30 11,14,17 * * 1-5`).
 
 **Job 2: Mail 07:00**
 - **URL:**
@@ -91,8 +91,10 @@ curl -i -X POST \
 Qué hace cada disparo de `coyuntura.yml` lo decide `corridas.py` (paso "Decidir el modo de la corrida"; a mano,
 el input `modo` de *Run workflow*: auto, completa o liviana):
 
-1. **17:30, día hábil:** corrida **completa** (publicaciones del INDEC de las 16 h + cierre de mercado). Commitea
-   `data/` y `docs/` y escribe `data/ultima_corrida.json` (fecha, hora, modo, estado por fuente).
+1. **11:30, 14:30 y 17:30, día hábil:** corrida **completa** en cada franja (desde las 11, las 14 y las 17 h:
+   `corridas.FRANJAS_COMPLETAS`; a la mañana entra lo que publican el BCRA, Hacienda o datos.gob.ar, a las 17:30 las
+   publicaciones del INDEC de las 16 h y el cierre de mercado). Un segundo disparo en la misma franja no hace nada.
+   Commitea `data/` y `docs/` y escribe `data/ultima_corrida.json` (fecha, hora, modo, estado por fuente).
 2. **06:30, día hábil:** corrida **liviana** si la de las 17:30 anterior salió bien: sólo reintenta las series que
    fallaron y las diarias que quedaron sin el cierre, y regenera las páginas ("Hoy", "Esta semana"). Si la de la
    tarde falló, corrida completa.

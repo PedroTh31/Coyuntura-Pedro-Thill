@@ -2,8 +2,8 @@ name: Actualizar coyuntura
 
 on:
   # Disparo PRINCIPAL: externo, desde cron-job.org vía la API de workflow_dispatch (ver
-  # docs_internos/DISPARO_EXTERNO.md): 17:30 AR de lunes a viernes (corrida principal: INDEC de las 16 h +
-  # cierre de mercado) y 06:30 AR todos los días (respaldo liviano en días hábiles; única corrida completa
+  # docs_internos/DISPARO_EXTERNO.md): 11:30, 14:30 y 17:30 AR de lunes a viernes (completas; la de las 17:30 es la
+  # principal: INDEC de las 16 h + cierre de mercado) y 06:30 AR todos los días (respaldo liviano en días hábiles; única corrida completa
   # los fines de semana y feriados). Qué hace cada disparo lo decide corridas.py (Bloque 7 post-Twitter).
   workflow_dispatch:
     inputs:

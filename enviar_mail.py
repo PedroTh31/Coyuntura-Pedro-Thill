@@ -14,6 +14,10 @@ import ssl
 import sys
 import json
 import smtplib
+import imaplib
+import email as email_lib
+from email.header import decode_header, make_header
+from email.utils import parseaddr, parsedate_to_datetime
 import unicodedata
 from difflib import SequenceMatcher
 from html import escape
@@ -585,40 +589,66 @@ def _fmt_valor(v, nombre, unidad):
     return s, ""
 
 
+# Infra de lanzamiento, Bloque 3 (12/12/2026): la segunda columna de una mensual es la interanual. Inflación mensual:
+# el nivel de la inflación interanual del mismo mes (lo que se lee como "i.a."), no una variación de la tasa.
+IA_DE_SERIE = {"Inflación mensual (IPC)": "Inflación interanual (IPC)"}
+
+
+def _variacion(ult, ant, tipo, sentido):
+    """(texto, color) de ult contra ant: ▲/▼ con el color del sentido (verde mejora, bordó empeora, gris sin juicio)."""
+    if ant is None or pd.isna(ant):
+        return "", TEMA["texto_3"]
+    d = (ult / ant - 1) * 100 if tipo == "pct" else ult - ant
+    if tipo == "pct" and not ant:
+        return "", TEMA["texto_3"]
+    flecha, txt = _fmt_var(d, tipo)
+    color = TEMA["texto_3"]
+    if flecha != "=" and sentido:
+        color = VERDE if (flecha == "▲") == (sentido > 0) else TEMA["negativo"]
+    return txt, color
+
+
 def resumen_indicadores(df):
-    """Filas de "Indicadores clave" (Bloque 10c post-Twitter): último dato, variación contra el dato anterior y color
-    según el sentido de INDICADORES_MAIL (verde mejora, bordó empeora, gris sin cambio o en revisión)."""
+    """Filas de "Indicadores clave" (Bloque 10c post-Twitter; dos columnas desde la infra de lanzamiento, Bloque 3):
+    último dato y dos variaciones con color según el sentido de INDICADORES_MAIL (verde mejora, bordó empeora, gris sin
+    cambio o en revisión). `var`: contra la rueda anterior (en una mensual, contra el dato anterior; "—" en el EMAE, que
+    es la serie original con estacionalidad). `var2`: contra una semana antes (el último dato de hasta 7 días corridos
+    antes); en una mensual, la interanual rotulada "i.a." (en la inflación mensual, la inflación interanual)."""
     revision = _en_revision()
     filas = []
+    serie = lambda n: df[df["indicador"] == n].dropna(subset=["valor"]).sort_values("fecha")   # noqa: E731
     for nombre, rotulo, sentido, tipo in INDICADORES_MAIL:
-        s = df[df["indicador"] == nombre].dropna(subset=["valor"]).sort_values("fecha")
+        s = serie(nombre)
         if s.empty:
             continue
         ult = s.iloc[-1]
+        f_ult = pd.Timestamp(ult["fecha"])
         unidad = str(ult.get("unidad", "") or "")
         valor, unidad_txt = _fmt_valor(ult["valor"], nombre, unidad)
-        fila = dict(nombre=nombre, rotulo=rotulo, valor=valor, unidad=unidad_txt, fecha=ult["fecha"],
-                    mensual=nombre in MENSUALES_MAIL, var="", color=TEMA["texto_3"], grupo=GRUPO_DE.get(nombre, ""))
-        ant = None
-        if COMPARAR_MAIL.get(nombre) == "ia":
-            f12 = pd.Timestamp(ult["fecha"]) - pd.DateOffset(years=1)
-            prev = s[pd.to_datetime(s["fecha"]).dt.to_period("M") == f12.to_period("M")]
-            ant = prev.iloc[-1]["valor"] if len(prev) else None
-        elif len(s) >= 2:
-            ant = s.iloc[-2]["valor"]
+        mensual = nombre in MENSUALES_MAIL
+        fila = dict(nombre=nombre, rotulo=rotulo, valor=valor, unidad=unidad_txt, fecha=ult["fecha"], mensual=mensual,
+                    var="", color=TEMA["texto_3"], var2="", color2=TEMA["texto_3"], grupo=GRUPO_DE.get(nombre, ""))
         if nombre in revision:
             fila["var"] = "en revisión"
-        elif ant is not None:
-            if tipo == "pct":
-                d = (ult["valor"] / ant - 1) * 100 if ant else None
+            filas.append(fila)
+            continue
+        if COMPARAR_MAIL.get(nombre) != "ia" and len(s) >= 2:
+            fila["var"], fila["color"] = _variacion(ult["valor"], s.iloc[-2]["valor"], tipo, sentido)
+        if mensual:
+            if nombre in IA_DE_SERIE:
+                ia = serie(IA_DE_SERIE[nombre])
+                ia = ia[pd.to_datetime(ia["fecha"]).dt.to_period("M") == f_ult.to_period("M")]
+                if len(ia):
+                    fila["var2"] = "i.a. " + f"{ia.iloc[-1]['valor']:.1f}".replace(".", ",") + "%"
             else:
-                d = ult["valor"] - ant
-            if d is not None:
-                flecha, fila["var"] = _fmt_var(d, tipo)
-                if COMPARAR_MAIL.get(nombre) == "ia":
-                    fila["var"] += " i.a."
-                if flecha != "=" and sentido:
-                    fila["color"] = VERDE if (flecha == "▲") == (sentido > 0) else TEMA["negativo"]
+                prev = s[pd.to_datetime(s["fecha"]).dt.to_period("M") == (f_ult - pd.DateOffset(years=1)).to_period("M")]
+                if len(prev):
+                    txt, fila["color2"] = _variacion(ult["valor"], prev.iloc[-1]["valor"], tipo, sentido)
+                    fila["var2"] = f"{txt} i.a." if txt else ""
+        else:
+            prev = s[pd.to_datetime(s["fecha"]) <= f_ult - pd.Timedelta(days=7)]
+            if len(prev):
+                fila["var2"], fila["color2"] = _variacion(ult["valor"], prev.iloc[-1]["valor"], tipo, sentido)
         filas.append(fila)
     return filas
 
@@ -635,31 +665,39 @@ def _referencia(indicadores):
 
 
 def _html_indicadores(indicadores):
+    """Tabla de "Indicadores clave": rótulo · valor · vs. rueda anterior · vs. 1 semana (infra de lanzamiento, Bloque 3).
+    Pensada para 320 px de ancho: las variaciones van en 13 px, sin decimales de más, y el rótulo es lo que se parte."""
     if not indicadores:
         return ""
     ref = _referencia(indicadores)
     b = f"border-top:1px solid {TEMA['principal_contexto']}"
-    filas, grupo = "", None
+    cab = f"font-size:11px;font-weight:600;color:{TEMA['texto_3']};text-align:right;padding:0 0 3px 6px;line-height:1.2"
+    filas = (f'<tr><td></td><td></td><td style="{cab};width:62px">vs. rueda<br>anterior</td>'
+             f'<td style="{cab};width:62px">vs. 1<br>semana</td></tr>')
+    grupo = None
+    var = lambda t, c: (f'<td style="padding:6px 0 6px 4px;{b};text-align:right;font-size:12px;font-weight:600;color:{c};'   # noqa: E731
+                        f'white-space:nowrap;font-variant-numeric:tabular-nums">{escape(t) or "—"}</td>')
     for f in indicadores:
         if f.get("grupo") and f["grupo"] != grupo:   # Bloque 10d.3: subtítulo de grupo
             grupo = f["grupo"]
-            filas += (f'<tr><td colspan="3" style="padding:12px 0 3px;font-size:11px;font-weight:700;letter-spacing:.05em;'
+            filas += (f'<tr><td colspan="4" style="padding:12px 0 3px;font-size:11px;font-weight:700;letter-spacing:.05em;'
                       f'text-transform:uppercase;color:{TEMA["texto_3"]}">{escape(grupo)}</td></tr>')
         fecha = pd.Timestamp(f["fecha"])
         nota = (MESES[fecha.month - 1] if f.get("mensual") else
                 (fecha.strftime("%d/%m") if ref is not None and fecha != ref else ""))
         nota = f'<span style="color:{TEMA["texto_3"]};font-size:11px"> · {nota}</span>' if nota else ""
-        unidad = (f'<span style="font-weight:400;color:{TEMA["texto_3"]};font-size:11px"> {escape(f["unidad"])}</span>'
+        unidad = (f'<br><span style="font-weight:400;color:{TEMA["texto_3"]};font-size:11px">{escape(f["unidad"])}</span>'
                   if f["unidad"] else "")
         filas += (f'<tr><td style="padding:6px 0;{b};font-size:14px">{escape(f["rotulo"])}{nota}</td>'
-                  f'<td style="padding:6px 10px;{b};text-align:right;font-size:15px;font-weight:700;white-space:nowrap;'
+                  f'<td style="padding:6px 0 6px 6px;{b};text-align:right;font-size:15px;font-weight:700;white-space:nowrap;line-height:1.2;'
                   f'font-variant-numeric:tabular-nums">{escape(f["valor"])}{unidad}</td>'
-                  f'<td style="padding:6px 0;{b};text-align:right;font-size:13px;font-weight:600;color:{f["color"]};'
-                  f'white-space:nowrap;width:104px;font-variant-numeric:tabular-nums">{escape(f["var"]) or "—"}</td></tr>')
+                  + var(f.get("var", ""), f.get("color", TEMA["texto_3"]))
+                  + var(f.get("var2", ""), f.get("color2", TEMA["texto_3"])) + "</tr>")
     rueda = f" del {ref:%d/%m}" if ref is not None else ""
-    return (_h3("Indicadores clave", "contra el dato anterior") + _tabla_mail(filas) +
+    return (_h3("Indicadores clave") + _tabla_mail(filas) +
             f'<div style="font-size:11px;color:{TEMA["texto_3"]};margin-top:5px">Verde: mejora · bordó: empeora · '
-            f'gris: sin cambio o en revisión. Al lado, la fecha del dato si no es la rueda{rueda}.</div>')
+            f'gris: sin cambio o en revisión. En las mensuales, la primera columna es contra el mes anterior y la '
+            f'segunda, interanual (i.a.). Al lado del nombre, la fecha del dato si no es la rueda{rueda}.</div>')
 
 
 def _h3(texto, sub=""):
@@ -716,10 +754,11 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
         pie_baja = (f'Recibís este mail porque te suscribiste a radAR. <a href="{escape(sitio.URL_BAJA)}" '
                     f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
     elif baja:
-        pie_baja = (f'Recibís este mail porque te suscribiste a radAR. <a href="mailto:{escape(baja)}?subject=Baja" '
-                    f'style="color:{TEMA["texto_3"]}">Darte de baja</a> (o respondé este mail con la palabra BAJA).')
+        pie_baja = (f'Recibís este mail porque te suscribiste a radAR. <a href="mailto:{escape(baja)}?subject={ASUNTO_BAJA}" '
+                    f'style="color:{TEMA["texto_3"]}">Darme de baja</a> (abre un mail con el asunto {ASUNTO_BAJA}: '
+                    'mandalo y salís de la lista desde el próximo envío).')
     else:
-        pie_baja = "Recibís este mail porque te suscribiste a radAR. Para darte de baja, respondé este mail con la palabra BAJA."
+        pie_baja = f"Recibís este mail porque te suscribiste a radAR. Para darte de baja, respondé este mail con el asunto {ASUNTO_BAJA}."
     serif = "Georgia,'Times New Roman',serif"
     return f"""<div style="background:#F3F5F8;padding:0"><div style="max-width:600px;margin:0 auto;background:#fff;font-family:{TEMA['fuente']};color:{TEMA['texto']}">
  <div style="background:{TEMA['principal_1']};color:#fff;padding:18px 24px 16px">
@@ -745,26 +784,129 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
 _RE_MAIL = re.compile(r"^[^@\s,;<>]+@[^@\s,;<>]+\.[^@\s,;<>]+$")
 
 
-def suscriptores(get=requests.get) -> list[str]:
-    """Suscriptores del Google Form (Bloque 4 post-Twitter): la aplicación web de la hoja (docs_internos/suscriptores.gs)
-    con SUSCRIPTORES_URL y SUSCRIPTORES_TOKEN. Sin los secrets, o si falla, [] con un warning (el mail sale igual a
-    MAIL_TO). Nunca imprime direcciones ni la URL (lleva el token)."""
+def _fecha_iso(x) -> datetime | None:
+    try:
+        d = datetime.fromisoformat(str(x).replace("Z", "+00:00"))
+    except (TypeError, ValueError):
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=ZONA_AR)
+
+
+def suscriptores(get=requests.get) -> dict[str, datetime | None]:
+    """Suscriptores del Google Form (Bloque 4 post-Twitter; infra de lanzamiento, Bloque 1): {mail: fecha del alta}.
+    Los da la aplicación web de la hoja (docs_internos/suscriptores.gs) con SUSCRIPTORES_URL y SUSCRIPTORES_TOKEN; la
+    fecha (clave "altas" de la respuesta) sirve para que una baja vieja no tape una suscripción nueva. Sin los secrets,
+    o si falla, {} con un warning (el mail sale igual a MAIL_TO). Nunca imprime direcciones ni la URL (lleva el token)."""
     url, token = os.environ.get("SUSCRIPTORES_URL"), os.environ.get("SUSCRIPTORES_TOKEN")
     if not url or not token:
-        return []
+        return {}
     try:
         r = get(url, params={"token": token}, timeout=30)
         r.raise_for_status()
         datos = r.json()
         if "emails" not in datos:
             raise ValueError(datos.get("error", "respuesta sin 'emails'"))
-        lista = [m.strip().lower() for m in datos["emails"] if isinstance(m, str) and _RE_MAIL.match(m.strip())]
+        altas = datos.get("altas") if isinstance(datos.get("altas"), dict) else {}
+        lista = {m.strip().lower(): _fecha_iso(altas.get(m.strip().lower()))
+                 for m in datos["emails"] if isinstance(m, str) and _RE_MAIL.match(m.strip())}
     except Exception as e:   # noqa: BLE001
         print(f"::warning title=Suscriptores::no se pudo leer la lista de la hoja ({type(e).__name__}); "
               "se manda sólo a MAIL_TO")
-        return []
+        return {}
     print(f"Suscriptores de la hoja: {len(lista)}")
     return lista
+
+
+ASUNTO_BAJA = "BAJA"
+_RE_PREFIJO = re.compile(r"^\s*(re|rv|fw|fwd|reenviado)\s*:\s*", re.I)
+
+
+def es_asunto_baja(asunto: str) -> bool:
+    """El asunto del link "Darme de baja" (BAJA), también respondido o reenviado; mayúsculas y espacios no importan."""
+    a = (asunto or "").strip()
+    while _RE_PREFIJO.match(a):
+        a = _RE_PREFIJO.sub("", a, count=1)
+    return a.strip().lower() == ASUNTO_BAJA.lower()
+
+
+def _buzon_todos(imap) -> str | None:
+    """El buzón con el atributo \\All de Gmail ("Todos", "All Mail"...: el nombre depende del idioma de la cuenta)."""
+    typ, lineas = imap.list()
+    for ln in lineas or []:
+        t = ln.decode("utf-8", "replace") if isinstance(ln, bytes) else str(ln)
+        m = re.match(r'\((?P<f>[^)]*)\) +(?:"[^"]*"|NIL) +(?P<n>.+)$', t)
+        if m and "\\all" in m.group("f").lower():
+            return m.group("n").strip()
+    return None
+
+
+def bajas(imap_cls=imaplib.IMAP4_SSL) -> dict[str, datetime]:
+    """{mail: fecha del pedido más reciente} de los mails con asunto BAJA que llegaron a la cuenta remitente (link "Darme
+    de baja" del pie; infra de lanzamiento, Bloque 1, decisión de Pedro del 12/12/2026). Lee por IMAP con la misma
+    contraseña de aplicación, sólo encabezados y sin marcar nada como leído, en "Todos" (un pedido archivado vale
+    igual). Sin credenciales o si falla, {} con un warning. Nunca imprime direcciones."""
+    user, pw = os.environ.get("GMAIL_USER"), os.environ.get("GMAIL_APP_PASSWORD")
+    if not user or not pw:
+        return {}
+    out: dict[str, datetime] = {}
+    try:
+        imap = imap_cls("imap.gmail.com", 993)
+        try:
+            imap.login(user, pw)
+            caja = _buzon_todos(imap) or "INBOX"
+            imap.select(caja, readonly=True)
+            typ, data = imap.search(None, "SUBJECT", f'"{ASUNTO_BAJA}"')
+            ids = (data[0] or b"").split() if data else []
+            if ids:
+                typ, partes = imap.fetch(b",".join(ids[-2000:]), "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+                for p in partes or []:
+                    if not isinstance(p, tuple):
+                        continue
+                    msg = email_lib.message_from_bytes(p[1])
+                    asunto = str(make_header(decode_header(msg.get("Subject", ""))))
+                    remitente = parseaddr(msg.get("From", ""))[1].strip().lower()
+                    if not es_asunto_baja(asunto) or not _RE_MAIL.match(remitente) or remitente == user.lower():
+                        continue
+                    try:
+                        f = parsedate_to_datetime(msg.get("Date"))
+                        f = f if f.tzinfo else f.replace(tzinfo=ZONA_AR)
+                    except (TypeError, ValueError):
+                        f = datetime.now(ZONA_AR)
+                    if remitente not in out or f > out[remitente]:
+                        out[remitente] = f
+        finally:
+            try:
+                imap.logout()
+            except Exception:   # noqa: BLE001
+                pass
+    except Exception as e:   # noqa: BLE001
+        print(f"::warning title=Bajas::no se pudieron leer los pedidos de baja ({type(e).__name__}); "
+              "se manda sin descontarlos")
+        return {}
+    print(f"Pedidos de baja por mail: {len(out)}")
+    return out
+
+
+def destinatarios(mail_to_raw: str | None, subs: dict[str, datetime | None], pedidos_baja: dict[str, datetime]) -> list[str]:
+    """MAIL_TO + suscriptores, sin repetir (mayúsculas no cuentan), con formato válido y sin los que pidieron la baja.
+    Una baja descarta a una dirección de MAIL_TO siempre y a un suscriptor si es posterior a su alta (quien se da de
+    baja y vuelve a anotarse en el formulario, vuelve a recibir)."""
+    vistos, out = set(), []
+    fijos = [(x.strip(), None) for x in re.split(r"[,\n\r]+", mail_to_raw or "") if x.strip()]
+    for m, alta in fijos + list(subs.items()):
+        k = m.lower()
+        if k in vistos or not _RE_MAIL.match(m):
+            continue
+        b = pedidos_baja.get(k)
+        if b is not None and (alta is None or b >= alta):
+            continue
+        vistos.add(k)
+        out.append(m)
+    return out
+
+
+TOPE_GMAIL = 500        # destinatarios por día de una cuenta de Gmail común
+AVISO_TOPE = 400        # desde acá, aviso a Pedro
 
 
 def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipart, list[str]]:
@@ -785,8 +927,13 @@ def armar_mensaje(html: str, user: str, to_raw: str | None) -> tuple[MIMEMultipa
 def enviar(html):
     user = os.environ["GMAIL_USER"]
     pw = os.environ["GMAIL_APP_PASSWORD"]
-    to_raw = ",".join([os.environ.get("MAIL_TO") or ""] + suscriptores())
-    msg, sobre = armar_mensaje(html, user, to_raw)
+    lista = destinatarios(os.environ.get("MAIL_TO"), suscriptores(), bajas())
+    msg, sobre = armar_mensaje(html, user, ",".join(lista))
+    if len(sobre) >= AVISO_TOPE:
+        import fuentes_indec
+        fuentes_indec.enviar_alerta(f"radAR: el mail diario va a {len(sobre)} destinatarios (tope de Gmail: ~{TOPE_GMAIL}/día)",
+                                    "Nos acercamos al límite diario de Gmail. Hay que pasar el envío a otro servicio "
+                                    "antes de llegar a 500.", titulo="Tope de Gmail")
     ctx = ssl.create_default_context()
     with smtplib.SMTP_SSL("smtp.gmail.com", 465, context=ctx, timeout=60) as srv:
         srv.login(user, pw)

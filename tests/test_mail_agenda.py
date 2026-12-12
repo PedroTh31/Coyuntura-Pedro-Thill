@@ -160,9 +160,9 @@ class TestHtml(unittest.TestCase):
 
     def test_baja(self):
         h = self.html(uc(), baja="remitente@ejemplo.com")
-        self.assertIn('href="mailto:remitente@ejemplo.com?subject=Baja"', h)
-        self.assertIn("Darte de baja", h)
-        self.assertIn("respondé este mail con la palabra BAJA", M.armar_html([], [], []))
+        self.assertIn('href="mailto:remitente@ejemplo.com?subject=BAJA"', h)
+        self.assertIn("Darme de baja", h)
+        self.assertIn("respondé este mail con el asunto BAJA", M.armar_html([], [], []))
 
 
 class TestAgendaCompacta(unittest.TestCase):
@@ -225,8 +225,9 @@ class TestIndicadores(unittest.TestCase):
                           [{"fecha": pd.Timestamp(f), "indicador": "Tasa TAMAR (total bancos)", "valor": v, "unidad": "%"}
                            for f, v in [("2026-12-02", 24.0), ("2026-12-03", 24.56)]])
         f = {x["nombre"]: x for x in M.resumen_indicadores(df)}
-        self.assertEqual(f["EMAE (actividad económica)"]["var"], "▲ 2,0% i.a.")
-        self.assertEqual(f["EMAE (actividad económica)"]["color"], M.VERDE)
+        self.assertEqual(f["EMAE (actividad económica)"]["var"], "")              # serie original: sin m/m
+        self.assertEqual(f["EMAE (actividad económica)"]["var2"], "▲ 2,0% i.a.")
+        self.assertEqual(f["EMAE (actividad económica)"]["color2"], M.VERDE)
         self.assertEqual(f["Tasa TAMAR (total bancos)"]["var"], "▲ 0,6 pp")
         self.assertEqual(f["Tasa TAMAR (total bancos)"]["color"], M.TEMA["texto_3"])   # sin juicio
         self.assertIn(">Tasas y riesgo</td>", M.armar_html(list(f.values()), [], []))
@@ -239,6 +240,45 @@ class TestIndicadores(unittest.TestCase):
         self.assertIn(" · oct</span>", h)          # la inflación lleva el mes
         self.assertIn(M.VERDE, M.armar_html([dict(nombre="x", rotulo="x", valor="1", unidad="", fecha="2026-12-04",
                                                   mensual=False, var="▲ 1,0%", color=M.VERDE)], [], []))
+
+
+class TestDosColumnas(unittest.TestCase):
+    """Infra de lanzamiento, Bloque 3: vs. rueda anterior y vs. 1 semana; en las mensuales, i.a."""
+
+    def df(self):
+        import pandas as pd
+        filas = []
+        for f, v in zip(pd.bdate_range("2026-12-01", "2026-12-11"), [1600, 1610, 1620, 1630, 1640, 1650, 1660, 1670, 1680]):
+            filas.append({"fecha": f, "indicador": "Dólar oficial", "valor": v, "unidad": "$/USD (venta)"})
+        for f, v in [("2026-12-01", 920), ("2026-12-03", 900), ("2026-12-10", 950)]:   # huecos: semana por fecha
+            filas.append({"fecha": pd.Timestamp(f), "indicador": "Riesgo país (EMBI)", "valor": v, "unidad": "puntos básicos"})
+        for f, m, ia in [("2025-10-31", 2.7, 31.3), ("2026-09-30", 1.9, 30.1), ("2026-10-31", 2.2, 29.5)]:
+            filas.append({"fecha": pd.Timestamp(f), "indicador": "Inflación mensual (IPC)", "valor": m, "unidad": "% mensual"})
+            filas.append({"fecha": pd.Timestamp(f), "indicador": "Inflación interanual (IPC)", "valor": ia, "unidad": "% i.a."})
+        return pd.DataFrame(filas)
+
+    def test_semana_por_fecha(self):
+        f = {x["nombre"]: x for x in M.resumen_indicadores(self.df())}
+        # 11/12 vs 04/12 (7 días corridos antes): 1680 / 1630
+        self.assertEqual(f["Dólar oficial"]["var"], "▲ 0,6%")
+        self.assertEqual(f["Dólar oficial"]["var2"], "▲ 3,1%")
+        self.assertEqual(f["Dólar oficial"]["color2"], M.TEMA["negativo"])
+        # riesgo país del 10/12: el último dato de hasta el 03/12
+        self.assertEqual(f["Riesgo país (EMBI)"]["var2"], "▲ 50 pb")
+
+    def test_mensual_ia(self):
+        f = {x["nombre"]: x for x in M.resumen_indicadores(self.df())}
+        self.assertEqual(f["Inflación mensual (IPC)"]["var"], "▲ 0,3 pp")
+        self.assertEqual(f["Inflación mensual (IPC)"]["var2"], "i.a. 29,5%")
+
+    def test_sin_semana_raya(self):
+        import pandas as pd
+        df = pd.DataFrame([{"fecha": pd.Timestamp("2026-12-10"), "indicador": "Dólar blue", "valor": 1660, "unidad": "$"},
+                           {"fecha": pd.Timestamp("2026-12-11"), "indicador": "Dólar blue", "valor": 1670, "unidad": "$"}])
+        h = M.armar_html(M.resumen_indicadores(df), [], [])
+        self.assertIn("vs. rueda<br>anterior", h)
+        self.assertIn("vs. 1<br>semana", h)
+        self.assertIn(">—</td>", h)
 
 
 class TestRegistro(unittest.TestCase):
