@@ -46,7 +46,7 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   éstas SÓLO de feeds en español y económicas (`evaluar_intl` exige `KW_ECONOMICO_INTL`; también entran temas globales,
   `KW_GLOBAL_ECON`, y elecciones de países relevantes, `KW_ELECCION` + `KW_PAIS_RELEVANTE`); fuera en las dos: cotización
   del día, cultura/deportes/policiales (`_fuera_de_tema`) y, en internacionales, el mercado local de España; dedup también
-  por palabras en común (`_jaccard`); botón al sitio y pie con la
+  por palabras en común (`_jaccard`) y a lo sumo 2 notas por medio en cada bloque (`_elegir`, `MAX_POR_MEDIO`); botón al sitio y pie con la
   baja (mailto a GMAIL_USER, asunto "Baja", hasta Kit). Remitente "radAR", asunto "radAR · dd/mm", botón "Ver el radAR completo →". "El día en 5 datos" se eliminó (dia5.py borrado). "Para" = GMAIL_USER; la
   lista de MAIL_TO va en copia oculta, sólo en el sobre SMTP (`armar_mensaje`, Bloque 2 post-Twitter; sin header Cc/Bcc
   y sin direcciones en el log; `tests/test_mail_bcc.py`).

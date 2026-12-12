@@ -197,6 +197,18 @@ class TestFiltroPreLanzamiento(unittest.TestCase):
                          ["El BCE mantiene las tasas y advierte por la inflación en la eurozona", "China exporta más acero"])
 
 
+class TestTopePorMedio(unittest.TestCase):
+    # Caso real del 12/12/2026: 5 de las notas argentinas que entraban eran del evento "RDEco" de un mismo medio.
+    def test_maximo_dos_por_medio(self):
+        items = [dict(titulo=f"RDEco: nota {k}", feed="www.ambito.com") for k in range(5)] + [
+            dict(titulo="Otra de Infobae", feed="www.infobae.com"), dict(titulo="Otra de Clarín", feed="www.clarin.com"),
+            dict(titulo="Una más de Infobae", feed="www.infobae.com"), dict(titulo="Tercera de Infobae", feed="www.infobae.com")]
+        elegidas, fuera = em._elegir(items, 6)
+        self.assertEqual([x["titulo"] for x in elegidas],
+                         ["RDEco: nota 0", "RDEco: nota 1", "Otra de Infobae", "Otra de Clarín", "Una más de Infobae"])
+        self.assertEqual(len(fuera), 4)
+
+
 class TestLogNoticias(unittest.TestCase):
     def test_conserva_solo_14_dias(self):
         with tempfile.TemporaryDirectory() as tmp:

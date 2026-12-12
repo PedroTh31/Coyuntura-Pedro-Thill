@@ -436,6 +436,24 @@ def _recolectar(feeds, es_argentina):
     return items
 
 
+MAX_POR_MEDIO = 2   # pre-lanzamiento (12/12/2026, decisión de Pedro): el mail traía 5 notas de un mismo evento de un medio
+
+
+def _elegir(items, n, maximo=MAX_POR_MEDIO):
+    """Las primeras n notas (ya ordenadas) con a lo sumo `maximo` por medio: (elegidas, [(nota, regla) descartadas])."""
+    elegidas, fuera, por_medio = [], [], {}
+    for x in items:
+        medio = x.get("feed", "")
+        if len(elegidas) >= n:
+            fuera.append((x, f"corte_top_{n}"))
+        elif por_medio.get(medio, 0) >= maximo:
+            fuera.append((x, "tope_por_medio"))
+        else:
+            elegidas.append(x)
+            por_medio[medio] = por_medio.get(medio, 0) + 1
+    return elegidas, fuera
+
+
 def obtener_noticias(n_ar=6, n_intl=6, registro=None):
     """Devuelve (argentinas, internacionales): n_ar y n_intl (pre-lanzamiento, 11/12/2026: 6 + 6; antes 3 + 2). 'registro' (lista opcional):
     se le agrega una entrada por CADA nota evaluada con la regla que decidió (ver
@@ -463,10 +481,11 @@ def obtener_noticias(n_ar=6, n_intl=6, registro=None):
     arg_crudo = _deduplicar(arg_crudo, descartes=descartes)
     for x, ganador in descartes:
         _reg(x, "ar", False, "dedup", {"duplicado_de": ganador["titulo"]})
-    n = n_ar
-    arg = arg_crudo[:n]
-    for k, x in enumerate(arg_crudo):
-        _reg(x, "ar", k < n, "entra" if k < n else f"corte_top_{n}", x.pop("_detalle", None))
+    arg, fuera = _elegir(arg_crudo, n_ar)
+    for x in arg:
+        _reg(x, "ar", True, "entra", x.pop("_detalle", None))
+    for x, regla in fuera:
+        _reg(x, "ar", False, regla, x.pop("_detalle", None))
     titulos_arg = {x["titulo"] for x in arg}
 
     intl_crudo = []
@@ -484,10 +503,11 @@ def obtener_noticias(n_ar=6, n_intl=6, registro=None):
     intl_crudo = _deduplicar(intl_crudo, descartes=descartes)
     for x, ganador in descartes:
         _reg(x, "intl", False, "dedup", {"duplicado_de": ganador["titulo"]})
-    n = n_intl
-    intl = intl_crudo[:n]
-    for k, x in enumerate(intl_crudo):
-        _reg(x, "intl", k < n, "entra" if k < n else f"corte_top_{n}", x.pop("_detalle", None))
+    intl, fuera = _elegir(intl_crudo, n_intl)
+    for x in intl:
+        _reg(x, "intl", True, "entra", x.pop("_detalle", None))
+    for x, regla in fuera:
+        _reg(x, "intl", False, regla, x.pop("_detalle", None))
     return arg, intl
 
 
