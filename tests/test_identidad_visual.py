@@ -121,7 +121,7 @@ class TestFirma(unittest.TestCase):
         # Bloque 11 post-Twitter: debajo, la bajada del sitio.
         # 11/12/2026: el subtítulo "Monitor de coyuntura" va arriba de la firma.
         firma = ('<div class="bajada-sitio">Monitor de coyuntura</div>'
-                 '<div class="firma">por <a href="../acerca/">Pedro Thill</a>' + sitio.boton_linkedin() + ' '
+                 '<div class="firma">por <a href="../acerca/">Pedro Thill</a> '
                  + sitio.i18n.BOTON + '</div>')
         self.assertEqual(sitio.firma("../"), firma)
         h = sitio.pagina("t", "Sitio", "sub", "", "", inicio="../")
@@ -137,11 +137,12 @@ class TestFirma(unittest.TestCase):
 
 
 class TestLinkedin(unittest.TestCase):
-    def test_boton_en_cabecera_pie_y_acerca(self):
+    def test_boton_en_pie_y_acerca_no_en_cabecera(self):
         # Pre-lanzamiento (11/12/2026): ícono chico al lado de "Pedro Thill", abre el perfil en otra pestaña.
+        # 12/12/2026 (revisión mobile, pedido de Pedro): fuera del header; queda en el pie y en Acerca.
         b = sitio.boton_linkedin()
         self.assertIn('href="https://www.linkedin.com/in/pedro-thill-286076218/" target="_blank" rel="noopener"', b)
-        self.assertIn(b, sitio.firma("../"))
+        self.assertNotIn("li-btn", sitio.firma("../"))
         self.assertIn("por Pedro Thill" + b, sitio.pie_sitio("../"))
         self.assertIn(b, pagina_home.html_acerca("x"))
 

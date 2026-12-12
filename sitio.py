@@ -84,12 +84,12 @@ CSS_IDENTIDAD = """
   .h-suscribite a { font-weight:700; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
     letter-spacing:.14em; font-weight:700; }
-  /* Botón de LinkedIn junto al nombre (pre-lanzamiento, 11/12/2026). */
+  /* Botón de LinkedIn (pre-lanzamiento, 11/12/2026): en el pie y en Acerca; fuera del header desde el 12/12/2026. */
   .li-btn { display:inline-block; margin-left:6px; vertical-align:-2px; line-height:0; color:inherit; text-decoration:none !important; opacity:.9; }
   .li-btn:hover { opacity:1; }
   .li-btn rect { fill:currentColor; }
   .li-btn text { fill:#fff; font:700 10px Arial, Helvetica, sans-serif; }
-  header.masthead .li-btn text, footer .li-btn text { fill:var(--principal-1); }
+  footer .li-btn text { fill:var(--principal-1); }
   .autor-n .li-btn { vertical-align:6px; margin-left:10px; }
   .autor-n .li-btn svg { width:24px; height:24px; }
   /* Marca "radAR" (11/12/2026): el AR en el celeste de contexto. */
@@ -405,7 +405,7 @@ def firma(inicio: str) -> str:
     """Firma de la cabecera (C1 del bloque de identidad visual, decisión de Pedro): "por Pedro Thill", en serif,
     bajo el título de todas las páginas, con link a Acerca. `inicio`: ruta a la home desde la página ("./", "../")."""
     return (f'<div class="bajada-sitio">{escape(BAJADA_SITIO)}</div>'
-            f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a>{boton_linkedin()} {i18n.BOTON}</div>')
+            f'<div class="firma">por <a href="{escape(inicio)}acerca/">{escape(AUTOR)}</a> {i18n.BOTON}</div>')
 
 
 def head_icono(raiz: str) -> str:
