@@ -15,7 +15,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Expectativas y confianza · radAR">
 <meta name="twitter:description" content="Expectativas y confianza: Índice de Confianza en el Gobierno (UTDT), Componentes del Índice de Confianza en el Gobierno, Índice de Confianza del Consumidor (UTDT), Confianza del Consumidor por región (UTDT).">
-<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/expectativas/"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=33d2a2553a"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/expectativas/"><link rel="icon" type="image/svg+xml" href="../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png"><link rel="apple-touch-icon" href="../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../i18n/en.js?v=a10c5bd950"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <style>
   /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
@@ -101,14 +101,33 @@
   .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:28px; height:28px; padding:0; border:0;
     background:none; color:var(--texto-3); font-size:16px; line-height:1; cursor:pointer; opacity:.7; }
   .fs-btn:hover { opacity:1; color:var(--texto); }
-  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none;
+  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none; font-family:inherit;
     color:var(--texto-3); font-size:13px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
   .png-btn:hover { opacity:1; color:var(--texto); }
-  .cell:fullscreen, .cell:-webkit-full-screen { overflow:auto; background:var(--fondo); display:flex; flex-direction:column; padding:24px; }
-  .cell:fullscreen .cbox, .cell:-webkit-full-screen .cbox { flex:1 1 auto; height:auto !important; }
-  .cell.fs-fallback { position:fixed; inset:12px; z-index:1000; overflow:auto; display:flex; flex-direction:column;
-    padding:16px; box-shadow:0 4px 24px rgba(0,0,0,.25); }
-  .cell.fs-fallback .cbox { flex:1 1 auto; height:auto !important; }
+  /* Pantalla completa = modal propio (revisión mobile, 12/12/2026): la Fullscreen API no existe en el iPhone para
+     elementos que no sean <video>, y el plan B anterior (la card con position:fixed) dejaba el fondo scrolleando y sin
+     botón de cerrar a la vista. El .cell se muda al modal y vuelve a su lugar al cerrar. */
+  .fs-modal { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:3000; background:var(--fondo);
+    display:none; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .fs-modal.abierto { display:flex; }
+  .fs-barra { flex:none; display:flex; align-items:center; gap:10px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--linea); }
+  .fs-tit { flex:1; min-width:0; font-weight:700; font-size:var(--t-m); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fs-cerrar { flex:none; width:48px; height:48px; border:0; border-radius:50%; background:var(--principal-contexto);
+    color:var(--principal-1); font-size:24px; line-height:1; cursor:pointer; }
+  .fs-aviso { display:none; flex:none; margin:8px 16px 0; padding:6px 10px; background:var(--franja-fondo); color:var(--texto-2);
+    font-size:var(--t-s); border-left:3px solid var(--principal-1); }
+  .fs-cuerpo { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:8px 16px 16px; }
+  .fs-modal .cell { display:flex; flex-direction:column; min-height:100%; border-top:0; padding:0; }
+  .fs-modal .cell > .fs-btn { display:none; }
+  .fs-modal .cbox { flex:none; height:max(220px, calc(100vh - 200px)) !important; height:max(220px, calc(100dvh - 200px)) !important; }
+  .fs-modal .png-btn { display:none; }
+  /* Teléfono en horizontal: barra fina y el gráfico ocupa el alto visible (los botones de vista quedan debajo). */
+  @media (max-height:500px) {
+    .fs-barra { padding:2px 8px 2px 16px; } .fs-cerrar { width:44px; height:44px; font-size:20px; }
+    .fs-modal .cbox { height:max(180px, calc(100vh - 64px)) !important; height:max(180px, calc(100dvh - 64px)) !important; }
+  }
+  html.fs-abierto, html.fs-abierto body { overflow:hidden !important; overscroll-behavior:none; }
+  @media (orientation:portrait) and (max-width:760px) { .fs-modal .fs-aviso { display:block; } }
   .cn { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; padding-right:30px; }
   .ct { font-size:18px; line-height:1.28; font-weight:700; margin:5px 0 0; color:var(--texto); padding-right:30px; }
   .csub { font-size:13px; color:var(--texto-2); margin-top:3px; line-height:1.35; }
@@ -198,12 +217,12 @@
   .h-suscribite a { font-weight:700; }
   header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
     letter-spacing:.14em; font-weight:700; }
-  /* Botón de LinkedIn junto al nombre (pre-lanzamiento, 11/12/2026). */
+  /* Botón de LinkedIn (pre-lanzamiento, 11/12/2026): en el pie y en Acerca; fuera del header desde el 12/12/2026. */
   .li-btn { display:inline-block; margin-left:6px; vertical-align:-2px; line-height:0; color:inherit; text-decoration:none !important; opacity:.9; }
   .li-btn:hover { opacity:1; }
   .li-btn rect { fill:currentColor; }
   .li-btn text { fill:#fff; font:700 10px Arial, Helvetica, sans-serif; }
-  header.masthead .li-btn text, footer .li-btn text { fill:var(--principal-1); }
+  footer .li-btn text { fill:var(--principal-1); }
   .autor-n .li-btn { vertical-align:6px; margin-left:10px; }
   .autor-n .li-btn svg { width:24px; height:24px; }
   /* Marca "radAR" (11/12/2026): el AR en el celeste de contexto. */
@@ -324,15 +343,55 @@
     section.bloque > h2, main h2, .s-tit { font-size:24px !important; }
     nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:var(--t-s) !important; }
   }
+  /* --- Revisión mobile (12/12/2026, pre-lanzamiento) --- */
+  /* Tablas: scroll horizontal DENTRO de la tabla con la primera columna fija; sombra a la derecha si hay más. */
+  /* Un canvas todavía sin dibujar (carga diferida) no puede ensanchar la página: su ancho intrínseco es 300 px. */
+  .mbox canvas, .cbox canvas { display:block; max-width:100%; }
+  .tabla-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .tabla-scroll.desborda { box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.28); }
+  .tabla-scroll.desborda .tabla th:first-child, .tabla-scroll.desborda .tabla td:first-child {
+    position:sticky; left:0; z-index:1; background:var(--fondo); box-shadow:1px 0 0 var(--linea); }
+  .tabla-scroll.desborda .tabla td, .tabla-scroll.desborda .tabla th { white-space:nowrap; }
+  @media (max-width:760px) {
+    /* Header compacto: marca, bajada y firma en ~100 px (antes 150-170, un cuarto de la pantalla). */
+    header.masthead { padding:10px 0 6px !important; }
+    header.masthead .wrap { padding-bottom:6px; }
+    header.masthead h1 { font-size:var(--t-xxl) !important; line-height:1.1; }
+    header.masthead .bajada-sitio { font-size:var(--t-xs) !important; letter-spacing:.14em; margin-top:1px; }
+    header.masthead .firma { font-size:var(--t-s) !important; margin-top:2px; }
+    header.masthead .sub { font-size:var(--t-xs) !important; line-height:1.3; margin-top:3px; }
+    /* El botón ES/EN se ve chico pero el área táctil es de 44 px. */
+    header.masthead .firma .idioma { position:relative; padding:2px 8px !important; }
+    header.masthead .firma .idioma::after { content:""; position:absolute; inset:-12px -10px; }
+    /* Menú: cada renglón de los desplegables y cada título, de 44 px o más para el dedo. */
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { padding:13px 0 11px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .menu-l a { padding:13px 18px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .wrap > a, nav.secciones details.menu > summary { min-width:44px; text-align:center; }
+    header.masthead .firma > a { position:relative; }
+    header.masthead .firma > a::after { content:""; position:absolute; inset:-14px -4px; }
+    nav.secciones .menu-l { max-height:calc(100dvh - 160px); }
+  }
+  /* Objetivos táctiles de 44 px (botones de vista, transformaciones, escala, gobiernos, PNG, pantalla completa, filtros
+     de la Agenda) en pantallas táctiles y angostas. */
+  @media (pointer:coarse), (max-width:760px) {
+    .filtros, .rezago-btns { gap:6px 6px !important; align-items:center !important; }
+    .filtro, .rezago-btn, .btn-vista, .tab, .chip, .chip-t, .sem-nav button, .mh-sel button, .al-sel button, .bu-sel button, .ce-sel button, .cp-sel button,
+    .dp-sel button, .fu-sel button, .pg-sel select, .pg-sel button {
+      min-height:44px; min-width:44px; box-sizing:border-box; }
+    .filtro, .rezago-btn { padding:0 10px !important; }
+    .chip { padding:0 12px; }
+    .fs-btn, .png-btn { min-height:44px; min-width:44px; height:44px !important; }
+    .fs-btn { width:44px !important; font-size:var(--t-l) !important; }
+  }
 
 </style></head>
 <body>
 <header class="masthead"><div class="wrap">
   <h1><a href="../" class="h1-link">rad<span class="marca-ar">AR</span></a></h1>
-  <div class="bajada-sitio">Monitor de coyuntura</div><div class="firma">por <a href="../acerca/">Pedro Thill</a><a class="li-btn" href="https://www.linkedin.com/in/pedro-thill-286076218/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn: Pedro Thill"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect width="16" height="16" rx="3"/><text x="8" y="12.2" text-anchor="middle">in</text></svg></a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
-  <div class="sub">Actualizado 12/12/2026 00:12 · fuentes: apis.datos.gob.ar · UTDT</div>
+  <div class="bajada-sitio">Monitor de coyuntura</div><div class="firma">por <a href="../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
+  <div class="sub">Actualizado 12/12/2026 02:04 · fuentes: apis.datos.gob.ar · UTDT</div>
 </div></header>
-<nav class="secciones"><div class="wrap"><a href="../">Pulso</a><details class="menu activo"><summary>Macro</summary><div class="menu-l"><a href="../coyuntura/">Coyuntura</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../pobreza/">Pobreza</a><a href="../sector-externo/">Comercio exterior</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../expectativas/" class="activo">Expectativas y confianza</a><a href="../estructural/">Estructural</a></div></details><details class="menu"><summary>Mercados</summary><div class="menu-l"><a href="../mercados/">Hoy en el mercado</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../tasas/">Tasas</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../cruces/">Cruces macro-finanzas</a></div></details><details class="menu"><summary>Agenda</summary><div class="menu-l"><a href="../calendario/?vista=semana">Esta semana</a><a href="../calendario/?vista=mes">Mes</a><a href="../pagos/">Calendario de pagos de deuda</a><a href="../calendario/agenda.ics">Suscribirse al calendario (.ics)</a></div></details><details class="menu"><summary>Datos</summary><div class="menu-l"><a href="../descargas/">Descargas (CSV)</a><a href="../descargas/#diccionario">Diccionario de series</a><a href="../estado/">Estado de las series</a><a href="../acerca/">Acerca y metodología</a></div></details><script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});})();</script></div></nav>
+<nav class="secciones"><div class="wrap"><a href="../">Pulso</a><details class="menu activo"><summary>Macro</summary><div class="menu-l"><a href="../coyuntura/">Coyuntura</a><a href="../actividad/">Actividad</a><a href="../precios/">Precios</a><a href="../empleo-y-salarios/">Empleo y salarios</a><a href="../pobreza/">Pobreza</a><a href="../sector-externo/">Comercio exterior</a><a href="../fiscal-y-deuda/">Fiscal y deuda</a><a href="../dinero/">Dinero</a><a href="../credito/">Crédito</a><a href="../expectativas/" class="activo">Expectativas y confianza</a><a href="../estructural/">Estructural</a></div></details><details class="menu"><summary>Mercados</summary><div class="menu-l"><a href="../mercados/">Hoy en el mercado</a><a href="../dolar-y-reservas/">Dólar y reservas</a><a href="../tasas/">Tasas</a><a href="../bonos-en-dolares/">Bonos en dólares</a><a href="../bonos-en-pesos/">Bonos en pesos</a><a href="../futuros/">Futuros</a><a href="../cruces/">Cruces macro-finanzas</a></div></details><details class="menu"><summary>Agenda</summary><div class="menu-l"><a href="../calendario/?vista=semana">Esta semana</a><a href="../calendario/?vista=mes">Mes</a><a href="../pagos/">Calendario de pagos de deuda</a><a href="../calendario/agenda.ics">Suscribirse al calendario (.ics)</a></div></details><details class="menu"><summary>Datos</summary><div class="menu-l"><a href="../descargas/">Descargas (CSV)</a><a href="../descargas/#diccionario">Diccionario de series</a><a href="../estado/">Estado de las series</a><a href="../acerca/">Acerca y metodología</a></div></details><script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});})();</script><script>(function(){function rev(){document.querySelectorAll('table.tabla').forEach(function(t){var w=t.parentElement;if(!w.classList.contains('tabla-scroll')){w=document.createElement('div');w.className='tabla-scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);}w.classList.toggle('desborda',t.scrollWidth>w.clientWidth+1);});}function ini(){rev();window.addEventListener('resize',rev);if(window.MutationObserver){var p=null;new MutationObserver(function(){clearTimeout(p);p=setTimeout(rev,150);}).observe(document.body,{childList:true,subtree:true});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();</script></div></nav>
 <main class="wrap">
   <section class="bloque" id="expectativas"><div class="miga"><a href="../">Pulso</a> › Expectativas y confianza</div><h2>Expectativas y confianza</h2><p class="tema-bajada">4 series</p><h3 class="grupo">Confianza en el Gobierno</h3><div class="grid ccgrid"><a class="cc con-sello" id="indice-de-confianza-en-el-gobierno" href="../serie/indice-de-confianza-en-el-gobierno/"><div class="cc-cab"><div class="cc-tx"><div class="ct">Índice de Confianza en el Gobierno (UTDT)</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">nov-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">2,04</span><span class="uni">escala de 0 a 5</span><span class="chg"><span class="tri">▲</span>+4,1% vs. oct-26</span></div><div class="mbox"><canvas data-mini="0" aria-label="Índice de Confianza en el Gobierno (UTDT)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*1</span><span class="cc-ver">Ver serie →</span></div></a><a class="cc con-sello" id="componentes-del-indice-de-confianza-en-el-gobierno" href="../serie/componentes-del-indice-de-confianza-en-el-gobierno/"><div class="cc-cab"><div class="cc-tx"><div class="ct">Componentes del Índice de Confianza en el Gobierno</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">nov-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">1,69</span><span class="uni">escala de 0 a 5</span><span class="chg"><span class="tri">▲</span>+3,6% vs. oct-26</span></div><div class="mbox"><canvas data-mini="1" aria-label="Componentes del Índice de Confianza en el Gobierno"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*2</span><span class="cc-ver">Ver serie →</span></div></a></div><h3 class="grupo">Confianza del Consumidor</h3><div class="grid ccgrid"><a class="cc con-sello" id="indice-de-confianza-del-consumidor" href="../serie/indice-de-confianza-del-consumidor/"><div class="cc-cab"><div class="cc-tx"><div class="ct">Índice de Confianza del Consumidor (UTDT)</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">nov-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">41,0</span><span class="uni">índice</span><span class="chg"><span class="tri">▼</span>−1,3% vs. oct-26</span></div><div class="mbox"><canvas data-mini="2" aria-label="Índice de Confianza del Consumidor (UTDT)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*3</span><span class="cc-ver">Ver serie →</span></div></a><a class="cc con-sello" id="confianza-del-consumidor-por-region" href="../serie/confianza-del-consumidor-por-region/"><div class="cc-cab"><div class="cc-tx"><div class="ct">Confianza del Consumidor por región (UTDT)</div></div><span class="sello sello-neutro" title="Esta serie no tiene un calendario oficial de publicación."><span class="se-per">nov-26</span><span class="se-det">próximo: sin calendario oficial</span></span></div><div class="cm"><span class="cv">41,0</span><span class="uni">índice</span><span class="chg"><span class="tri">▼</span>−1,3% vs. oct-26</span></div><div class="mbox"><canvas data-mini="3" aria-label="Confianza del Consumidor por región (UTDT)"></canvas></div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="cc-pie"><span>*4</span><span class="cc-ver">Ver serie →</span></div></a></div></section><script>(function(){
 const T = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "Helvetica, Arial, sans-serif", "fuente_titulares": "Helvetica, Arial, sans-serif", "fuente_marca": "Georgia, \"Times New Roman\", Times, serif"}, MINIS = (window.i18nDatos || (x => x))({"0": {"x": ["dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "u": "escala de 0 a 5", "ds": [{"label": "Promedio histórico del ICG", "y": [1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968, 1.968], "rol": 1, "bar": false, "signo": true}, {"label": "Confianza en el Gobierno (UTDT)", "y": [2.655, 2.605, 2.558, 2.42, 2.331, 2.448, 2.336, 2.451, 2.118, 1.944, 2.101, 2.468, 2.465, 2.397, 2.383, 2.301, 2.023, 1.99, 2.07, 1.936, 2.059, 1.937, 1.955, 2.035], "rol": 0, "bar": false, "signo": true}]}, "1": {"x": ["dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "u": "escala de 0 a 5", "ds": [{"label": "ICG: interés general", "y": [2.192, 2.091, 1.94, 2.155, 1.947, 1.996, 1.793, 2.11, 1.723, 1.466, 1.734, 2.022, 2.038, 2.011, 1.992, 1.869, 1.608, 1.567, 1.627, 1.515, 1.708, 1.498, 1.506, 1.602], "rol": 3, "bar": false, "signo": true}, {"label": "ICG: eficiencia", "y": [2.604, 2.601, 2.652, 2.354, 2.349, 2.455, 2.353, 2.419, 2.1, 1.866, 2.064, 2.322, 2.321, 2.225, 2.295, 2.376, 1.873, 1.876, 2.116, 1.791, 2.016, 1.945, 1.993, 2.082], "rol": 3, "bar": false, "signo": true}, {"label": "ICG: honestidad", "y": [2.922, 2.793, 2.766, 2.612, 2.571, 2.693, 2.676, 2.813, 2.53, 2.443, 2.505, 2.812, 2.794, 2.691, 2.759, 2.732, 2.496, 2.462, 2.461, 2.453, 2.519, 2.447, 2.373, 2.407], "rol": 2, "bar": false, "signo": true}, {"label": "ICG: capacidad para resolver problemas", "y": [3.122, 3.048, 3.014, 2.848, 2.764, 2.899, 2.775, 2.875, 2.456, 2.378, 2.473, 2.925, 2.894, 2.836, 2.696, 2.551, 2.496, 2.364, 2.464, 2.283, 2.291, 2.199, 2.271, 2.397], "rol": 1, "bar": false, "signo": true}, {"label": "ICG: evaluación general del gobierno", "y": [2.435, 2.495, 2.42, 2.124, 2.02, 2.194, 2.085, 2.034, 1.778, 1.568, 1.729, 2.26, 2.277, 2.221, 2.175, 1.977, 1.643, 1.686, 1.678, 1.636, 1.76, 1.595, 1.63, 1.688], "rol": 0, "bar": false, "signo": true}]}, "2": {"x": ["dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "u": "índice", "ds": [{"label": "ICC: bienes durables e inmuebles", "y": [32.617, 34.764, 34.405, 34.327, 33.486, 34.769, 36.614, 39.9, 33.837, 28.804, 32.266, 35.629, 34.424, 37.831, 37.821, 36.09, 32.659, 32.929, 35.498, 35.329, 33.905, 32.745, 35.617, 34.877], "rol": 3, "bar": false, "signo": true}, {"label": "ICC: situación macroeconómica", "y": [57.321, 57.211, 57.826, 52.202, 52.406, 55.21, 53.928, 52.198, 45.033, 48.37, 49.994, 54.925, 54.634, 53.418, 50.551, 48.904, 46.804, 48.891, 51.028, 46.696, 48.122, 47.763, 47.011, 48.419], "rol": 2, "bar": false, "signo": true}, {"label": "ICC: situación personal", "y": [48.15, 50.175, 49.542, 45.813, 46.416, 46.489, 45.888, 47.026, 40.964, 42.264, 44.708, 47.577, 47.591, 48.462, 44.769, 41.084, 39.455, 38.594, 41.601, 39.983, 38.661, 43.041, 41.925, 39.67], "rol": 1, "bar": false, "signo": true}, {"label": "ICC: nacional", "y": [46.029, 47.383, 47.258, 44.114, 44.103, 45.489, 45.477, 46.374, 39.944, 39.813, 42.323, 46.044, 45.549, 46.57, 44.38, 42.026, 39.639, 40.138, 42.709, 40.669, 40.229, 41.183, 41.518, 40.988], "rol": 0, "bar": false, "signo": true}]}, "3": {"x": ["dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "u": "índice", "ds": [{"label": "ICC: Capital Federal", "y": [42.174, 44.839, 45.307, 43.452, 42.376, 42.448, 43.848, 47.222, 37.079, 40.63, 40.33, 39.921, 48.309, 47.595, 43.895, 40.829, 38.095, 40.539, 42.477, 39.826, 39.867, 37.165, 39.68, 43.412], "rol": 3, "bar": false, "signo": true}, {"label": "ICC: Gran Buenos Aires", "y": [43.743, 44.116, 44.943, 40.767, 41.502, 42.865, 43.258, 44.095, 37.103, 36.791, 39.675, 44.727, 43.614, 43.583, 41.25, 37.392, 36.818, 36.997, 40.698, 38.115, 38.273, 39.549, 39.492, 36.512], "rol": 2, "bar": false, "signo": true}, {"label": "ICC: interior", "y": [52.008, 54.389, 52.298, 50.281, 49.524, 51.634, 50.183, 49.901, 46.375, 44.646, 47.965, 51.514, 47.485, 51.236, 50.078, 50.71, 45.348, 45.395, 46.328, 45.55, 43.822, 46.112, 45.997, 47.518], "rol": 1, "bar": false, "signo": true}, {"label": "ICC: nacional", "y": [46.029, 47.383, 47.258, 44.114, 44.103, 45.489, 45.477, 46.374, 39.944, 39.813, 42.323, 46.044, 45.549, 46.57, 44.38, 42.026, 39.639, 40.138, 42.709, 40.669, 40.229, 41.183, 41.518, 40.988], "rol": 0, "bar": false, "signo": true}]}});
@@ -342,7 +401,14 @@ const esPct = u => !!u && (u.includes('%') || esPP(u));
 function decDe(u, v) { if (esPct(u)) return esPP(u) ? 2 : 1; if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
   const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2; }
 const fmt = (v, u) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:decDe(u, v), maximumFractionDigits:decDe(u, v)}).replace('-', '−');
-document.querySelectorAll('canvas[data-mini]').forEach(cv => {
+// Carga diferida (revisión mobile, 12/12/2026): cada mini se dibuja cuando está por entrar en pantalla.
+const perezoso = (els, dibujar) => {
+  if (!('IntersectionObserver' in window)) { els.forEach(dibujar); return; }
+  const io = new IntersectionObserver(ents => ents.forEach(e => {
+    if (e.isIntersecting) { io.unobserve(e.target); dibujar(e.target); } }), { rootMargin:'300px 0px' });
+  els.forEach(el => io.observe(el));
+};
+perezoso(document.querySelectorAll('canvas[data-mini]'), cv => {
   const m = MINIS[cv.dataset.mini]; if (!m) return;
   const hayBar = m.ds.some(d => d.bar);
   const ds = m.ds.map(d => {
@@ -367,7 +433,7 @@ document.querySelectorAll('canvas[data-mini]').forEach(cv => {
           callbacks:{ label:c => (ds.length > 1 ? c.dataset.label + ': ' : '') + fmt(c.raw, m.u) + ' ' + m.u } } } } });
 });
 })();</script><script>(function(){var m={"actividad-y-empleo-por-sector": "../actividad/#actividad-y-empleo-por-sector", "semaforo-del-emae": "../actividad/#semaforo-del-emae", "pbi-real": "../actividad/#pbi-real", "pbi-real-variacion-interanual-y-trimestral-desestacionalizad": "../actividad/#pbi-real-variacion-interanual-y-trimestral-desestacionalizad", "contribucion-al-crecimiento-del-pbi": "../actividad/#contribucion-al-crecimiento-del-pbi", "componentes-de-la-demanda": "../actividad/#componentes-de-la-demanda", "pbi-real-per-capita": "../actividad/#pbi-real-per-capita", "pbi-real-historia-larga": "../actividad/#pbi-real-historia-larga", "pbi-nominal": "../actividad/#pbi-nominal", "industria-manufacturera": "../actividad/#industria-manufacturera", "ipi-manufacturero-por-rubro": "../actividad/#ipi-manufacturero-por-rubro", "construccion": "../actividad/#construccion", "insumos-de-la-construccion-cemento-portland": "../actividad/#insumos-de-la-construccion-cemento-portland", "produccion-automotriz": "../actividad/#produccion-automotriz", "exportaciones-de-vehiculos": "../actividad/#exportaciones-de-vehiculos", "ventas-de-vehiculos-al-mercado-interno": "../actividad/#ventas-de-vehiculos-al-mercado-interno", "produccion-de-acero-crudo": "../actividad/#produccion-de-acero-crudo", "ventas-en-supermercados": "../actividad/#ventas-en-supermercados", "ventas-en-autoservicios-mayoristas": "../actividad/#ventas-en-autoservicios-mayoristas", "ventas-en-centros-de-compras": "../actividad/#ventas-en-centros-de-compras", "mineria": "../actividad/#mineria", "produccion-de-petroleo-crudo": "../actividad/#produccion-de-petroleo-crudo", "produccion-de-gas-natural": "../actividad/#produccion-de-gas-natural", "demanda-de-electricidad": "../actividad/#demanda-de-electricidad", "faena-de-vacunos": "../actividad/#faena-de-vacunos", "inflacion-mensual": "../precios/#inflacion-mensual", "inflacion-interanual": "../precios/#inflacion-interanual", "inflacion-mensual-por-categoria": "../precios/#inflacion-mensual-por-categoria", "incidencia-en-inflacion-por-division-de-consumo": "../precios/#incidencia-en-inflacion-por-division-de-consumo", "inflacion-mensual-por-region": "../precios/#inflacion-mensual-por-region", "precios-mayoristas": "../precios/#precios-mayoristas", "costo-de-la-construccion": "../precios/#costo-de-la-construccion", "indice-para-contratos-de-locacion": "../precios/#indice-para-contratos-de-locacion", "dolar-oficial": "../dolar-y-reservas/#dolar-oficial", "dolar-blue": "../dolar-y-reservas/#dolar-blue", "dolar-mep": "../dolar-y-reservas/#dolar-mep", "dolar-ccl": "../dolar-y-reservas/#dolar-ccl", "dolar-mayorista-y-banda-cambiaria": "../dolar-y-reservas/#dolar-mayorista-y-banda-cambiaria", "brecha-cambiaria": "../dolar-y-reservas/#brecha-cambiaria", "canje-mep-ccl": "../dolar-y-reservas/#canje-mep-ccl", "tipo-de-cambio-real-multilateral": "../dolar-y-reservas/#tipo-de-cambio-real-multilateral", "reservas-internacionales": "../dolar-y-reservas/#reservas-internacionales", "compras-netas-de-divisas-por-contraparte": "../dolar-y-reservas/#compras-netas-de-divisas-por-contraparte", "balance-cambiario": "../dolar-y-reservas/#balance-cambiario", "reservas-ajustadas": "../dolar-y-reservas/#reservas-ajustadas", "resumen-del-comercio-exterior": "../sector-externo/#resumen-del-comercio-exterior", "exportaciones-totales": "../sector-externo/#exportaciones-totales", "importaciones-totales": "../sector-externo/#importaciones-totales", "saldo-comercial": "../sector-externo/#saldo-comercial", "comercio-exterior": "../sector-externo/#comercio-exterior", "balance-comercial-energetico": "../sector-externo/#balance-comercial-energetico", "exportaciones-por-destino": "../sector-externo/#exportaciones-por-destino", "importaciones-por-origen": "../sector-externo/#importaciones-por-origen", "terminos-del-intercambio": "../sector-externo/#terminos-del-intercambio", "tasa-tamar": "../tasas/#tasa-tamar", "tasa-tamar-bancos-privados": "../tasas/#tasa-tamar-bancos-privados", "tasa-badlar": "../tasas/#tasa-badlar", "tasa-de-plazo-fijo-a-30-dias": "../tasas/#tasa-de-plazo-fijo-a-30-dias", "tasa-de-interes-real": "../tasas/#tasa-de-interes-real", "tasa-de-politica-monetaria": "../tasas/#tasa-de-politica-monetaria", "tasas-del-mercado-de-dinero": "../tasas/#tasas-del-mercado-de-dinero", "tasas-activas-por-linea-de-credito": "../tasas/#tasas-activas-por-linea-de-credito", "base-monetaria": "../dinero/#base-monetaria", "agregados-monetarios": "../dinero/#agregados-monetarios", "factores-de-explicacion-de-la-base-monetaria": "../dinero/#factores-de-explicacion-de-la-base-monetaria", "composicion-de-la-base-monetaria": "../dinero/#composicion-de-la-base-monetaria", "base-monetaria-y-m2-transaccional-en-pesos-constantes": "../dinero/#base-monetaria-y-m2-transaccional-en-pesos-constantes", "base-monetaria-y-m2-transaccional-sobre-el-pbi": "../dinero/#base-monetaria-y-m2-transaccional-sobre-el-pbi", "pasivos-remunerados-del-bcra": "../dinero/#pasivos-remunerados-del-bcra", "depositos-bancarios": "../dinero/#depositos-bancarios", "depositos-sector-privado-en-pesos": "../dinero/#depositos-sector-privado-en-pesos", "depositos-en-moneda-extranjera": "../dinero/#depositos-en-moneda-extranjera", "prestamos-al-sector-privado": "../credito/#prestamos-al-sector-privado", "stock-de-prestamos-al-sector-privado-en-pesos-constantes": "../credito/#stock-de-prestamos-al-sector-privado-en-pesos-constantes", "prestamos-al-sector-privado-variacion-real-mensual": "../credito/#prestamos-al-sector-privado-variacion-real-mensual", "prestamos-por-tipo-de-deudor": "../credito/#prestamos-por-tipo-de-deudor", "prestamos-en-pesos-por-linea": "../credito/#prestamos-en-pesos-por-linea", "prestamos-en-dolares-al-sector-privado": "../credito/#prestamos-en-dolares-al-sector-privado", "morosidad-del-credito": "../credito/#morosidad-del-credito", "morosidad-de-familias-por-linea-de-credito": "../credito/#morosidad-de-familias-por-linea-de-credito", "resultado-fiscal": "../fiscal-y-deuda/#resultado-fiscal", "superavit-gemelos": "../fiscal-y-deuda/#superavit-gemelos", "el-mercado-premia-la-mejora-fiscal": "../fiscal-y-deuda/#el-mercado-premia-la-mejora-fiscal", "resultado-primario-vs-intereses-de-deuda": "../fiscal-y-deuda/#resultado-primario-vs-intereses-de-deuda", "adelantos-transitorios-vs-inflacion-interanual": "../fiscal-y-deuda/#adelantos-transitorios-vs-inflacion-interanual", "asistencia-monetaria-del-bcra-al-tesoro": "../fiscal-y-deuda/#asistencia-monetaria-del-bcra-al-tesoro", "deuda-publica-bruta": "../fiscal-y-deuda/#deuda-publica-bruta", "deuda-publica-bruta-pbi": "../fiscal-y-deuda/#deuda-publica-bruta-pbi", "deuda-pbi-vs-tipo-de-cambio-real": "../fiscal-y-deuda/#deuda-pbi-vs-tipo-de-cambio-real", "recaudacion-tributaria": "../fiscal-y-deuda/#recaudacion-tributaria", "recaudacion-por-impuesto": "../fiscal-y-deuda/#recaudacion-por-impuesto", "presion-tributaria-nacional": "../fiscal-y-deuda/#presion-tributaria-nacional", "gasto-primario-por-partida": "../fiscal-y-deuda/#gasto-primario-por-partida", "tasa-de-desempleo": "../empleo-y-salarios/#tasa-de-desempleo", "tasa-de-informalidad-laboral": "../empleo-y-salarios/#tasa-de-informalidad-laboral", "actividad-empleo-y-subocupacion": "../empleo-y-salarios/#actividad-empleo-y-subocupacion", "trabajo-registrado": "../empleo-y-salarios/#trabajo-registrado", "trabajo-registrado-por-modalidad": "../empleo-y-salarios/#trabajo-registrado-por-modalidad", "salario-real-por-tipo-de-empleo": "../empleo-y-salarios/#salario-real-por-tipo-de-empleo", "salario-real-y-capacidad-de-compra": "../empleo-y-salarios/#salario-real-y-capacidad-de-compra", "salario-minimo-y-jubilacion-minima": "../empleo-y-salarios/#salario-minimo-y-jubilacion-minima", "salario-minimo-y-jubilacion-minima-en-pesos-constantes": "../empleo-y-salarios/#salario-minimo-y-jubilacion-minima-en-pesos-constantes", "pobreza-e-indigencia": "../pobreza/#pobreza-e-indigencia", "pobreza-e-indigencia-en-hogares": "../pobreza/#pobreza-e-indigencia-en-hogares", "pobreza-indec-y-uca": "../pobreza/#pobreza-indec-y-uca", "indigencia-indec-y-uca": "../pobreza/#indigencia-indec-y-uca", "lineas-de-pobreza-e-indigencia-hogar-de-4-integrantes": "../pobreza/#lineas-de-pobreza-e-indigencia-hogar-de-4-integrantes", "canastas-basicas-variacion-mensual": "../pobreza/#canastas-basicas-variacion-mensual", "canastas-basicas-en-terminos-reales": "../pobreza/#canastas-basicas-en-terminos-reales", "salario-minimo-jubilacion-minima-y-auh-frente-a-la-canasta-b": "../pobreza/#salario-minimo-jubilacion-minima-y-auh-frente-a-la-canasta-b", "canasta-de-crianza-por-edad": "../pobreza/#canasta-de-crianza-por-edad", "pbi-per-capita-de-largo-plazo": "../estructural/#pbi-per-capita-de-largo-plazo", "fuentes-del-crecimiento-producto-capital-y-trabajo": "../estructural/#fuentes-del-crecimiento-producto-capital-y-trabajo", "productividad-total-de-los-factores": "../estructural/#productividad-total-de-los-factores", "ptf-de-argentina-relativa-a-ee-uu": "../estructural/#ptf-de-argentina-relativa-a-ee-uu", "inversion-total-construccion-y-equipo": "../estructural/#inversion-total-construccion-y-equipo", "gasto-publico-consolidado": "../estructural/#gasto-publico-consolidado", "hoy-en-el-mercado": "../mercados/#hoy-en-el-mercado", "panel-lider-de-acciones": "../mercados/#panel-lider-de-acciones", "s-p-merval": "../mercados/#s-p-merval", "acciones-y-cedears-mas-operados": "../mercados/#acciones-y-cedears-mas-operados", "riesgo-pais": "../mercados/#riesgo-pais", "caucion-en-pesos": "../mercados/#caucion-en-pesos", "caucion-en-dolares": "../mercados/#caucion-en-dolares", "cer": "../mercados/#cer", "panel-de-bonos-en-dolares": "../bonos-en-dolares/#panel-de-bonos-en-dolares", "curva-de-rendimientos": "../bonos-en-dolares/#curva-de-rendimientos", "spread-gd30-vs-treasury-de-igual-duracion": "../bonos-en-dolares/#spread-gd30-vs-treasury-de-igual-duracion", "muro-de-vencimientos": "../bonos-en-dolares/#muro-de-vencimientos", "panel-de-bonos-en-pesos": "../bonos-en-pesos/#panel-de-bonos-en-pesos", "colocaciones-del-tesoro-en-pesos": "../bonos-en-pesos/#colocaciones-del-tesoro-en-pesos", "futuros-de-dolar": "../futuros/#futuros-de-dolar", "calendario-de-pagos": "../pagos/#calendario-de-pagos", "cruces-del-dia": "../cruces/#cruces-del-dia", "tasa-real-ex-ante-y-ex-post": "../cruces/#tasa-real-ex-ante-y-ex-post", "inflacion-esperada-y-observada": "../cruces/#inflacion-esperada-y-observada"},h=location.hash.slice(1);if(m[h])location.replace(m[h]);})();</script>
-  <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="Trust in Government Index (TGI, Índice de Confianza en el Gobierno) of the School of Government of Universidad Torcuato Di Tella, on a 0-to-5 scale, monthly since Nov-2001, from the Excel file &quot;Evolución Mensual del ICG, 2001 - Presente&quot; on its &lt;a href=&quot;https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;data download page&lt;/a&gt; (&lt;a href=&quot;https://www.utdt.edu/icg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;utdt.edu/icg&lt;/a&gt;). It comes from a nationwide public-opinion survey and averages five components (own card). The dotted line is the average of the whole series, computed by the monitor. The change compares against the previous month, as UTDT reports it. UTDT does not announce release dates: the report enters the Agenda when it comes out. The datos.gob.ar copy (dataset 370) was only used for validation: it matches the Excel file in every month.">Índice de Confianza en el Gobierno (ICG) de la Escuela de Gobierno de la Universidad Torcuato Di Tella, escala de 0 a 5, mensual desde nov-2001, del Excel "Evolución Mensual del ICG, 2001 - Presente" de su <a href="https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756" target="_blank" rel="noopener">página de descarga de datos</a> (<a href="https://www.utdt.edu/icg" target="_blank" rel="noopener">utdt.edu/icg</a>). Se arma con una encuesta nacional de opinión pública y promedia cinco componentes (card propia). La línea punteada es el promedio de toda la serie, calculado por el monitor. La variación compara contra el mes anterior, como la informa la UTDT. La UTDT no anuncia fechas de publicación: el informe entra en la Agenda cuando aparece. La copia de datos.gob.ar (dataset 370) sólo se usó para validar: coincide con el Excel en todos los meses.</span></li><li id="nota-2"><strong>*2</strong> <span data-en-html="The five components of the UTDT Trust in Government Index (0-to-5 scale): overall assessment of the government, concern for the general interest, efficiency in managing public spending, honesty and capacity to solve the country&#x27;s problems. UTDT does not publish them as a series: the monitor computes them as the weighted average (UTDT weight, ponderacion_UTDT) of each survey wave of the official microdata (&quot;Microdatos Encuestas Mensuales ICG, 2001 - Presente&quot;, on the &lt;a href=&quot;https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;data download page&lt;/a&gt;). Verified on 12/08/2026: it reproduces exactly the five components of the November 2026 report, and the overall index from the microdata matches UTDT&#x27;s Excel file in 291 of 301 months (in the rest, by up to 0.05 points). The card summarizes with the overall assessment.">Los cinco componentes del Índice de Confianza en el Gobierno de la UTDT (escala de 0 a 5): evaluación general del gobierno, preocupación por el interés general, eficiencia en la administración del gasto público, honestidad y capacidad para resolver los problemas del país. La UTDT no los publica como serie: el monitor los calcula como el promedio ponderado (ponderador de la UTDT, ponderacion_UTDT) de cada ola de los microdatos oficiales ("Microdatos Encuestas Mensuales ICG, 2001 - Presente", en la <a href="https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756" target="_blank" rel="noopener">página de descarga de datos</a>). Verificado el 08/12/2026: reproduce exacto los cinco componentes del informe de noviembre de 2026, y el índice general de los microdatos coincide con el Excel de la UTDT en 291 de 301 meses (en los otros, hasta 0,05 puntos). La card resume con la evaluación general.</span></li><li id="nota-3"><strong>*3</strong> <span data-en-html="Consumer Confidence Index (CCI) of Universidad Torcuato Di Tella, national and its three sub-indices (personal situation, macroeconomic situation and purchase of durable goods and real estate), monthly, via datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 and 380.3_DESAGREGACLES_0_T_50), since 2001. The card summarizes with the national index. Data via the datos.gob.ar distribution CSV (in this run the series API did not return them complete or matching): 380.3_DESAGREGACCRO_0_T_40, 380.3_DESAGREGACLES_0_T_50, 380.3_DESAGREGACNAL_0_T_43, 380.3_ICC_NACIONNAL_0_T_12.">Índice de Confianza del Consumidor (ICC) de la Universidad Torcuato Di Tella, nacional y sus tres subíndices (situación personal, situación macroeconómica y compra de bienes durables e inmuebles), mensual, vía datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 y 380.3_DESAGREGACLES_0_T_50), desde 2001. La card resume con el índice nacional. Datos vía CSV de distribución de datos.gob.ar (en esta corrida la API de series no los devolvió completos o coincidentes): 380.3_DESAGREGACCRO_0_T_40, 380.3_DESAGREGACLES_0_T_50, 380.3_DESAGREGACNAL_0_T_43, 380.3_ICC_NACIONNAL_0_T_12.</span></li><li id="nota-4"><strong>*4</strong> <span data-en-html="Consumer Confidence Index of Universidad Torcuato Di Tella by region (City of Buenos Aires, Greater Buenos Aires and the rest of the country) and national, monthly, via datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 and 380.3_ICC_NACIONNAL_0_T_12), since 2001. The card summarizes with the national index. Data via the datos.gob.ar distribution CSV (in this run the series API did not return them complete or matching): 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31, 380.3_DESAGREGACTAL_0_T_30, 380.3_ICC_NACIONNAL_0_T_12.">Índice de Confianza del Consumidor de la Universidad Torcuato Di Tella por región (Capital Federal, Gran Buenos Aires e interior) y nacional, mensual, vía datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 y 380.3_ICC_NACIONNAL_0_T_12), desde 2001. La card resume con el índice nacional. Datos vía CSV de distribución de datos.gob.ar (en esta corrida la API de series no los devolvió completos o coincidentes): 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31, 380.3_DESAGREGACTAL_0_T_30, 380.3_ICC_NACIONNAL_0_T_12.</span></li></ul>
+  <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="Trust in Government Index (TGI, Índice de Confianza en el Gobierno) of the School of Government of Universidad Torcuato Di Tella, on a 0-to-5 scale, monthly since Nov-2001, from the Excel file &quot;Evolución Mensual del ICG, 2001 - Presente&quot; on its &lt;a href=&quot;https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;data download page&lt;/a&gt; (&lt;a href=&quot;https://www.utdt.edu/icg&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;utdt.edu/icg&lt;/a&gt;). It comes from a nationwide public-opinion survey and averages five components (own card). The dotted line is the average of the whole series, computed by the monitor. The change compares against the previous month, as UTDT reports it. UTDT does not announce release dates: the report enters the Agenda when it comes out. The datos.gob.ar copy (dataset 370) was only used for validation: it matches the Excel file in every month.">Índice de Confianza en el Gobierno (ICG) de la Escuela de Gobierno de la Universidad Torcuato Di Tella, escala de 0 a 5, mensual desde nov-2001, del Excel "Evolución Mensual del ICG, 2001 - Presente" de su <a href="https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756" target="_blank" rel="noopener">página de descarga de datos</a> (<a href="https://www.utdt.edu/icg" target="_blank" rel="noopener">utdt.edu/icg</a>). Se arma con una encuesta nacional de opinión pública y promedia cinco componentes (card propia). La línea punteada es el promedio de toda la serie, calculado por el monitor. La variación compara contra el mes anterior, como la informa la UTDT. La UTDT no anuncia fechas de publicación: el informe entra en la Agenda cuando aparece. La copia de datos.gob.ar (dataset 370) sólo se usó para validar: coincide con el Excel en todos los meses.</span></li><li id="nota-2"><strong>*2</strong> <span data-en-html="The five components of the UTDT Trust in Government Index (0-to-5 scale): overall assessment of the government, concern for the general interest, efficiency in managing public spending, honesty and capacity to solve the country&#x27;s problems. UTDT does not publish them as a series: the monitor computes them as the weighted average (UTDT weight, ponderacion_UTDT) of each survey wave of the official microdata (&quot;Microdatos Encuestas Mensuales ICG, 2001 - Presente&quot;, on the &lt;a href=&quot;https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;data download page&lt;/a&gt;). Verified on 12/08/2026: it reproduces exactly the five components of the November 2026 report, and the overall index from the microdata matches UTDT&#x27;s Excel file in 291 of 301 months (in the rest, by up to 0.05 points). The card summarizes with the overall assessment.">Los cinco componentes del Índice de Confianza en el Gobierno de la UTDT (escala de 0 a 5): evaluación general del gobierno, preocupación por el interés general, eficiencia en la administración del gasto público, honestidad y capacidad para resolver los problemas del país. La UTDT no los publica como serie: el monitor los calcula como el promedio ponderado (ponderador de la UTDT, ponderacion_UTDT) de cada ola de los microdatos oficiales ("Microdatos Encuestas Mensuales ICG, 2001 - Presente", en la <a href="https://www.utdt.edu/listado_contenidos.php?id_item_menu=28756" target="_blank" rel="noopener">página de descarga de datos</a>). Verificado el 08/12/2026: reproduce exacto los cinco componentes del informe de noviembre de 2026, y el índice general de los microdatos coincide con el Excel de la UTDT en 291 de 301 meses (en los otros, hasta 0,05 puntos). La card resume con la evaluación general.</span></li><li id="nota-3"><strong>*3</strong> <span data-en-html="Consumer Confidence Index (CCI) of Universidad Torcuato Di Tella, national and its three sub-indices (personal situation, macroeconomic situation and purchase of durable goods and real estate), monthly, via datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 and 380.3_DESAGREGACLES_0_T_50), since 2001. The card summarizes with the national index.">Índice de Confianza del Consumidor (ICC) de la Universidad Torcuato Di Tella, nacional y sus tres subíndices (situación personal, situación macroeconómica y compra de bienes durables e inmuebles), mensual, vía datos.gob.ar (dataset 380: 380.3_ICC_NACIONNAL_0_T_12, 380.3_DESAGREGACNAL_0_T_43, 380.3_DESAGREGACCRO_0_T_40 y 380.3_DESAGREGACLES_0_T_50), desde 2001. La card resume con el índice nacional.</span></li><li id="nota-4"><strong>*4</strong> <span data-en-html="Consumer Confidence Index of Universidad Torcuato Di Tella by region (City of Buenos Aires, Greater Buenos Aires and the rest of the country) and national, monthly, via datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 and 380.3_ICC_NACIONNAL_0_T_12), since 2001. The card summarizes with the national index.">Índice de Confianza del Consumidor de la Universidad Torcuato Di Tella por región (Capital Federal, Gran Buenos Aires e interior) y nacional, mensual, vía datos.gob.ar (dataset 380: 380.3_DESAGREGACTAL_0_T_30, 380.3_DESAGREGACGBA_0_T_26, 380.3_DESAGREGACIOR_0_T_31 y 380.3_ICC_NACIONNAL_0_T_12), desde 2001. La card resume con el índice nacional.</span></li></ul>
   <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br>radAR, por Pedro Thill<a class="li-btn" href="https://www.linkedin.com/in/pedro-thill-286076218/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn: Pedro Thill"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect width="16" height="16" rx="3"/><text x="8" y="12.2" text-anchor="middle">in</text></svg></a>. Proyecto iniciado el <span>9 de julio de 2026</span>. <a href="../acerca/">Acerca del monitor</a> · <a href="../descargas/">Descargas (CSV)</a> · Contacto: <a href="mailto:pedrothill31@gmail.com">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a></footer>
 </main>
 <script>
@@ -435,9 +501,20 @@ Object.assign(Chart.defaults.plugins.tooltip, {
   bodyColor:TEMA.texto_2, footerColor:TEMA.texto_2, padding:8, cornerRadius:2, boxWidth:8, boxHeight:8,
   titleFont:{ weight:'700' }, filter: it => it.raw != null,
 });
-const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:6, autoSkip:true, maxRotation:0 } }, extra || {});
+// Celular (revisión mobile, 12/12/2026): menos marcas en los ejes (las fechas no se pisan) y, en pantallas táctiles,
+// el tooltip arriba del área del gráfico, a la altura del dato: no queda debajo del dedo y Chart.js lo mantiene dentro
+// del ancho del canvas.
+const CELULAR = window.matchMedia('(max-width:760px)').matches;
+const TACTIL = window.matchMedia('(pointer:coarse)').matches;
+Chart.Tooltip.positioners.arriba = function (items) {
+  if (!items.length) return false;
+  const p = Chart.Tooltip.positioners.average.call(this, items);
+  return p && { x:p.x, y:this.chart.chartArea.top };
+};
+if (TACTIL || CELULAR) Object.assign(Chart.defaults.plugins.tooltip, { position:'arriba', yAlign:'top', caretSize:0 });
+const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:CELULAR ? 4 : 6, autoSkip:true, autoSkipPadding:10, maxRotation:0 } }, extra || {});
 const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
-  ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
+  ticks:{ padding:6, maxTicksLimit:CELULAR ? 4 : 5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
 const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
 
 // Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
@@ -525,7 +602,7 @@ const lineasGobierno = {
     const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
     let previo = -Infinity;
     ctx.save();
-    ctx.font = `10px ${FUENTE}`; ctx.textBaseline = 'bottom';
+    ctx.font = `${CELULAR ? 11 : 10}px ${FUENTE}`; ctx.textBaseline = 'bottom';
     GOBIERNOS.forEach(g => {
       const k = s.full_dates.findIndex(d => d.slice(0, 10) >= g.fecha);
       if (k <= 0) return;
@@ -534,10 +611,10 @@ const lineasGobierno = {
       const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
       ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      if (px - previo >= 12) {
+      if (px - previo >= (CELULAR ? 16 : 12)) {   // en el celular, sólo rótulos que no se pisan (la línea va igual)
         ctx.save(); ctx.translate(px + 2, a.top + 2); ctx.rotate(Math.PI / 2);
         const txt = en ? g.en : g.es, w = ctx.measureText(txt).width;
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -11, w + 2, 12);   // legible sobre la serie
+        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -12, w + 2, 13);   // legible sobre la serie
         ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, 0, 0); ctx.restore();
         previo = px;
       }
@@ -1099,6 +1176,11 @@ SERIES.forEach(s => {
   if (s.frenada) extra = (extra ? extra + ' ' : '') + 'El tramo sombreado no tiene datos de la fuente.';
   escribirLeyenda(s.i, ley, extra);
 });
+// En el celular la leyenda en prosa va debajo del gráfico (revisión mobile, 12/12/2026): arriba empujaba el gráfico
+// fuera de la primera pantalla.
+if (CELULAR) document.querySelectorAll('.cell > .cdesc').forEach(d => {
+  const b = d.nextElementSibling; if (b && b.classList.contains('cbox')) b.after(d);
+});
 
 // Redibuja un chart ya creado con los datos ya filtrados (por un botón de rango fijo o por
 // el rango "Personalizado"). Los colores son funciones del valor (tema), no hace falta recolorear.
@@ -1295,19 +1377,11 @@ document.querySelectorAll('.rango-aplicar').forEach(btn => {
   });
 });
 
-// Ícono de pantalla completa (Punto 11): implementado UNA sola vez acá para las ~38
-// tarjetas -- cada botón .fs-btn expande el .cell que lo contiene entero (no sólo el
-// <canvas>) para que título/valor/filtros también se vean grandes. Usa la Fullscreen API
-// nativa del navegador; si no existe (Safari iOS históricamente irregular), cae a un
-// fallback con position:fixed (.fs-fallback en el CSS) controlado a mano.
+// Redimensiona el/los Chart de un .cell (al abrir o cerrar la pantalla completa y al girar el teléfono).
 function redimensionarChartDe(cell) {
-  const canvas = cell.querySelector('canvas');
-  if (!canvas) return;
-  const idx = parseInt(canvas.id.replace('ch', ''));
-  if (charts[idx]) charts[idx].resize();
+  cell.querySelectorAll('canvas').forEach(cv => { const ch = window.Chart && Chart.getChart(cv); if (ch) ch.resize(); });
 }
 
-const tieneFullscreenNativo = !!(document.documentElement.requestFullscreen);
 
 // Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
 // nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
@@ -1382,40 +1456,62 @@ document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click
   const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
 }));
 
-document.querySelectorAll('.fs-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    const cell = this.closest('.cell');
-    if (!cell) return;
-    if (tieneFullscreenNativo) {
-      if (document.fullscreenElement === cell) {
-        document.exitFullscreen();
-      } else {
-        cell.requestFullscreen().catch(() => {});
-      }
-    } else {
-      // Fallback sin Fullscreen API: el mismo botón alterna la clase a mano.
-      cell.classList.toggle('fs-fallback');
-      redimensionarChartDe(cell);
-    }
-  });
-});
-
-if (tieneFullscreenNativo) {
-  let cellFullscreenAnterior = null;
-  document.addEventListener('fullscreenchange', () => {
-    // Chart.js no redimensiona solo si el contenedor cambia de tamaño por la Fullscreen
-    // API (no dispara resize del window) -- hay que llamarlo a mano, tanto al entrar como
-    // al salir (document.fullscreenElement es null al salir, por eso se guarda la anterior).
-    const actual = document.fullscreenElement;
-    if (actual && actual.classList.contains('cell')) {
-      redimensionarChartDe(actual);
-      cellFullscreenAnterior = actual;
-    } else if (cellFullscreenAnterior) {
-      redimensionarChartDe(cellFullscreenAnterior);
-      cellFullscreenAnterior = null;
-    }
-  });
-}
+// Pantalla completa (revisión mobile, 12/12/2026): un modal propio para todos los navegadores, en vez de la
+// Fullscreen API (en el iPhone no existe salvo para <video> y la página quedaba trabada). El .cell entero se muda
+// al modal (título, valor, filtros y gráfico, con su Chart vivo) y vuelve a su lugar al cerrar con ✕, Esc o "atrás".
+const fsModal = (() => {
+  let modal = null, cuerpo, titulo, celda = null, marca = null, scrollY = 0;
+  const redim = () => { if (celda) requestAnimationFrame(() => redimensionarChartDe(celda)); };
+  function armar() {
+    modal = document.createElement('div');
+    modal.className = 'fs-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = '<div class="fs-barra"><span class="fs-tit"></span>'
+      + '<button class="fs-cerrar" type="button" aria-label="Cerrar" title="Cerrar">✕</button></div>'
+      + '<div class="fs-aviso" data-en="Turn your phone sideways to see the chart wider.">Girá el teléfono para ver el gráfico más ancho.</div>'
+      + '<div class="fs-cuerpo"></div>';
+    document.body.appendChild(modal);
+    cuerpo = modal.querySelector('.fs-cuerpo'); titulo = modal.querySelector('.fs-tit');
+    modal.querySelector('.fs-cerrar').addEventListener('click', () => cerrar(false));
+    if (window.LANG === 'en') modal.querySelector('.fs-aviso').textContent = modal.querySelector('.fs-aviso').dataset.en;
+  }
+  function abrir(cell) {
+    if (celda) return;
+    if (!modal) armar();
+    celda = cell; marca = document.createComment('fs'); cell.parentNode.insertBefore(marca, cell);
+    const t = cell.querySelector('.ct') || document.querySelector('.s-tit');
+    titulo.textContent = t ? t.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    cuerpo.appendChild(cell);
+    // Bloquear el scroll del fondo (en iOS overflow:hidden no alcanza: se fija el body donde estaba).
+    scrollY = window.scrollY;
+    document.documentElement.classList.add('fs-abierto');
+    Object.assign(document.body.style, { position:'fixed', top:`-${scrollY}px`, left:'0', right:'0' });
+    modal.classList.add('abierto');
+    history.pushState({ fsModal:1 }, '');
+    modal.querySelector('.fs-cerrar').focus({ preventScroll:true });
+    redim();
+  }
+  function cerrar(desdeAtras) {
+    if (!celda) return;
+    modal.classList.remove('abierto');
+    marca.parentNode.replaceChild(celda, marca);
+    const c = celda; celda = null; marca = null;
+    document.documentElement.classList.remove('fs-abierto');
+    Object.assign(document.body.style, { position:'', top:'', left:'', right:'' });
+    window.scrollTo(0, scrollY);
+    if (!desdeAtras && history.state && history.state.fsModal) history.back();
+    requestAnimationFrame(() => redimensionarChartDe(c));
+    const b = c.querySelector('.fs-btn'); if (b) b.focus({ preventScroll:true });
+  }
+  window.addEventListener('popstate', () => { if (celda) cerrar(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && celda) cerrar(false); });
+  window.addEventListener('resize', redim);
+  window.addEventListener('orientationchange', () => setTimeout(redim, 250));
+  return { abrir, cerrar, abierto: () => !!celda };
+})();
+window.fsModal = fsModal;
+document.querySelectorAll('.fs-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) fsModal.abrir(cell);
+}));
 
 // Barra de secciones: resalta la sección que se está leyendo.
 const navLinks = [...document.querySelectorAll('nav.secciones a[href^="#"]')];
