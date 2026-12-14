@@ -1,116 +1,125 @@
 {
-  "alertas_hoy": [],
+  "alertas_hoy": [
+    "No se pudieron verificar los feriados oficiales: HTTPError: 502 Server Error: Bad Gateway for url: https://www.argentina.gob.ar/sites/default/files/holidays-2027-es.json",
+    "Calendario de Finanzas: ExternoFormatoError: HTTP 502 desde https://www.argentina.gob.ar/economia/finanzas/licitaciones-de-letras-y-bonos-del-tesoro/cronograma-2026 (https://www.argentina.gob.ar/economia/licitaciones). Se usa la caché.",
+    "Publicaciones de Finanzas: ExternoFormatoError: HTTP 502 desde https://www.argentina.gob.ar/noticias/llamado-licitacion-de-instrumentos-del-tesoro-nacional-denominados-en-pesos-y-en-dolares-17 (https://www.argentina.gob.ar/economia/finanzas/noticias).",
+    "Calendario de Hacienda: ExternoFormatoError: HTTP 502 desde https://www.argentina.gob.ar/economia/sechacienda/calendariodepublicacion (https://www.argentina.gob.ar/economia/sechacienda/calendariodepublicacion). Se usa la caché."
+  ],
   "avisos": {
-    "externo:bcra:sin_futuros": "2026-12-05"
+    "externo:bcra:sin_futuros": "2026-12-05",
+    "externo:hacienda:descarga": "2026-12-14",
+    "externo:tesoro:descarga": "2026-12-14",
+    "externo:tesoro:publicados": "2026-12-14",
+    "feriados:error": "2026-12-14"
   },
   "externos": {
     "banxico": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "bce": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 17,
         "fuente": "pagina"
       }
     },
     "bcra": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 53,
         "fuente": "pagina"
       }
     },
     "bcra_com": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "fuente": "feed",
-        "items": 0
+        "items": 2
       }
     },
     "bcra_com_c": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "fuente": "feed",
         "items": 0
       }
     },
     "bea": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 70,
         "fuente": "pagina"
       }
     },
     "bls": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "fuente": "feed",
         "items": 0
       }
     },
     "boe": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "boj": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 16,
         "fuente": "pagina"
       }
     },
     "census": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 25,
         "fuente": "pagina"
       }
     },
     "copom": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 146,
         "fuente": "pagina"
       }
     },
     "deuda": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 12,
         "fuente": "pagina"
       }
     },
     "fed": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 24,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "fuente": "feed",
         "items": 7
       }
@@ -118,30 +127,26 @@
     "hacienda": {
       "anunciados": {
         "bajado": "2026-12-14T11:30:57-03:00",
-        "eventos": 24,
-        "fuente": "pagina"
+        "fuente": "cache"
       }
     },
     "tesoro": {
       "anunciados": {
         "bajado": "2026-12-14T11:30:57-03:00",
-        "eventos": 69,
-        "fuente": "pagina"
+        "fuente": "cache"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
-        "fuente": "feed",
-        "items": 8
+        "fuente": "cache"
       }
     },
     "utdt": {
       "anunciados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "eventos": 0,
         "fuente": "pagina"
       },
       "publicados": {
-        "bajado": "2026-12-14T11:30:57-03:00",
+        "bajado": "2026-12-14T14:30:50-03:00",
         "fuente": "feed",
         "items": 0
       }
@@ -149,41 +154,41 @@
   },
   "meses": {
     "2026-08": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2026-09": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2026-10": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2026-11": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2026-12": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2027-01": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2027-02": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2027-03": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     },
     "2027-04": {
-      "bajado": "2026-12-14T11:30:46-03:00",
+      "bajado": "2026-12-14T14:30:39-03:00",
       "fuente": "endpoint"
     }
   },
-  "ultima_verificacion": "2026-12-14T11:31:51-03:00"
+  "ultima_verificacion": "2026-12-14T14:31:38-03:00"
 }
