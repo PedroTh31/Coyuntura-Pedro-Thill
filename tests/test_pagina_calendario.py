@@ -183,6 +183,19 @@ class TestHtml(unittest.TestCase):
         self.assertIn('<details class="menu activo"><summary>Datos</summary>', h)                               # menú Datos
         self.assertIn("Calendario del INDEC no disponible hoy", P.html_estado(None, {}, [], ctx(), CFG))
 
+    def test_intro_de_una_linea_y_fuentes_en_estado(self):
+        # 14/12/2026, pedido de Pedro: la Agenda abre con una línea; el detalle técnico va a /estado/.
+        h = self._html()
+        self.assertIn('>Qué se publica y cuándo: INDEC, BCRA, Hacienda, Finanzas y bancos centrales del mundo.</p>', h)
+        for fuera in ("alimentan el monitor", "bajado el", "no tienen calendario oficial", "Banxico"):
+            self.assertNotIn(fuera, h[:h.index('<div class="c-top">')])
+        e = P.html_estado(self._agenda(ctx()), {}, [], ctx(), CFG, "06/11 a las 06:31")
+        self.assertIn('id="fuentes-agenda"', e)
+        self.assertIn("calendario oficial (bajado el 06/11 a las 06:31)", e)
+        self.assertIn("no tienen calendario oficial: no se les estima fecha", e)
+        self.assertIn("(downloaded on 06/11 at 06:31)", e)
+        self.assertIn('id="fuentes-agenda"', P.html_estado(None, {}, [], ctx(), CFG))
+
     def test_esta_semana_sin_el_proximo_que_repite_la_fecha_del_dia(self):
         h = self._html()
         semana = h[h.index("Esta semana"):h.index("Ver estado de las series")]

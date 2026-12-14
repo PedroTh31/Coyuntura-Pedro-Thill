@@ -225,9 +225,31 @@ JS = r"""
 
 
 
-def _bajada_en(bajado_txt: str) -> str:
-    """Bajada del calendario en inglés (versión en inglés del sitio)."""
-    return ("INDEC releases that feed the monitor, with the dates from its official calendar"
+INTRO_AGENDA = "Qué se publica y cuándo: INDEC, BCRA, Hacienda, Finanzas y bancos centrales del mundo."
+INTRO_AGENDA_EN = "What is released and when: INDEC, BCRA, Treasury, Finance and central banks around the world."
+
+
+def _bajado_txt(meses: list[dict], hoy: date) -> str | None:
+    """Cuándo se bajó el calendario del INDEC del mes en curso ("14/12 a las 06:31"), o None."""
+    actual = f"{hoy.year}-{hoy.month:02d}"
+    bajado = next((m["bajado"] for m in meses if m["clave"] == actual and m["bajado"]), None)
+    return datetime.fromisoformat(bajado).strftime("%d/%m a las %H:%M") if bajado else None
+
+
+def _fuentes_agenda(bajado_txt: str | None) -> str:
+    """De dónde salen las fechas de la Agenda (en /estado/ desde el 14/12/2026, pedido de Pedro: la Agenda abre con
+    una sola línea y el detalle técnico va acá)."""
+    es = ("La Agenda muestra las publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial"
+          + (f" (bajado el {bajado_txt})" if bajado_txt else "") + """,
+y las decisiones de tasa de la FED, el BCE, el BoJ y el BoE, con las fechas que anuncia cada uno.
+Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado fiscal y la recaudación (Secretaría de Hacienda), el reporte mensual de la deuda pública y las licitaciones del Tesoro (llamado, licitación y liquidación), de los cronogramas de la Secretaría de Finanzas. De EE.UU.: PBI y PCE (BEA) y ventas minoristas (Census). De la región: decisiones de tasa y minutas del Copom (Brasil) y de Banxico (México).""")
+    return (f'<section id="fuentes-agenda"><h3 class="grupo"{i18n.attr_en("Sources of the Agenda")}>Fuentes de la Agenda</h3>'
+            f'<p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>{escape(es)}</p></section>')
+
+
+def _bajada_en(bajado_txt: str | None) -> str:
+    """Fuentes de la Agenda en inglés (versión en inglés del sitio)."""
+    return ("The Agenda shows the INDEC releases that feed the monitor, with the dates from its official calendar"
             + (f" (downloaded on {bajado_txt.replace(' a las ', ' at ')})" if bajado_txt else "")
             + ", and the rate decisions of the Fed, the ECB, the BoJ and the BoE, with the dates each one announces. "
             "The daily series of the BCRA, the Ministry of Economy and markets have no official calendar: no date is "
@@ -488,8 +510,6 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     cal, publicaciones = agenda["calendario"], agenda["publicaciones"]
     dias = {d["fecha"]: d for m in meses for d in m["dias"]}
     actual = f"{ctx.hoy.year}-{ctx.hoy.month:02d}"
-    bajado = next((m["bajado"] for m in meses if m["clave"] == actual and m["bajado"]), None)
-    bajado_txt = datetime.fromisoformat(bajado).strftime("%d/%m a las %H:%M") if bajado else None
     aviso = ""
     if cal.get("estado") == "cache_vieja":
         aviso = (f'<p class="aviso">Fechas según el calendario del INDEC bajado el {escape(cal["bajado"])}: no se pudo '
@@ -505,9 +525,7 @@ def html(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[str],
     ev_json = json.dumps(eventos_json(meses), ensure_ascii=False).replace("</", "<" + chr(92) + "/")
     cuerpo = f"""
 <h2 class="cal-h2">Calendario de publicaciones</h2>
-<p class="bajada"{i18n.attr_en_html(_bajada_en(bajado_txt))}>Publicaciones del INDEC que alimentan el monitor, con las fechas de su calendario oficial{f" (bajado el {bajado_txt})" if bajado_txt else ""},
-y las decisiones de tasa de la FED, el BCE, el BoJ y el BoE, con las fechas que anuncia cada uno.
-Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado fiscal y la recaudación (Secretaría de Hacienda), el reporte mensual de la deuda pública y las licitaciones del Tesoro (llamado, licitación y liquidación), de los cronogramas de la Secretaría de Finanzas. De EE.UU.: PBI y PCE (BEA) y ventas minoristas (Census). De la región: decisiones de tasa y minutas del Copom (Brasil) y de Banxico (México).</p>
+<p class="bajada"{i18n.attr_en(INTRO_AGENDA_EN)}>{escape(INTRO_AGENDA)}</p>
 {aviso}
 <div class="c-top">
   <section><h3 class="grupo">Hoy · {A.dia_corto(ctx.hoy)}</h3>{_hoy(cal, ctx)}</section>
@@ -550,11 +568,13 @@ Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficia
 
 
 BAJADA_ESTADO_EN = ('Which period of each INDEC release the monitor shows, whether it is up to date and when the next one '
-                    'comes out; data delayed at the source; and series and agencies without an official calendar. The '
+                    'comes out; data delayed at the source; series and agencies without an official calendar; and where the '
+                    'Agenda dates come from. The '
                     'release calendar is in the <a href="../calendario/">Agenda</a>.')
 
 
-def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict) -> str:
+def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Contexto, cfg: dict,
+                bajado_txt: str | None = None) -> str:
     """Estado de las series (/estado/, menú Datos; ronda post-Twitter, Bloque 0.5/0.6): cada publicación del INDEC en el
     monitor (período, estado, próxima), datos demorados, series sin calendario oficial y organismos sin calendario
     verificable. Los mismos datos que antes estaban al pie de la Agenda."""
@@ -563,7 +583,7 @@ def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Cont
     if agenda is None:
         cuerpo = ('<h2 class="cal-h2">Estado de las series</h2>'
                   '<p class="aviso">Calendario del INDEC no disponible hoy: no se muestra el estado de las publicaciones.</p>'
-                  + _sin_calendario_externo(cfg))
+                  + _fuentes_agenda(None) + _sin_calendario_externo(cfg))
     else:
         atr = "".join(f'<li>{escape(a["texto"])}</li>' for a in agenda.get("atrasados", []))
         graves = "".join(f'<li><div class="cf grave">{escape(g["texto"])}</div></li>' for g in agenda.get("graves", []))
@@ -581,10 +601,11 @@ def html_estado(agenda: dict | None, prox: dict, sin_cal: list[str], ctx: F.Cont
                         f'monitor no les inventa fecha: {escape(", ".join(sin_cal))}.</p>') if sin_cal else ""
         cuerpo = f"""
 <h2 class="cal-h2">Estado de las series</h2>
-<p class="bajada"{i18n.attr_en_html(BAJADA_ESTADO_EN)}>Qué período de cada publicación del INDEC muestra el monitor, si está al día y cuándo sale la próxima; los datos demorados en la fuente; y las series y organismos sin calendario oficial. El calendario de publicaciones está en la <a href="../calendario/">Agenda</a>.</p>
+<p class="bajada"{i18n.attr_en_html(BAJADA_ESTADO_EN)}>Qué período de cada publicación del INDEC muestra el monitor, si está al día y cuándo sale la próxima; los datos demorados en la fuente; las series y organismos sin calendario oficial; y de dónde salen las fechas de la Agenda. El calendario de publicaciones está en la <a href="../calendario/">Agenda</a>.</p>
 <section id="publicaciones"><h3 class="grupo">Cada publicación en el monitor</h3>{_estado(cfg, agenda["publicaciones"], prox)}</section>
 <section id="demorados"><h3 class="grupo">Datos demorados</h3>{demorados}</section>
 {f'<section id="sin-calendario-oficial"><h3 class="grupo">Sin calendario oficial ({len(sin_cal)} series)</h3>{sin_cal_html}</section>' if sin_cal else ""}
+{_fuentes_agenda(bajado_txt)}
 {_sin_calendario_externo(cfg)}
 """
     return sitio.pagina(f"Estado de las series · {sitio.NOMBRE_SITIO}", sitio.NOMBRE_SITIO, sub,
@@ -640,7 +661,7 @@ def generar(agenda: dict | None, meses: list[dict], prox: dict, sin_cal: list[st
     ruta.parent.mkdir(parents=True, exist_ok=True)
     ruta.write_text(html(agenda, meses, prox, sin_cal, ctx, cfg), encoding="utf-8")
     ruta_estado.parent.mkdir(parents=True, exist_ok=True)
-    ruta_estado.write_text(html_estado(agenda, prox, sin_cal, ctx, cfg), encoding="utf-8")
+    ruta_estado.write_text(html_estado(agenda, prox, sin_cal, ctx, cfg, _bajado_txt(meses, ctx.hoy)), encoding="utf-8")
     if agenda is not None:
         (ruta.parent / "agenda.ics").write_text(ics(eventos_json(meses), ctx.ahora), encoding="utf-8", newline="")
     return ruta

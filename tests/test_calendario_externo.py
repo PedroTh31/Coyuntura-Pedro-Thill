@@ -302,7 +302,8 @@ class TestRender(unittest.TestCase):
         self.assertIn("Las series diarias del BCRA, de MinEco y de mercados no tienen calendario oficial: no se les "
                       "estima fecha. Las publicaciones del BCRA con fecha anunciada (REM, IPOM, Informe Monetario Mensual, "
                       "mercado de cambios, Informe sobre Bancos, IEF) figuran en el calendario, igual que el resultado "
-                      "fiscal y la recaudación (Secretaría de Hacienda)", h)
+                      "fiscal y la recaudación (Secretaría de Hacienda)",
+                      P.html_estado(agenda, {}, [], c, cfg))   # en /estado/ desde el 14/12/2026
         self.assertIn('<span class="org">FED</span><b>Decisión de tasa (FOMC)</b> · 16:00 AR (14:00 ET)', h)   # esta semana
         self.assertIn("https://www.federalreserve.gov/feeds/press_monetary.xml", h)
         self.assertNotIn('id="ver-otras-ext"', h)   # sin checkbox para los externos
