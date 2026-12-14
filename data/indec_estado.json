@@ -7,27 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "schedule",
-      "error_autenticacion": false,
-      "fallbacks": [
-        "11.3_AGCS_2004_M_41",
-        "11.3_CMMR_2004_M_10",
-        "11.3_C_2004_M_60",
-        "11.3_EMC_2004_M_25",
-        "11.3_HR_2004_M_24",
-        "11.3_IF_2004_M_25",
-        "11.3_IM_2004_M_25",
-        "11.3_ITC_2004_M_21",
-        "11.3_P_2004_M_20",
-        "11.3_SEGA_2004_M_48",
-        "11.3_TAC_2004_M_60",
-        "11.3_VMASD_2004_M_23",
-        "11.3_VMATC_2004_M_12"
-      ],
-      "fecha": "2026-12-02",
-      "hora": "04:31:53"
-    },
-    {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -229,6 +208,13 @@
       "fallbacks": [],
       "fecha": "2026-12-13",
       "hora": "06:43:41"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-14",
+      "hora": "06:34:55"
     }
   ],
   "fallback_dg_vacios": [],
