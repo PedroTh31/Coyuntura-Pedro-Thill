@@ -59,7 +59,7 @@ class TestCatalogo(unittest.TestCase):
             self.assertEqual(cat[0], ",".join(descargas.COLUMNAS_CATALOGO))
             pagina = (docs / "descargas" / "index.html").read_text(encoding="utf-8")
             self.assertIn('href="../datos/a-ipc.csv"', pagina)
-            self.assertIn('property="og:url" content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/descargas/"', pagina)
+            self.assertIn('property="og:url" content="https://radareconomico.com.ar/descargas/"', pagina)
 
     def test_pagina_de_serie(self):
         series = lambda i: i.get("series") or [i["nombre"]]
@@ -82,9 +82,9 @@ class TestMetaCompartir(unittest.TestCase):
         self.assertIn('<meta property="og:title" content="Inflación &quot;núcleo&quot;">', m)
         self.assertIn('<meta property="og:description" content="Baja a 1,5%">', m)
         self.assertIn('<meta name="twitter:card" content="summary_large_image">', m)
-        self.assertIn('content="https://pedroth31.github.io/Coyuntura-Pedro-Thill/img/compartir.png"', m)
+        self.assertIn('content="https://radareconomico.com.ar/img/compartir.png"', m)
         self.assertTrue((Path(__file__).resolve().parent.parent / "docs" / sitio.IMAGEN_COMPARTIR).exists())
-        self.assertIn('<link rel="canonical" href="https://pedroth31.github.io/Coyuntura-Pedro-Thill/serie/x/">', m)
+        self.assertIn('<link rel="canonical" href="https://radareconomico.com.ar/serie/x/">', m)
 
     def test_pagina_sin_ruta_no_lleva_meta(self):
         html = sitio.pagina("T", "S", "sub", "", "")

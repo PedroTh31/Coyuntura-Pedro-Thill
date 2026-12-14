@@ -278,7 +278,9 @@ def tile(dia: str, numero: int | str, mes: str) -> str:
             f'<span class="tile-m">{escape(mes)}</span></span>')
 
 
-URL_SITIO = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # GitHub Pages (el mismo DASHBOARD_URL del mail)
+URL_SITIO = "https://radareconomico.com.ar/"   # dominio propio (infra de lanzamiento, Bloque 2, 14/12/2026); docs/CNAME
+# Cómo se escribe el dominio en los textos visibles (decisión de Pedro): la URL real va siempre en minúsculas.
+DOMINIO_VISIBLE = "radAReconomico.com.ar"
 NOMBRE_SITIO = "radAR"   # Bloque 11 post-Twitter (09/12/2026); escrito "radAR" desde el 11/12/2026 (decisión de Pedro)
 BAJADA_SITIO = "Monitor de coyuntura"   # subtítulo bajo la marca (decisión de Pedro del 11/12/2026)
 TITULO_HOME = f"{NOMBRE_SITIO} · {BAJADA_SITIO}"
@@ -451,6 +453,7 @@ def pie_sitio(raiz: str, extra: str = "") -> str:
     """Pie común: fecha de inicio del proyecto (sin link: el código es privado desde el Bloque 9 post-Twitter),
     contacto (mailto y LinkedIn) y Acerca. `extra`: texto propio de la página, antes."""
     return (f'{extra}{"<br>" if extra else ""}'
+            f'<a href="{URL_SITIO}">{DOMINIO_VISIBLE}</a> · '
             f'{NOMBRE_SITIO}, por {AUTOR}{boton_linkedin()}. Proyecto iniciado el '
             '<span>9 de julio de 2026</span>. '
             + (f'<a href="{escape(URL_SUSCRIBIRSE)}" target="_blank" rel="noopener">Suscribite al mail diario</a> · ' if URL_SUSCRIBIRSE else "")

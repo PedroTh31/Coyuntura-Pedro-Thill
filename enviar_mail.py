@@ -39,7 +39,8 @@ from tema import TEMA
 RAIZ = Path(__file__).resolve().parent
 CSV = RAIZ / "data" / "series_largo.csv"
 CONFIG = RAIZ / "indicadores.yaml"
-DASHBOARD_URL = "https://pedroth31.github.io/Coyuntura-Pedro-Thill/"   # editable
+DASHBOARD_URL = "https://radareconomico.com.ar/"   # = sitio.URL_SITIO (dominio propio desde el 14/12/2026)
+DOMINIO_VISIBLE = "radAReconomico.com.ar"   # = sitio.DOMINIO_VISIBLE
 ZONA_AR = ZoneInfo("America/Argentina/Buenos_Aires")
 
 # Indicadores clave del mail (ronda post-Twitter, Bloque 10c, decisión de Pedro del 08/12/2026): máx. 8 filas, variación
@@ -773,7 +774,7 @@ def armar_html(indicadores, argentinas, internacionales, datos_al_envio=False, a
   {_render_noticias(argentinas)}
   {_h3("Noticias internacionales")}
   {_render_noticias(internacionales)}
-  <div style="margin-top:26px;text-align:center"><a href="{DASHBOARD_URL}" style="display:inline-block;background:{TEMA['principal_1']};color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;font-size:14px">Ver el radAR completo →</a></div>
+  <div style="margin-top:26px;text-align:center"><a href="{DASHBOARD_URL}" style="display:inline-block;background:{TEMA['principal_1']};color:#fff;padding:11px 20px;border-radius:4px;text-decoration:none;font-size:14px">Ver el radAR completo →</a><div style="margin-top:8px;font-size:13px"><a href="{DASHBOARD_URL}" style="color:{TEMA['texto_3']};text-decoration:none">{DOMINIO_VISIBLE}</a></div></div>
  </div>
  <div style="background:{TEMA['franja_fondo']};padding:14px 24px;font-size:11px;color:{TEMA['texto_3']};line-height:1.5">
   Fuentes: INDEC, BCRA, BYMA, ArgentinaDatos y los medios citados. Generado automáticamente.<br>{pie_baja}

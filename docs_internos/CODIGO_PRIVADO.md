@@ -9,7 +9,7 @@ Desde el Bloque 9 hay dos repos:
 | `PedroTh31/radar-ar-codigo` (antes `Coyuntura-Pedro-Thill`) | **privado** | todo: código, `data/`, `docs/`, prompts, CLAUDE.md, workflows y secrets |
 | `PedroTh31/Coyuntura-Pedro-Thill` (nuevo) | público | sólo el sitio (`docs/`), un único commit que se reemplaza en cada corrida |
 
-La URL del sitio no cambia: https://pedroth31.github.io/Coyuntura-Pedro-Thill/ (GitHub Pages la arma con el nombre del
+La URL del sitio es el dominio propio https://radareconomico.com.ar/ (docs/CNAME; antes https://pedroth31.github.io/Coyuntura-Pedro-Thill/, que GitHub Pages arma con el nombre del
 repo público). El paso "Publicar el sitio en el repo público" de `coyuntura.yml` copia `docs/` y lo sube con una
 clave de despliegue SSH (secret `SITIO_DEPLOY_KEY`, variable `SITIO_REPO`); antes, `publicar_sitio.py` frena la subida
 si hay algo que no es del sitio, un token o una dirección de mail. Sin el secret o la variable, el paso no hace nada.

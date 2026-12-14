@@ -3439,7 +3439,7 @@ function armarPNG(cell, cv) {
   const desc = txt(cell.querySelector('.cdesc'));
   const sub = txt(document.querySelector('header .sub'));
   const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
-  const marca = 'radAR · por Pedro Thill · ' + location.host + location.pathname;
+  const marca = 'radAR · por Pedro Thill · ' + (/(^|\.)radareconomico\.com\.ar$/.test(location.hostname) ? 'radAReconomico.com.ar' : location.host) + location.pathname;
   const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
   const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
   const m = document.createElement('canvas').getContext('2d');
