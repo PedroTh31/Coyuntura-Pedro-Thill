@@ -2336,9 +2336,9 @@
 2026-06-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,24650.9549
 2026-07-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26333.831451612907
 2026-08-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26383.004225806453
-2026-09-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26514.5429
-2026-10-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26654.49835483871
-2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27257.749966666666
+2026-09-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26514.544033333335
+2026-10-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,26654.502161290322
+2026-11-01,Base monetaria: billetes y monedas en poder del público,monetario_financiero,miles de millones de $,27257.72133333333
 2004-01-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.6282727000000001
 2004-02-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,0.5419791
 2004-03-01,Base monetaria: compras de divisas al sector privado,monetario_financiero,miles de millones de $,1.3166270000000004
@@ -3161,9 +3161,9 @@
 2026-06-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2077.0549
 2026-07-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2265.9678709677423
 2026-08-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2237.4667419354837
-2026-09-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2109.2521
-2026-10-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2195.3987741935484
-2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2664.554066666667
+2026-09-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2109.250966666667
+2026-10-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2195.3949677419355
+2026-11-01,Base monetaria: efectivo en bancos,monetario_financiero,miles de millones de $,2664.5827000000004
 2004-01-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.07444419999999999
 2004-02-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-0.08893140000000001
 2004-03-01,Base monetaria: operaciones con el Tesoro,monetario_financiero,miles de millones de $,-2.582609500000001
@@ -19851,12 +19851,13 @@
 2026-11-24,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),69557063.7857
 2026-11-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70703692.4412
 2026-11-26,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70366209.312
-2026-11-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70408092.1712
+2026-11-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70464122.8032
 2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71075050.266
 2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71573924.9526
-2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71494043.929
-2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71626876.0688
-2026-12-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71717303.6325
+2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71495661.5145
+2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71628494.9016
+2026-12-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71720541.7995
+2026-12-09,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72004767.8664
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -20396,12 +20397,13 @@
 2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126677.503
 2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127261.198
 2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.262
-2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129902.613
+2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129887.164
 2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132460.625
-2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132550.953
-2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132518.211
-2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133279.339
-2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134926.569
+2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132551.106
+2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132510.771
+2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133285.404
+2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134896.176
+2026-12-09,Depósitos: sector privado en pesos,mercados,miles de millones de $,130424.91500000001
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -20427,8 +20429,8 @@
 2026-06-30,Depósitos: sector privado no financiero,mercados,miles de millones de $,184937.7
 2026-07-31,Depósitos: sector privado no financiero,mercados,miles de millones de $,184971.81
 2026-08-31,Depósitos: sector privado no financiero,mercados,miles de millones de $,187655.774
-2026-09-30,Depósitos: sector privado no financiero,mercados,miles de millones de $,192145.491
-2026-10-31,Depósitos: sector privado no financiero,mercados,miles de millones de $,192145.491
+2026-09-30,Depósitos: sector privado no financiero,mercados,miles de millones de $,192145.566
+2026-10-31,Depósitos: sector privado no financiero,mercados,miles de millones de $,196664.005
 2024-08-31,Depósitos: sector público,monetario_financiero,millones de $,19949.772
 2024-09-30,Depósitos: sector público,mercados,millones de $,22414.244
 2024-10-31,Depósitos: sector público,mercados,millones de $,23690.476
@@ -20451,11 +20453,11 @@
 2026-03-31,Depósitos: sector público,mercados,miles de millones de $,32590.054
 2026-04-30,Depósitos: sector público,mercados,miles de millones de $,33987.716
 2026-05-31,Depósitos: sector público,mercados,miles de millones de $,38822.26
-2026-06-30,Depósitos: sector público,mercados,miles de millones de $,35761.604
-2026-07-31,Depósitos: sector público,mercados,miles de millones de $,42721.284
-2026-08-31,Depósitos: sector público,mercados,miles de millones de $,44187.379
-2026-09-30,Depósitos: sector público,mercados,miles de millones de $,46904.748
-2026-10-31,Depósitos: sector público,mercados,miles de millones de $,46904.748
+2026-06-30,Depósitos: sector público,mercados,miles de millones de $,35763.05
+2026-07-31,Depósitos: sector público,mercados,miles de millones de $,42721.563
+2026-08-31,Depósitos: sector público,mercados,miles de millones de $,44188.363
+2026-09-30,Depósitos: sector público,mercados,miles de millones de $,46905.519
+2026-10-31,Depósitos: sector público,mercados,miles de millones de $,49947.652
 2024-09-30,Depósitos: sector público en dólares,mercados,millones de USD,1571616.0
 2024-10-31,Depósitos: sector público en dólares,mercados,millones de USD,1690309.0
 2024-11-30,Depósitos: sector público en dólares,mercados,millones de USD,1726873.0
@@ -20478,10 +20480,10 @@
 2026-04-30,Depósitos: sector público en dólares,mercados,millones de USD,3323384.0
 2026-05-31,Depósitos: sector público en dólares,mercados,millones de USD,2893334.0
 2026-06-30,Depósitos: sector público en dólares,mercados,millones de USD,3376864.0
-2026-07-31,Depósitos: sector público en dólares,mercados,millones de USD,3416853.0
-2026-08-31,Depósitos: sector público en dólares,mercados,millones de USD,3050045.0
+2026-07-31,Depósitos: sector público en dólares,mercados,millones de USD,3416854.0
+2026-08-31,Depósitos: sector público en dólares,mercados,millones de USD,3050046.0
 2026-09-30,Depósitos: sector público en dólares,mercados,millones de USD,3345144.0
-2026-10-31,Depósitos: sector público en dólares,mercados,millones de USD,3345144.0
+2026-10-31,Depósitos: sector público en dólares,mercados,millones de USD,3712431.0
 2019-01-01,Deuda pública bruta (Administración Central),fiscal,millones de USD,335661.30000000005
 2019-02-01,Deuda pública bruta (Administración Central),fiscal,millones de USD,334477.0
 2019-03-01,Deuda pública bruta (Administración Central),fiscal,millones de USD,324898.30000000005
@@ -40560,6 +40562,7 @@
 2026-12-09,Dólar mayorista (A3500),monetario_financiero,$/USD,1624.4364
 2026-12-10,Dólar mayorista (A3500),monetario_financiero,$/USD,1628.0915
 2026-12-11,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.1393
+2026-12-14,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.4082
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -69496,9 +69499,9 @@
 2026-06-01,M2 (agregado total),monetario_financiero,millones de $,86790875.16666667
 2026-07-01,M2 (agregado total),monetario_financiero,millones de $,90486028.38709678
 2026-08-01,M2 (agregado total),monetario_financiero,millones de $,91472048.74193548
-2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806243.23333333
-2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92564499.87096775
-2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96737812.43333334
+2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806244.36666666
+2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92564503.67741935
+2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96735470.2
 2021-01-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,12.32832612763838
 2021-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,10.97873646052826
 2021-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,11.166689191931646
@@ -69589,8 +69592,8 @@
 2026-06-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,67119.49492339962
 2026-07-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,70843.17837040738
 2026-08-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,68047.3213462877
-2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.16779359756
-2026-10-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65200.83981564516
+2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.16895154453
+2026-10-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65200.84362209678
 2004-01-01,M3 (agregado amplio),monetario_financiero,millones de $,111552.85260988695
 2004-02-01,M3 (agregado amplio),monetario_financiero,millones de $,113522.60910809808
 2004-03-01,M3 (agregado amplio),monetario_financiero,millones de $,111814.67715273975
@@ -75202,9 +75205,9 @@
 2026-06-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,70736902.94085334
 2026-07-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,74669745.76020323
 2026-08-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,77125738.44068389
-2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,78925936.94883333
-2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,80850098.85160644
-2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83560844.55349663
+2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,78925935.34883334
+2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,81193423.83799678
+2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83905566.54120332
 2004-01-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15448.187840000002
 2004-02-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15354.979072413797
 2004-03-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15329.782274193547
@@ -75477,9 +75480,9 @@
 2026-06-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,62036854.61789333
 2026-07-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,63225689.62790323
 2026-08-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,64121572.0797
-2026-09-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,65242871.165680006
-2026-10-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,67049094.33793871
-2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375565.93309666
+2026-09-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,65242692.165680006
+2026-10-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,67049711.8833516
+2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375345.06286
 2004-01-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30373.08829666667
 2004-02-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30484.796503448273
 2004-03-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30816.393158064522
@@ -75752,9 +75755,9 @@
 2026-06-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,132773757.55874664
 2026-07-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,137895435.38810644
 2026-08-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,141247310.5203839
-2026-09-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,144168808.11451334
-2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,147899193.18954518
-2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,151936410.48659334
+2026-09-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,144168627.51451334
+2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,148243135.7213484
+2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,152280911.60406333
 2017-03-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.1673987522748536
 2017-04-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),-0.38107108018772634
 2017-05-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.21691115591637722
@@ -75869,8 +75872,8 @@
 2026-06-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.8865590282748279
 2026-07-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),1.2519787822686732
 2026-08-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),1.2899380912666507
-2026-09-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.8662362198817547
-2026-10-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.4326705094273384
+2026-09-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.8661944080785053
+2026-10-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.510503460231655
 2004-01-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,655.8666666666667
 2004-02-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,674.448275862069
 2004-03-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,671.516129032258
@@ -76144,8 +76147,8 @@
 2026-07-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,17980.09677419355
 2026-08-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,18696.516129032258
 2026-09-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,19127.466666666667
-2026-10-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,19238.387096774193
-2026-11-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,19307.5
+2026-10-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,19238.25806451613
+2026-11-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,19307.333333333332
 2004-01-01,Préstamos en dólares: total,monetario_financiero,millones de USD,1303.7333333333333
 2004-02-01,Préstamos en dólares: total,monetario_financiero,millones de USD,1324.7931034482758
 2004-03-01,Préstamos en dólares: total,monetario_financiero,millones de USD,1279.4516129032259
@@ -76419,8 +76422,8 @@
 2026-07-01,Préstamos en dólares: total,monetario_financiero,millones de USD,24231.677419354837
 2026-08-01,Préstamos en dólares: total,monetario_financiero,millones de USD,25037.483870967742
 2026-09-01,Préstamos en dólares: total,monetario_financiero,millones de USD,25770.5
-2026-10-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26086.129032258064
-2026-11-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26352.7
+2026-10-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26311.387096774193
+2026-11-01,Préstamos en dólares: total,monetario_financiero,millones de USD,26572.966666666667
 2016-12-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13716.69846294929
 2017-01-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13240.168935470472
 2017-02-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,13591.850435197588
@@ -76538,8 +76541,8 @@
 2026-06-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,10798.569539526812
 2026-07-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11488.018223883797
 2026-08-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11704.359712913601
-2026-09-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11122.147876895313
-2026-10-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11126.073483870969
+2026-09-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11122.146242146648
+2026-10-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11125.82264516129
 2016-12-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24278.20421259313
 2017-01-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24829.35300591043
 2017-02-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24376.367596872515
@@ -76658,7 +76661,7 @@
 2026-07-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,26104.603392750723
 2026-08-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,26227.282643839815
 2026-09-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,26539.70029094821
-2026-10-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,26822.000903225806
+2026-10-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,26822.127032258064
 2016-12-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,7578.766388907807
 2017-01-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,7783.546132296936
 2017-02-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,7829.83676633336
@@ -76776,8 +76779,8 @@
 2026-06-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,8401.122399519878
 2026-07-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,8546.073093685314
 2026-08-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,8793.158763606887
-2026-09-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,9056.048464472256
-2026-10-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,9350.444870967742
+2026-09-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,9056.050065163661
+2026-10-01,Préstamos en pesos: hipotecarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,9350.454161290323
 2016-12-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,27831.49310857342
 2017-01-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28392.484931296574
 2017-02-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28886.267641978146
@@ -76895,8 +76898,8 @@
 2026-06-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22764.86353338985
 2026-07-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22398.052201894174
 2026-08-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22501.51487578019
-2026-09-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22383.75296133318
-2026-10-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22349.63212903226
+2026-09-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22383.636655776852
+2026-10-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22349.669096774196
 2016-12-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6639.078744948097
 2017-01-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6860.505616564198
 2017-02-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,7018.848460527591
@@ -77015,7 +77018,7 @@
 2026-07-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6611.240367278357
 2026-08-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6546.343012974825
 2026-09-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6601.627992480039
-2026-10-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.000967741936
+2026-10-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.007612903226
 2016-12-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28618.76419291268
 2017-01-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,29127.189355453127
 2017-02-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28482.946899859784
@@ -77133,8 +77136,8 @@
 2026-06-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,25088.03807758202
 2026-07-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,25099.52499231914
 2026-08-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24658.468490412975
-2026-09-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24165.315138453407
-2026-10-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24273.20787096774
+2026-09-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24165.24695581102
+2026-10-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24274.070064516134
 2016-04-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.828856935414313
 2016-05-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.7099434317382665
 2016-06-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.635835613936749
@@ -78653,6 +78656,7 @@
 2026-12-03,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49167.0
 2026-12-04,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49259.0
 2026-12-09,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49321.0
+2026-12-10,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49601.0
 2004-01-01,Resto (importaciones por uso),externo,millones de USD,7.012686
 2004-02-01,Resto (importaciones por uso),externo,millones de USD,8.426854
 2004-03-01,Resto (importaciones por uso),externo,millones de USD,11.993789
@@ -89041,8 +89045,8 @@
 2026-06-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,143.54619920534944
 2026-07-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,145.99736623130016
 2026-08-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.10539580384966
-2026-09-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.29985445677198
-2026-10-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.89919318954517
+2026-09-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.299669934516
+2026-10-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,148.2431357213484
 2021-09-23,TIR AL30 (USD),mercados,% anual,20.4514
 2021-09-24,TIR AL30 (USD),mercados,% anual,20.661
 2021-09-27,TIR AL30 (USD),mercados,% anual,20.7733
@@ -93394,6 +93398,7 @@
 2026-12-04,Tasa BADLAR (bancos privados),mercados,% TNA,22.0625
 2026-12-09,Tasa BADLAR (bancos privados),mercados,% TNA,22.375
 2026-12-10,Tasa BADLAR (bancos privados),mercados,% TNA,23.5
+2026-12-11,Tasa BADLAR (bancos privados),mercados,% TNA,22.875
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -102125,6 +102130,7 @@
 2026-12-04,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.625
 2026-12-09,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.6875
 2026-12-10,Tasa TAMAR (total bancos),monetario_financiero,% TNA,25.125
+2026-12-11,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.5625
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -102651,6 +102657,7 @@
 2026-12-04,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.5625
 2026-12-09,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.75
 2026-12-10,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.0625
+2026-12-11,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.25
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -103131,6 +103138,7 @@
 2026-12-04,Tasa TM20,mercados,% TNA,22.5
 2026-12-09,Tasa TM20,mercados,% TNA,22.1875
 2026-12-10,Tasa TM20,mercados,% TNA,24.1875
+2026-12-11,Tasa TM20,mercados,% TNA,23.1875
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -105254,7 +105262,8 @@
 2026-12-03,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.48
 2026-12-04,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.6
 2026-12-09,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.08
-2026-12-10,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.47
+2026-12-10,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.39
+2026-12-11,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.0
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -106018,6 +106027,7 @@
 2026-12-04,Tasa de pases entre terceros a 1 día,mercados,% TNA,25.98
 2026-12-09,Tasa de pases entre terceros a 1 día,mercados,% TNA,23.99
 2026-12-10,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.51
+2026-12-11,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.65
 2024-09-02,Tasa de plazo fijo a 30 días,mercados,% TNA,37.43
 2024-09-03,Tasa de plazo fijo a 30 días,mercados,% TNA,37.3
 2024-09-04,Tasa de plazo fijo a 30 días,mercados,% TNA,37.24
@@ -106565,6 +106575,7 @@
 2026-12-04,Tasa de plazo fijo a 30 días,mercados,% TNA,20.72
 2026-12-09,Tasa de plazo fijo a 30 días,mercados,% TNA,21.17
 2026-12-10,Tasa de plazo fijo a 30 días,mercados,% TNA,22.46
+2026-12-11,Tasa de plazo fijo a 30 días,mercados,% TNA,22.38
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0
@@ -112425,18 +112436,18 @@
 2025-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.534771337593352
 2025-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.325643379158066
 2025-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.223240349454986
-2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.803247423062402
+2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.80324742306238
 2025-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,14.407144916624226
 2025-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,15.318432255160875
 2025-07-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,22.325302769886022
 2025-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,53.827214933385314
 2025-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.940727634307432
-2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.31361446072888
+2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.313614460728857
 2025-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.658462105683487
 2025-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,8.773066814959973
 2026-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.79077445069947
 2026-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.770780566939496
-2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.83603950064928
+2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.8360395006492576
 2026-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.5411719288307637
 2026-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.415353165401422
 2026-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,1.6244372448223743
@@ -112450,18 +112461,18 @@
 2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
 2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
 2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341607
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
 2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
 2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
 2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
 2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
 2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.599709985431673
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
 2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
 2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
 2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
 2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888535
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
 2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
 2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
 2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423

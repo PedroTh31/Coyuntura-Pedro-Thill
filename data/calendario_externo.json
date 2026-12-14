@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -86,7 +86,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -176,7 +176,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -446,15 +446,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -949,11 +949,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1038,7 +1038,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1123,7 +1123,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1303,7 +1303,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2038,7 +2038,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2115,7 +2115,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2240,7 +2240,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-14T11:30:57-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2389,7 +2389,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-14T11:30:57-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2808,13 +2808,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -2989,7 +2989,7 @@
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3340,11 +3340,41 @@
      "titulo_en": "BCRA Communication “C” 102635 (in Spanish): Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA",
      "titulo_fuente": "Suspensión de Operaciones de Cambio. EX2023-00218251-GDEBCRA-GFANA#BCRA",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102635.pdf"
+    },
+    {
+     "fecha": "2026-12-14",
+     "hora": null,
+     "numero": 102636,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102636: Reservas Internacionales del B.C.R.A. al 10/12/2026",
+     "titulo_en": "BCRA Communication “C” 102636 (in Spanish): Reservas Internacionales del B.C.R.A. al 10/12/2026",
+     "titulo_fuente": "Reservas Internacionales del B.C.R.A. al 10/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102636.pdf"
+    },
+    {
+     "fecha": "2026-12-14",
+     "hora": null,
+     "numero": 102637,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102637: Pasivos Monetarios del B.C.R.A. al 10/12/2026",
+     "titulo_en": "BCRA Communication “C” 102637 (in Spanish): Pasivos Monetarios del B.C.R.A. al 10/12/2026",
+     "titulo_fuente": "Pasivos Monetarios del B.C.R.A. al 10/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102637.pdf"
+    },
+    {
+     "fecha": "2026-12-14",
+     "hora": null,
+     "numero": 102638,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102638: Tipo de Cambio de Referencia",
+     "titulo_en": "BCRA Communication “C” 102638 (in Spanish): Tipo de Cambio de Referencia",
+     "titulo_fuente": "Tipo de Cambio de Referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102638.pdf"
     }
    ]
   },
   "bls": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3359,7 +3389,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3434,7 +3464,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-14T11:30:57-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3567,7 +3597,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-14T14:30:50-03:00",
+   "bajado": "2026-12-14T17:30:48-03:00",
    "items": []
   }
  }
