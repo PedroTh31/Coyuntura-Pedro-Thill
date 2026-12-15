@@ -18,8 +18,8 @@
     "precios_cantidades_comex": "2026Q2",
     "icc": "2026-10"
   },
-  "fecha": "2026-12-14",
-  "hora_envio": "07:10:43",
+  "fecha": "2026-12-15",
+  "hora_envio": "07:11:09",
   "zona": "America/Argentina/Buenos_Aires",
   "disparo": "workflow_dispatch",
   "datos_al_momento_del_envio": false
