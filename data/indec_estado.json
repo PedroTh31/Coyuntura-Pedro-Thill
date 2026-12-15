@@ -7,13 +7,6 @@
   },
   "corridas": [
     {
-      "disparo": "schedule",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-12-03",
-      "hora": "09:14:02"
-    },
-    {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [],
@@ -215,6 +208,13 @@
       "fallbacks": [],
       "fecha": "2026-12-14",
       "hora": "17:43:37"
+    },
+    {
+      "disparo": "schedule",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-15",
+      "hora": "04:22:26"
     }
   ],
   "fallback_dg_vacios": [],

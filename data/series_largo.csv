@@ -15183,6 +15183,7 @@
 2026-12-09,Caución en dólares (1 día),mercados,% TNA,0.9238
 2026-12-10,Caución en dólares (1 día),mercados,% TNA,0.8602
 2026-12-11,Caución en dólares (1 día),mercados,% TNA,0.8341
+2026-12-14,Caución en dólares (1 día),mercados,% TNA,0.7884
 2024-01-02,Caución en pesos (1 día),mercados,% TNA,87.1355
 2024-01-03,Caución en pesos (1 día),mercados,% TNA,87.1638
 2024-01-04,Caución en pesos (1 día),mercados,% TNA,87.0258
@@ -15892,6 +15893,7 @@
 2026-12-09,Caución en pesos (1 día),mercados,% TNA,23.8267
 2026-12-10,Caución en pesos (1 día),mercados,% TNA,24.1692
 2026-12-11,Caución en pesos (1 día),mercados,% TNA,24.7511
+2026-12-14,Caución en pesos (1 día),mercados,% TNA,24.2176
 2004-01-01,Combustibles y energía,externo,millones de USD,441.656186
 2004-02-01,Combustibles y energía,externo,millones de USD,410.790303
 2004-03-01,Combustibles y energía,externo,millones de USD,513.388286
@@ -86392,6 +86394,7 @@
 2026-12-09,S&P MERVAL,mercados,puntos,83701.21
 2026-12-10,S&P MERVAL,mercados,puntos,84848.76
 2026-12-11,S&P MERVAL,mercados,puntos,85533.71
+2026-12-14,S&P MERVAL,mercados,puntos,87050.92
 2016-12-01,Salario mínimo (pesos constantes),social,$ de oct-2026,966616.46676
 2017-01-01,Salario mínimo (pesos constantes),social,$ de oct-2026,1014457.8403695788
 2017-02-01,Salario mínimo (pesos constantes),social,$ de oct-2026,993911.5417428984
@@ -88928,6 +88931,7 @@
 2026-12-09,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,924.8376000000001
 2026-12-10,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,868.5676000000001
 2026-12-11,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,937.5035
+2026-12-14,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,967.7432
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -90316,6 +90320,7 @@
 2026-12-09,TIR AL30 (USD),mercados,% anual,15.7304
 2026-12-10,TIR AL30 (USD),mercados,% anual,15.6205
 2026-12-11,TIR AL30 (USD),mercados,% anual,16.4214
+2026-12-14,TIR AL30 (USD),mercados,% anual,17.0973
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -91584,6 +91589,7 @@
 2026-12-09,TIR GD30 (USD),mercados,% anual,13.992
 2026-12-10,TIR GD30 (USD),mercados,% anual,13.4299
 2026-12-11,TIR GD30 (USD),mercados,% anual,14.0917
+2026-12-14,TIR GD30 (USD),mercados,% anual,14.3832
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -92851,6 +92857,7 @@
 2026-12-09,TIR GD35 (USD),mercados,% anual,13.1029
 2026-12-10,TIR GD35 (USD),mercados,% anual,13.1823
 2026-12-11,TIR GD35 (USD),mercados,% anual,13.1396
+2026-12-14,TIR GD35 (USD),mercados,% anual,13.3776
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
