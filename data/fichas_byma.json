@@ -849,6 +849,16 @@
 "interes": "Cero cupón ",
 "moneda": "Dólares"
 },
+"D30N7": {
+"codigoIsin": "AR0641523979",
+"denominacion": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPON CON VTO. 30.11.2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-12-15 00:00:00.0",
+"fechaVencimiento": "2027-11-30 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "CERO CUPON ",
+"moneda": "Dólares"
+},
 "D31M7": {
 "codigoIsin": "AR0637963668",
 "denominacion": "LETRA DEL TESORO NACIONAL VINCULADA AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 31 DE MARZO DE 2027",
@@ -1399,6 +1409,16 @@
 "interes": "Devengarán intereses a partir de la fecha de emisión, a una tasa anual del 9,45% pagaderos trimestralmente el 29 de enero, 29 de abril, 29 de julio y 29 de octubre de cada año, comenzando el 29 de julio de 2026.\n",
 "moneda": "Dólares"
 },
+"S16A7": {
+"codigoIsin": "AR0092031878",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE ABRIL DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-12-15 00:00:00.0",
+"fechaVencimiento": "2027-04-16 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento ",
+"moneda": "Pesos"
+},
 "S16F7": {
 "codigoIsin": "AR0827353779",
 "denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 16 DE FEBRERO DE 2027",
@@ -1457,6 +1477,16 @@
 "fechaVencimiento": "2027-01-29 00:00:00.0",
 "formaAmortizacion": "Integra al vencimiento",
 "interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento ",
+"moneda": "Pesos"
+},
+"S31G7": {
+"codigoIsin": "AR0064001008",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 31 DE AGOSTO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-12-15 00:00:00.0",
+"fechaVencimiento": "2027-08-31 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento  ",
 "moneda": "Pesos"
 },
 "SA24D": {
