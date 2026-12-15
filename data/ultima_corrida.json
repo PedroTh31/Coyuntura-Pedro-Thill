@@ -1,12 +1,12 @@
 {
   "fecha": "2026-12-15",
-  "hora": "11:44:37",
+  "hora": "14:44:51",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "modo": "completa",
   "ultima_completa": {
     "fecha": "2026-12-15",
-    "hora": "11:44:37",
+    "hora": "14:44:51",
     "estado": "ok"
   },
   "reintentados": null,
@@ -174,49 +174,55 @@
     "IPC Núcleo (var. mensual)": [
       {
         "clave": "148.3_INUCLEONAL_DICI_M_19:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INUCLEONAL_DICI_M_19"
       }
     ],
     "IPC Regulados (var. mensual)": [
       {
         "clave": "148.3_IREGULANAL_DICI_M_22:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_IREGULANAL_DICI_M_22"
       }
     ],
     "IPC Estacionales (var. mensual)": [
       {
         "clave": "148.3_IESTACINAL_DICI_M_25:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_IESTACINAL_DICI_M_25"
       }
     ],
     "IPC Núcleo (var. interanual)": [
       {
         "clave": "148.3_INUCLEONAL_DICI_M_19:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INUCLEONAL_DICI_M_19"
       }
     ],
     "IPC Regulados (var. interanual)": [
       {
         "clave": "148.3_IREGULANAL_DICI_M_22:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_IREGULANAL_DICI_M_22"
       }
     ],
     "IPC Estacionales (var. interanual)": [
       {
         "clave": "148.3_IESTACINAL_DICI_M_25:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "la API devolvió 0 filas",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_IESTACINAL_DICI_M_25"
       }
     ],
     "IPC división: Alimentos y bebidas no alcohólicas": [
@@ -1094,35 +1100,35 @@
       "indicadores": [
         "Recaudación: créditos y débitos (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_DEREC_2001_M_20": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: derechos de exportación (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_GANAN_2001_M_9": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: Ganancias (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_IVA_2001_M_3": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: IVA (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_SISTE_2001_M_24": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: seguridad social (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_TOTAL_2001_M_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
@@ -1130,126 +1136,126 @@
         "Recaudación tributaria (pesos constantes)",
         "Presión tributaria nacional (% del PBI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_AARIADOTAC_2012_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: asalariados públicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_AARIADOTAC_2012_M_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: asalariados privados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_AARIADOTAC_2012_M_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: casas particulares"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_34": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: autónomos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: monotributistas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_43": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: monotributo social"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_TL_SIN_TAC_2012_M_15": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-08, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado (SIPA)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "165.1_AAUH_0_0_3": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "AUH en canastas (CBT hogar de 4)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.2_ISAC_NIVELRAL_0_M_18_63": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "ISAC (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.2_ISAC_SIN_EDAD_0_M_23_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "ISAC (desestacionalizado)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.3_ISAC_CEMENAND_0_0_21_29": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Insumos de la construcción: cemento portland"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_EXPORTACIOIOS__25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Exportaciones de utilitarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_EXPORTACIOLES__25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Exportaciones de automóviles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_PRODUCCIONIOS__22": {
       "motivo": "la API devolvió 718 de 766 filas (historia cortada)",
       "indicadores": [
         "Producción de utilitarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_PRODUCCIONLES__22": {
       "motivo": "la API devolvió 718 de 766 filas (historia cortada)",
       "indicadores": [
         "Producción de automóviles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_VENTAS_MERTAL_III__49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Ventas al mercado interno: vehículos importados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_VENTAS_MERTAL__49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Ventas al mercado interno: vehículos nacionales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "331.1_OTRAS_OPERDES__39": {
       "motivo": "la API devolvió 160 de 281 filas (historia cortada)",
@@ -1257,7 +1263,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -1265,70 +1271,70 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 1
+      "racha": 2
     },
     "359.3_ACERO_CRUDUDO__11": {
       "motivo": "la API devolvió 717 de 741 filas (historia cortada)",
       "indicadores": [
         "Producción de acero crudo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_COMERCIO_ERIA__20": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: comercio e industria"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_DEMANDA_REIAL__19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: residencial"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_DEMANDA_TOTAL__13": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: total"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -1336,371 +1342,371 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACCRO_0_T_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: situación macroeconómica"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACGBA_0_T_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: Gran Buenos Aires"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACIOR_0_T_31": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: interior"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACLES_0_T_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: bienes durables e inmuebles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACNAL_0_T_43": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: situación personal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACTAL_0_T_30": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: Capital Federal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_ICC_NACIONNAL_0_T_12": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: nacional"
       ],
-      "racha": 1
+      "racha": 2
     },
     "40.3_VC_0_M_15": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Faena de vacunos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_ASIGNACIONIJO_0_T_26_67": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: asignaciones familiares y AUH (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_CAPITAL_ENION_0_T_22_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_ENERGIAGIA_0_T_7_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: subsidios a la energía (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_JUBILACIONVAS_0_T_36_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENIAL_0_T_53_66": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENION_0_T_46_94": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENLUD_0_T_42_88": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENRAS_0_T_42_55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSPORTERTE_0_T_10_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: subsidios al transporte (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_AGIAS_0_M_59_12": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_AGION_0_M_41_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_EDIAS_0_M_42_42": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_EDION_0_M_24_92": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_ENIAS_0_M_40_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_OTIAS_0_M_38_72": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_OTION_0_M_20_10": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_TRION_0_M_25_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_VIIAS_0_M_41_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_VIION_0_M_23_52": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.1_SERIE_DESEADA_0_0_24_58": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI manufacturero (desestacionalizado)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.1_SERIE_ORIGNAL_0_0_14_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI manufacturero (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_ALIMENTOS_DAS_0_0_17_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Alimentos y bebidas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_INDUSTRIASCAS_0_0_28_0": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Industrias metálicas básicas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MADERA_PAPION_0_0_30_66": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Madera, papel, edición e impresión"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MAQUINARIAIPO_0_0_17_14": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.2% (tolerancia 1%)",
       "indicadores": [
         "IPI · Maquinaria y equipo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MUEBLES_CORAS_0_0_49_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Muebles y colchones, y otras industrias manufactureras"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_OTROS_EQUITOS_0_0_35_77": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Otros equipos, aparatos e instrumentos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_OTRO_EQUIPRTE_0_0_25_29": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Otro equipo de transporte"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRENDAS_VEADO_0_0_28_88": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Prendas de vestir, cuero y calzado"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_ACO_0_0_16_81": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos de tabaco"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_COS_0_0_32_70": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos minerales no metálicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_ICO_0_0_25_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos de caucho y plástico"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_LES_0_0_18_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos textiles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_TAL_0_0_15_15": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.2% (tolerancia 1%)",
       "indicadores": [
         "IPI · Productos de metal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_REFINACIONEAR_0_0_45_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Refinación del petróleo, coque y combustible nuclear"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_SUSTANCIASCOS_0_0_29_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Sustancias y productos químicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_VEHICULOS_TES_0_0_54_37": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Vehículos automotores, carrocerías, remolques y autopartes"
       ],
-      "racha": 1
+      "racha": 2
     },
     "455.1_VENTAS_PREADA_0_M_44_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en supermercados (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "455.1_VENTAS_PRENAL_0_M_34_10": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en supermercados (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "456.1_VENTAS_PREADA_0_M_44_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "456.1_VENTAS_PRENAL_0_M_34_85": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "458.1_VENTAS_TOTADA_0_M_52_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en centros de compras (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "458.1_VENTAS_TOTNAL_0_M_42_19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en centros de compras (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "58.1_MP_0_M_24": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
@@ -1709,7 +1715,7 @@
         "Jubilación mínima (pesos constantes)",
         "Jubilación mínima en canastas (CBT hogar de 4)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -1717,56 +1723,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -1774,105 +1780,105 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTEIOS_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: prendarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTEIOS_0_M_34": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: hipotecarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTELES_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: personales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETAS_0_M_30": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: tarjetas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETOS_0_M_31": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: adelantos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETOS_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: documentos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.8% (tolerancia 1%)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "los últimos 12 períodos difieren del CSV un 5.6% (tolerancia 1%)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 1
+      "racha": 2
     }
   },
   "datos_gob_csv_descartados": {

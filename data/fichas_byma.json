@@ -2029,6 +2029,16 @@
 "interes": "Cero cupón",
 "moneda": "Pesos"
 },
+"TXS8C": {
+"codigoIsin": "AR0667778010",
+"denominacion": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-03-31 00:00:00.0",
+"fechaVencimiento": "2028-09-29 00:00:00.0",
+"formaAmortizacion": "El capital será ajustado por el Coeficiente de Estabilización de Referencia (CER) informado por el BCRA, correspondiente al período transcurrido entre los 10 días hábiles anteriores a la fecha de emisión y los 10 días hábiles anteriores a la fecha de vencimiento del servicio de amortización de capital correspondiente.\nAmortización: Íntegra al vencimiento.",
+"interes": "Cero cupon",
+"moneda": "Pesos"
+},
 "TXS8D": {
 "codigoIsin": "AR0667778010",
 "denominacion": "BONO DEL TESORO NACIONAL EN PESOS CERO CUPÓN CON AJUSTE POR CER VENCIMIENTO 29 DE SEPTIEMBRE DE 2028",
