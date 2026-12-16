@@ -59962,6 +59962,7 @@
 2026-08-01,IPC Estacionales (var. interanual),precios,% i.a.,24.03015642152333
 2026-09-01,IPC Estacionales (var. interanual),precios,% i.a.,24.9332091428621
 2026-10-01,IPC Estacionales (var. interanual),precios,% i.a.,28.243542836259184
+2026-11-01,IPC Estacionales (var. interanual),precios,% i.a.,27.13090329983632
 2017-01-01,IPC Estacionales (var. mensual),precios,% mensual,1.6969000000000012
 2017-02-01,IPC Estacionales (var. mensual),precios,% mensual,0.6269610971425976
 2017-03-01,IPC Estacionales (var. mensual),precios,% mensual,2.3963570447893767
@@ -60080,6 +60081,7 @@
 2026-08-01,IPC Estacionales (var. mensual),precios,% mensual,-0.8643353600333192
 2026-09-01,IPC Estacionales (var. mensual),precios,% mensual,2.946962740155401
 2026-10-01,IPC Estacionales (var. mensual),precios,% mensual,5.517281040346633
+2026-11-01,IPC Estacionales (var. mensual),precios,% mensual,-0.44596914054745307
 2016-12-01,IPC Nacional - Nivel general,precios,índice,100.0
 2017-01-01,IPC Nacional - Nivel general,precios,índice,101.5859
 2017-02-01,IPC Nacional - Nivel general,precios,índice,103.6859
@@ -60302,6 +60304,7 @@
 2026-08-01,IPC Núcleo (var. interanual),precios,% i.a.,31.908890192454574
 2026-09-01,IPC Núcleo (var. interanual),precios,% i.a.,31.62470113715321
 2026-10-01,IPC Núcleo (var. interanual),precios,% i.a.,30.705779105872843
+2026-11-01,IPC Núcleo (var. interanual),precios,% i.a.,29.189311874164048
 2017-01-01,IPC Núcleo (var. mensual),precios,% mensual,1.5039000000000025
 2017-02-01,IPC Núcleo (var. mensual),precios,% mensual,1.6813147081047974
 2017-03-01,IPC Núcleo (var. mensual),precios,% mensual,1.9331366479185652
@@ -60420,6 +60423,7 @@
 2026-08-01,IPC Núcleo (var. mensual),precios,% mensual,1.8114029123214692
 2026-09-01,IPC Núcleo (var. mensual),precios,% mensual,1.6763482079207526
 2026-10-01,IPC Núcleo (var. mensual),precios,% mensual,1.5031049753461145
+2026-11-01,IPC Núcleo (var. mensual),precios,% mensual,1.448164968651211
 2017-12-01,IPC Regulados (var. interanual),precios,% i.a.,38.6978
 2018-01-01,IPC Regulados (var. interanual),precios,% i.a.,39.12440101632026
 2018-02-01,IPC Regulados (var. interanual),precios,% i.a.,40.16336957055309
@@ -60527,6 +60531,7 @@
 2026-08-01,IPC Regulados (var. interanual),precios,% i.a.,43.724012809374926
 2026-09-01,IPC Regulados (var. interanual),precios,% i.a.,43.306453073437524
 2026-10-01,IPC Regulados (var. interanual),precios,% i.a.,43.716337076195664
+2026-11-01,IPC Regulados (var. interanual),precios,% i.a.,43.33817793424481
 2017-01-01,IPC Regulados (var. mensual),precios,% mensual,1.8182999999999838
 2017-02-01,IPC Regulados (var. mensual),precios,% mensual,4.03984352518163
 2017-03-01,IPC Regulados (var. mensual),precios,% mensual,3.845972306658263
@@ -60645,6 +60650,7 @@
 2026-08-01,IPC Regulados (var. mensual),precios,% mensual,2.2365656684014246
 2026-09-01,IPC Regulados (var. mensual),precios,% mensual,2.3361746789199334
 2026-10-01,IPC Regulados (var. mensual),precios,% mensual,2.8582919578031385
+2026-11-01,IPC Regulados (var. mensual),precios,% mensual,2.6180164415332774
 2016-12-01,IPC división: Alimentos y bebidas no alcohólicas,precios,índice,100.0
 2017-01-01,IPC división: Alimentos y bebidas no alcohólicas,precios,índice,101.3024
 2017-02-01,IPC división: Alimentos y bebidas no alcohólicas,precios,índice,103.1605
@@ -112533,18 +112539,18 @@
 2025-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.534771337593352
 2025-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.325643379158066
 2025-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.223240349454986
-2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.803247423062402
+2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.80324742306238
 2025-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,14.407144916624226
 2025-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,15.318432255160875
 2025-07-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,22.325302769886022
 2025-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,53.827214933385314
 2025-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.940727634307432
-2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.31361446072888
+2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.313614460728857
 2025-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.658462105683487
 2025-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,8.773066814959973
 2026-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.79077445069947
 2026-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.770780566939496
-2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.83603950064928
+2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.8360395006492576
 2026-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.5411719288307637
 2026-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.415353165401422
 2026-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,1.6244372448223743
@@ -112558,18 +112564,18 @@
 2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
 2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
 2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341607
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
 2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
 2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
 2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
 2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
 2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.599709985431673
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
 2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
 2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
 2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
 2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888535
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
 2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
 2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
 2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423
