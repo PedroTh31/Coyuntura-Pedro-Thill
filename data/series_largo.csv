@@ -15197,6 +15197,7 @@
 2026-12-10,Caución en dólares (1 día),mercados,% TNA,0.8602
 2026-12-11,Caución en dólares (1 día),mercados,% TNA,0.8341
 2026-12-14,Caución en dólares (1 día),mercados,% TNA,0.7884
+2026-12-15,Caución en dólares (1 día),mercados,% TNA,0.6413000000000001
 2024-01-02,Caución en pesos (1 día),mercados,% TNA,87.1355
 2024-01-03,Caución en pesos (1 día),mercados,% TNA,87.1638
 2024-01-04,Caución en pesos (1 día),mercados,% TNA,87.0258
@@ -15907,6 +15908,7 @@
 2026-12-10,Caución en pesos (1 día),mercados,% TNA,24.1692
 2026-12-11,Caución en pesos (1 día),mercados,% TNA,24.7511
 2026-12-14,Caución en pesos (1 día),mercados,% TNA,24.2176
+2026-12-15,Caución en pesos (1 día),mercados,% TNA,23.9558
 2004-01-01,Combustibles y energía,externo,millones de USD,441.656186
 2004-02-01,Combustibles y energía,externo,millones de USD,410.790303
 2004-03-01,Combustibles y energía,externo,millones de USD,513.388286
@@ -19867,12 +19869,13 @@
 2026-11-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70703692.4412
 2026-11-26,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70366209.312
 2026-11-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70464122.8032
-2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71075050.266
-2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71573924.9526
+2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71076658.7355
+2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71572305.7063
 2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71495661.5145
-2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71628494.9016
+2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71630113.7344
 2026-12-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71720541.7995
 2026-12-09,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72004767.8664
+2026-12-10,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72329592.979
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -20413,12 +20416,13 @@
 2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127261.198
 2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.262
 2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129887.164
-2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132460.625
-2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132551.106
-2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132510.771
-2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133285.404
-2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134896.176
-2026-12-09,Depósitos: sector privado en pesos,mercados,miles de millones de $,130424.91500000001
+2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132461.285
+2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132547.141
+2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132510.942
+2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133277.315
+2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134896.19
+2026-12-09,Depósitos: sector privado en pesos,mercados,miles de millones de $,130250.68800000001
+2026-12-10,Depósitos: sector privado en pesos,mercados,miles de millones de $,130371.32
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -40581,6 +40585,7 @@
 2026-12-10,Dólar mayorista (A3500),monetario_financiero,$/USD,1628.0915
 2026-12-11,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.1393
 2026-12-14,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.4082
+2026-12-15,Dólar mayorista (A3500),monetario_financiero,$/USD,1627.9758
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -78715,6 +78720,7 @@
 2026-12-04,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49259.0
 2026-12-09,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49321.0
 2026-12-10,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49601.0
+2026-12-11,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49688.0
 2004-01-01,Resto (importaciones por uso),externo,millones de USD,7.012686
 2004-02-01,Resto (importaciones por uso),externo,millones de USD,8.426854
 2004-03-01,Resto (importaciones por uso),externo,millones de USD,11.993789
@@ -88991,6 +88997,7 @@
 2026-12-10,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,868.5676000000001
 2026-12-11,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,937.5035
 2026-12-14,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,967.7432
+2026-12-15,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,886.6099999999999
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -90381,6 +90388,7 @@
 2026-12-10,TIR AL30 (USD),mercados,% anual,15.6205
 2026-12-11,TIR AL30 (USD),mercados,% anual,16.4214
 2026-12-14,TIR AL30 (USD),mercados,% anual,17.0973
+2026-12-15,TIR AL30 (USD),mercados,% anual,16.2262
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -91650,6 +91658,7 @@
 2026-12-10,TIR GD30 (USD),mercados,% anual,13.4299
 2026-12-11,TIR GD30 (USD),mercados,% anual,14.0917
 2026-12-14,TIR GD30 (USD),mercados,% anual,14.3832
+2026-12-15,TIR GD30 (USD),mercados,% anual,13.5361
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -92918,6 +92927,7 @@
 2026-12-10,TIR GD35 (USD),mercados,% anual,13.1823
 2026-12-11,TIR GD35 (USD),mercados,% anual,13.1396
 2026-12-14,TIR GD35 (USD),mercados,% anual,13.3776
+2026-12-15,TIR GD35 (USD),mercados,% anual,13.0245
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
@@ -93466,6 +93476,7 @@
 2026-12-09,Tasa BADLAR (bancos privados),mercados,% TNA,22.375
 2026-12-10,Tasa BADLAR (bancos privados),mercados,% TNA,23.5
 2026-12-11,Tasa BADLAR (bancos privados),mercados,% TNA,22.875
+2026-12-14,Tasa BADLAR (bancos privados),mercados,% TNA,22.8125
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -102198,6 +102209,7 @@
 2026-12-09,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.6875
 2026-12-10,Tasa TAMAR (total bancos),monetario_financiero,% TNA,25.125
 2026-12-11,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.5625
+2026-12-14,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.8125
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -102725,6 +102737,7 @@
 2026-12-09,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.75
 2026-12-10,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.0625
 2026-12-11,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.25
+2026-12-14,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.3125
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -103206,6 +103219,7 @@
 2026-12-09,Tasa TM20,mercados,% TNA,22.1875
 2026-12-10,Tasa TM20,mercados,% TNA,24.1875
 2026-12-11,Tasa TM20,mercados,% TNA,23.1875
+2026-12-14,Tasa TM20,mercados,% TNA,22.375
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -105331,6 +105345,7 @@
 2026-12-09,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.08
 2026-12-10,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.39
 2026-12-11,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.0
+2026-12-14,Tasa call interbancaria (BAIBAR),mercados,% TNA,24.07
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -106096,6 +106111,7 @@
 2026-12-09,Tasa de pases entre terceros a 1 día,mercados,% TNA,23.99
 2026-12-10,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.51
 2026-12-11,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.65
+2026-12-14,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.62
 2024-09-02,Tasa de plazo fijo a 30 días,mercados,% TNA,37.43
 2024-09-03,Tasa de plazo fijo a 30 días,mercados,% TNA,37.3
 2024-09-04,Tasa de plazo fijo a 30 días,mercados,% TNA,37.24
@@ -106644,6 +106660,7 @@
 2026-12-09,Tasa de plazo fijo a 30 días,mercados,% TNA,21.17
 2026-12-10,Tasa de plazo fijo a 30 días,mercados,% TNA,22.46
 2026-12-11,Tasa de plazo fijo a 30 días,mercados,% TNA,22.38
+2026-12-14,Tasa de plazo fijo a 30 días,mercados,% TNA,21.41
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0

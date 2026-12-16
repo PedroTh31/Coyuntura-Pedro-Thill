@@ -9,151 +9,151 @@
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-15",
+    "fecha": "2026-12-16",
     "resumen": {
       "bono_usd:AE38": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1269,
+        "filas": 1270,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:AL29": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1270,
+        "filas": 1271,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:AL30": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
-        "filas": 1270,
+        "filas": 1271,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:AL35": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
+          "distintos": 0
+        },
+        "desde": "2021-09-23",
+        "difs_mae": 0,
+        "filas": 1271,
+        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
+        "ultimo": "2026-12-15"
+      },
+      "bono_usd:AL41": {
+        "byma_cruce": {
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-23",
         "difs_mae": 0,
         "filas": 1270,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-14"
-      },
-      "bono_usd:AL41": {
-        "byma_cruce": {
-          "dias": 106,
-          "distintos": 0
-        },
-        "desde": "2021-09-23",
-        "difs_mae": 0,
-        "filas": 1269,
-        "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD29": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-27",
         "difs_mae": 0,
-        "filas": 1265,
+        "filas": 1266,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD30": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-24",
         "difs_mae": 0,
-        "filas": 1269,
+        "filas": 1270,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD35": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-27",
         "difs_mae": 0,
-        "filas": 1268,
+        "filas": 1269,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD38": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-30",
         "difs_mae": 0,
-        "filas": 1251,
+        "filas": 1252,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD41": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-09-30",
         "difs_mae": 0,
-        "filas": 1258,
+        "filas": 1259,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "bono_usd:GD46": {
         "byma_cruce": {
-          "dias": 106,
+          "dias": 107,
           "distintos": 0
         },
         "desde": "2021-11-10",
         "difs_mae": 0,
-        "filas": 1226,
+        "filas": 1227,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
         "estado": "ok"
       },
       "ust:1 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "ust:2 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "ust:3 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "ust:5 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       },
       "ust:6 Mo": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-14"
+        "ultimo": "2026-12-15"
       }
     }
   }
