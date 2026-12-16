@@ -1,12 +1,12 @@
 {
   "periodos_anunciados": {
-    "ipc": "2026-10",
+    "ipc": "2026-11",
     "salarios": "2026-09",
     "emae": "2026-09",
     "ica": "2026-10",
     "mercado_trabajo": "2026Q2",
     "informe_avance": "2026Q2",
-    "canastas": "2026-10",
+    "canastas": "2026-11",
     "pobreza": "2026-S1",
     "ipi_manufacturero": "2026-10",
     "ipi_minero": "2026-10",
@@ -18,8 +18,8 @@
     "precios_cantidades_comex": "2026Q2",
     "icc": "2026-10"
   },
-  "fecha": "2026-12-15",
-  "hora_envio": "07:11:09",
+  "fecha": "2026-12-16",
+  "hora_envio": "07:10:45",
   "zona": "America/Argentina/Buenos_Aires",
   "disparo": "workflow_dispatch",
   "datos_al_momento_del_envio": false
