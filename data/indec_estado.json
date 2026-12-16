@@ -11,13 +11,6 @@
       "error_autenticacion": false,
       "fallbacks": [],
       "fecha": "2026-12-08",
-      "hora": "06:38:08"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-12-08",
       "hora": "10:36:04"
     },
     {
@@ -229,6 +222,13 @@
       "fallbacks": [],
       "fecha": "2026-12-16",
       "hora": "01:41:09"
+    },
+    {
+      "disparo": "schedule",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-16",
+      "hora": "06:26:29"
     }
   ],
   "fallback_dg_vacios": [],
