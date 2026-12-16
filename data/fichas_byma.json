@@ -699,6 +699,16 @@
 "interes": "Se pagarán intereses el 7 de noviembre de 2026, 7 de diciembre de 2026 y el 12 de enero\nde 2027 a la tasa TAMAR Privada más un margen fijo del 4,65% nominal anual",
 "moneda": "Pesos"
 },
+"CO27D": {
+"codigoIsin": "USP79171AF45",
+"denominacion": "TÍTULOS DE DEUDA STEP UP CON VENCIMIENTO EN 2029",
+"emisor": "Provincia de Córdoba",
+"fechaEmision": "2017-07-07 00:00:00.0",
+"fechaVencimiento": "2029-02-01 00:00:00.0",
+"formaAmortizacion": "Aviso de transferencia por cambio en las condiciones de emision 27.01.21:\nEl capital será abonado en 4 cuotas semestrales iguales pagaderas el 1 de agosto y 1 de febrero, iniciando el 01.08.2027.",
+"interes": "Aviso de transferencia por cambio en las condiciones de emision 27.01.21:\nDevengarán intereses semestralmente de la siguiente manera:\na) Desde el 26.01.2021 (inclusive) hasta el 01.08.2021 (exclusive): 3% nominal anual,\nb) Desde el 01.08.2021 (inclusive) hasta el 01.08.2022 (exclusive): 5% nominal anual, y\nc) Desde el 01.08.2022 (inclusive) hasta el 01.02.2029 (exclusive): 6,875% nominal anual.\nLa primera fecha de pago será el 01.02.2021.",
+"moneda": "Dólares"
+},
 "CO2D7": {
 "codigoIsin": "AR0569903542",
 "denominacion": "TÍTULOS DE DEUDA CLASE 5",
@@ -1498,6 +1508,16 @@
 "formaAmortizacion": "02.03.21:TRANSFERENCIA DE LISTADO POR CAMBIO DE CONDICIONES DE EMISIÓN\nEl capital será abonado en 10 cuotas semestrales que se calcularán de la siguiente manera:\na) Las cuotas pagaderas el 01.06.2023 y el 01.12.2023 serán iguales al 5% del capital.\nb) Las cuotas pagaderas el 01.06.2024 y el 01.12.2024 serán iguales al 7,5% del capital.\nc) Las cuotas pagaderas desde el 01.06.2025 (inclusive) hasta la fecha de vencimiento (inclusive) serán iguales 12,50%",
 "interes": "02.03.21:TRANSFERENCIA DE LISTADO POR CAMBIO DE CONDICIONES DE EMISIÓN\nDevengarán intereses semestralmente de la siguiente manera:\na) Desde el 24.02.2021 (inclusive) hasta el 01.06.2021 (exclusive): 4% nominal anual,\nb) Desde el 01.06.2021 (inclusive) hasta el 01.06.2022 (exclusive): 5% nominal anual, y\nc) Desde el 01.06.2022 (inclusive) hasta el 01.12.2027 (exclusive): 8,50% nominal anual.\nLa primera fecha de pago será el 01.06.2021.",
 "moneda": "Dólares"
+},
+"SE7C": {
+"codigoIsin": "AR0048313164",
+"denominacion": "LETRA DEL TESORO NACIONAL CAPITALIZABLE EN PESOS CON VENCIMIENTO 29 DE ENERO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-08-31 00:00:00.0",
+"fechaVencimiento": "2027-01-29 00:00:00.0",
+"formaAmortizacion": "Integra al vencimiento",
+"interes": "Pagarán una tasa efectiva mensual capitalizable mensualmente hasta el vencimiento del instrumento ",
+"moneda": "Pesos"
 },
 "SFD34": {
 "codigoIsin": "USP84641AD49",
