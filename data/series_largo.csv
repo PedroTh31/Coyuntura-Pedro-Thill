@@ -11587,6 +11587,7 @@
 2026-08-01,Canasta de crianza: de 1 a 3 años,social,$ por mes,663900.36
 2026-09-01,Canasta de crianza: de 1 a 3 años,social,$ por mes,679815.57
 2026-10-01,Canasta de crianza: de 1 a 3 años,social,$ por mes,704197.56
+2026-11-01,Canasta de crianza: de 1 a 3 años,social,$ por mes,716786.0
 2020-01-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,17085.06
 2020-02-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,17162.67
 2020-03-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,17755.14
@@ -11669,6 +11670,7 @@
 2026-08-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,567242.81
 2026-09-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,579751.87
 2026-10-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,600444.93
+2026-11-01,Canasta de crianza: de 4 a 5 años,social,$ por mes,608989.0
 2020-01-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,21425.18
 2020-02-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,21521.46
 2020-03-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,22303.95
@@ -11751,6 +11753,7 @@
 2026-08-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,713069.84
 2026-09-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,728849.59
 2026-10-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,754868.96
+2026-11-01,Canasta de crianza: de 6 a 12 años,social,$ por mes,765721.0
 2020-01-01,Canasta de crianza: menores de 1 año,social,$ por mes,17963.41
 2020-02-01,Canasta de crianza: menores de 1 año,social,$ por mes,18010.6
 2020-03-01,Canasta de crianza: menores de 1 año,social,$ por mes,18662.27
@@ -11833,6 +11836,7 @@
 2026-08-01,Canasta de crianza: menores de 1 año,social,$ por mes,557302.92
 2026-09-01,Canasta de crianza: menores de 1 año,social,$ por mes,570831.58
 2026-10-01,Canasta de crianza: menores de 1 año,social,$ por mes,591320.3
+2026-11-01,Canasta de crianza: menores de 1 año,social,$ por mes,602230.0
 2018-10-29,Canje MEP/CCL,mercados,%,-0.43278333784148026
 2018-10-30,Canje MEP/CCL,mercados,%,1.228501228501222
 2018-10-31,Canje MEP/CCL,mercados,%,2.0873921514055205
@@ -56737,7 +56741,8 @@
 2026-07-01,ICC: gastos generales (var. mensual),precios,% mensual,2.3
 2026-08-01,ICC: gastos generales (var. mensual),precios,% mensual,2.5
 2026-09-01,ICC: gastos generales (var. mensual),precios,% mensual,1.6
-2026-10-01,ICC: gastos generales (var. mensual),precios,% mensual,1.8
+2026-10-01,ICC: gastos generales (var. mensual),precios,% mensual,1.9
+2026-11-01,ICC: gastos generales (var. mensual),precios,% mensual,3.3
 2001-03-01,ICC: interior,real,índice,39.25
 2001-04-01,ICC: interior,real,índice,43.33
 2001-05-01,ICC: interior,real,índice,40.54
@@ -57177,8 +57182,9 @@
 2026-06-01,ICC: mano de obra (var. mensual),precios,% mensual,3.0
 2026-07-01,ICC: mano de obra (var. mensual),precios,% mensual,2.8
 2026-08-01,ICC: mano de obra (var. mensual),precios,% mensual,3.6
-2026-09-01,ICC: mano de obra (var. mensual),precios,% mensual,1.8
-2026-10-01,ICC: mano de obra (var. mensual),precios,% mensual,1.8
+2026-09-01,ICC: mano de obra (var. mensual),precios,% mensual,1.3
+2026-10-01,ICC: mano de obra (var. mensual),precios,% mensual,1.9
+2026-11-01,ICC: mano de obra (var. mensual),precios,% mensual,1.8
 2015-11-01,ICC: materiales (var. mensual),precios,% mensual,2.0
 2015-12-01,ICC: materiales (var. mensual),precios,% mensual,6.9
 2016-01-01,ICC: materiales (var. mensual),precios,% mensual,6.0
@@ -57311,6 +57317,7 @@
 2026-08-01,ICC: materiales (var. mensual),precios,% mensual,1.7
 2026-09-01,ICC: materiales (var. mensual),precios,% mensual,1.3
 2026-10-01,ICC: materiales (var. mensual),precios,% mensual,1.5
+2026-11-01,ICC: materiales (var. mensual),precios,% mensual,2.2
 2001-03-01,ICC: nacional,real,índice,38.989879290429045
 2001-04-01,ICC: nacional,real,índice,40.69387620930232
 2001-05-01,ICC: nacional,real,índice,38.17111388888888
@@ -57750,8 +57757,9 @@
 2026-06-01,ICC: nivel general (var. mensual),precios,% mensual,2.5
 2026-07-01,ICC: nivel general (var. mensual),precios,% mensual,2.2
 2026-08-01,ICC: nivel general (var. mensual),precios,% mensual,2.7
-2026-09-01,ICC: nivel general (var. mensual),precios,% mensual,1.6
+2026-09-01,ICC: nivel general (var. mensual),precios,% mensual,1.4
 2026-10-01,ICC: nivel general (var. mensual),precios,% mensual,1.7
+2026-11-01,ICC: nivel general (var. mensual),precios,% mensual,2.1
 2001-03-01,ICC: situación macroeconómica,real,índice,44.593946864686465
 2001-04-01,ICC: situación macroeconómica,real,índice,53.911479651162786
 2001-05-01,ICC: situación macroeconómica,real,índice,49.917716666666664
@@ -65063,6 +65071,7 @@
 2026-08-01,IPIB (var. mensual),precios,% mensual,2.3
 2026-09-01,IPIB (var. mensual),precios,% mensual,3.4
 2026-10-01,IPIB (var. mensual),precios,% mensual,1.5
+2026-11-01,IPIB (var. mensual),precios,% mensual,-0.2
 2016-01-01,IPIM (var. mensual),precios,% mensual,8.8
 2016-02-01,IPIM (var. mensual),precios,% mensual,4.9
 2016-03-01,IPIM (var. mensual),precios,% mensual,2.5
@@ -65193,6 +65202,7 @@
 2026-08-01,IPIM (var. mensual),precios,% mensual,2.1
 2026-09-01,IPIM (var. mensual),precios,% mensual,3.2
 2026-10-01,IPIM (var. mensual),precios,% mensual,1.6
+2026-11-01,IPIM (var. mensual),precios,% mensual,0.0
 2016-01-01,IPP (var. mensual),precios,% mensual,9.1
 2016-02-01,IPP (var. mensual),precios,% mensual,5.0
 2016-03-01,IPP (var. mensual),precios,% mensual,2.5
@@ -65323,6 +65333,7 @@
 2026-08-01,IPP (var. mensual),precios,% mensual,2.3
 2026-09-01,IPP (var. mensual),precios,% mensual,3.8
 2026-10-01,IPP (var. mensual),precios,% mensual,1.5
+2026-11-01,IPP (var. mensual),precios,% mensual,-0.3
 2012-01-01,ISAC (desestacionalizado),real,índice 2004=100,181.958699713101
 2012-02-01,ISAC (desestacionalizado),real,índice 2004=100,170.749540011812
 2012-03-01,ISAC (desestacionalizado),real,índice 2004=100,183.480648147481
