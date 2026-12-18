@@ -1187,6 +1187,7 @@
 2026-12-15,Banda cambiaria: límite inferior,monetario_financiero,$/USD,690.96
 2026-12-16,Banda cambiaria: límite inferior,monetario_financiero,$/USD,690.47
 2026-12-17,Banda cambiaria: límite inferior,monetario_financiero,$/USD,689.97
+2026-12-18,Banda cambiaria: límite inferior,monetario_financiero,$/USD,689.48
 2025-04-14,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.0
 2025-04-15,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.46
 2025-04-16,Banda cambiaria: límite superior,monetario_financiero,$/USD,1400.93
@@ -1590,6 +1591,7 @@
 2026-12-15,Banda cambiaria: límite superior,monetario_financiero,$/USD,2010.17
 2026-12-16,Banda cambiaria: límite superior,monetario_financiero,$/USD,2011.58
 2026-12-17,Banda cambiaria: límite superior,monetario_financiero,$/USD,2013.0
+2026-12-18,Banda cambiaria: límite superior,monetario_financiero,$/USD,2014.41
 2004-01-01,Base monetaria,monetario_financiero,millones de $,46991.9
 2004-02-01,Base monetaria,monetario_financiero,millones de $,46884.862068965514
 2004-03-01,Base monetaria,monetario_financiero,millones de $,44566.48387096774
@@ -10756,6 +10758,7 @@
 2026-12-15,CER (Coeficiente de Estabilización de Referencia),mercados,índice,889.84858234182
 2026-12-16,CER (Coeficiente de Estabilización de Referencia),mercados,índice,890.27605952688
 2026-12-17,CER (Coeficiente de Estabilización de Referencia),mercados,índice,890.70374206907
+2026-12-18,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.13163006703
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -55692,6 +55695,7 @@
 2026-09-01,Haber mínimo jubilatorio,social,$ por mes,428633.20212299994
 2026-10-01,Haber mínimo jubilatorio,social,$ por mes,435748.51
 2026-11-01,Haber mínimo jubilatorio,social,$ por mes,444158.46
+2026-12-01,Haber mínimo jubilatorio,social,$ por mes,453796.7
 2001-01-01,ICC: Capital Federal,real,índice,44.888888888888886
 2001-02-01,ICC: Capital Federal,real,índice,46.63299663299663
 2001-03-01,ICC: Capital Federal,real,índice,41.914191419141915
@@ -69329,11 +69333,12 @@
 2026-03-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,33817035.774193555
 2026-04-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,33740839.46666666
 2026-05-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,34356261.29032258
-2026-06-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,35430106.199999996
+2026-06-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,35431354.26666666
 2026-07-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,35541297.80645161
-2026-08-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,38433868.38709677
-2026-09-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,39620108.20967741
-2026-10-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,32362533.258064516
+2026-08-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,38439113.80645162
+2026-09-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,39024228.40000001
+2026-10-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,39763018.129032254
+2026-11-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,41730952.33333333
 2004-01-01,M2 (agregado total),monetario_financiero,millones de $,64076.126466666676
 2004-02-01,M2 (agregado total),monetario_financiero,millones de $,66188.61354137931
 2004-03-01,M2 (agregado total),monetario_financiero,millones de $,65812.61051290322
@@ -69969,14 +69974,15 @@
 2025-12-01,M3 (agregado amplio),monetario_financiero,millones de $,156765569.6451613
 2026-01-01,M3 (agregado amplio),monetario_financiero,millones de $,155916567.9032258
 2026-02-01,M3 (agregado amplio),monetario_financiero,millones de $,156762519.25
-2026-03-01,M3 (agregado amplio),monetario_financiero,millones de $,159814589.3870968
+2026-03-01,M3 (agregado amplio),monetario_financiero,millones de $,159808221.96774194
 2026-04-01,M3 (agregado amplio),monetario_financiero,millones de $,164741462.0
 2026-05-01,M3 (agregado amplio),monetario_financiero,millones de $,170210782.77419358
-2026-06-01,M3 (agregado amplio),monetario_financiero,millones de $,174585975.5333333
+2026-06-01,M3 (agregado amplio),monetario_financiero,millones de $,174587223.59999996
 2026-07-01,M3 (agregado amplio),monetario_financiero,millones de $,179040707.51612908
-2026-08-01,M3 (agregado amplio),monetario_financiero,millones de $,184468830.61290324
-2026-09-01,M3 (agregado amplio),monetario_financiero,millones de $,192692072.7419355
-2026-10-01,M3 (agregado amplio),monetario_financiero,millones de $,192692072.7419355
+2026-08-01,M3 (agregado amplio),monetario_financiero,millones de $,184474840.90322578
+2026-09-01,M3 (agregado amplio),monetario_financiero,millones de $,188053585.10000002
+2026-10-01,M3 (agregado amplio),monetario_financiero,millones de $,192722365.03225806
+2026-11-01,M3 (agregado amplio),monetario_financiero,millones de $,199237305.96666664
 2004-01-01,Manufacturas de origen agropecuario (MOA),externo,millones de USD,858.538257
 2004-02-01,Manufacturas de origen agropecuario (MOA),externo,millones de USD,940.540346
 2004-03-01,Manufacturas de origen agropecuario (MOA),externo,millones de USD,883.874646
@@ -75326,7 +75332,7 @@
 2026-08-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,77125738.44068389
 2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,79289708.31281334
 2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,81193402.06380323
-2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83905646.32351999
+2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83906059.35685332
 2004-01-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15448.187840000002
 2004-02-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15354.979072413797
 2004-03-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15329.782274193547
@@ -75601,7 +75607,7 @@
 2026-08-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,64121572.0797
 2026-09-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,65242692.165680006
 2026-10-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,67048492.462799996
-2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375954.62952666
+2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375541.59619333
 2004-01-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30373.08829666667
 2004-02-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30484.796503448273
 2004-03-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30816.393158064522
@@ -76663,7 +76669,7 @@
 2026-08-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11704.359712913601
 2026-09-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11122.146242146648
 2026-10-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11125.82264516129
-2026-11-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11342.367249842877
+2026-11-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11342.774086539313
 2016-12-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24278.20421259313
 2017-01-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24829.35300591043
 2017-02-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24376.367596872515
@@ -77143,7 +77149,7 @@
 2026-08-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6546.343012974825
 2026-09-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6601.627992480039
 2026-10-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6641.866225806451
-2026-11-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.570853484985
+2026-11-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.164016788546
 2016-12-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28618.76419291268
 2017-01-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,29127.189355453127
 2017-02-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28482.946899859784
@@ -120808,741 +120814,745 @@
 2021-01-01,Trabajo (ARKLEMS),real,índice,15224759.863454513
 2022-01-01,Trabajo (ARKLEMS),real,índice,16242706.68340816
 2023-01-01,Trabajo (ARKLEMS),real,índice,16768338.902822157
-2012-01-01,Trabajo registrado (SIPA),social,miles de personas,10896.315
-2012-02-01,Trabajo registrado (SIPA),social,miles de personas,10951.269999999999
-2012-03-01,Trabajo registrado (SIPA),social,miles de personas,10975.252000000002
-2012-04-01,Trabajo registrado (SIPA),social,miles de personas,10969.401000000002
-2012-05-01,Trabajo registrado (SIPA),social,miles de personas,10958.159
-2012-06-01,Trabajo registrado (SIPA),social,miles de personas,11007.925
-2012-07-01,Trabajo registrado (SIPA),social,miles de personas,11016.943000000001
-2012-08-01,Trabajo registrado (SIPA),social,miles de personas,11030.295
-2012-09-01,Trabajo registrado (SIPA),social,miles de personas,11033.822999999999
-2012-10-01,Trabajo registrado (SIPA),social,miles de personas,11057.305
-2012-11-01,Trabajo registrado (SIPA),social,miles de personas,11086.887
-2012-12-01,Trabajo registrado (SIPA),social,miles de personas,11116.847
-2013-01-01,Trabajo registrado (SIPA),social,miles de personas,11179.336999999998
-2013-02-01,Trabajo registrado (SIPA),social,miles de personas,11205.981999999998
-2013-03-01,Trabajo registrado (SIPA),social,miles de personas,11227.168
-2013-04-01,Trabajo registrado (SIPA),social,miles de personas,11270.189000000002
-2013-05-01,Trabajo registrado (SIPA),social,miles de personas,11348.451
-2013-06-01,Trabajo registrado (SIPA),social,miles de personas,11358.643999999998
-2013-07-01,Trabajo registrado (SIPA),social,miles de personas,11402.993
-2013-08-01,Trabajo registrado (SIPA),social,miles de personas,11473.865
-2013-09-01,Trabajo registrado (SIPA),social,miles de personas,11520.738000000001
-2013-10-01,Trabajo registrado (SIPA),social,miles de personas,11569.223000000002
-2013-11-01,Trabajo registrado (SIPA),social,miles de personas,11592.805000000002
-2013-12-01,Trabajo registrado (SIPA),social,miles de personas,11610.686
-2014-01-01,Trabajo registrado (SIPA),social,miles de personas,11606.032
-2014-02-01,Trabajo registrado (SIPA),social,miles de personas,11610.947
-2014-03-01,Trabajo registrado (SIPA),social,miles de personas,11544.952
-2014-04-01,Trabajo registrado (SIPA),social,miles de personas,11617.735999999999
-2014-05-01,Trabajo registrado (SIPA),social,miles de personas,11644.511
-2014-06-01,Trabajo registrado (SIPA),social,miles de personas,11669.614000000001
-2014-07-01,Trabajo registrado (SIPA),social,miles de personas,11684.531
-2014-08-01,Trabajo registrado (SIPA),social,miles de personas,11688.801999999998
-2014-09-01,Trabajo registrado (SIPA),social,miles de personas,11723.206999999999
-2014-10-01,Trabajo registrado (SIPA),social,miles de personas,11740.586000000001
-2014-11-01,Trabajo registrado (SIPA),social,miles de personas,11754.205999999998
-2014-12-01,Trabajo registrado (SIPA),social,miles de personas,11732.394
-2015-01-01,Trabajo registrado (SIPA),social,miles de personas,11748.298
-2015-02-01,Trabajo registrado (SIPA),social,miles de personas,11773.265
-2015-03-01,Trabajo registrado (SIPA),social,miles de personas,11795.801000000001
-2015-04-01,Trabajo registrado (SIPA),social,miles de personas,11848.838
-2015-05-01,Trabajo registrado (SIPA),social,miles de personas,11874.926000000001
-2015-06-01,Trabajo registrado (SIPA),social,miles de personas,11922.542000000001
-2015-07-01,Trabajo registrado (SIPA),social,miles de personas,11972.61
-2015-08-01,Trabajo registrado (SIPA),social,miles de personas,11997.086999999998
-2015-09-01,Trabajo registrado (SIPA),social,miles de personas,11996.689999999999
-2015-10-01,Trabajo registrado (SIPA),social,miles de personas,12011.967
-2015-11-01,Trabajo registrado (SIPA),social,miles de personas,12008.141
-2015-12-01,Trabajo registrado (SIPA),social,miles de personas,11963.664
-2016-01-01,Trabajo registrado (SIPA),social,miles de personas,11940.952000000001
-2016-02-01,Trabajo registrado (SIPA),social,miles de personas,11944.543000000001
-2016-03-01,Trabajo registrado (SIPA),social,miles de personas,11955.645
-2016-04-01,Trabajo registrado (SIPA),social,miles de personas,11956.695
-2016-05-01,Trabajo registrado (SIPA),social,miles de personas,11964.829999999998
-2016-06-01,Trabajo registrado (SIPA),social,miles de personas,11985.426999999998
-2016-07-01,Trabajo registrado (SIPA),social,miles de personas,11990.008000000002
-2016-08-01,Trabajo registrado (SIPA),social,miles de personas,11997.924
-2016-09-01,Trabajo registrado (SIPA),social,miles de personas,12012.125
-2016-10-01,Trabajo registrado (SIPA),social,miles de personas,12030.219000000001
-2016-11-01,Trabajo registrado (SIPA),social,miles de personas,12046.631
-2016-12-01,Trabajo registrado (SIPA),social,miles de personas,12050.889000000001
-2017-01-01,Trabajo registrado (SIPA),social,miles de personas,12072.693000000001
-2017-02-01,Trabajo registrado (SIPA),social,miles de personas,12082.725000000002
-2017-03-01,Trabajo registrado (SIPA),social,miles de personas,12098.652999999998
-2017-04-01,Trabajo registrado (SIPA),social,miles de personas,12099.869999999999
-2017-05-01,Trabajo registrado (SIPA),social,miles de personas,12140.128
-2017-06-01,Trabajo registrado (SIPA),social,miles de personas,12169.318000000001
-2017-07-01,Trabajo registrado (SIPA),social,miles de personas,12201.667000000001
-2017-08-01,Trabajo registrado (SIPA),social,miles de personas,12222.130000000003
-2017-09-01,Trabajo registrado (SIPA),social,miles de personas,12265.57
-2017-10-01,Trabajo registrado (SIPA),social,miles de personas,12295.796
-2017-11-01,Trabajo registrado (SIPA),social,miles de personas,12317.628000000002
-2017-12-01,Trabajo registrado (SIPA),social,miles de personas,12336.752
-2018-01-01,Trabajo registrado (SIPA),social,miles de personas,12347.955
-2018-02-01,Trabajo registrado (SIPA),social,miles de personas,12330.86
-2018-03-01,Trabajo registrado (SIPA),social,miles de personas,12341.669
-2018-04-01,Trabajo registrado (SIPA),social,miles de personas,12342.901999999998
-2018-05-01,Trabajo registrado (SIPA),social,miles de personas,12334.92
-2018-06-01,Trabajo registrado (SIPA),social,miles de personas,12311.254
-2018-07-01,Trabajo registrado (SIPA),social,miles de personas,12241.895999999999
-2018-08-01,Trabajo registrado (SIPA),social,miles de personas,12246.807
-2018-09-01,Trabajo registrado (SIPA),social,miles de personas,12220.803000000002
-2018-10-01,Trabajo registrado (SIPA),social,miles de personas,12173.752
-2018-11-01,Trabajo registrado (SIPA),social,miles de personas,12145.783
-2018-12-01,Trabajo registrado (SIPA),social,miles de personas,12128.635000000002
-2019-01-01,Trabajo registrado (SIPA),social,miles de personas,12140.865999999998
-2019-02-01,Trabajo registrado (SIPA),social,miles de personas,12154.628000000002
-2019-03-01,Trabajo registrado (SIPA),social,miles de personas,12130.669999999998
-2019-04-01,Trabajo registrado (SIPA),social,miles de personas,12140.065999999999
-2019-05-01,Trabajo registrado (SIPA),social,miles de personas,12141.409000000001
-2019-06-01,Trabajo registrado (SIPA),social,miles de personas,12133.296
-2019-07-01,Trabajo registrado (SIPA),social,miles de personas,12136.945000000002
-2019-08-01,Trabajo registrado (SIPA),social,miles de personas,12153.628999999999
-2019-09-01,Trabajo registrado (SIPA),social,miles de personas,12147.588000000002
-2019-10-01,Trabajo registrado (SIPA),social,miles de personas,12133.942000000001
-2019-11-01,Trabajo registrado (SIPA),social,miles de personas,12119.933
-2019-12-01,Trabajo registrado (SIPA),social,miles de personas,12109.622
-2020-01-01,Trabajo registrado (SIPA),social,miles de personas,12096.068000000001
-2020-02-01,Trabajo registrado (SIPA),social,miles de personas,12092.429
-2020-03-01,Trabajo registrado (SIPA),social,miles de personas,12023.612000000001
-2020-04-01,Trabajo registrado (SIPA),social,miles de personas,11862.748
-2020-05-01,Trabajo registrado (SIPA),social,miles de personas,11782.393
-2020-06-01,Trabajo registrado (SIPA),social,miles de personas,11790.070999999998
-2020-07-01,Trabajo registrado (SIPA),social,miles de personas,11817.069999999998
-2020-08-01,Trabajo registrado (SIPA),social,miles de personas,11849.134
-2020-09-01,Trabajo registrado (SIPA),social,miles de personas,11872.494
-2020-10-01,Trabajo registrado (SIPA),social,miles de personas,11886.631000000003
-2020-11-01,Trabajo registrado (SIPA),social,miles de personas,11893.59
-2020-12-01,Trabajo registrado (SIPA),social,miles de personas,11878.665
-2021-01-01,Trabajo registrado (SIPA),social,miles de personas,11910.320000000002
-2021-02-01,Trabajo registrado (SIPA),social,miles de personas,11948.19
-2021-03-01,Trabajo registrado (SIPA),social,miles de personas,12000.232
-2021-04-01,Trabajo registrado (SIPA),social,miles de personas,12061.539999999999
-2021-05-01,Trabajo registrado (SIPA),social,miles de personas,12087.678
-2021-06-01,Trabajo registrado (SIPA),social,miles de personas,12111.616
-2021-07-01,Trabajo registrado (SIPA),social,miles de personas,12141.815999999999
-2021-08-01,Trabajo registrado (SIPA),social,miles de personas,12204.463000000002
-2021-09-01,Trabajo registrado (SIPA),social,miles de personas,12269.428000000002
-2021-10-01,Trabajo registrado (SIPA),social,miles de personas,12312.104000000001
-2021-11-01,Trabajo registrado (SIPA),social,miles de personas,12356.767999999998
-2021-12-01,Trabajo registrado (SIPA),social,miles de personas,12415.069000000001
-2022-01-01,Trabajo registrado (SIPA),social,miles de personas,12455.693000000003
-2022-02-01,Trabajo registrado (SIPA),social,miles de personas,12498.065999999999
-2022-03-01,Trabajo registrado (SIPA),social,miles de personas,12548.273999999998
-2022-04-01,Trabajo registrado (SIPA),social,miles de personas,12608.289999999999
-2022-05-01,Trabajo registrado (SIPA),social,miles de personas,12669.368999999999
-2022-06-01,Trabajo registrado (SIPA),social,miles de personas,12736.711
-2022-07-01,Trabajo registrado (SIPA),social,miles de personas,12813.630000000003
-2022-08-01,Trabajo registrado (SIPA),social,miles de personas,12843.357
-2022-09-01,Trabajo registrado (SIPA),social,miles de personas,12906.519
-2022-10-01,Trabajo registrado (SIPA),social,miles de personas,12954.070000000002
-2022-11-01,Trabajo registrado (SIPA),social,miles de personas,13013.077999999998
-2022-12-01,Trabajo registrado (SIPA),social,miles de personas,13038.448
-2023-01-01,Trabajo registrado (SIPA),social,miles de personas,13087.03
-2023-02-01,Trabajo registrado (SIPA),social,miles de personas,13117.431000000002
-2023-03-01,Trabajo registrado (SIPA),social,miles de personas,13142.434
-2023-04-01,Trabajo registrado (SIPA),social,miles de personas,13179.023000000001
-2023-05-01,Trabajo registrado (SIPA),social,miles de personas,13246.957000000002
-2023-06-01,Trabajo registrado (SIPA),social,miles de personas,13289.388000000003
-2023-07-01,Trabajo registrado (SIPA),social,miles de personas,13334.958
-2023-08-01,Trabajo registrado (SIPA),social,miles de personas,13365.746
-2023-09-01,Trabajo registrado (SIPA),social,miles de personas,13372.231000000002
-2023-10-01,Trabajo registrado (SIPA),social,miles de personas,13374.081000000002
-2023-11-01,Trabajo registrado (SIPA),social,miles de personas,13365.648000000001
-2023-12-01,Trabajo registrado (SIPA),social,miles de personas,13363.699
-2024-01-01,Trabajo registrado (SIPA),social,miles de personas,13328.360999999999
-2024-02-01,Trabajo registrado (SIPA),social,miles de personas,13331.772
-2024-03-01,Trabajo registrado (SIPA),social,miles de personas,13290.676
-2024-04-01,Trabajo registrado (SIPA),social,miles de personas,13268.348
-2024-05-01,Trabajo registrado (SIPA),social,miles de personas,13262.259999999998
-2024-06-01,Trabajo registrado (SIPA),social,miles de personas,13251.504
-2024-07-01,Trabajo registrado (SIPA),social,miles de personas,13249.362
-2024-08-01,Trabajo registrado (SIPA),social,miles de personas,13273.733
-2024-09-01,Trabajo registrado (SIPA),social,miles de personas,13281.126999999999
-2024-10-01,Trabajo registrado (SIPA),social,miles de personas,13273.900000000001
-2024-11-01,Trabajo registrado (SIPA),social,miles de personas,13261.988000000001
-2024-12-01,Trabajo registrado (SIPA),social,miles de personas,12867.016
-2025-01-01,Trabajo registrado (SIPA),social,miles de personas,12873.226999999999
-2025-02-01,Trabajo registrado (SIPA),social,miles de personas,12876.496000000001
-2025-03-01,Trabajo registrado (SIPA),social,miles de personas,12864.909000000001
-2025-04-01,Trabajo registrado (SIPA),social,miles de personas,12879.265000000001
-2025-05-01,Trabajo registrado (SIPA),social,miles de personas,12889.473000000002
-2025-06-01,Trabajo registrado (SIPA),social,miles de personas,12888.988
-2025-07-01,Trabajo registrado (SIPA),social,miles de personas,12886.083
-2025-08-01,Trabajo registrado (SIPA),social,miles de personas,12882.511
-2025-09-01,Trabajo registrado (SIPA),social,miles de personas,12880.195
-2025-10-01,Trabajo registrado (SIPA),social,miles de personas,12858.083999999999
-2025-11-01,Trabajo registrado (SIPA),social,miles de personas,12850.580999999998
-2025-12-01,Trabajo registrado (SIPA),social,miles de personas,12853.51
-2026-01-01,Trabajo registrado (SIPA),social,miles de personas,12849.819999999998
-2026-02-01,Trabajo registrado (SIPA),social,miles de personas,12853.519
-2026-03-01,Trabajo registrado (SIPA),social,miles de personas,12832.592999999999
-2026-04-01,Trabajo registrado (SIPA),social,miles de personas,12797.485
-2026-05-01,Trabajo registrado (SIPA),social,miles de personas,12785.649999999998
-2026-06-01,Trabajo registrado (SIPA),social,miles de personas,12769.968
-2026-07-01,Trabajo registrado (SIPA),social,miles de personas,12755.647
-2026-08-01,Trabajo registrado (SIPA),social,miles de personas,12757.697999999999
-2012-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6067.27
-2012-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6062.039
-2012-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6072.426
-2012-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6055.565
-2012-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6065.763
-2012-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6065.276
-2012-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6063.151
-2012-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6059.99
-2012-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6058.632
-2012-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6063.378
-2012-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6069.029
-2012-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6090.804
-2013-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6089.868
-2013-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6098.129
-2013-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6105.523
-2013-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.673
-2013-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6109.314
-2013-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6103.283
-2013-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.355
-2013-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6124.699
-2013-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.537
-2013-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6116.728
-2013-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6126.71
-2013-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6122.679
-2014-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.445
-2014-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6109.576
-2014-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6090.47
-2014-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6095.312
-2014-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6104.175
-2014-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.322
-2014-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6112.171
-2014-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.353
-2014-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6120.041
-2014-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6128.197
-2014-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6135.274
-2014-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6142.377
-2015-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6163.55
-2015-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6178.009
-2015-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6187.669
-2015-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6224.575
-2015-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6228.604
-2015-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6247.45
-2015-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.238
-2015-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6266.986
-2015-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6260.55
-2015-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.187
-2015-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.652
-2015-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6222.476
-2016-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6208.428
-2016-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6206.353
-2016-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6198.951
-2016-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6188.62
-2016-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6179.573
-2016-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6171.699
-2016-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.241
-2016-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.771
-2016-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6172.911
-2016-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6180.782
-2016-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6184.737
-2016-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6186.173
-2017-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6192.758
-2017-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6189.524
-2017-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6201.643
-2017-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6198.503
-2017-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6212.942
-2017-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6227.395
-2017-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6235.648
-2017-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6235.031
-2017-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6245.857
-2017-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6257.173
-2017-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6269.604
-2017-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6280.705
-2018-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.14
-2018-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6270.576
-2018-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6278.982
-2018-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6281.798
-2018-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.416
-2018-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6254.305
-2018-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6244.001
-2018-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6234.917
-2018-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6210.098
-2018-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6195.536
-2018-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.418
-2018-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6152.24
-2019-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6146.08
-2019-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6150.064
-2019-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6133.43
-2019-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6126.715
-2019-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6120.173
-2019-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6112.479
-2019-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6105.675
-2019-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6095.122
-2019-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6066.126
-2019-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6042.874
-2019-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6023.708
-2019-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6001.621
-2020-01-01,Trabajo registrado: asalariados privados,social,miles de personas,5988.265
-2020-02-01,Trabajo registrado: asalariados privados,social,miles de personas,5990.435
-2020-03-01,Trabajo registrado: asalariados privados,social,miles de personas,5947.201
-2020-04-01,Trabajo registrado: asalariados privados,social,miles de personas,5840.177
-2020-05-01,Trabajo registrado: asalariados privados,social,miles de personas,5814.924
-2020-06-01,Trabajo registrado: asalariados privados,social,miles de personas,5808.779
-2020-07-01,Trabajo registrado: asalariados privados,social,miles de personas,5794.026
-2020-08-01,Trabajo registrado: asalariados privados,social,miles de personas,5796.435
-2020-09-01,Trabajo registrado: asalariados privados,social,miles de personas,5800.858
-2020-10-01,Trabajo registrado: asalariados privados,social,miles de personas,5802.095
-2020-11-01,Trabajo registrado: asalariados privados,social,miles de personas,5808.46
-2020-12-01,Trabajo registrado: asalariados privados,social,miles de personas,5806.21
-2021-01-01,Trabajo registrado: asalariados privados,social,miles de personas,5824.865
-2021-02-01,Trabajo registrado: asalariados privados,social,miles de personas,5837.298
-2021-03-01,Trabajo registrado: asalariados privados,social,miles de personas,5861.111
-2021-04-01,Trabajo registrado: asalariados privados,social,miles de personas,5895.491
-2021-05-01,Trabajo registrado: asalariados privados,social,miles de personas,5896.864
-2021-06-01,Trabajo registrado: asalariados privados,social,miles de personas,5901.452
-2021-07-01,Trabajo registrado: asalariados privados,social,miles de personas,5902.624
-2021-08-01,Trabajo registrado: asalariados privados,social,miles de personas,5916.307
-2021-09-01,Trabajo registrado: asalariados privados,social,miles de personas,5936.424
-2021-10-01,Trabajo registrado: asalariados privados,social,miles de personas,5950.822
-2021-11-01,Trabajo registrado: asalariados privados,social,miles de personas,5974.661
-2021-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6007.033
-2022-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6042.234
-2022-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6060.341
-2022-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6085.334
-2022-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.882
-2022-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6141.032
-2022-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6168.571
-2022-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6199.601
-2022-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6206.016
-2022-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6229.526
-2022-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6248.042
-2022-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.588
-2022-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.957
-2023-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6299.534
-2023-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6312.999
-2023-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6335.466
-2023-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6351.393
-2023-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6368.52
-2023-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6386.033
-2023-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6405.314
-2023-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6408.057
-2023-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6393.065
-2023-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6380.407
-2023-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6372.514
-2023-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6361.023
-2024-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6328.144
-2024-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6300.563
-2024-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.373
-2024-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6258.527
-2024-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6248.824
-2024-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6239.116
-2024-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6233.745
-2024-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6237.3
-2024-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6246.115
-2024-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.351
-2024-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6254.822
-2024-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6263.454
-2025-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6256.755
-2025-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6265.535
-2025-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.517
-2025-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.33
-2025-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6266.593
-2025-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6251.932
-2025-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6241.156
-2025-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6229.785
-2025-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6216.264
-2025-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6200.507
-2025-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6184.637
-2025-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6172.449
-2026-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6160.793
-2026-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6157.21
-2026-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6148.245
-2026-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6136.033
-2026-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6126.661
-2026-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6118.204
-2026-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6105.748
-2026-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6098.175
-2012-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2548.59
-2012-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2607.313
-2012-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2620.076
-2012-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2623.713
-2012-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2596.463
-2012-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2632.194
-2012-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2629.038
-2012-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2637.716
-2012-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2633.546
-2012-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2642.506
-2012-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2657.545
-2012-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2662.195
-2013-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2712.997
-2013-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2717.765
-2013-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2722.945
-2013-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2744.463
-2013-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2809.915
-2013-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2798.287
-2013-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2811.46
-2013-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2813.833
-2013-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2820.582
-2013-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2837.897
-2013-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2839.095
-2013-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2856.903
-2014-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2855.254
-2014-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2862.536
-2014-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2812.622
-2014-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2873.875
-2014-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2883.344
-2014-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2892.648
-2014-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2902.563
-2014-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2907.797
-2014-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2925.884
-2014-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2929.773
-2014-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2944.171
-2014-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2943.997
-2015-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2955.489
-2015-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2965.785
-2015-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2973.609
-2015-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2988.022
-2015-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3002.669
-2015-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3015.859
-2015-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3057.147
-2015-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3066.719
-2015-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3069.085
-2015-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3084.313
-2015-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3093.345
-2015-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3089.681
-2016-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3081.011
-2016-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3088.853
-2016-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3100.701
-2016-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3101.698
-2016-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3102.159
-2016-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3109.94
-2016-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3113.914
-2016-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3115.186
-2016-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3115.729
-2016-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3112.919
-2016-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3117.647
-2016-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3121.091
-2017-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3122.981
-2017-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3123.311
-2017-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3124.997
-2017-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3129.707
-2017-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3139.952
-2017-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3142.754
-2017-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3148.613
-2017-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3149.545
-2017-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.625
-2017-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3156.648
-2017-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3160.686
-2017-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3164.908
-2018-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3178.336
-2018-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3160.426
-2018-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3161.8
-2018-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3162.388
-2018-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.094
-2018-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.087
-2018-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.04
-2018-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3165.718
-2018-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3157.675
-2018-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3161.894
-2018-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.339
-2018-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.318
-2019-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3167.497
-2019-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3170.394
-2019-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3168.245
-2019-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3181.38
-2019-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3184.635
-2019-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3186.765
-2019-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3189.565
-2019-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3187.457
-2019-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3201.421
-2019-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3207.762
-2019-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3205.122
-2019-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3212.137
-2020-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3209.105
-2020-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3210.782
-2020-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3216.661
-2020-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3206.59
-2020-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3198.844
-2020-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3196.736
-2020-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3200.096
-2020-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3203.168
-2020-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3204.706
-2020-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3204.638
-2020-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3221.036
-2020-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3220.92
-2021-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3226.568
-2021-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3240.14
-2021-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3257.772
-2021-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3262.419
-2021-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3274.28
+2012-01-01,Trabajo registrado (SIPA),social,miles de personas,10898.547999999999
+2012-02-01,Trabajo registrado (SIPA),social,miles de personas,10954.363
+2012-03-01,Trabajo registrado (SIPA),social,miles de personas,10977.568000000001
+2012-04-01,Trabajo registrado (SIPA),social,miles de personas,10970.800000000001
+2012-05-01,Trabajo registrado (SIPA),social,miles de personas,10959.493999999999
+2012-06-01,Trabajo registrado (SIPA),social,miles de personas,11008.144999999999
+2012-07-01,Trabajo registrado (SIPA),social,miles de personas,11016.649000000001
+2012-08-01,Trabajo registrado (SIPA),social,miles de personas,11029.426999999998
+2012-09-01,Trabajo registrado (SIPA),social,miles de personas,11032.671999999999
+2012-10-01,Trabajo registrado (SIPA),social,miles de personas,11055.398
+2012-11-01,Trabajo registrado (SIPA),social,miles de personas,11085.171
+2012-12-01,Trabajo registrado (SIPA),social,miles de personas,11113.131
+2013-01-01,Trabajo registrado (SIPA),social,miles de personas,11181.131
+2013-02-01,Trabajo registrado (SIPA),social,miles de personas,11208.844999999998
+2013-03-01,Trabajo registrado (SIPA),social,miles de personas,11229.209
+2013-04-01,Trabajo registrado (SIPA),social,miles de personas,11271.259000000002
+2013-05-01,Trabajo registrado (SIPA),social,miles de personas,11349.600999999999
+2013-06-01,Trabajo registrado (SIPA),social,miles de personas,11358.787999999999
+2013-07-01,Trabajo registrado (SIPA),social,miles de personas,11402.624000000002
+2013-08-01,Trabajo registrado (SIPA),social,miles de personas,11473.072000000002
+2013-09-01,Trabajo registrado (SIPA),social,miles de personas,11519.793000000001
+2013-10-01,Trabajo registrado (SIPA),social,miles de personas,11567.810000000001
+2013-11-01,Trabajo registrado (SIPA),social,miles de personas,11591.624000000002
+2013-12-01,Trabajo registrado (SIPA),social,miles de personas,11607.842
+2014-01-01,Trabajo registrado (SIPA),social,miles de personas,11607.356
+2014-02-01,Trabajo registrado (SIPA),social,miles de personas,11613.160999999998
+2014-03-01,Trabajo registrado (SIPA),social,miles de personas,11546.393999999998
+2014-04-01,Trabajo registrado (SIPA),social,miles de personas,11618.523
+2014-05-01,Trabajo registrado (SIPA),social,miles de personas,11645.392
+2014-06-01,Trabajo registrado (SIPA),social,miles de personas,11669.569
+2014-07-01,Trabajo registrado (SIPA),social,miles de personas,11684.223
+2014-08-01,Trabajo registrado (SIPA),social,miles de personas,11688.266999999998
+2014-09-01,Trabajo registrado (SIPA),social,miles de personas,11722.465999999999
+2014-10-01,Trabajo registrado (SIPA),social,miles de personas,11739.716
+2014-11-01,Trabajo registrado (SIPA),social,miles de personas,11753.645999999999
+2014-12-01,Trabajo registrado (SIPA),social,miles de personas,11730.547
+2015-01-01,Trabajo registrado (SIPA),social,miles de personas,11749.123
+2015-02-01,Trabajo registrado (SIPA),social,miles de personas,11774.669999999998
+2015-03-01,Trabajo registrado (SIPA),social,miles de personas,11796.612000000001
+2015-04-01,Trabajo registrado (SIPA),social,miles de personas,11849.312999999998
+2015-05-01,Trabajo registrado (SIPA),social,miles de personas,11875.524
+2015-06-01,Trabajo registrado (SIPA),social,miles de personas,11922.380000000001
+2015-07-01,Trabajo registrado (SIPA),social,miles de personas,11972.374
+2015-08-01,Trabajo registrado (SIPA),social,miles de personas,11996.692000000001
+2015-09-01,Trabajo registrado (SIPA),social,miles de personas,11996.293
+2015-10-01,Trabajo registrado (SIPA),social,miles de personas,12011.504
+2015-11-01,Trabajo registrado (SIPA),social,miles de personas,12007.935000000001
+2015-12-01,Trabajo registrado (SIPA),social,miles de personas,11962.974000000002
+2016-01-01,Trabajo registrado (SIPA),social,miles de personas,11941.442000000001
+2016-02-01,Trabajo registrado (SIPA),social,miles de personas,11945.12
+2016-03-01,Trabajo registrado (SIPA),social,miles de personas,11955.916
+2016-04-01,Trabajo registrado (SIPA),social,miles de personas,11956.979
+2016-05-01,Trabajo registrado (SIPA),social,miles de personas,11965.050000000001
+2016-06-01,Trabajo registrado (SIPA),social,miles de personas,11985.341999999999
+2016-07-01,Trabajo registrado (SIPA),social,miles de personas,11989.936
+2016-08-01,Trabajo registrado (SIPA),social,miles de personas,11997.709
+2016-09-01,Trabajo registrado (SIPA),social,miles de personas,12011.890000000001
+2016-10-01,Trabajo registrado (SIPA),social,miles de personas,12030.018
+2016-11-01,Trabajo registrado (SIPA),social,miles de personas,12046.693
+2016-12-01,Trabajo registrado (SIPA),social,miles de personas,12050.635
+2017-01-01,Trabajo registrado (SIPA),social,miles de personas,12072.822000000002
+2017-02-01,Trabajo registrado (SIPA),social,miles de personas,12083.083
+2017-03-01,Trabajo registrado (SIPA),social,miles de personas,12098.702999999998
+2017-04-01,Trabajo registrado (SIPA),social,miles de personas,12099.968
+2017-05-01,Trabajo registrado (SIPA),social,miles de personas,12140.098
+2017-06-01,Trabajo registrado (SIPA),social,miles de personas,12169.293999999998
+2017-07-01,Trabajo registrado (SIPA),social,miles de personas,12201.587
+2017-08-01,Trabajo registrado (SIPA),social,miles de personas,12222.060000000001
+2017-09-01,Trabajo registrado (SIPA),social,miles de personas,12265.479
+2017-10-01,Trabajo registrado (SIPA),social,miles de personas,12295.721000000001
+2017-11-01,Trabajo registrado (SIPA),social,miles de personas,12317.663000000002
+2017-12-01,Trabajo registrado (SIPA),social,miles de personas,12336.778999999999
+2018-01-01,Trabajo registrado (SIPA),social,miles de personas,12347.921
+2018-02-01,Trabajo registrado (SIPA),social,miles de personas,12331.165000000003
+2018-03-01,Trabajo registrado (SIPA),social,miles de personas,12341.579
+2018-04-01,Trabajo registrado (SIPA),social,miles de personas,12342.882
+2018-05-01,Trabajo registrado (SIPA),social,miles de personas,12334.872000000001
+2018-06-01,Trabajo registrado (SIPA),social,miles de personas,12311.248
+2018-07-01,Trabajo registrado (SIPA),social,miles de personas,12241.866
+2018-08-01,Trabajo registrado (SIPA),social,miles de personas,12246.811
+2018-09-01,Trabajo registrado (SIPA),social,miles de personas,12220.810000000001
+2018-10-01,Trabajo registrado (SIPA),social,miles de personas,12173.68
+2018-11-01,Trabajo registrado (SIPA),social,miles de personas,12145.721
+2018-12-01,Trabajo registrado (SIPA),social,miles de personas,12128.597000000002
+2019-01-01,Trabajo registrado (SIPA),social,miles de personas,12140.82
+2019-02-01,Trabajo registrado (SIPA),social,miles de personas,12155.026000000002
+2019-03-01,Trabajo registrado (SIPA),social,miles de personas,12130.68
+2019-04-01,Trabajo registrado (SIPA),social,miles de personas,12139.938000000002
+2019-05-01,Trabajo registrado (SIPA),social,miles de personas,12141.356
+2019-06-01,Trabajo registrado (SIPA),social,miles de personas,12133.329999999998
+2019-07-01,Trabajo registrado (SIPA),social,miles de personas,12136.882
+2019-08-01,Trabajo registrado (SIPA),social,miles de personas,12153.632999999998
+2019-09-01,Trabajo registrado (SIPA),social,miles de personas,12147.573
+2019-10-01,Trabajo registrado (SIPA),social,miles de personas,12133.923999999999
+2019-11-01,Trabajo registrado (SIPA),social,miles de personas,12119.780999999999
+2019-12-01,Trabajo registrado (SIPA),social,miles de personas,12109.596
+2020-01-01,Trabajo registrado (SIPA),social,miles de personas,12096.010999999999
+2020-02-01,Trabajo registrado (SIPA),social,miles de personas,12092.956
+2020-03-01,Trabajo registrado (SIPA),social,miles de personas,12023.564
+2020-04-01,Trabajo registrado (SIPA),social,miles de personas,11862.692000000001
+2020-05-01,Trabajo registrado (SIPA),social,miles de personas,11782.335000000001
+2020-06-01,Trabajo registrado (SIPA),social,miles de personas,11789.996
+2020-07-01,Trabajo registrado (SIPA),social,miles de personas,11817.091
+2020-08-01,Trabajo registrado (SIPA),social,miles de personas,11849.154
+2020-09-01,Trabajo registrado (SIPA),social,miles de personas,11872.516
+2020-10-01,Trabajo registrado (SIPA),social,miles de personas,11886.621000000001
+2020-11-01,Trabajo registrado (SIPA),social,miles de personas,11893.354
+2020-12-01,Trabajo registrado (SIPA),social,miles de personas,11878.629
+2021-01-01,Trabajo registrado (SIPA),social,miles de personas,11910.310000000001
+2021-02-01,Trabajo registrado (SIPA),social,miles de personas,11948.774
+2021-03-01,Trabajo registrado (SIPA),social,miles de personas,12000.084
+2021-04-01,Trabajo registrado (SIPA),social,miles de personas,12061.488
+2021-05-01,Trabajo registrado (SIPA),social,miles de personas,12087.506999999998
+2021-06-01,Trabajo registrado (SIPA),social,miles de personas,12111.578
+2021-07-01,Trabajo registrado (SIPA),social,miles de personas,12141.804
+2021-08-01,Trabajo registrado (SIPA),social,miles de personas,12204.535
+2021-09-01,Trabajo registrado (SIPA),social,miles de personas,12269.469000000003
+2021-10-01,Trabajo registrado (SIPA),social,miles de personas,12312.177
+2021-11-01,Trabajo registrado (SIPA),social,miles de personas,12356.458
+2021-12-01,Trabajo registrado (SIPA),social,miles de personas,12415.07
+2022-01-01,Trabajo registrado (SIPA),social,miles de personas,12455.614
+2022-02-01,Trabajo registrado (SIPA),social,miles de personas,12498.64
+2022-03-01,Trabajo registrado (SIPA),social,miles de personas,12548.130999999998
+2022-04-01,Trabajo registrado (SIPA),social,miles de personas,12608.281
+2022-05-01,Trabajo registrado (SIPA),social,miles de personas,12669.125
+2022-06-01,Trabajo registrado (SIPA),social,miles de personas,12736.619
+2022-07-01,Trabajo registrado (SIPA),social,miles de personas,12813.697
+2022-08-01,Trabajo registrado (SIPA),social,miles de personas,12843.438
+2022-09-01,Trabajo registrado (SIPA),social,miles de personas,12906.602
+2022-10-01,Trabajo registrado (SIPA),social,miles de personas,12954.076000000001
+2022-11-01,Trabajo registrado (SIPA),social,miles de personas,13012.854999999996
+2022-12-01,Trabajo registrado (SIPA),social,miles de personas,13038.445000000002
+2023-01-01,Trabajo registrado (SIPA),social,miles de personas,13086.984999999999
+2023-02-01,Trabajo registrado (SIPA),social,miles de personas,13117.975
+2023-03-01,Trabajo registrado (SIPA),social,miles de personas,13142.303999999998
+2023-04-01,Trabajo registrado (SIPA),social,miles de personas,13179.084
+2023-05-01,Trabajo registrado (SIPA),social,miles de personas,13246.579
+2023-06-01,Trabajo registrado (SIPA),social,miles de personas,13289.195000000002
+2023-07-01,Trabajo registrado (SIPA),social,miles de personas,13334.954000000002
+2023-08-01,Trabajo registrado (SIPA),social,miles de personas,13365.877
+2023-09-01,Trabajo registrado (SIPA),social,miles de personas,13372.475
+2023-10-01,Trabajo registrado (SIPA),social,miles de personas,13374.080999999998
+2023-11-01,Trabajo registrado (SIPA),social,miles de personas,13365.431999999999
+2023-12-01,Trabajo registrado (SIPA),social,miles de personas,13363.805999999997
+2024-01-01,Trabajo registrado (SIPA),social,miles de personas,13328.285999999998
+2024-02-01,Trabajo registrado (SIPA),social,miles de personas,13332.263
+2024-03-01,Trabajo registrado (SIPA),social,miles de personas,13290.643000000002
+2024-04-01,Trabajo registrado (SIPA),social,miles de personas,13268.329
+2024-05-01,Trabajo registrado (SIPA),social,miles de personas,13261.771
+2024-06-01,Trabajo registrado (SIPA),social,miles de personas,13251.242
+2024-07-01,Trabajo registrado (SIPA),social,miles de personas,13249.408
+2024-08-01,Trabajo registrado (SIPA),social,miles de personas,13273.773999999998
+2024-09-01,Trabajo registrado (SIPA),social,miles de personas,13281.687
+2024-10-01,Trabajo registrado (SIPA),social,miles de personas,13273.876
+2024-11-01,Trabajo registrado (SIPA),social,miles de personas,13261.778
+2024-12-01,Trabajo registrado (SIPA),social,miles de personas,12867.064
+2025-01-01,Trabajo registrado (SIPA),social,miles de personas,12873.251
+2025-02-01,Trabajo registrado (SIPA),social,miles de personas,12876.841
+2025-03-01,Trabajo registrado (SIPA),social,miles de personas,12864.899
+2025-04-01,Trabajo registrado (SIPA),social,miles de personas,12879.201
+2025-05-01,Trabajo registrado (SIPA),social,miles de personas,12888.802000000001
+2025-06-01,Trabajo registrado (SIPA),social,miles de personas,12888.539000000002
+2025-07-01,Trabajo registrado (SIPA),social,miles de personas,12886.252999999999
+2025-08-01,Trabajo registrado (SIPA),social,miles de personas,12882.497000000001
+2025-09-01,Trabajo registrado (SIPA),social,miles de personas,12881.312
+2025-10-01,Trabajo registrado (SIPA),social,miles de personas,12857.946999999998
+2025-11-01,Trabajo registrado (SIPA),social,miles de personas,12849.930999999999
+2025-12-01,Trabajo registrado (SIPA),social,miles de personas,12852.563
+2026-01-01,Trabajo registrado (SIPA),social,miles de personas,12848.297999999999
+2026-02-01,Trabajo registrado (SIPA),social,miles de personas,12851.734999999999
+2026-03-01,Trabajo registrado (SIPA),social,miles de personas,12831.153999999999
+2026-04-01,Trabajo registrado (SIPA),social,miles de personas,12795.710999999998
+2026-05-01,Trabajo registrado (SIPA),social,miles de personas,12782.430999999999
+2026-06-01,Trabajo registrado (SIPA),social,miles de personas,12766.153000000002
+2026-07-01,Trabajo registrado (SIPA),social,miles de personas,12747.966
+2026-08-01,Trabajo registrado (SIPA),social,miles de personas,12748.092
+2026-09-01,Trabajo registrado (SIPA),social,miles de personas,12747.882
+2012-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6068.242
+2012-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6062.023
+2012-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6072.356
+2012-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6055.336
+2012-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6065.654
+2012-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6065.267
+2012-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6063.09
+2012-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6059.944
+2012-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6058.602
+2012-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6063.338
+2012-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6068.939
+2012-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6090.785
+2013-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6090.474
+2013-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6098.056
+2013-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6105.526
+2013-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.423
+2013-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6109.276
+2013-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6103.355
+2013-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.295
+2013-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6124.648
+2013-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.453
+2013-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6116.754
+2013-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6126.667
+2013-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6122.715
+2014-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.74
+2014-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6109.553
+2014-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6090.432
+2014-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6095.181
+2014-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6104.152
+2014-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.363
+2014-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6112.172
+2014-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6110.386
+2014-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6119.878
+2014-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6128.249
+2014-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6135.277
+2014-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6142.396
+2015-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6163.67
+2015-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6177.991
+2015-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6187.621
+2015-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6224.514
+2015-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6228.677
+2015-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6247.429
+2015-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.268
+2015-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6266.944
+2015-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6260.462
+2015-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.199
+2015-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.597
+2015-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6222.53
+2016-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6208.593
+2016-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6206.351
+2016-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6198.866
+2016-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6188.659
+2016-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6179.578
+2016-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6171.729
+2016-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.31
+2016-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.698
+2016-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6172.805
+2016-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6180.77
+2016-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6184.696
+2016-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6186.209
+2017-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6192.808
+2017-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6189.615
+2017-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6201.61
+2017-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6198.54
+2017-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6212.909
+2017-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6227.42
+2017-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6235.636
+2017-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6234.986
+2017-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6245.772
+2017-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6257.157
+2017-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6269.541
+2017-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6280.789
+2018-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.1
+2018-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6270.791
+2018-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6278.902
+2018-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6281.804
+2018-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.401
+2018-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6254.332
+2018-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6243.992
+2018-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6234.893
+2018-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6210.065
+2018-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6195.478
+2018-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6169.315
+2018-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6152.216
+2019-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6146.035
+2019-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6150.437
+2019-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6133.457
+2019-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6126.613
+2019-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6120.152
+2019-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6112.534
+2019-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6105.615
+2019-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6095.081
+2019-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6066.07
+2019-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6042.855
+2019-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6023.557
+2019-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6001.587
+2020-01-01,Trabajo registrado: asalariados privados,social,miles de personas,5988.217
+2020-02-01,Trabajo registrado: asalariados privados,social,miles de personas,5990.98
+2020-03-01,Trabajo registrado: asalariados privados,social,miles de personas,5947.161
+2020-04-01,Trabajo registrado: asalariados privados,social,miles de personas,5840.136
+2020-05-01,Trabajo registrado: asalariados privados,social,miles de personas,5814.907
+2020-06-01,Trabajo registrado: asalariados privados,social,miles de personas,5808.715
+2020-07-01,Trabajo registrado: asalariados privados,social,miles de personas,5794.035
+2020-08-01,Trabajo registrado: asalariados privados,social,miles de personas,5796.392
+2020-09-01,Trabajo registrado: asalariados privados,social,miles de personas,5800.844
+2020-10-01,Trabajo registrado: asalariados privados,social,miles de personas,5802.075
+2020-11-01,Trabajo registrado: asalariados privados,social,miles de personas,5808.239
+2020-12-01,Trabajo registrado: asalariados privados,social,miles de personas,5806.167
+2021-01-01,Trabajo registrado: asalariados privados,social,miles de personas,5824.878
+2021-02-01,Trabajo registrado: asalariados privados,social,miles de personas,5837.893
+2021-03-01,Trabajo registrado: asalariados privados,social,miles de personas,5861.015
+2021-04-01,Trabajo registrado: asalariados privados,social,miles de personas,5895.445
+2021-05-01,Trabajo registrado: asalariados privados,social,miles de personas,5896.735
+2021-06-01,Trabajo registrado: asalariados privados,social,miles de personas,5901.411
+2021-07-01,Trabajo registrado: asalariados privados,social,miles de personas,5902.58
+2021-08-01,Trabajo registrado: asalariados privados,social,miles de personas,5916.296
+2021-09-01,Trabajo registrado: asalariados privados,social,miles de personas,5936.414
+2021-10-01,Trabajo registrado: asalariados privados,social,miles de personas,5950.874
+2021-11-01,Trabajo registrado: asalariados privados,social,miles de personas,5974.381
+2021-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6007.034
+2022-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6042.235
+2022-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6060.92
+2022-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6085.292
+2022-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6115.84
+2022-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6140.844
+2022-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6168.449
+2022-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6199.596
+2022-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6205.971
+2022-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6229.524
+2022-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6248.03
+2022-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.431
+2022-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.994
+2023-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6299.648
+2023-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6313.562
+2023-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6335.476
+2023-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6351.397
+2023-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6368.184
+2023-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6385.752
+2023-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6405.186
+2023-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6407.995
+2023-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6393.071
+2023-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6380.467
+2023-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6372.467
+2023-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6361.248
+2024-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6328.346
+2024-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6301.134
+2024-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6275.444
+2024-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6258.443
+2024-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6248.384
+2024-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6238.68
+2024-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6233.547
+2024-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6237.04
+2024-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6246.271
+2024-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.496
+2024-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6254.923
+2024-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6263.712
+2025-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6257.132
+2025-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6266.08
+2025-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6253.571
+2025-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6264.266
+2025-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6265.961
+2025-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6251.22
+2025-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6240.959
+2025-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6229.397
+2025-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6216.543
+2025-10-01,Trabajo registrado: asalariados privados,social,miles de personas,6200.756
+2025-11-01,Trabajo registrado: asalariados privados,social,miles de personas,6184.919
+2025-12-01,Trabajo registrado: asalariados privados,social,miles de personas,6172.901
+2026-01-01,Trabajo registrado: asalariados privados,social,miles de personas,6161.445
+2026-02-01,Trabajo registrado: asalariados privados,social,miles de personas,6158.097
+2026-03-01,Trabajo registrado: asalariados privados,social,miles de personas,6149.11
+2026-04-01,Trabajo registrado: asalariados privados,social,miles de personas,6136.793
+2026-05-01,Trabajo registrado: asalariados privados,social,miles de personas,6127.012
+2026-06-01,Trabajo registrado: asalariados privados,social,miles de personas,6118.654
+2026-07-01,Trabajo registrado: asalariados privados,social,miles de personas,6102.376
+2026-08-01,Trabajo registrado: asalariados privados,social,miles de personas,6094.332
+2026-09-01,Trabajo registrado: asalariados privados,social,miles de personas,6086.814
+2012-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2549.848
+2012-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2610.424
+2012-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2622.462
+2012-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2625.342
+2012-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2597.908
+2012-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2632.424
+2012-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2628.804
+2012-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2636.893
+2012-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2632.425
+2012-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2640.639
+2012-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2655.918
+2012-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2658.497
+2013-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2714.181
+2013-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2720.705
+2013-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2724.985
+2013-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2745.783
+2013-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2811.105
+2013-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2798.359
+2013-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2811.15
+2013-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2813.09
+2013-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2819.72
+2013-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2836.457
+2013-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2837.956
+2013-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2854.022
+2014-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2856.279
+2014-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2864.776
+2014-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2814.104
+2014-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2874.795
+2014-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,2884.249
+2014-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,2892.562
+2014-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,2902.253
+2014-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,2907.229
+2014-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,2925.306
+2014-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,2928.85
+2014-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,2943.607
+2014-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,2942.129
+2015-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,2956.192
+2015-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,2967.211
+2015-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,2974.47
+2015-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,2988.56
+2015-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3003.195
+2015-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3015.719
+2015-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3056.88
+2015-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3066.365
+2015-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3068.776
+2015-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3083.837
+2015-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3093.193
+2015-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3088.935
+2016-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3081.335
+2016-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3089.435
+2016-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3101.059
+2016-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3101.945
+2016-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3102.376
+2016-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3109.825
+2016-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3113.771
+2016-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3115.043
+2016-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3115.599
+2016-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3112.729
+2016-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3117.749
+2016-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3120.8
+2017-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3123.061
+2017-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3123.579
+2017-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3125.081
+2017-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3129.77
+2017-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3139.957
+2017-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3142.705
+2017-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3148.541
+2017-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3149.519
+2017-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.618
+2017-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3156.588
+2017-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3160.783
+2017-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3164.85
+2018-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3178.344
+2018-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3160.516
+2018-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3161.791
+2018-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3162.365
+2018-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.066
+2018-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.057
+2018-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.013
+2018-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3165.742
+2018-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3157.713
+2018-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3161.879
+2018-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3159.378
+2018-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3158.302
+2019-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3167.499
+2019-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3170.42
+2019-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3168.23
+2019-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3181.357
+2019-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3184.613
+2019-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3186.747
+2019-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3189.552
+2019-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3187.498
+2019-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3201.455
+2019-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3207.761
+2019-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3205.117
+2019-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3212.143
+2020-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3209.101
+2020-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3210.766
+2020-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3216.658
+2020-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3206.578
+2020-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3198.83
+2020-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3196.725
+2020-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3200.093
+2020-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3203.223
+2020-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3204.725
+2020-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3204.641
+2020-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3221.016
+2020-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3220.928
+2021-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3226.549
+2021-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3240.127
+2021-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3257.758
+2021-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3262.407
+2021-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3274.274
 2021-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3279.024
-2021-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3288.131
-2021-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3299.506
-2021-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3307.42
-2021-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3319.457
-2021-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3328.213
-2021-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3337.174
-2022-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3336.862
-2022-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3335.5
-2022-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3344.298
-2022-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3349.833
-2022-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3357.041
-2022-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3365.509
-2022-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3376.099
-2022-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3369.823
-2022-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3375.037
-2022-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3378.121
-2022-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3388.635
-2022-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3388.104
-2023-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3399.915
-2023-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3411.598
-2023-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3418.325
-2023-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3428.457
-2023-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3441.811
-2023-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3450.781
-2023-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3457.9
-2023-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3468.598
-2023-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3466.627
-2023-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3468.228
-2023-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3467.974
-2023-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3474.852
-2024-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3443.5
-2024-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3443.321
-2024-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3440.855
-2024-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3436.786
+2021-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3288.144
+2021-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3299.577
+2021-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3307.429
+2021-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3319.462
+2021-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3328.174
+2021-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3337.183
+2022-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3336.815
+2022-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3335.486
+2022-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3344.276
+2022-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3349.825
+2022-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3357.039
+2022-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3365.534
+2022-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3376.14
+2022-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3369.92
+2022-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3375.049
+2022-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3378.115
+2022-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3388.564
+2022-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3388.093
+2023-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3399.83
+2023-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3411.565
+2023-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3418.31
+2023-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3428.449
+2023-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3441.812
+2023-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3450.854
+2023-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3457.995
+2023-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3468.779
+2023-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3466.62
+2023-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3468.188
+2023-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3467.849
+2023-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3474.783
+2024-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3443.347
+2024-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3443.273
+2024-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3440.884
+2024-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3436.78
 2024-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3429.26
-2024-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3425.652
-2024-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3421.768
-2024-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3420.96
-2024-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3419.336
-2024-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3420.897
-2024-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3418.581
-2024-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3414.108
-2025-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3419.6
-2025-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3407.821
-2025-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3408.155
-2025-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3408.528
+2024-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3425.792
+2024-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3421.928
+2024-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3421.19
+2024-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3419.358
+2024-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3420.815
+2024-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3418.391
+2024-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3413.971
+2025-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3419.378
+2025-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3407.754
+2025-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3408.237
+2025-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3408.521
 2025-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3401.953
-2025-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3409.516
-2025-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3406.3
-2025-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3406.066
-2025-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3407.231
-2025-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3402.92
-2025-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3397.143
-2025-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3395.4
-2026-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3391.168
-2026-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3394.506
-2026-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3395.532
-2026-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3386.649
-2026-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3385.472
-2026-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3380.055
-2026-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3383.77
-2026-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3378.35
-2012-01-01,Trabajo registrado: autónomos,social,miles de personas,408.234
-2012-02-01,Trabajo registrado: autónomos,social,miles de personas,408.144
-2012-03-01,Trabajo registrado: autónomos,social,miles de personas,407.753
+2025-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3409.727
+2025-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3406.529
+2025-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3406.326
+2025-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3407.444
+2025-10-01,Trabajo registrado: asalariados públicos,social,miles de personas,3402.944
+2025-11-01,Trabajo registrado: asalariados públicos,social,miles de personas,3397.044
+2025-12-01,Trabajo registrado: asalariados públicos,social,miles de personas,3395.359
+2026-01-01,Trabajo registrado: asalariados públicos,social,miles de personas,3390.873
+2026-02-01,Trabajo registrado: asalariados públicos,social,miles de personas,3394.433
+2026-03-01,Trabajo registrado: asalariados públicos,social,miles de personas,3395.665
+2026-04-01,Trabajo registrado: asalariados públicos,social,miles de personas,3386.648
+2026-05-01,Trabajo registrado: asalariados públicos,social,miles de personas,3385.462
+2026-06-01,Trabajo registrado: asalariados públicos,social,miles de personas,3380.317
+2026-07-01,Trabajo registrado: asalariados públicos,social,miles de personas,3384.129
+2026-08-01,Trabajo registrado: asalariados públicos,social,miles de personas,3378.581
+2026-09-01,Trabajo registrado: asalariados públicos,social,miles de personas,3379.461
+2012-01-01,Trabajo registrado: autónomos,social,miles de personas,408.237
+2012-02-01,Trabajo registrado: autónomos,social,miles de personas,408.142
+2012-03-01,Trabajo registrado: autónomos,social,miles de personas,407.752
 2012-04-01,Trabajo registrado: autónomos,social,miles de personas,408.093
 2012-05-01,Trabajo registrado: autónomos,social,miles de personas,408.112
-2012-06-01,Trabajo registrado: autónomos,social,miles de personas,408.661
+2012-06-01,Trabajo registrado: autónomos,social,miles de personas,408.66
 2012-07-01,Trabajo registrado: autónomos,social,miles de personas,408.636
 2012-08-01,Trabajo registrado: autónomos,social,miles de personas,408.273
 2012-09-01,Trabajo registrado: autónomos,social,miles de personas,408.255
 2012-10-01,Trabajo registrado: autónomos,social,miles de personas,408.283
-2012-11-01,Trabajo registrado: autónomos,social,miles de personas,408.979
-2012-12-01,Trabajo registrado: autónomos,social,miles de personas,409.964
-2013-01-01,Trabajo registrado: autónomos,social,miles de personas,411.077
-2013-02-01,Trabajo registrado: autónomos,social,miles de personas,420.817
-2013-03-01,Trabajo registrado: autónomos,social,miles de personas,422.506
+2012-11-01,Trabajo registrado: autónomos,social,miles de personas,408.98
+2012-12-01,Trabajo registrado: autónomos,social,miles de personas,409.966
+2013-01-01,Trabajo registrado: autónomos,social,miles de personas,411.081
+2013-02-01,Trabajo registrado: autónomos,social,miles de personas,420.814
+2013-03-01,Trabajo registrado: autónomos,social,miles de personas,422.504
 2013-04-01,Trabajo registrado: autónomos,social,miles de personas,423.512
 2013-05-01,Trabajo registrado: autónomos,social,miles de personas,423.761
-2013-06-01,Trabajo registrado: autónomos,social,miles de personas,424.546
+2013-06-01,Trabajo registrado: autónomos,social,miles de personas,424.545
 2013-07-01,Trabajo registrado: autónomos,social,miles de personas,425.763
 2013-08-01,Trabajo registrado: autónomos,social,miles de personas,427.687
-2013-09-01,Trabajo registrado: autónomos,social,miles de personas,429.152
-2013-10-01,Trabajo registrado: autónomos,social,miles de personas,428.43
-2013-11-01,Trabajo registrado: autónomos,social,miles de personas,426.679
-2013-12-01,Trabajo registrado: autónomos,social,miles de personas,424.924
-2014-01-01,Trabajo registrado: autónomos,social,miles de personas,423.746
-2014-02-01,Trabajo registrado: autónomos,social,miles de personas,421.446
-2014-03-01,Trabajo registrado: autónomos,social,miles de personas,423.856
-2014-04-01,Trabajo registrado: autónomos,social,miles de personas,423.283
+2013-09-01,Trabajo registrado: autónomos,social,miles de personas,429.153
+2013-10-01,Trabajo registrado: autónomos,social,miles de personas,428.431
+2013-11-01,Trabajo registrado: autónomos,social,miles de personas,426.68
+2013-12-01,Trabajo registrado: autónomos,social,miles de personas,424.926
+2014-01-01,Trabajo registrado: autónomos,social,miles de personas,423.749
+2014-02-01,Trabajo registrado: autónomos,social,miles de personas,421.443
+2014-03-01,Trabajo registrado: autónomos,social,miles de personas,423.854
+2014-04-01,Trabajo registrado: autónomos,social,miles de personas,423.282
 2014-05-01,Trabajo registrado: autónomos,social,miles de personas,420.777
-2014-06-01,Trabajo registrado: autónomos,social,miles de personas,417.401
+2014-06-01,Trabajo registrado: autónomos,social,miles de personas,417.4
 2014-07-01,Trabajo registrado: autónomos,social,miles de personas,415.325
 2014-08-01,Trabajo registrado: autónomos,social,miles de personas,413.308
 2014-09-01,Trabajo registrado: autónomos,social,miles de personas,410.623
-2014-10-01,Trabajo registrado: autónomos,social,miles de personas,408.226
-2014-11-01,Trabajo registrado: autónomos,social,miles de personas,407.134
-2014-12-01,Trabajo registrado: autónomos,social,miles de personas,406.948
-2015-01-01,Trabajo registrado: autónomos,social,miles de personas,407.048
-2015-02-01,Trabajo registrado: autónomos,social,miles de personas,412.632
-2015-03-01,Trabajo registrado: autónomos,social,miles de personas,411.242
-2015-04-01,Trabajo registrado: autónomos,social,miles de personas,411.785
+2014-10-01,Trabajo registrado: autónomos,social,miles de personas,408.227
+2014-11-01,Trabajo registrado: autónomos,social,miles de personas,407.135
+2014-12-01,Trabajo registrado: autónomos,social,miles de personas,406.95
+2015-01-01,Trabajo registrado: autónomos,social,miles de personas,407.05
+2015-02-01,Trabajo registrado: autónomos,social,miles de personas,412.629
+2015-03-01,Trabajo registrado: autónomos,social,miles de personas,411.24
+2015-04-01,Trabajo registrado: autónomos,social,miles de personas,411.783
 2015-05-01,Trabajo registrado: autónomos,social,miles de personas,411.5
-2015-06-01,Trabajo registrado: autónomos,social,miles de personas,411.642
-2015-07-01,Trabajo registrado: autónomos,social,miles de personas,411.022
-2015-08-01,Trabajo registrado: autónomos,social,miles de personas,409.864
+2015-06-01,Trabajo registrado: autónomos,social,miles de personas,411.641
+2015-07-01,Trabajo registrado: autónomos,social,miles de personas,411.023
+2015-08-01,Trabajo registrado: autónomos,social,miles de personas,409.865
 2015-09-01,Trabajo registrado: autónomos,social,miles de personas,409.962
-2015-10-01,Trabajo registrado: autónomos,social,miles de personas,408.966
-2015-11-01,Trabajo registrado: autónomos,social,miles de personas,408.099
-2015-12-01,Trabajo registrado: autónomos,social,miles de personas,406.731
-2016-01-01,Trabajo registrado: autónomos,social,miles de personas,407.351
-2016-02-01,Trabajo registrado: autónomos,social,miles de personas,407.928
-2016-03-01,Trabajo registrado: autónomos,social,miles de personas,409.201
-2016-04-01,Trabajo registrado: autónomos,social,miles de personas,409.912
+2015-10-01,Trabajo registrado: autónomos,social,miles de personas,408.967
+2015-11-01,Trabajo registrado: autónomos,social,miles de personas,408.1
+2015-12-01,Trabajo registrado: autónomos,social,miles de personas,406.732
+2016-01-01,Trabajo registrado: autónomos,social,miles de personas,407.352
+2016-02-01,Trabajo registrado: autónomos,social,miles de personas,407.925
+2016-03-01,Trabajo registrado: autónomos,social,miles de personas,409.199
+2016-04-01,Trabajo registrado: autónomos,social,miles de personas,409.91
 2016-05-01,Trabajo registrado: autónomos,social,miles de personas,417.167
-2016-06-01,Trabajo registrado: autónomos,social,miles de personas,418.937
-2016-07-01,Trabajo registrado: autónomos,social,miles de personas,417.217
-2016-08-01,Trabajo registrado: autónomos,social,miles de personas,416.517
-2016-09-01,Trabajo registrado: autónomos,social,miles de personas,415.271
-2016-10-01,Trabajo registrado: autónomos,social,miles de personas,414.384
+2016-06-01,Trabajo registrado: autónomos,social,miles de personas,418.938
+2016-07-01,Trabajo registrado: autónomos,social,miles de personas,417.219
+2016-08-01,Trabajo registrado: autónomos,social,miles de personas,416.518
+2016-09-01,Trabajo registrado: autónomos,social,miles de personas,415.272
+2016-10-01,Trabajo registrado: autónomos,social,miles de personas,414.385
 2016-11-01,Trabajo registrado: autónomos,social,miles de personas,413.224
-2016-12-01,Trabajo registrado: autónomos,social,miles de personas,411.601
-2017-01-01,Trabajo registrado: autónomos,social,miles de personas,408.151
-2017-02-01,Trabajo registrado: autónomos,social,miles de personas,405.481
-2017-03-01,Trabajo registrado: autónomos,social,miles de personas,403.09
-2017-04-01,Trabajo registrado: autónomos,social,miles de personas,400.123
+2016-12-01,Trabajo registrado: autónomos,social,miles de personas,411.602
+2017-01-01,Trabajo registrado: autónomos,social,miles de personas,408.15
+2017-02-01,Trabajo registrado: autónomos,social,miles de personas,405.48
+2017-03-01,Trabajo registrado: autónomos,social,miles de personas,403.089
+2017-04-01,Trabajo registrado: autónomos,social,miles de personas,400.121
 2017-05-01,Trabajo registrado: autónomos,social,miles de personas,400.306
-2017-06-01,Trabajo registrado: autónomos,social,miles de personas,399.629
-2017-07-01,Trabajo registrado: autónomos,social,miles de personas,399.484
-2017-08-01,Trabajo registrado: autónomos,social,miles de personas,399.476
+2017-06-01,Trabajo registrado: autónomos,social,miles de personas,399.63
+2017-07-01,Trabajo registrado: autónomos,social,miles de personas,399.488
+2017-08-01,Trabajo registrado: autónomos,social,miles de personas,399.477
 2017-09-01,Trabajo registrado: autónomos,social,miles de personas,399.143
-2017-10-01,Trabajo registrado: autónomos,social,miles de personas,402.1
+2017-10-01,Trabajo registrado: autónomos,social,miles de personas,402.101
 2017-11-01,Trabajo registrado: autónomos,social,miles de personas,402.459
 2017-12-01,Trabajo registrado: autónomos,social,miles de personas,402.921
-2018-01-01,Trabajo registrado: autónomos,social,miles de personas,402.773
-2018-02-01,Trabajo registrado: autónomos,social,miles de personas,403.032
-2018-03-01,Trabajo registrado: autónomos,social,miles de personas,403.326
-2018-04-01,Trabajo registrado: autónomos,social,miles de personas,404.174
-2018-05-01,Trabajo registrado: autónomos,social,miles de personas,403.366
-2018-06-01,Trabajo registrado: autónomos,social,miles de personas,403.519
-2018-07-01,Trabajo registrado: autónomos,social,miles de personas,402.308
-2018-08-01,Trabajo registrado: autónomos,social,miles de personas,400.922
+2018-01-01,Trabajo registrado: autónomos,social,miles de personas,402.77
+2018-02-01,Trabajo registrado: autónomos,social,miles de personas,403.031
+2018-03-01,Trabajo registrado: autónomos,social,miles de personas,403.325
+2018-04-01,Trabajo registrado: autónomos,social,miles de personas,404.172
+2018-05-01,Trabajo registrado: autónomos,social,miles de personas,403.365
+2018-06-01,Trabajo registrado: autónomos,social,miles de personas,403.518
+2018-07-01,Trabajo registrado: autónomos,social,miles de personas,402.314
+2018-08-01,Trabajo registrado: autónomos,social,miles de personas,400.925
 2018-09-01,Trabajo registrado: autónomos,social,miles de personas,400.279
 2018-10-01,Trabajo registrado: autónomos,social,miles de personas,399.21
-2018-11-01,Trabajo registrado: autónomos,social,miles de personas,399.66
-2018-12-01,Trabajo registrado: autónomos,social,miles de personas,399.16
-2019-01-01,Trabajo registrado: autónomos,social,miles de personas,400.971
-2019-02-01,Trabajo registrado: autónomos,social,miles de personas,400.333
-2019-03-01,Trabajo registrado: autónomos,social,miles de personas,399.907
-2019-04-01,Trabajo registrado: autónomos,social,miles de personas,399.353
-2019-05-01,Trabajo registrado: autónomos,social,miles de personas,398.486
-2019-06-01,Trabajo registrado: autónomos,social,miles de personas,396.967
-2019-07-01,Trabajo registrado: autónomos,social,miles de personas,396.763
-2019-08-01,Trabajo registrado: autónomos,social,miles de personas,401.054
-2019-09-01,Trabajo registrado: autónomos,social,miles de personas,399.359
-2019-10-01,Trabajo registrado: autónomos,social,miles de personas,398.218
-2019-11-01,Trabajo registrado: autónomos,social,miles de personas,404.843
+2018-11-01,Trabajo registrado: autónomos,social,miles de personas,399.661
+2018-12-01,Trabajo registrado: autónomos,social,miles de personas,399.161
+2019-01-01,Trabajo registrado: autónomos,social,miles de personas,400.966
+2019-02-01,Trabajo registrado: autónomos,social,miles de personas,400.331
+2019-03-01,Trabajo registrado: autónomos,social,miles de personas,399.905
+2019-04-01,Trabajo registrado: autónomos,social,miles de personas,399.351
+2019-05-01,Trabajo registrado: autónomos,social,miles de personas,398.485
+2019-06-01,Trabajo registrado: autónomos,social,miles de personas,396.966
+2019-07-01,Trabajo registrado: autónomos,social,miles de personas,396.773
+2019-08-01,Trabajo registrado: autónomos,social,miles de personas,401.058
+2019-09-01,Trabajo registrado: autónomos,social,miles de personas,399.36
+2019-10-01,Trabajo registrado: autónomos,social,miles de personas,398.219
+2019-11-01,Trabajo registrado: autónomos,social,miles de personas,404.844
 2019-12-01,Trabajo registrado: autónomos,social,miles de personas,404.869
-2020-01-01,Trabajo registrado: autónomos,social,miles de personas,402.682
-2020-02-01,Trabajo registrado: autónomos,social,miles de personas,397.819
-2020-03-01,Trabajo registrado: autónomos,social,miles de personas,392.211
-2020-04-01,Trabajo registrado: autónomos,social,miles de personas,383.998
-2020-05-01,Trabajo registrado: autónomos,social,miles de personas,380.785
+2020-01-01,Trabajo registrado: autónomos,social,miles de personas,402.675
+2020-02-01,Trabajo registrado: autónomos,social,miles de personas,397.815
+2020-03-01,Trabajo registrado: autónomos,social,miles de personas,392.206
+2020-04-01,Trabajo registrado: autónomos,social,miles de personas,383.995
+2020-05-01,Trabajo registrado: autónomos,social,miles de personas,380.783
 2020-06-01,Trabajo registrado: autónomos,social,miles de personas,381.353
-2020-07-01,Trabajo registrado: autónomos,social,miles de personas,391.588
-2020-08-01,Trabajo registrado: autónomos,social,miles de personas,392.21
-2020-09-01,Trabajo registrado: autónomos,social,miles de personas,390.492
-2020-10-01,Trabajo registrado: autónomos,social,miles de personas,384.637
-2020-11-01,Trabajo registrado: autónomos,social,miles de personas,381.156
-2020-12-01,Trabajo registrado: autónomos,social,miles de personas,377.993
-2021-01-01,Trabajo registrado: autónomos,social,miles de personas,377.198
-2021-02-01,Trabajo registrado: autónomos,social,miles de personas,378.554
-2021-03-01,Trabajo registrado: autónomos,social,miles de personas,380.379
-2021-04-01,Trabajo registrado: autónomos,social,miles de personas,380.515
-2021-05-01,Trabajo registrado: autónomos,social,miles de personas,379.932
-2021-06-01,Trabajo registrado: autónomos,social,miles de personas,378.47
-2021-07-01,Trabajo registrado: autónomos,social,miles de personas,377.372
-2021-08-01,Trabajo registrado: autónomos,social,miles de personas,384.448
-2021-09-01,Trabajo registrado: autónomos,social,miles de personas,385.122
-2021-10-01,Trabajo registrado: autónomos,social,miles de personas,385.991
-2021-11-01,Trabajo registrado: autónomos,social,miles de personas,386.472
-2021-12-01,Trabajo registrado: autónomos,social,miles de personas,386.77
-2022-01-01,Trabajo registrado: autónomos,social,miles de personas,386.754
-2022-02-01,Trabajo registrado: autónomos,social,miles de personas,387.551
-2022-03-01,Trabajo registrado: autónomos,social,miles de personas,388.087
-2022-04-01,Trabajo registrado: autónomos,social,miles de personas,389.232
-2022-05-01,Trabajo registrado: autónomos,social,miles de personas,391.069
-2022-06-01,Trabajo registrado: autónomos,social,miles de personas,392.441
-2022-07-01,Trabajo registrado: autónomos,social,miles de personas,394.137
-2022-08-01,Trabajo registrado: autónomos,social,miles de personas,392.434
-2022-09-01,Trabajo registrado: autónomos,social,miles de personas,391.919
-2022-10-01,Trabajo registrado: autónomos,social,miles de personas,393.68
+2020-07-01,Trabajo registrado: autónomos,social,miles de personas,391.602
+2020-08-01,Trabajo registrado: autónomos,social,miles de personas,392.216
+2020-09-01,Trabajo registrado: autónomos,social,miles de personas,390.498
+2020-10-01,Trabajo registrado: autónomos,social,miles de personas,384.641
+2020-11-01,Trabajo registrado: autónomos,social,miles de personas,381.157
+2020-12-01,Trabajo registrado: autónomos,social,miles de personas,377.99
+2021-01-01,Trabajo registrado: autónomos,social,miles de personas,377.19
+2021-02-01,Trabajo registrado: autónomos,social,miles de personas,378.552
+2021-03-01,Trabajo registrado: autónomos,social,miles de personas,380.347
+2021-04-01,Trabajo registrado: autónomos,social,miles de personas,380.519
+2021-05-01,Trabajo registrado: autónomos,social,miles de personas,379.934
+2021-06-01,Trabajo registrado: autónomos,social,miles de personas,378.471
+2021-07-01,Trabajo registrado: autónomos,social,miles de personas,377.39
+2021-08-01,Trabajo registrado: autónomos,social,miles de personas,384.46
+2021-09-01,Trabajo registrado: autónomos,social,miles de personas,385.136
+2021-10-01,Trabajo registrado: autónomos,social,miles de personas,386.004
+2021-11-01,Trabajo registrado: autónomos,social,miles de personas,386.476
+2021-12-01,Trabajo registrado: autónomos,social,miles de personas,386.758
+2022-01-01,Trabajo registrado: autónomos,social,miles de personas,386.717
+2022-02-01,Trabajo registrado: autónomos,social,miles de personas,387.557
+2022-03-01,Trabajo registrado: autónomos,social,miles de personas,388.024
+2022-04-01,Trabajo registrado: autónomos,social,miles de personas,389.27
+2022-05-01,Trabajo registrado: autónomos,social,miles de personas,391.067
+2022-06-01,Trabajo registrado: autónomos,social,miles de personas,392.44
+2022-07-01,Trabajo registrado: autónomos,social,miles de personas,394.163
+2022-08-01,Trabajo registrado: autónomos,social,miles de personas,392.459
+2022-09-01,Trabajo registrado: autónomos,social,miles de personas,391.946
+2022-10-01,Trabajo registrado: autónomos,social,miles de personas,393.699
 2022-11-01,Trabajo registrado: autónomos,social,miles de personas,396.318
-2022-12-01,Trabajo registrado: autónomos,social,miles de personas,397.955
-2023-01-01,Trabajo registrado: autónomos,social,miles de personas,399.95
-2023-02-01,Trabajo registrado: autónomos,social,miles de personas,400.031
-2023-03-01,Trabajo registrado: autónomos,social,miles de personas,398.692
-2023-04-01,Trabajo registrado: autónomos,social,miles de personas,401.627
-2023-05-01,Trabajo registrado: autónomos,social,miles de personas,402.994
-2023-06-01,Trabajo registrado: autónomos,social,miles de personas,404.611
-2023-07-01,Trabajo registrado: autónomos,social,miles de personas,407.347
-2023-08-01,Trabajo registrado: autónomos,social,miles de personas,409.237
-2023-09-01,Trabajo registrado: autónomos,social,miles de personas,410.887
-2023-10-01,Trabajo registrado: autónomos,social,miles de personas,410.519
-2023-11-01,Trabajo registrado: autónomos,social,miles de personas,388.293
-2023-12-01,Trabajo registrado: autónomos,social,miles de personas,383.605
-2024-01-01,Trabajo registrado: autónomos,social,miles de personas,384.335
-2024-02-01,Trabajo registrado: autónomos,social,miles de personas,407.238
-2024-03-01,Trabajo registrado: autónomos,social,miles de personas,410.075
-2024-04-01,Trabajo registrado: autónomos,social,miles de personas,411.077
-2024-05-01,Trabajo registrado: autónomos,social,miles de personas,409.383
-2024-06-01,Trabajo registrado: autónomos,social,miles de personas,408.869
-2024-07-01,Trabajo registrado: autónomos,social,miles de personas,407.517
-2024-08-01,Trabajo registrado: autónomos,social,miles de personas,405.593
-2024-09-01,Trabajo registrado: autónomos,social,miles de personas,404.225
-2024-10-01,Trabajo registrado: autónomos,social,miles de personas,402.288
-2024-11-01,Trabajo registrado: autónomos,social,miles de personas,400.757
-2024-12-01,Trabajo registrado: autónomos,social,miles de personas,400.062
-2025-01-01,Trabajo registrado: autónomos,social,miles de personas,398.662
-2025-02-01,Trabajo registrado: autónomos,social,miles de personas,397.547
-2025-03-01,Trabajo registrado: autónomos,social,miles de personas,394.922
-2025-04-01,Trabajo registrado: autónomos,social,miles de personas,394.376
-2025-05-01,Trabajo registrado: autónomos,social,miles de personas,394.778
-2025-06-01,Trabajo registrado: autónomos,social,miles de personas,394.219
-2025-07-01,Trabajo registrado: autónomos,social,miles de personas,393.368
-2025-08-01,Trabajo registrado: autónomos,social,miles de personas,393.218
-2025-09-01,Trabajo registrado: autónomos,social,miles de personas,391.27
-2025-10-01,Trabajo registrado: autónomos,social,miles de personas,393.288
-2025-11-01,Trabajo registrado: autónomos,social,miles de personas,393.66
-2025-12-01,Trabajo registrado: autónomos,social,miles de personas,397.233
-2026-01-01,Trabajo registrado: autónomos,social,miles de personas,398.705
-2026-02-01,Trabajo registrado: autónomos,social,miles de personas,399.38
-2026-03-01,Trabajo registrado: autónomos,social,miles de personas,392.391
-2026-04-01,Trabajo registrado: autónomos,social,miles de personas,388.654
-2026-05-01,Trabajo registrado: autónomos,social,miles de personas,385.899
-2026-06-01,Trabajo registrado: autónomos,social,miles de personas,383.664
-2026-07-01,Trabajo registrado: autónomos,social,miles de personas,382.742
-2026-08-01,Trabajo registrado: autónomos,social,miles de personas,381.934
+2022-12-01,Trabajo registrado: autónomos,social,miles de personas,397.924
+2023-01-01,Trabajo registrado: autónomos,social,miles de personas,399.876
+2023-02-01,Trabajo registrado: autónomos,social,miles de personas,400.05
+2023-03-01,Trabajo registrado: autónomos,social,miles de personas,398.603
+2023-04-01,Trabajo registrado: autónomos,social,miles de personas,401.7
+2023-05-01,Trabajo registrado: autónomos,social,miles de personas,402.998
+2023-06-01,Trabajo registrado: autónomos,social,miles de personas,404.617
+2023-07-01,Trabajo registrado: autónomos,social,miles de personas,407.359
+2023-08-01,Trabajo registrado: autónomos,social,miles de personas,409.232
+2023-09-01,Trabajo registrado: autónomos,social,miles de personas,411.065
+2023-10-01,Trabajo registrado: autónomos,social,miles de personas,410.497
+2023-11-01,Trabajo registrado: autónomos,social,miles de personas,388.232
+2023-12-01,Trabajo registrado: autónomos,social,miles de personas,383.559
+2024-01-01,Trabajo registrado: autónomos,social,miles de personas,384.217
+2024-02-01,Trabajo registrado: autónomos,social,miles de personas,407.241
+2024-03-01,Trabajo registrado: autónomos,social,miles de personas,410.001
+2024-04-01,Trabajo registrado: autónomos,social,miles de personas,411.177
+2024-05-01,Trabajo registrado: autónomos,social,miles de personas,409.394
+2024-06-01,Trabajo registrado: autónomos,social,miles de personas,408.883
+2024-07-01,Trabajo registrado: autónomos,social,miles de personas,407.553
+2024-08-01,Trabajo registrado: autónomos,social,miles de personas,405.578
+2024-09-01,Trabajo registrado: autónomos,social,miles de personas,404.537
+2024-10-01,Trabajo registrado: autónomos,social,miles de personas,402.199
+2024-11-01,Trabajo registrado: autónomos,social,miles de personas,400.606
+2024-12-01,Trabajo registrado: autónomos,social,miles de personas,400.0
+2025-01-01,Trabajo registrado: autónomos,social,miles de personas,398.553
+2025-02-01,Trabajo registrado: autónomos,social,miles de personas,397.495
+2025-03-01,Trabajo registrado: autónomos,social,miles de personas,394.881
+2025-04-01,Trabajo registrado: autónomos,social,miles de personas,394.453
+2025-05-01,Trabajo registrado: autónomos,social,miles de personas,394.811
+2025-06-01,Trabajo registrado: autónomos,social,miles de personas,394.242
+2025-07-01,Trabajo registrado: autónomos,social,miles de personas,393.424
+2025-08-01,Trabajo registrado: autónomos,social,miles de personas,393.165
+2025-09-01,Trabajo registrado: autónomos,social,miles de personas,391.762
+2025-10-01,Trabajo registrado: autónomos,social,miles de personas,392.838
+2025-11-01,Trabajo registrado: autónomos,social,miles de personas,393.034
+2025-12-01,Trabajo registrado: autónomos,social,miles de personas,396.545
+2026-01-01,Trabajo registrado: autónomos,social,miles de personas,397.913
+2026-02-01,Trabajo registrado: autónomos,social,miles de personas,398.446
+2026-03-01,Trabajo registrado: autónomos,social,miles de personas,391.652
+2026-04-01,Trabajo registrado: autónomos,social,miles de personas,387.934
+2026-05-01,Trabajo registrado: autónomos,social,miles de personas,385.159
+2026-06-01,Trabajo registrado: autónomos,social,miles de personas,383.022
+2026-07-01,Trabajo registrado: autónomos,social,miles de personas,382.115
+2026-08-01,Trabajo registrado: autónomos,social,miles de personas,381.645
+2026-09-01,Trabajo registrado: autónomos,social,miles de personas,381.8
 2012-01-01,Trabajo registrado: casas particulares,social,miles de personas,389.748
 2012-02-01,Trabajo registrado: casas particulares,social,miles de personas,390.329
-2012-03-01,Trabajo registrado: casas particulares,social,miles de personas,390.324
-2012-04-01,Trabajo registrado: casas particulares,social,miles de personas,391.722
-2012-05-01,Trabajo registrado: casas particulares,social,miles de personas,393.054
+2012-03-01,Trabajo registrado: casas particulares,social,miles de personas,390.325
+2012-04-01,Trabajo registrado: casas particulares,social,miles de personas,391.721
+2012-05-01,Trabajo registrado: casas particulares,social,miles de personas,393.053
 2012-06-01,Trabajo registrado: casas particulares,social,miles de personas,394.675
-2012-07-01,Trabajo registrado: casas particulares,social,miles de personas,395.905
-2012-08-01,Trabajo registrado: casas particulares,social,miles de personas,397.549
+2012-07-01,Trabajo registrado: casas particulares,social,miles de personas,395.906
+2012-08-01,Trabajo registrado: casas particulares,social,miles de personas,397.55
 2012-09-01,Trabajo registrado: casas particulares,social,miles de personas,398.648
 2012-10-01,Trabajo registrado: casas particulares,social,miles de personas,399.695
 2012-11-01,Trabajo registrado: casas particulares,social,miles de personas,401.084
-2012-12-01,Trabajo registrado: casas particulares,social,miles de personas,402.217
+2012-12-01,Trabajo registrado: casas particulares,social,miles de personas,402.216
 2013-01-01,Trabajo registrado: casas particulares,social,miles de personas,407.943
-2013-02-01,Trabajo registrado: casas particulares,social,miles de personas,410.249
+2013-02-01,Trabajo registrado: casas particulares,social,miles de personas,410.248
 2013-03-01,Trabajo registrado: casas particulares,social,miles de personas,409.051
 2013-04-01,Trabajo registrado: casas particulares,social,miles de personas,410.409
-2013-05-01,Trabajo registrado: casas particulares,social,miles de personas,417.846
-2013-06-01,Trabajo registrado: casas particulares,social,miles de personas,433.578
-2013-07-01,Trabajo registrado: casas particulares,social,miles de personas,439.744
-2013-08-01,Trabajo registrado: casas particulares,social,miles de personas,441.145
+2013-05-01,Trabajo registrado: casas particulares,social,miles de personas,417.844
+2013-06-01,Trabajo registrado: casas particulares,social,miles de personas,433.579
+2013-07-01,Trabajo registrado: casas particulares,social,miles de personas,439.745
+2013-08-01,Trabajo registrado: casas particulares,social,miles de personas,441.146
 2013-09-01,Trabajo registrado: casas particulares,social,miles de personas,443.59
 2013-10-01,Trabajo registrado: casas particulares,social,miles de personas,446.227
 2013-11-01,Trabajo registrado: casas particulares,social,miles de personas,449.387
-2013-12-01,Trabajo registrado: casas particulares,social,miles de personas,451.976
-2014-01-01,Trabajo registrado: casas particulares,social,miles de personas,454.705
+2013-12-01,Trabajo registrado: casas particulares,social,miles de personas,451.975
+2014-01-01,Trabajo registrado: casas particulares,social,miles de personas,454.706
 2014-02-01,Trabajo registrado: casas particulares,social,miles de personas,456.497
 2014-03-01,Trabajo registrado: casas particulares,social,miles de personas,454.649
-2014-04-01,Trabajo registrado: casas particulares,social,miles de personas,454.184
-2014-05-01,Trabajo registrado: casas particulares,social,miles de personas,456.428
-2014-06-01,Trabajo registrado: casas particulares,social,miles de personas,459.437
-2014-07-01,Trabajo registrado: casas particulares,social,miles de personas,460.551
+2014-04-01,Trabajo registrado: casas particulares,social,miles de personas,454.183
+2014-05-01,Trabajo registrado: casas particulares,social,miles de personas,456.427
+2014-06-01,Trabajo registrado: casas particulares,social,miles de personas,459.438
+2014-07-01,Trabajo registrado: casas particulares,social,miles de personas,460.552
 2014-08-01,Trabajo registrado: casas particulares,social,miles de personas,460.497
 2014-09-01,Trabajo registrado: casas particulares,social,miles de personas,460.449
 2014-10-01,Trabajo registrado: casas particulares,social,miles de personas,460.77
@@ -121552,142 +121562,143 @@
 2015-02-01,Trabajo registrado: casas particulares,social,miles de personas,440.666
 2015-03-01,Trabajo registrado: casas particulares,social,miles de personas,442.136
 2015-04-01,Trabajo registrado: casas particulares,social,miles de personas,441.649
-2015-05-01,Trabajo registrado: casas particulares,social,miles de personas,441.572
+2015-05-01,Trabajo registrado: casas particulares,social,miles de personas,441.571
 2015-06-01,Trabajo registrado: casas particulares,social,miles de personas,441.351
 2015-07-01,Trabajo registrado: casas particulares,social,miles de personas,441.784
 2015-08-01,Trabajo registrado: casas particulares,social,miles de personas,442.844
 2015-09-01,Trabajo registrado: casas particulares,social,miles de personas,443.524
 2015-10-01,Trabajo registrado: casas particulares,social,miles de personas,444.118
 2015-11-01,Trabajo registrado: casas particulares,social,miles de personas,445.143
-2015-12-01,Trabajo registrado: casas particulares,social,miles de personas,445.521
+2015-12-01,Trabajo registrado: casas particulares,social,miles de personas,445.522
 2016-01-01,Trabajo registrado: casas particulares,social,miles de personas,445.303
 2016-02-01,Trabajo registrado: casas particulares,social,miles de personas,445.513
 2016-03-01,Trabajo registrado: casas particulares,social,miles de personas,448.186
 2016-04-01,Trabajo registrado: casas particulares,social,miles de personas,450.758
-2016-05-01,Trabajo registrado: casas particulares,social,miles de personas,452.666
-2016-06-01,Trabajo registrado: casas particulares,social,miles de personas,453.741
+2016-05-01,Trabajo registrado: casas particulares,social,miles de personas,452.664
+2016-06-01,Trabajo registrado: casas particulares,social,miles de personas,453.74
 2016-07-01,Trabajo registrado: casas particulares,social,miles de personas,454.163
 2016-08-01,Trabajo registrado: casas particulares,social,miles de personas,454.988
 2016-09-01,Trabajo registrado: casas particulares,social,miles de personas,455.705
 2016-10-01,Trabajo registrado: casas particulares,social,miles de personas,456.312
-2016-11-01,Trabajo registrado: casas particulares,social,miles de personas,457.657
+2016-11-01,Trabajo registrado: casas particulares,social,miles de personas,457.658
 2016-12-01,Trabajo registrado: casas particulares,social,miles de personas,459.337
 2017-01-01,Trabajo registrado: casas particulares,social,miles de personas,460.272
 2017-02-01,Trabajo registrado: casas particulares,social,miles de personas,461.298
 2017-03-01,Trabajo registrado: casas particulares,social,miles de personas,461.856
 2017-04-01,Trabajo registrado: casas particulares,social,miles de personas,463.118
-2017-05-01,Trabajo registrado: casas particulares,social,miles de personas,465.785
-2017-06-01,Trabajo registrado: casas particulares,social,miles de personas,465.676
+2017-05-01,Trabajo registrado: casas particulares,social,miles de personas,465.783
+2017-06-01,Trabajo registrado: casas particulares,social,miles de personas,465.675
 2017-07-01,Trabajo registrado: casas particulares,social,miles de personas,467.138
 2017-08-01,Trabajo registrado: casas particulares,social,miles de personas,467.843
-2017-09-01,Trabajo registrado: casas particulares,social,miles de personas,469.838
+2017-09-01,Trabajo registrado: casas particulares,social,miles de personas,469.839
 2017-10-01,Trabajo registrado: casas particulares,social,miles de personas,471.971
-2017-11-01,Trabajo registrado: casas particulares,social,miles de personas,473.545
-2017-12-01,Trabajo registrado: casas particulares,social,miles de personas,475.054
-2018-01-01,Trabajo registrado: casas particulares,social,miles de personas,477.086
-2018-02-01,Trabajo registrado: casas particulares,social,miles de personas,478.771
+2017-11-01,Trabajo registrado: casas particulares,social,miles de personas,473.546
+2017-12-01,Trabajo registrado: casas particulares,social,miles de personas,475.055
+2018-01-01,Trabajo registrado: casas particulares,social,miles de personas,477.087
+2018-02-01,Trabajo registrado: casas particulares,social,miles de personas,478.772
 2018-03-01,Trabajo registrado: casas particulares,social,miles de personas,480.836
-2018-04-01,Trabajo registrado: casas particulares,social,miles de personas,481.327
-2018-05-01,Trabajo registrado: casas particulares,social,miles de personas,481.907
-2018-06-01,Trabajo registrado: casas particulares,social,miles de personas,483.411
+2018-04-01,Trabajo registrado: casas particulares,social,miles de personas,481.326
+2018-05-01,Trabajo registrado: casas particulares,social,miles de personas,481.903
+2018-06-01,Trabajo registrado: casas particulares,social,miles de personas,483.409
 2018-07-01,Trabajo registrado: casas particulares,social,miles de personas,486.67
-2018-08-01,Trabajo registrado: casas particulares,social,miles de personas,489.143
-2018-09-01,Trabajo registrado: casas particulares,social,miles de personas,491.221
-2018-10-01,Trabajo registrado: casas particulares,social,miles de personas,490.026
-2018-11-01,Trabajo registrado: casas particulares,social,miles de personas,490.596
-2018-12-01,Trabajo registrado: casas particulares,social,miles de personas,491.01
-2019-01-01,Trabajo registrado: casas particulares,social,miles de personas,491.925
-2019-02-01,Trabajo registrado: casas particulares,social,miles de personas,493.18
+2018-08-01,Trabajo registrado: casas particulares,social,miles de personas,489.144
+2018-09-01,Trabajo registrado: casas particulares,social,miles de personas,491.223
+2018-10-01,Trabajo registrado: casas particulares,social,miles de personas,490.027
+2018-11-01,Trabajo registrado: casas particulares,social,miles de personas,490.597
+2018-12-01,Trabajo registrado: casas particulares,social,miles de personas,491.011
+2019-01-01,Trabajo registrado: casas particulares,social,miles de personas,491.927
+2019-02-01,Trabajo registrado: casas particulares,social,miles de personas,493.181
 2019-03-01,Trabajo registrado: casas particulares,social,miles de personas,494.249
-2019-04-01,Trabajo registrado: casas particulares,social,miles de personas,495.803
-2019-05-01,Trabajo registrado: casas particulares,social,miles de personas,497.939
-2019-06-01,Trabajo registrado: casas particulares,social,miles de personas,498.016
+2019-04-01,Trabajo registrado: casas particulares,social,miles de personas,495.802
+2019-05-01,Trabajo registrado: casas particulares,social,miles de personas,497.93
+2019-06-01,Trabajo registrado: casas particulares,social,miles de personas,498.014
 2019-07-01,Trabajo registrado: casas particulares,social,miles de personas,498.064
 2019-08-01,Trabajo registrado: casas particulares,social,miles de personas,498.603
-2019-09-01,Trabajo registrado: casas particulares,social,miles de personas,499.281
-2019-10-01,Trabajo registrado: casas particulares,social,miles de personas,500.248
-2019-11-01,Trabajo registrado: casas particulares,social,miles de personas,500.188
-2019-12-01,Trabajo registrado: casas particulares,social,miles de personas,500.077
-2020-01-01,Trabajo registrado: casas particulares,social,miles de personas,499.559
-2020-02-01,Trabajo registrado: casas particulares,social,miles de personas,500.091
+2019-09-01,Trabajo registrado: casas particulares,social,miles de personas,499.287
+2019-10-01,Trabajo registrado: casas particulares,social,miles de personas,500.249
+2019-11-01,Trabajo registrado: casas particulares,social,miles de personas,500.191
+2019-12-01,Trabajo registrado: casas particulares,social,miles de personas,500.079
+2020-01-01,Trabajo registrado: casas particulares,social,miles de personas,499.561
+2020-02-01,Trabajo registrado: casas particulares,social,miles de personas,500.093
 2020-03-01,Trabajo registrado: casas particulares,social,miles de personas,498.736
 2020-04-01,Trabajo registrado: casas particulares,social,miles de personas,490.42
-2020-05-01,Trabajo registrado: casas particulares,social,miles de personas,483.385
+2020-05-01,Trabajo registrado: casas particulares,social,miles de personas,483.36
 2020-06-01,Trabajo registrado: casas particulares,social,miles de personas,483.287
-2020-07-01,Trabajo registrado: casas particulares,social,miles de personas,482.041
-2020-08-01,Trabajo registrado: casas particulares,social,miles de personas,480.023
-2020-09-01,Trabajo registrado: casas particulares,social,miles de personas,478.136
-2020-10-01,Trabajo registrado: casas particulares,social,miles de personas,477.012
-2020-11-01,Trabajo registrado: casas particulares,social,miles de personas,476.297
-2020-12-01,Trabajo registrado: casas particulares,social,miles de personas,474.623
-2021-01-01,Trabajo registrado: casas particulares,social,miles de personas,474.105
-2021-02-01,Trabajo registrado: casas particulares,social,miles de personas,473.671
-2021-03-01,Trabajo registrado: casas particulares,social,miles de personas,473.998
-2021-04-01,Trabajo registrado: casas particulares,social,miles de personas,474.975
-2021-05-01,Trabajo registrado: casas particulares,social,miles de personas,476.659
-2021-06-01,Trabajo registrado: casas particulares,social,miles de personas,475.631
-2021-07-01,Trabajo registrado: casas particulares,social,miles de personas,474.181
+2020-07-01,Trabajo registrado: casas particulares,social,miles de personas,482.042
+2020-08-01,Trabajo registrado: casas particulares,social,miles de personas,480.025
+2020-09-01,Trabajo registrado: casas particulares,social,miles de personas,478.147
+2020-10-01,Trabajo registrado: casas particulares,social,miles de personas,477.015
+2020-11-01,Trabajo registrado: casas particulares,social,miles de personas,476.301
+2020-12-01,Trabajo registrado: casas particulares,social,miles de personas,474.625
+2021-01-01,Trabajo registrado: casas particulares,social,miles de personas,474.109
+2021-02-01,Trabajo registrado: casas particulares,social,miles de personas,473.675
+2021-03-01,Trabajo registrado: casas particulares,social,miles de personas,473.992
+2021-04-01,Trabajo registrado: casas particulares,social,miles de personas,474.977
+2021-05-01,Trabajo registrado: casas particulares,social,miles de personas,476.621
+2021-06-01,Trabajo registrado: casas particulares,social,miles de personas,475.633
+2021-07-01,Trabajo registrado: casas particulares,social,miles de personas,474.182
 2021-08-01,Trabajo registrado: casas particulares,social,miles de personas,473.029
-2021-09-01,Trabajo registrado: casas particulares,social,miles de personas,471.427
-2021-10-01,Trabajo registrado: casas particulares,social,miles de personas,472.734
-2021-11-01,Trabajo registrado: casas particulares,social,miles de personas,472.978
-2021-12-01,Trabajo registrado: casas particulares,social,miles de personas,474.119
-2022-01-01,Trabajo registrado: casas particulares,social,miles de personas,473.208
-2022-02-01,Trabajo registrado: casas particulares,social,miles de personas,473.259
-2022-03-01,Trabajo registrado: casas particulares,social,miles de personas,473.41
-2022-04-01,Trabajo registrado: casas particulares,social,miles de personas,473.101
-2022-05-01,Trabajo registrado: casas particulares,social,miles de personas,474.214
-2022-06-01,Trabajo registrado: casas particulares,social,miles de personas,472.891
-2022-07-01,Trabajo registrado: casas particulares,social,miles de personas,472.689
-2022-08-01,Trabajo registrado: casas particulares,social,miles de personas,472.226
-2022-09-01,Trabajo registrado: casas particulares,social,miles de personas,471.449
-2022-10-01,Trabajo registrado: casas particulares,social,miles de personas,470.28
-2022-11-01,Trabajo registrado: casas particulares,social,miles de personas,469.473
-2022-12-01,Trabajo registrado: casas particulares,social,miles de personas,468.971
+2021-09-01,Trabajo registrado: casas particulares,social,miles de personas,471.455
+2021-10-01,Trabajo registrado: casas particulares,social,miles de personas,472.737
+2021-11-01,Trabajo registrado: casas particulares,social,miles de personas,472.983
+2021-12-01,Trabajo registrado: casas particulares,social,miles de personas,474.122
+2022-01-01,Trabajo registrado: casas particulares,social,miles de personas,473.212
+2022-02-01,Trabajo registrado: casas particulares,social,miles de personas,473.262
+2022-03-01,Trabajo registrado: casas particulares,social,miles de personas,473.394
+2022-04-01,Trabajo registrado: casas particulares,social,miles de personas,473.104
+2022-05-01,Trabajo registrado: casas particulares,social,miles de personas,474.162
+2022-06-01,Trabajo registrado: casas particulares,social,miles de personas,472.897
+2022-07-01,Trabajo registrado: casas particulares,social,miles de personas,472.694
+2022-08-01,Trabajo registrado: casas particulares,social,miles de personas,472.23
+2022-09-01,Trabajo registrado: casas particulares,social,miles de personas,471.495
+2022-10-01,Trabajo registrado: casas particulares,social,miles de personas,470.285
+2022-11-01,Trabajo registrado: casas particulares,social,miles de personas,469.478
+2022-12-01,Trabajo registrado: casas particulares,social,miles de personas,468.973
 2023-01-01,Trabajo registrado: casas particulares,social,miles de personas,468.511
-2023-02-01,Trabajo registrado: casas particulares,social,miles de personas,467.93
-2023-03-01,Trabajo registrado: casas particulares,social,miles de personas,467.428
-2023-04-01,Trabajo registrado: casas particulares,social,miles de personas,468.449
-2023-05-01,Trabajo registrado: casas particulares,social,miles de personas,468.2
-2023-06-01,Trabajo registrado: casas particulares,social,miles de personas,467.842
-2023-07-01,Trabajo registrado: casas particulares,social,miles de personas,467.993
-2023-08-01,Trabajo registrado: casas particulares,social,miles de personas,467.832
-2023-09-01,Trabajo registrado: casas particulares,social,miles de personas,468.324
-2023-10-01,Trabajo registrado: casas particulares,social,miles de personas,466.565
-2023-11-01,Trabajo registrado: casas particulares,social,miles de personas,464.385
-2023-12-01,Trabajo registrado: casas particulares,social,miles de personas,461.999
-2024-01-01,Trabajo registrado: casas particulares,social,miles de personas,459.743
-2024-02-01,Trabajo registrado: casas particulares,social,miles de personas,457.405
-2024-03-01,Trabajo registrado: casas particulares,social,miles de personas,455.356
-2024-04-01,Trabajo registrado: casas particulares,social,miles de personas,453.08
-2024-05-01,Trabajo registrado: casas particulares,social,miles de personas,451.141
-2024-06-01,Trabajo registrado: casas particulares,social,miles de personas,450.74
-2024-07-01,Trabajo registrado: casas particulares,social,miles de personas,449.635
-2024-08-01,Trabajo registrado: casas particulares,social,miles de personas,449.536
-2024-09-01,Trabajo registrado: casas particulares,social,miles de personas,449.649
-2024-10-01,Trabajo registrado: casas particulares,social,miles de personas,448.558
-2024-11-01,Trabajo registrado: casas particulares,social,miles de personas,447.869
-2024-12-01,Trabajo registrado: casas particulares,social,miles de personas,445.955
-2025-01-01,Trabajo registrado: casas particulares,social,miles de personas,444.426
-2025-02-01,Trabajo registrado: casas particulares,social,miles de personas,444.26
-2025-03-01,Trabajo registrado: casas particulares,social,miles de personas,443.763
-2025-04-01,Trabajo registrado: casas particulares,social,miles de personas,442.387
-2025-05-01,Trabajo registrado: casas particulares,social,miles de personas,441.377
-2025-06-01,Trabajo registrado: casas particulares,social,miles de personas,440.553
-2025-07-01,Trabajo registrado: casas particulares,social,miles de personas,440.24
-2025-08-01,Trabajo registrado: casas particulares,social,miles de personas,439.572
-2025-09-01,Trabajo registrado: casas particulares,social,miles de personas,438.399
-2025-10-01,Trabajo registrado: casas particulares,social,miles de personas,437.511
-2025-11-01,Trabajo registrado: casas particulares,social,miles de personas,438.636
-2025-12-01,Trabajo registrado: casas particulares,social,miles de personas,441.994
-2026-01-01,Trabajo registrado: casas particulares,social,miles de personas,443.041
-2026-02-01,Trabajo registrado: casas particulares,social,miles de personas,443.404
-2026-03-01,Trabajo registrado: casas particulares,social,miles de personas,443.484
-2026-04-01,Trabajo registrado: casas particulares,social,miles de personas,444.064
-2026-05-01,Trabajo registrado: casas particulares,social,miles de personas,444.587
-2026-06-01,Trabajo registrado: casas particulares,social,miles de personas,443.637
-2026-07-01,Trabajo registrado: casas particulares,social,miles de personas,442.763
-2026-08-01,Trabajo registrado: casas particulares,social,miles de personas,442.116
+2023-02-01,Trabajo registrado: casas particulares,social,miles de personas,467.925
+2023-03-01,Trabajo registrado: casas particulares,social,miles de personas,467.392
+2023-04-01,Trabajo registrado: casas particulares,social,miles de personas,468.441
+2023-05-01,Trabajo registrado: casas particulares,social,miles de personas,468.153
+2023-06-01,Trabajo registrado: casas particulares,social,miles de personas,467.851
+2023-07-01,Trabajo registrado: casas particulares,social,miles de personas,468.01
+2023-08-01,Trabajo registrado: casas particulares,social,miles de personas,467.849
+2023-09-01,Trabajo registrado: casas particulares,social,miles de personas,468.391
+2023-10-01,Trabajo registrado: casas particulares,social,miles de personas,466.567
+2023-11-01,Trabajo registrado: casas particulares,social,miles de personas,464.402
+2023-12-01,Trabajo registrado: casas particulares,social,miles de personas,461.996
+2024-01-01,Trabajo registrado: casas particulares,social,miles de personas,459.737
+2024-02-01,Trabajo registrado: casas particulares,social,miles de personas,457.37
+2024-03-01,Trabajo registrado: casas particulares,social,miles de personas,455.297
+2024-04-01,Trabajo registrado: casas particulares,social,miles de personas,453.051
+2024-05-01,Trabajo registrado: casas particulares,social,miles de personas,451.081
+2024-06-01,Trabajo registrado: casas particulares,social,miles de personas,450.76
+2024-07-01,Trabajo registrado: casas particulares,social,miles de personas,449.683
+2024-08-01,Trabajo registrado: casas particulares,social,miles de personas,449.622
+2024-09-01,Trabajo registrado: casas particulares,social,miles de personas,449.719
+2024-10-01,Trabajo registrado: casas particulares,social,miles de personas,448.56
+2024-11-01,Trabajo registrado: casas particulares,social,miles de personas,447.899
+2024-12-01,Trabajo registrado: casas particulares,social,miles de personas,445.944
+2025-01-01,Trabajo registrado: casas particulares,social,miles de personas,444.404
+2025-02-01,Trabajo registrado: casas particulares,social,miles de personas,444.179
+2025-03-01,Trabajo registrado: casas particulares,social,miles de personas,443.658
+2025-04-01,Trabajo registrado: casas particulares,social,miles de personas,442.317
+2025-05-01,Trabajo registrado: casas particulares,social,miles de personas,441.305
+2025-06-01,Trabajo registrado: casas particulares,social,miles de personas,440.582
+2025-07-01,Trabajo registrado: casas particulares,social,miles de personas,440.322
+2025-08-01,Trabajo registrado: casas particulares,social,miles de personas,439.739
+2025-09-01,Trabajo registrado: casas particulares,social,miles de personas,438.551
+2025-10-01,Trabajo registrado: casas particulares,social,miles de personas,437.488
+2025-11-01,Trabajo registrado: casas particulares,social,miles de personas,438.627
+2025-12-01,Trabajo registrado: casas particulares,social,miles de personas,441.797
+2026-01-01,Trabajo registrado: casas particulares,social,miles de personas,442.827
+2026-02-01,Trabajo registrado: casas particulares,social,miles de personas,443.058
+2026-03-01,Trabajo registrado: casas particulares,social,miles de personas,443.038
+2026-04-01,Trabajo registrado: casas particulares,social,miles de personas,443.486
+2026-05-01,Trabajo registrado: casas particulares,social,miles de personas,443.783
+2026-06-01,Trabajo registrado: casas particulares,social,miles de personas,442.754
+2026-07-01,Trabajo registrado: casas particulares,social,miles de personas,441.701
+2026-08-01,Trabajo registrado: casas particulares,social,miles de personas,440.835
+2026-09-01,Trabajo registrado: casas particulares,social,miles de personas,440.753
 2012-01-01,Trabajo registrado: monotributistas,social,miles de personas,1314.711
 2012-02-01,Trabajo registrado: monotributistas,social,miles de personas,1314.532
 2012-03-01,Trabajo registrado: monotributistas,social,miles de personas,1314.626
@@ -121852,18 +121863,19 @@
 2025-06-01,Trabajo registrado: monotributistas,social,miles de personas,2166.291
 2025-07-01,Trabajo registrado: monotributistas,social,miles de personas,2156.085
 2025-08-01,Trabajo registrado: monotributistas,social,miles de personas,2165.824
-2025-09-01,Trabajo registrado: monotributistas,social,miles de personas,2183.441
-2025-10-01,Trabajo registrado: monotributistas,social,miles de personas,2183.398
-2025-11-01,Trabajo registrado: monotributistas,social,miles de personas,2187.622
-2025-12-01,Trabajo registrado: monotributistas,social,miles de personas,2193.42
-2026-01-01,Trabajo registrado: monotributistas,social,miles de personas,2206.678
-2026-02-01,Trabajo registrado: monotributistas,social,miles de personas,2211.994
-2026-03-01,Trabajo registrado: monotributistas,social,miles de personas,2211.104
-2026-04-01,Trabajo registrado: monotributistas,social,miles de personas,2205.383
-2026-05-01,Trabajo registrado: monotributistas,social,miles de personas,2210.955
-2026-06-01,Trabajo registrado: monotributistas,social,miles de personas,2217.152
-2026-07-01,Trabajo registrado: monotributistas,social,miles de personas,2219.905
-2026-08-01,Trabajo registrado: monotributistas,social,miles de personas,2238.951
+2025-09-01,Trabajo registrado: monotributistas,social,miles de personas,2183.422
+2025-10-01,Trabajo registrado: monotributistas,social,miles de personas,2183.461
+2025-11-01,Trabajo registrado: monotributistas,social,miles de personas,2187.424
+2025-12-01,Trabajo registrado: monotributistas,social,miles de personas,2192.947
+2026-01-01,Trabajo registrado: monotributistas,social,miles de personas,2205.805
+2026-02-01,Trabajo registrado: monotributistas,social,miles de personas,2210.676
+2026-03-01,Trabajo registrado: monotributistas,social,miles de personas,2209.852
+2026-04-01,Trabajo registrado: monotributistas,social,miles de personas,2204.148
+2026-05-01,Trabajo registrado: monotributistas,social,miles de personas,2208.939
+2026-06-01,Trabajo registrado: monotributistas,social,miles de personas,2214.15
+2026-07-01,Trabajo registrado: monotributistas,social,miles de personas,2216.926
+2026-08-01,Trabajo registrado: monotributistas,social,miles de personas,2234.527
+2026-09-01,Trabajo registrado: monotributistas,social,miles de personas,2244.563
 2012-01-01,Trabajo registrado: monotributo social,social,miles de personas,167.762
 2012-02-01,Trabajo registrado: monotributo social,social,miles de personas,168.913
 2012-03-01,Trabajo registrado: monotributo social,social,miles de personas,170.047
@@ -122040,6 +122052,7 @@
 2026-06-01,Trabajo registrado: monotributo social,social,miles de personas,227.256
 2026-07-01,Trabajo registrado: monotributo social,social,miles de personas,220.719
 2026-08-01,Trabajo registrado: monotributo social,social,miles de personas,218.172
+2026-09-01,Trabajo registrado: monotributo social,social,miles de personas,214.491
 2004-01-01,Transferencia de utilidades del BCRA,fiscal,millones de $,0.0
 2004-02-01,Transferencia de utilidades del BCRA,fiscal,millones de $,0.0
 2004-03-01,Transferencia de utilidades del BCRA,fiscal,millones de $,999.999999997375
@@ -132567,3 +132580,4 @@
 2026-12-15,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.24
 2026-12-16,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.27
 2026-12-17,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.3
+2026-12-18,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.33

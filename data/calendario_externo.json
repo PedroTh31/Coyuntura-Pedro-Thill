@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -251,7 +251,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -521,15 +521,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1024,11 +1024,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1113,7 +1113,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1198,7 +1198,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1378,7 +1378,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2113,7 +2113,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2190,7 +2190,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2315,7 +2315,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2464,7 +2464,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2883,13 +2883,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3130,11 +3130,51 @@
      "titulo_en": "BCRA Communication “B” 13275 (in Spanish): Banco Masventas S.A. -Suspensión de Operaciones-",
      "titulo_fuente": "Banco Masventas S.A. -Suspensión de Operaciones-",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13275.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 8524,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8524: R.I. para Supervisión. Adecuaciones a la base de eventos de riesgo operacional",
+     "titulo_en": "BCRA Communication “A” 8524 (in Spanish): R.I. para Supervisión. Adecuaciones a la base de eventos de riesgo operacional",
+     "titulo_fuente": "R.I. para Supervisión. Adecuaciones a la base de eventos de riesgo operacional",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8524.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 8525,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8525: RI sobre Información Contable. Adecuaciones",
+     "titulo_en": "BCRA Communication “A” 8525 (in Spanish): RI sobre Información Contable. Adecuaciones",
+     "titulo_fuente": "RI sobre Información Contable. Adecuaciones",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8525.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 8526,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8526: Texto Ordenado Disciplina de Mercado - Requisitos Mínimos de Divulgación. Adecuaciones",
+     "titulo_en": "BCRA Communication “A” 8526 (in Spanish): Texto Ordenado Disciplina de Mercado - Requisitos Mínimos de Divulgación. Adecuaciones",
+     "titulo_fuente": "Texto Ordenado Disciplina de Mercado - Requisitos Mínimos de Divulgación. Adecuaciones",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8526.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 8527,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8527: Régimen Informativo Contable Mensual. Exigencia e Integración de Capitales Mínimos (R.I. - C.M.). Régimen Informativo…",
+     "titulo_en": "BCRA Communication “A” 8527 (in Spanish): Régimen Informativo Contable Mensual. Exigencia e Integración de Capitales Mínimos (R.I. - C.M.). Régimen Informativo…",
+     "titulo_fuente": "Régimen Informativo Contable Mensual. Exigencia e Integración de Capitales Mínimos (R.I. - C.M.). Régimen Informativo…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8527.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3659,7 +3699,7 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3674,7 +3714,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3749,7 +3789,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3882,7 +3922,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T06:30:56-03:00",
+   "bajado": "2026-12-18T11:31:05-03:00",
    "items": []
   }
  }
