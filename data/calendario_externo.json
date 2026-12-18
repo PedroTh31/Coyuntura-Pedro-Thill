@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -246,7 +246,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -516,15 +516,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1019,11 +1019,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1108,7 +1108,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1193,7 +1193,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1373,7 +1373,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2108,7 +2108,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2185,7 +2185,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2310,7 +2310,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2459,7 +2459,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2878,13 +2878,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3175,11 +3175,21 @@
      "titulo_en": "BCRA Communication “B” 13276 (in Spanish): OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
      "titulo_fuente": "OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13276.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 13277,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13277: OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_en": "BCRA Communication “B” 13277 (in Spanish): OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "titulo_fuente": "OPASI 2 – Garantía de los depósitos – Tasas de referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13277.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3700,11 +3710,61 @@
      "titulo_en": "BCRA Communication “C” 102652 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
      "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102652.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 102653,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102653: Estado Resumido de Activos y Pasivos al 15/12/2026",
+     "titulo_en": "BCRA Communication “C” 102653 (in Spanish): Estado Resumido de Activos y Pasivos al 15/12/2026",
+     "titulo_fuente": "Estado Resumido de Activos y Pasivos al 15/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102653.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 102654,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102654: Reservas Internacionales del B.C.R.A. al 16/12/2026",
+     "titulo_en": "BCRA Communication “C” 102654 (in Spanish): Reservas Internacionales del B.C.R.A. al 16/12/2026",
+     "titulo_fuente": "Reservas Internacionales del B.C.R.A. al 16/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102654.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 102655,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102655: Pasivos Monetarios del B.C.R.A. al 16/12/2026",
+     "titulo_en": "BCRA Communication “C” 102655 (in Spanish): Pasivos Monetarios del B.C.R.A. al 16/12/2026",
+     "titulo_fuente": "Pasivos Monetarios del B.C.R.A. al 16/12/2026",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102655.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 102656,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102656: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102656 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102656.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 102657,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102657: Tipo de Cambio de Referencia",
+     "titulo_en": "BCRA Communication “C” 102657 (in Spanish): Tipo de Cambio de Referencia",
+     "titulo_fuente": "Tipo de Cambio de Referencia",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102657.pdf"
     }
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3719,7 +3779,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3794,7 +3854,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3927,7 +3987,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T14:30:58-03:00",
+   "bajado": "2026-12-18T17:30:55-03:00",
    "items": []
   }
  }

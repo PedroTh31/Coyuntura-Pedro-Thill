@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -978,11 +978,13 @@
     {
      "fecha": "2026-12-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/ica_12_264501AB5F85.pdf",
      "titulo": "Intercambio comercial argentino (ICA). Bienes. Noviembre de 2026"
     },
     {
      "fecha": "2026-12-18",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/mercado_trabajo_eph_3trim26391DC18BAC.pdf",
      "titulo": "Mercado de trabajo. Tasas e indicadores socioeconómicos. Tercer trimestre de 2026"
     },
     {
@@ -1058,7 +1060,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-06",
@@ -1188,7 +1190,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1338,7 +1340,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1513,7 +1515,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-18T14:30:42-03:00",
+   "bajado": "2026-12-18T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-07",
