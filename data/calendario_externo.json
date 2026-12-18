@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -195,11 +195,6 @@
     },
     {
      "fecha": "2027-09-09",
-     "hora": null,
-     "tipo": "decision"
-    },
-    {
-     "fecha": "2027-10-28",
      "hora": null,
      "tipo": "decision"
     },
@@ -251,7 +246,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -521,15 +516,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1024,11 +1019,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1113,7 +1108,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1198,7 +1193,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1378,7 +1373,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2113,7 +2108,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2190,7 +2185,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2315,7 +2310,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2464,7 +2459,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2883,13 +2878,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3170,11 +3165,21 @@
      "titulo_en": "BCRA Communication “A” 8527 (in Spanish): Régimen Informativo Contable Mensual. Exigencia e Integración de Capitales Mínimos (R.I. - C.M.). Régimen Informativo…",
      "titulo_fuente": "Régimen Informativo Contable Mensual. Exigencia e Integración de Capitales Mínimos (R.I. - C.M.). Régimen Informativo…",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8527.pdf"
+    },
+    {
+     "fecha": "2026-12-18",
+     "hora": null,
+     "numero": 13276,
+     "tipo": "B",
+     "titulo": "Comunicación “B” 13276: OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "titulo_en": "BCRA Communication “B” 13276 (in Spanish): OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "titulo_fuente": "OPRAC 1 - 896 - Tasas de interés en las operaciones de crédito. Límites a las tasas de interés por financiaciones vin…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13276.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3699,7 +3704,7 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3714,7 +3719,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3789,7 +3794,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3922,7 +3927,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-18T11:31:05-03:00",
+   "bajado": "2026-12-18T14:30:58-03:00",
    "items": []
   }
  }

@@ -1,13 +1,13 @@
 {
   "fecha": "2026-12-18",
-  "hora": "11:46:18",
+  "hora": "14:52:37",
   "zona": "America/Argentina/Buenos_Aires",
-  "estado": "ok",
+  "estado": "parcial",
   "modo": "completa",
   "ultima_completa": {
     "fecha": "2026-12-18",
-    "hora": "11:46:18",
-    "estado": "ok"
+    "hora": "14:52:37",
+    "estado": "parcial"
   },
   "reintentados": null,
   "disparo": "workflow_dispatch",
@@ -77,12 +77,12 @@
       "falla": 0
     },
     "calculo:ratio": {
-      "ok": 5,
-      "falla": 0
+      "ok": 2,
+      "falla": 3
     },
     "calculo:real": {
-      "ok": 34,
-      "falla": 0
+      "ok": 32,
+      "falla": 2
     },
     "calculo:reservas_ajustadas": {
       "ok": 1,
@@ -125,12 +125,12 @@
       "falla": 0
     },
     "indec_api": {
-      "ok": 58,
-      "falla": 0
+      "ok": 32,
+      "falla": 26
     },
     "indec_comex": {
-      "ok": 8,
-      "falla": 0
+      "ok": 0,
+      "falla": 8
     },
     "mae_caucion": {
       "ok": 2,
@@ -153,22 +153,181 @@
       "falla": 0
     }
   },
-  "problemas": [],
+  "problemas": [
+    {
+      "indicador": "IPP (var. mensual)",
+      "motivo": "error: IPP (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "IPIB (var. mensual)",
+      "motivo": "error: IPIB (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "IPIM (var. mensual)",
+      "motivo": "error: IPIM (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "ICC: materiales (var. mensual)",
+      "motivo": "error: ICC: materiales (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "ICC: mano de obra (var. mensual)",
+      "motivo": "error: ICC: mano de obra (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "ICC: gastos generales (var. mensual)",
+      "motivo": "error: ICC: gastos generales (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "ICC: nivel general (var. mensual)",
+      "motivo": "error: ICC: nivel general (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Tasa de actividad",
+      "motivo": "error: Tasa de actividad: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Tasa de subocupación",
+      "motivo": "error: Tasa de subocupación: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Tasa de empleo",
+      "motivo": "error: Tasa de empleo: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Indigencia (personas)",
+      "motivo": "error: Indigencia (personas): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Pobreza (personas)",
+      "motivo": "error: Pobreza (personas): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica alimentaria (var. mensual)",
+      "motivo": "error: Canasta básica alimentaria (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica total (var. mensual)",
+      "motivo": "error: Canasta básica total (var. mensual): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica alimentaria: hogar de 4 integrantes",
+      "motivo": "error: Canasta básica alimentaria: hogar de 4 integrantes: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica total: hogar de 4 integrantes",
+      "motivo": "error: Canasta básica total: hogar de 4 integrantes: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Pobreza (hogares)",
+      "motivo": "error: Pobreza (hogares): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Indigencia (hogares)",
+      "motivo": "error: Indigencia (hogares): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta de crianza: menores de 1 año",
+      "motivo": "error: Canasta de crianza: menores de 1 año: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta de crianza: de 1 a 3 años",
+      "motivo": "error: Canasta de crianza: de 1 a 3 años: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta de crianza: de 4 a 5 años",
+      "motivo": "error: Canasta de crianza: de 4 a 5 años: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta de crianza: de 6 a 12 años",
+      "motivo": "error: Canasta de crianza: de 6 a 12 años: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Salario mínimo en canastas (CBT hogar de 4)",
+      "motivo": "error: Salario mínimo en canastas (CBT hogar de 4) (denominador): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Jubilación mínima en canastas (CBT hogar de 4)",
+      "motivo": "error: Jubilación mínima en canastas (CBT hogar de 4) (denominador): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "AUH en canastas (CBT hogar de 4)",
+      "motivo": "error: AUH en canastas (CBT hogar de 4) (denominador): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica alimentaria real",
+      "motivo": "error: Canasta básica alimentaria real (nominal): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Canasta básica total real",
+      "motivo": "error: Canasta básica total real (nominal): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "IPI minero (desestacionalizado)",
+      "motivo": "error: IPI minero (desestacionalizado): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "IPI minero (serie original)",
+      "motivo": "error: IPI minero (serie original): la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Producción de petróleo crudo",
+      "motivo": "error: Producción de petróleo crudo: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Producción de gas natural",
+      "motivo": "error: Producción de gas natural: la API del INDEC no respondió y la serie no tiene fallback"
+    },
+    {
+      "indicador": "Exportaciones a Brasil",
+      "motivo": "error: API INDEC tabla=comercio_exterior_exportacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Exportaciones a China",
+      "motivo": "error: API INDEC tabla=comercio_exterior_exportacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Exportaciones a Estados Unidos",
+      "motivo": "error: API INDEC tabla=comercio_exterior_exportacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Exportaciones a Chile",
+      "motivo": "error: API INDEC tabla=comercio_exterior_exportacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Exportaciones a India",
+      "motivo": "error: API INDEC tabla=comercio_exterior_exportacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Importaciones desde China",
+      "motivo": "error: API INDEC tabla=comercio_exterior_importacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Importaciones desde Brasil",
+      "motivo": "error: API INDEC tabla=comercio_exterior_importacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    },
+    {
+      "indicador": "Importaciones desde Estados Unidos",
+      "motivo": "error: API INDEC tabla=comercio_exterior_importacion_bienes: falló tras 5 intentos (error de red (CircuitoAbierto))"
+    }
+  ],
   "fuentes_indec": {
     "Inflación mensual (IPC)": [
       {
         "clave": "Inflación mensual (IPC)",
-        "fuente": "indec_api",
+        "fuente": "argentinadatos",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "IndecRedError: API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto))",
+        "fallback": "ArgentinaDatos finanzas/indices/inflacion"
       }
     ],
     "Inflación interanual (IPC)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "IPC Núcleo (var. mensual)": [
@@ -176,7 +335,7 @@
         "clave": "148.3_INUCLEONAL_DICI_M_19:mensual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_INUCLEONAL_DICI_M_19"
       }
     ],
@@ -185,7 +344,7 @@
         "clave": "148.3_IREGULANAL_DICI_M_22:mensual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_IREGULANAL_DICI_M_22"
       }
     ],
@@ -194,7 +353,7 @@
         "clave": "148.3_IESTACINAL_DICI_M_25:mensual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_IESTACINAL_DICI_M_25"
       }
     ],
@@ -203,7 +362,7 @@
         "clave": "148.3_INUCLEONAL_DICI_M_19:interanual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_INUCLEONAL_DICI_M_19"
       }
     ],
@@ -212,7 +371,7 @@
         "clave": "148.3_IREGULANAL_DICI_M_22:interanual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_IREGULANAL_DICI_M_22"
       }
     ],
@@ -221,920 +380,940 @@
         "clave": "148.3_IESTACINAL_DICI_M_25:interanual",
         "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": "la API devolvió 0 filas",
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
         "fallback": "calculada desde el índice de datos.gob.ar 148.3_IESTACINAL_DICI_M_25"
       }
     ],
     "IPC división: Alimentos y bebidas no alcohólicas": [
       {
         "clave": "146.3_IALIMENNAL_DICI_M_45",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IALIMENNAL_DICI_M_45"
       }
     ],
     "IPC división: Bebidas alcohólicas y tabaco": [
       {
         "clave": "146.3_IBEBIDANAL_DICI_M_39",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IBEBIDANAL_DICI_M_39"
       }
     ],
     "IPC división: Prendas de vestir y calzado": [
       {
         "clave": "146.3_IPRENDANAL_DICI_M_35",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IPRENDANAL_DICI_M_35"
       }
     ],
     "IPC división: Vivienda, agua, electricidad y otros combustibles": [
       {
         "clave": "146.3_IVIVIENNAL_DICI_M_52",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IVIVIENNAL_DICI_M_52"
       }
     ],
     "IPC división: Equipamiento y mantenimiento del hogar": [
       {
         "clave": "146.3_IEQUIPANAL_DICI_M_46",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IEQUIPANAL_DICI_M_46"
       }
     ],
     "IPC división: Salud": [
       {
         "clave": "146.3_ISALUDNAL_DICI_M_18",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_ISALUDNAL_DICI_M_18"
       }
     ],
     "IPC división: Transporte": [
       {
         "clave": "146.3_ITRANSPNAL_DICI_M_23",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_ITRANSPNAL_DICI_M_23"
       }
     ],
     "IPC división: Comunicación": [
       {
         "clave": "146.3_ICOMUNINAL_DICI_M_27",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_ICOMUNINAL_DICI_M_27"
       }
     ],
     "IPC división: Recreación y cultura": [
       {
         "clave": "146.3_IRECREANAL_DICI_M_31",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IRECREANAL_DICI_M_31"
       }
     ],
     "IPC división: Educación": [
       {
         "clave": "146.3_IEDUCACNAL_DICI_M_22",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IEDUCACNAL_DICI_M_22"
       }
     ],
     "IPC división: Restaurantes y hoteles": [
       {
         "clave": "146.3_IRESTAUNAL_DICI_M_33",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IRESTAUNAL_DICI_M_33"
       }
     ],
     "IPC división: Bienes y servicios varios": [
       {
         "clave": "146.3_IBIENESNAL_DICI_M_36",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 146.3_IBIENESNAL_DICI_M_36"
       }
     ],
     "Inflación mensual GBA": [
       {
         "clave": "148.3_INIVELGBA_DICI_M_21:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELGBA_DICI_M_21"
       }
     ],
     "Inflación mensual región Pampeana": [
       {
         "clave": "148.3_INIVELANA_DICI_M_26:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELANA_DICI_M_26"
       }
     ],
     "Inflación mensual región Noreste": [
       {
         "clave": "148.3_INIVELNEA_DICI_M_21:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNEA_DICI_M_21"
       }
     ],
     "Inflación mensual región Noroeste": [
       {
         "clave": "148.3_INIVELNOA_DICI_M_21:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNOA_DICI_M_21"
       }
     ],
     "Inflación mensual región Cuyo": [
       {
         "clave": "148.3_INIVELUYO_DICI_M_22:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELUYO_DICI_M_22"
       }
     ],
     "Inflación mensual región Patagonia": [
       {
         "clave": "148.3_INIVELNIA_DICI_M_27:mensual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
-      }
-    ],
-    "IPP (var. mensual)": [
-      {
-        "clave": "IPP (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "sipm_precios_mayoristas",
-        "motivo": null
-      }
-    ],
-    "IPIB (var. mensual)": [
-      {
-        "clave": "IPIB (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "sipm_precios_mayoristas",
-        "motivo": null
-      }
-    ],
-    "IPIM (var. mensual)": [
-      {
-        "clave": "IPIM (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "sipm_precios_mayoristas",
-        "motivo": null
-      }
-    ],
-    "ICC: materiales (var. mensual)": [
-      {
-        "clave": "ICC: materiales (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "icc_precios_construccion",
-        "motivo": null
-      }
-    ],
-    "ICC: mano de obra (var. mensual)": [
-      {
-        "clave": "ICC: mano de obra (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "icc_precios_construccion",
-        "motivo": null
-      }
-    ],
-    "ICC: gastos generales (var. mensual)": [
-      {
-        "clave": "ICC: gastos generales (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "icc_precios_construccion",
-        "motivo": null
-      }
-    ],
-    "ICC: nivel general (var. mensual)": [
-      {
-        "clave": "ICC: nivel general (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "icc_precios_construccion",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNIA_DICI_M_27"
       }
     ],
     "Base monetaria (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "M2 transaccional privado (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Pasivos remunerados: pases pasivos (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Pasivos remunerados: LELIQ y NOTALQ (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Pasivos remunerados: LEFI (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Tasa de interés real (TAMAR - inflación interanual)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26:interanual",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "calculada desde el índice de datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "EMAE (actividad económica)": [
       {
         "clave": "143.3_NO_PR_2004_A_21",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-nivel-general",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 143.3_NO_PR_2004_A_21"
       }
     ],
     "Tasa de desempleo": [
       {
         "clave": "45.2_ECTDT_0_T_33",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "mercado_trabajo_eph",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 45.2_ECTDT_0_T_33"
       }
     ],
     "Salario real (deflactado por IPC)": [
       {
         "clave": "149.1_TL_INDIIOS_OCTU_0_21",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "indice_salarios",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 149.1_TL_INDIIOS_OCTU_0_21"
       },
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Salario real registrado - sector privado": [
       {
         "clave": "149.1_SOR_PRIADO_OCTU_0_25",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "indice_salarios",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_25"
       },
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Salario real registrado - sector público": [
       {
         "clave": "149.1_SOR_PUBICO_OCTU_0_14",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "indice_salarios",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 149.1_SOR_PUBICO_OCTU_0_14"
       },
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Salario real no registrado - sector privado": [
       {
         "clave": "149.1_SOR_PRIADO_OCTU_0_28",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "indice_salarios",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 149.1_SOR_PRIADO_OCTU_0_28"
       },
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "RIPTE medido en canastas básicas (CBT, GBA)": [
       {
         "clave": "150.1_CSTA_BATAL_0_D_20",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 150.1_CSTA_BATAL_0_D_20"
       }
     ],
     "Salario mínimo (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Jubilación mínima (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
-      }
-    ],
-    "Tasa de actividad": [
-      {
-        "clave": "Tasa de actividad",
-        "fuente": "indec_api",
-        "tabla": "mercado_trabajo_eph",
-        "motivo": null
-      }
-    ],
-    "Tasa de subocupación": [
-      {
-        "clave": "Tasa de subocupación",
-        "fuente": "indec_api",
-        "tabla": "mercado_trabajo_eph",
-        "motivo": null
-      }
-    ],
-    "Tasa de empleo": [
-      {
-        "clave": "Tasa de empleo",
-        "fuente": "indec_api",
-        "tabla": "mercado_trabajo_eph",
-        "motivo": null
-      }
-    ],
-    "Indigencia (personas)": [
-      {
-        "clave": "Indigencia (personas)",
-        "fuente": "indec_api",
-        "tabla": "pobreza_eph",
-        "motivo": null
-      }
-    ],
-    "Pobreza (personas)": [
-      {
-        "clave": "Pobreza (personas)",
-        "fuente": "indec_api",
-        "tabla": "pobreza_eph",
-        "motivo": null
-      }
-    ],
-    "Canasta básica alimentaria (var. mensual)": [
-      {
-        "clave": "Canasta básica alimentaria (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Canasta básica total (var. mensual)": [
-      {
-        "clave": "Canasta básica total (var. mensual)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Canasta básica alimentaria: hogar de 4 integrantes": [
-      {
-        "clave": "Canasta básica alimentaria: hogar de 4 integrantes",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Canasta básica total: hogar de 4 integrantes": [
-      {
-        "clave": "Canasta básica total: hogar de 4 integrantes",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Pobreza (hogares)": [
-      {
-        "clave": "Pobreza (hogares)",
-        "fuente": "indec_api",
-        "tabla": "pobreza_eph",
-        "motivo": null
-      }
-    ],
-    "Indigencia (hogares)": [
-      {
-        "clave": "Indigencia (hogares)",
-        "fuente": "indec_api",
-        "tabla": "pobreza_eph",
-        "motivo": null
-      }
-    ],
-    "Canasta de crianza: menores de 1 año": [
-      {
-        "clave": "Canasta de crianza: menores de 1 año",
-        "fuente": "indec_api",
-        "tabla": "canasta-crianza",
-        "motivo": null
-      }
-    ],
-    "Canasta de crianza: de 1 a 3 años": [
-      {
-        "clave": "Canasta de crianza: de 1 a 3 años",
-        "fuente": "indec_api",
-        "tabla": "canasta-crianza",
-        "motivo": null
-      }
-    ],
-    "Canasta de crianza: de 4 a 5 años": [
-      {
-        "clave": "Canasta de crianza: de 4 a 5 años",
-        "fuente": "indec_api",
-        "tabla": "canasta-crianza",
-        "motivo": null
-      }
-    ],
-    "Canasta de crianza: de 6 a 12 años": [
-      {
-        "clave": "Canasta de crianza: de 6 a 12 años",
-        "fuente": "indec_api",
-        "tabla": "canasta-crianza",
-        "motivo": null
-      }
-    ],
-    "Salario mínimo en canastas (CBT hogar de 4)": [
-      {
-        "clave": "Salario mínimo en canastas (CBT hogar de 4) (denominador)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Jubilación mínima en canastas (CBT hogar de 4)": [
-      {
-        "clave": "Jubilación mínima en canastas (CBT hogar de 4) (denominador)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "AUH en canastas (CBT hogar de 4)": [
-      {
-        "clave": "AUH en canastas (CBT hogar de 4) (denominador)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      }
-    ],
-    "Canasta básica alimentaria real": [
-      {
-        "clave": "Canasta básica alimentaria real (nominal)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      },
-      {
-        "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
-        "tabla": "ipc_nacional",
-        "motivo": null
-      }
-    ],
-    "Canasta básica total real": [
-      {
-        "clave": "Canasta básica total real (nominal)",
-        "fuente": "indec_api",
-        "tabla": "valorizacion_canastas_cba_cbt",
-        "motivo": null
-      },
-      {
-        "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
-        "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "IPC nivel general (índice)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Stock de préstamos al sector privado en pesos constantes": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos al sector privado, variación % real mensual": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: adelantos (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: documentos (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: hipotecarios (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: prendarios (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: tarjetas (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Préstamos en pesos: personales (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "EMAE · Agricultura, ganadería y silvicultura": [
       {
         "clave": "11.3_ISOM_2004_M_39",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_ISOM_2004_M_39"
       }
     ],
     "EMAE · Pesca": [
       {
         "clave": "11.3_VIPAA_2004_M_5",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_VIPAA_2004_M_5"
       }
     ],
     "EMAE · Explotación de minas y canteras": [
       {
         "clave": "11.3_ISD_2004_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_ISD_2004_M_26"
       }
     ],
     "EMAE · Industria manufacturera": [
       {
         "clave": "11.3_VMASD_2004_M_23",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_VMASD_2004_M_23"
       }
     ],
     "EMAE · Electricidad, gas y agua": [
       {
         "clave": "11.3_ITC_2004_M_21",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_ITC_2004_M_21"
       }
     ],
     "EMAE · Construcción": [
       {
         "clave": "11.3_VMATC_2004_M_12",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_VMATC_2004_M_12"
       }
     ],
     "EMAE · Comercio mayorista y minorista": [
       {
         "clave": "11.3_AGCS_2004_M_41",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_AGCS_2004_M_41"
       }
     ],
     "EMAE · Hoteles y restaurantes": [
       {
         "clave": "11.3_P_2004_M_20",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_P_2004_M_20"
       }
     ],
     "EMAE · Transporte y comunicaciones": [
       {
         "clave": "11.3_EMC_2004_M_25",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_EMC_2004_M_25"
       }
     ],
     "EMAE · Intermediación financiera": [
       {
         "clave": "11.3_IM_2004_M_25",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_IM_2004_M_25"
       }
     ],
     "EMAE · Inmobiliarias y empresariales": [
       {
         "clave": "11.3_SEGA_2004_M_48",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_SEGA_2004_M_48"
       }
     ],
     "EMAE · Administración pública y defensa": [
       {
         "clave": "11.3_C_2004_M_60",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_C_2004_M_60"
       }
     ],
     "EMAE · Enseñanza": [
       {
         "clave": "11.3_CMMR_2004_M_10",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_CMMR_2004_M_10"
       }
     ],
     "EMAE · Servicios sociales y de salud": [
       {
         "clave": "11.3_HR_2004_M_24",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_HR_2004_M_24"
       }
     ],
     "EMAE · Otros servicios comunitarios": [
       {
         "clave": "11.3_TAC_2004_M_60",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_TAC_2004_M_60"
       }
     ],
     "EMAE · Impuestos netos de subsidios": [
       {
         "clave": "11.3_IF_2004_M_25",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "estimador-mensual-de-actividad-economica-sectores",
-        "motivo": null
-      }
-    ],
-    "IPI minero (desestacionalizado)": [
-      {
-        "clave": "IPI minero (desestacionalizado)",
-        "fuente": "indec_api",
-        "tabla": "ipi_minero",
-        "motivo": null
-      }
-    ],
-    "IPI minero (serie original)": [
-      {
-        "clave": "IPI minero (serie original)",
-        "fuente": "indec_api",
-        "tabla": "ipi_minero",
-        "motivo": null
-      }
-    ],
-    "Producción de petróleo crudo": [
-      {
-        "clave": "Producción de petróleo crudo",
-        "fuente": "indec_api",
-        "tabla": "ipi_minero",
-        "motivo": null
-      }
-    ],
-    "Producción de gas natural": [
-      {
-        "clave": "Producción de gas natural",
-        "fuente": "indec_api",
-        "tabla": "ipi_minero",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 11.3_IF_2004_M_25"
       }
     ],
     "Adelantos transitorios al Tesoro (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Transferencia de utilidades del BCRA (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación: IVA (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación: Ganancias (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación: seguridad social (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación: créditos y débitos (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación: derechos de exportación (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Recaudación tributaria (pesos constantes)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: asignaciones familiares y AUH (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: subsidios a la energía (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: subsidios al transporte (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: transferencias corrientes a provincias (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ],
     "Gasto: gastos de capital (real, 12 meses)": [
       {
         "clave": "148.3_INIVELNAL_DICI_M_26",
-        "fuente": "indec_api",
+        "fuente": "datos_gob_ar",
         "tabla": "ipc_nacional",
-        "motivo": null
+        "motivo": "API sin respuesta en esta corrida, no se reintenta (API INDEC tabla=ipc_nacional: falló tras 5 intentos (error de red (CircuitoAbierto)))",
+        "fallback": "datos.gob.ar 148.3_INIVELNAL_DICI_M_26"
       }
     ]
   },
   "datos_gob_csv": {
+    "11.3_AGCS_2004_M_41": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Comercio mayorista y minorista"
+      ],
+      "racha": 1
+    },
+    "11.3_CMMR_2004_M_10": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Enseñanza"
+      ],
+      "racha": 1
+    },
+    "11.3_C_2004_M_60": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Administración pública y defensa"
+      ],
+      "racha": 1
+    },
+    "11.3_EMC_2004_M_25": {
+      "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
+      "indicadores": [
+        "EMAE · Transporte y comunicaciones"
+      ],
+      "racha": 1
+    },
+    "11.3_HR_2004_M_24": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Servicios sociales y de salud"
+      ],
+      "racha": 1
+    },
+    "11.3_IF_2004_M_25": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Impuestos netos de subsidios"
+      ],
+      "racha": 1
+    },
+    "11.3_IM_2004_M_25": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Intermediación financiera"
+      ],
+      "racha": 1
+    },
+    "11.3_ISD_2004_M_26": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Explotación de minas y canteras"
+      ],
+      "racha": 1
+    },
+    "11.3_ISOM_2004_M_39": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Agricultura, ganadería y silvicultura"
+      ],
+      "racha": 1
+    },
+    "11.3_ITC_2004_M_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Electricidad, gas y agua"
+      ],
+      "racha": 1
+    },
+    "11.3_P_2004_M_20": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Hoteles y restaurantes"
+      ],
+      "racha": 1
+    },
+    "11.3_SEGA_2004_M_48": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Inmobiliarias y empresariales"
+      ],
+      "racha": 1
+    },
+    "11.3_TAC_2004_M_60": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Otros servicios comunitarios"
+      ],
+      "racha": 1
+    },
+    "11.3_VIPAA_2004_M_5": {
+      "motivo": "los últimos 12 períodos difieren del CSV un 39.6% (tolerancia 1%)",
+      "indicadores": [
+        "EMAE · Pesca"
+      ],
+      "racha": 1
+    },
+    "11.3_VMASD_2004_M_23": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Industria manufacturera"
+      ],
+      "racha": 1
+    },
+    "11.3_VMATC_2004_M_12": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE · Construcción"
+      ],
+      "racha": 1
+    },
     "142.3_CREDI_2001_M_24": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: créditos y débitos (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_DEREC_2001_M_20": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: derechos de exportación (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_GANAN_2001_M_9": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: Ganancias (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_IVA_2001_M_3": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: IVA (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_SISTE_2001_M_24": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación: seguridad social (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "142.3_TOTAL_2001_M_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Recaudación tributaria (pesos constantes)",
         "Presión tributaria nacional (% del PBI)"
+      ],
+      "racha": 2
+    },
+    "143.3_NO_PR_2004_A_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
+      "indicadores": [
+        "EMAE (actividad económica)"
+      ],
+      "racha": 1
+    },
+    "146.3_IALIMENNAL_DICI_M_45": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Alimentos y bebidas no alcohólicas"
+      ],
+      "racha": 1
+    },
+    "146.3_IBEBIDANAL_DICI_M_39": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Bebidas alcohólicas y tabaco"
+      ],
+      "racha": 1
+    },
+    "146.3_IBIENESNAL_DICI_M_36": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Bienes y servicios varios"
+      ],
+      "racha": 1
+    },
+    "146.3_ICOMUNINAL_DICI_M_27": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Comunicación"
+      ],
+      "racha": 1
+    },
+    "146.3_IEDUCACNAL_DICI_M_22": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Educación"
+      ],
+      "racha": 1
+    },
+    "146.3_IEQUIPANAL_DICI_M_46": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Equipamiento y mantenimiento del hogar"
+      ],
+      "racha": 1
+    },
+    "146.3_IPRENDANAL_DICI_M_35": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Prendas de vestir y calzado"
+      ],
+      "racha": 1
+    },
+    "146.3_IRECREANAL_DICI_M_31": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Recreación y cultura"
+      ],
+      "racha": 1
+    },
+    "146.3_IRESTAUNAL_DICI_M_33": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Restaurantes y hoteles"
+      ],
+      "racha": 1
+    },
+    "146.3_ISALUDNAL_DICI_M_18": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Salud"
+      ],
+      "racha": 1
+    },
+    "146.3_ITRANSPNAL_DICI_M_23": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Transporte"
+      ],
+      "racha": 1
+    },
+    "146.3_IVIVIENNAL_DICI_M_52": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "IPC división: Vivienda, agua, electricidad y otros combustibles"
       ],
       "racha": 1
     },
@@ -1144,6 +1323,56 @@
         "IPC Estacionales (var. mensual)",
         "IPC Estacionales (var. interanual)"
       ],
+      "racha": 2
+    },
+    "148.3_INIVELANA_DICI_M_26": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual región Pampeana"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELGBA_DICI_M_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual GBA"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELNAL_DICI_M_26": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación interanual (IPC)",
+        "Base monetaria (pesos constantes)"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELNEA_DICI_M_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual región Noreste"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELNIA_DICI_M_27": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual región Patagonia"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELNOA_DICI_M_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual región Noroeste"
+      ],
+      "racha": 1
+    },
+    "148.3_INIVELUYO_DICI_M_22": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
+      "indicadores": [
+        "Inflación mensual región Cuyo"
+      ],
       "racha": 1
     },
     "148.3_INUCLEONAL_DICI_M_19": {
@@ -1152,13 +1381,48 @@
         "IPC Núcleo (var. mensual)",
         "IPC Núcleo (var. interanual)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "148.3_IREGULANAL_DICI_M_22": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "IPC Regulados (var. mensual)",
         "IPC Regulados (var. interanual)"
+      ],
+      "racha": 2
+    },
+    "149.1_SOR_PRIADO_OCTU_0_25": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-08)",
+      "indicadores": [
+        "Salario real registrado - sector privado"
+      ],
+      "racha": 1
+    },
+    "149.1_SOR_PRIADO_OCTU_0_28": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-08)",
+      "indicadores": [
+        "Salario real no registrado - sector privado"
+      ],
+      "racha": 1
+    },
+    "149.1_SOR_PUBICO_OCTU_0_14": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-08)",
+      "indicadores": [
+        "Salario real registrado - sector público"
+      ],
+      "racha": 1
+    },
+    "149.1_TL_INDIIOS_OCTU_0_21": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-08)",
+      "indicadores": [
+        "Salario real (deflactado por IPC)"
+      ],
+      "racha": 1
+    },
+    "150.1_CSTA_BATAL_0_D_20": {
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
+      "indicadores": [
+        "RIPTE medido en canastas básicas (CBT, GBA)"
       ],
       "racha": 1
     },
@@ -1167,91 +1431,91 @@
       "indicadores": [
         "Trabajo registrado: asalariados públicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_AARIADOTAC_2012_M_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: asalariados privados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_AARIADOTAC_2012_M_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: casas particulares"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_34": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: autónomos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: monotributistas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_IPENDIETAC_2012_M_43": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado: monotributo social"
       ],
-      "racha": 1
+      "racha": 2
     },
     "151.1_TL_SIN_TAC_2012_M_15": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-07)",
       "indicadores": [
         "Trabajo registrado (SIPA)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "165.1_AAUH_0_0_3": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-12, API hasta 2026-10)",
       "indicadores": [
         "AUH en canastas (CBT hogar de 4)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_DGCP_D_2004_T_27": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Demanda: consumo privado (desest.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_DGCP_D_2004_T_30": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Demanda: consumo público (desest.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_DGE_D_2004_T_26": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.2% (tolerancia 1%)",
       "indicadores": [
         "Demanda: exportaciones (desest.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_DGI_D_2004_T_19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Demanda: inversión (desest.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_OGI_D_2004_T_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Demanda: importaciones (desest.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "3.2_OGP_D_2004_T_17": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1259,70 +1523,70 @@
         "PBI real (desestacionalizado)",
         "PBI real: variación trimestral desestacionalizada"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.2_ISAC_NIVELRAL_0_M_18_63": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "ISAC (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.2_ISAC_SIN_EDAD_0_M_23_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "ISAC (desestacionalizado)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "33.3_ISAC_CEMENAND_0_0_21_29": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Insumos de la construcción: cemento portland"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_EXPORTACIOIOS__25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Exportaciones de utilitarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_EXPORTACIOLES__25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Exportaciones de automóviles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_PRODUCCIONIOS__22": {
       "motivo": "la API devolvió 718 de 766 filas (historia cortada)",
       "indicadores": [
         "Producción de utilitarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_PRODUCCIONLES__22": {
       "motivo": "la API devolvió 718 de 766 filas (historia cortada)",
       "indicadores": [
         "Producción de automóviles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_VENTAS_MERTAL_III__49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Ventas al mercado interno: vehículos importados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "330.3_VENTAS_MERTAL__49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "Ventas al mercado interno: vehículos nacionales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "331.1_OTRAS_OPERDES__39": {
       "motivo": "la API devolvió 160 de 281 filas (historia cortada)",
@@ -1330,7 +1594,7 @@
         "Transferencia de utilidades del BCRA",
         "Transferencia de utilidades del BCRA (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "331.1_OTRAS_OPERIOS__58": {
       "motivo": "coherencia: 331.1_OTRAS_OPERDES__39, de la misma distribución, sale del CSV en la card 'Asistencia monetaria del BCRA al Tesoro'",
@@ -1338,70 +1602,70 @@
         "Adelantos transitorios al Tesoro",
         "Adelantos transitorios al Tesoro (pesos constantes)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_BANCOS_PRIADA__51": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos privados"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_BANCOS_PUBADA__55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: bancos públicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "332.2_SISTEMA_FIADA__53": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-05, API hasta 2026-04)",
       "indicadores": [
         "Morosidad: sistema financiero"
       ],
-      "racha": 1
+      "racha": 2
     },
     "359.3_ACERO_CRUDUDO__11": {
       "motivo": "la API devolvió 717 de 741 filas (historia cortada)",
       "indicadores": [
         "Producción de acero crudo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_COMERCIO_ERIA__20": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: comercio e industria"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_DEMANDA_REIAL__19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: residencial"
       ],
-      "racha": 1
+      "racha": 2
     },
     "367.3_DEMANDA_TOTAL__13": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Demanda de electricidad: total"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_GTOS_CORR_017__40_84": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Intereses netos de deuda pública"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_RESULTADO_017__18_38": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resultado financiero (Sector Público Nacional)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "379.9_RESULTADO_017__31_73": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
@@ -1409,56 +1673,56 @@
         "Resultado primario (Sector Público Nacional)",
         "Resultado primario acumulado 12 meses"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACCRO_0_T_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: situación macroeconómica"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACGBA_0_T_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: Gran Buenos Aires"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACIOR_0_T_31": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: interior"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACLES_0_T_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: bienes durables e inmuebles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACNAL_0_T_43": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: situación personal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_DESAGREGACTAL_0_T_30": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: Capital Federal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "380.3_ICC_NACIONNAL_0_T_12": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-10)",
       "indicadores": [
         "ICC: nacional"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_DGCP_2004_T_30": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1466,7 +1730,7 @@
         "Contribución al crecimiento: consumo público",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_DGE_2004_T_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1474,7 +1738,7 @@
         "Contribución al crecimiento: exportaciones",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_DGIT_2004_T_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1482,7 +1746,7 @@
         "Contribución al crecimiento: inversión",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_MGCP_2004_T_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1490,7 +1754,7 @@
         "Contribución al crecimiento: consumo privado",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_OGI_2004_T_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1498,7 +1762,7 @@
         "Contribución al crecimiento: importaciones",
         "Contribución al crecimiento: resto"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.2_OGP_2004_T_17": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1513,28 +1777,28 @@
         "Contribución al crecimiento: resto",
         "PBI real, historia larga (bases 1993 y 2004 empalmadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.4_DGIC_2004_T_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Inversión en construcción (% del PBI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.4_DGIEDP_2004_T_45": {
       "motivo": "los últimos 12 períodos difieren del CSV un 2.0% (tolerancia 1%)",
       "indicadores": [
         "Inversión en equipo durable de producción (% del PBI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.4_DGI_2004_T_19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
       "indicadores": [
         "Inversión bruta interna fija (% del PBI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "4.4_OGP_2004_T_17": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-07, API hasta 2026-04)",
@@ -1548,12 +1812,19 @@
         "Deuda pública bruta / PBI",
         "Presión tributaria nacional (% del PBI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "40.3_VC_0_M_15": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Faena de vacunos"
+      ],
+      "racha": 2
+    },
+    "45.2_ECTDT_0_T_33": {
+      "motivo": "la API devolvió 92 de 94 filas (historia cortada)",
+      "indicadores": [
+        "Tasa de desempleo"
       ],
       "racha": 1
     },
@@ -1562,308 +1833,308 @@
       "indicadores": [
         "Gasto: asignaciones familiares y AUH (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_CAPITAL_ENION_0_T_22_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_ENERGIAGIA_0_T_7_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: subsidios a la energía (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_JUBILACIONVAS_0_T_36_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENIAL_0_T_53_66": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENION_0_T_46_94": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENLUD_0_T_42_88": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSFERENRAS_0_T_42_55": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: transferencias corrientes a provincias (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.2_TRANSPORTERTE_0_T_10_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: subsidios al transporte (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_AGIAS_0_M_59_12": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_AGION_0_M_41_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_EDIAS_0_M_42_42": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_EDION_0_M_24_92": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_ENIAS_0_M_40_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_OTIAS_0_M_38_72": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_OTION_0_M_20_10": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_TRION_0_M_25_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_VIIAS_0_M_41_41": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "452.3_CAPITAL_VIION_0_M_23_52": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Gasto: gastos de capital (real, 12 meses)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.1_SERIE_DESEADA_0_0_24_58": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI manufacturero (desestacionalizado)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.1_SERIE_ORIGNAL_0_0_14_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI manufacturero (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_ALIMENTOS_DAS_0_0_17_18": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Alimentos y bebidas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_INDUSTRIASCAS_0_0_28_0": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Industrias metálicas básicas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MADERA_PAPION_0_0_30_66": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Madera, papel, edición e impresión"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MAQUINARIAIPO_0_0_17_14": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.2% (tolerancia 1%)",
       "indicadores": [
         "IPI · Maquinaria y equipo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_MUEBLES_CORAS_0_0_49_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Muebles y colchones, y otras industrias manufactureras"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_OTROS_EQUITOS_0_0_35_77": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Otros equipos, aparatos e instrumentos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_OTRO_EQUIPRTE_0_0_25_29": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Otro equipo de transporte"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRENDAS_VEADO_0_0_28_88": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Prendas de vestir, cuero y calzado"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_ACO_0_0_16_81": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos de tabaco"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_COS_0_0_32_70": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos minerales no metálicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_ICO_0_0_25_26": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos de caucho y plástico"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_LES_0_0_18_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Productos textiles"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_PRODUCTOS_TAL_0_0_15_15": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.2% (tolerancia 1%)",
       "indicadores": [
         "IPI · Productos de metal"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_REFINACIONEAR_0_0_45_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Refinación del petróleo, coque y combustible nuclear"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_SUSTANCIASCOS_0_0_29_82": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Sustancias y productos químicos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "453.2_VEHICULOS_TES_0_0_54_37": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "IPI · Vehículos automotores, carrocerías, remolques y autopartes"
       ],
-      "racha": 1
+      "racha": 2
     },
     "455.1_VENTAS_PREADA_0_M_44_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en supermercados (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "455.1_VENTAS_PRENAL_0_M_34_10": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en supermercados (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "456.1_VENTAS_PREADA_0_M_44_40": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "456.1_VENTAS_PRENAL_0_M_34_85": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en autoservicios mayoristas (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "458.1_VENTAS_TOTADA_0_M_52_56": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en centros de compras (desestacionalizadas)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "458.1_VENTAS_TOTNAL_0_M_42_19": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-09, API hasta 2026-08)",
       "indicadores": [
         "Ventas en centros de compras (serie original)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "52.2_ASDJ_0_0_37": {
       "motivo": "la API devolvió 91 de 93 filas (historia cortada)",
       "indicadores": [
         "Tasa de informalidad laboral (asalariados sin descuento jubilatorio)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "58.1_MP_0_M_24": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-12, API hasta 2026-10)",
@@ -1872,7 +2143,7 @@
         "Jubilación mínima (pesos constantes)",
         "Jubilación mínima en canastas (CBT hogar de 4)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IECE_0_M_35": {
       "motivo": "los últimos 12 períodos difieren del CSV un 3.2% (tolerancia 1%)",
@@ -1880,56 +2151,56 @@
         "Balance comercial energético",
         "Combustibles y energía"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOA_0_M_48": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen agropecuario (MOA)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEMOI_0_M_46": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Manufacturas de origen industrial (MOI)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IEPP_0_M_35": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Productos primarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IET_0_M_16": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Exportaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCA_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBCO_0_M_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes de consumo"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIBI_0_M_36": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Bienes intermedios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IICL_0_M_42": {
       "motivo": "los últimos 12 períodos difieren del CSV un 8.0% (tolerancia 1%)",
@@ -1937,105 +2208,105 @@
         "Balance comercial energético",
         "Combustibles y lubricantes"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIPABC_0_M_50": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Piezas y accesorios para bienes de capital"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIR_0_M_23": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Resto (importaciones por uso)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIT_0_M_25": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Importaciones totales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_IIVAP_0_M_49": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
       "indicadores": [
         "Vehículos automotores de pasajeros"
       ],
-      "racha": 1
+      "racha": 2
     },
     "74.3_ISC_0_M_19": {
       "motivo": "los últimos 12 períodos difieren del CSV un 1.1% (tolerancia 1%)",
       "indicadores": [
         "Saldo comercial"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTEIOS_0_M_32": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: prendarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTEIOS_0_M_34": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: hipotecarios"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTELES_0_M_32": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: personales"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETAS_0_M_30": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: tarjetas"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETOS_0_M_31": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: adelantos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "89.1_TS_INTETOS_0_M_32": {
-      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-10, API hasta 2026-09)",
+      "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "Tasa activa: documentos"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_AMTM3_0_0_31": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "M3 (agregado amplio)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_BMCMP_0_0_44": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 1
+      "racha": 2
     },
     "90.1_DCCT_0_0_32": {
       "motivo": "el CSV tiene períodos más nuevos que la API (CSV hasta 2026-11, API hasta 2026-09)",
       "indicadores": [
         "M1 (circulante + cta. cte.)"
       ],
-      "racha": 1
+      "racha": 2
     }
   },
   "datos_gob_csv_descartados": {
@@ -2937,5 +3208,7 @@
       }
     ]
   },
-  "servidores_caidos": {}
+  "servidores_caidos": {
+    "api.indec.gob.ar": "HTTP 500"
+  }
 }
