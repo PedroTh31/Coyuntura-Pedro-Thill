@@ -1,11 +1,13 @@
 {
   "atrasados_hoy": [
+    "Informe de avance del nivel de actividad · 2T-26 · ⚠ atrasado · 3T-26 se publicó el 16/12",
     "Términos del intercambio · 2T-26 · ⚠ atrasado · 3T-26 se publicó el 03/11"
   ],
   "avisos": {
     "atrasado:ica:ago-26": "2026-11-07",
     "atrasado:ica:sep-26": "2026-11-28",
+    "atrasado:informe_avance:2T-26": "2026-12-18",
     "atrasado:precios_cantidades_comex:2T-26": "2026-12-14"
   },
-  "ultima_verificacion": "2026-12-17"
+  "ultima_verificacion": "2026-12-18"
 }
