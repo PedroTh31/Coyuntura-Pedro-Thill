@@ -9920,6 +9920,7 @@
 2026-12-15,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.4531722054380625
 2026-12-16,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.158054711246197
 2026-12-17,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.182370820668703
+2026-12-18,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.951515151515152
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -10759,6 +10760,7 @@
 2026-12-16,CER (Coeficiente de Estabilización de Referencia),mercados,índice,890.27605952688
 2026-12-17,CER (Coeficiente de Estabilización de Referencia),mercados,índice,890.70374206907
 2026-12-18,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.13163006703
+2026-12-19,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.55972361946
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -14813,6 +14815,7 @@
 2026-12-15,Canje MEP/CCL,mercados,%,5.807459011470795
 2026-12-16,Canje MEP/CCL,mercados,%,5.605950653120462
 2026-12-17,Canje MEP/CCL,mercados,%,4.063151623473349
+2026-12-18,Canje MEP/CCL,mercados,%,5.2308433154758305
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -15218,6 +15221,7 @@
 2026-12-15,Caución en dólares (1 día),mercados,% TNA,0.6413000000000001
 2026-12-16,Caución en dólares (1 día),mercados,% TNA,0.6379
 2026-12-17,Caución en dólares (1 día),mercados,% TNA,0.5816
+2026-12-18,Caución en dólares (1 día),mercados,% TNA,0.6922
 2024-01-02,Caución en pesos (1 día),mercados,% TNA,87.1355
 2024-01-03,Caución en pesos (1 día),mercados,% TNA,87.1638
 2024-01-04,Caución en pesos (1 día),mercados,% TNA,87.0258
@@ -15931,6 +15935,7 @@
 2026-12-15,Caución en pesos (1 día),mercados,% TNA,23.9558
 2026-12-16,Caución en pesos (1 día),mercados,% TNA,23.4444
 2026-12-17,Caución en pesos (1 día),mercados,% TNA,22.6765
+2026-12-18,Caución en pesos (1 día),mercados,% TNA,22.3512
 2004-01-01,Combustibles y energía,externo,millones de USD,441.656186
 2004-02-01,Combustibles y energía,externo,millones de USD,410.790303
 2004-03-01,Combustibles y energía,externo,millones de USD,513.388286
@@ -19801,7 +19806,7 @@
 2026-06-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58425702.1059
 2026-06-26,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58179206.3357
 2026-06-29,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58385377.2336
-2026-06-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58336066.8528
+2026-06-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58334583.833
 2026-07-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),58759436.655
 2026-07-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),59129130.4164
 2026-07-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),59239760.4968
@@ -19864,7 +19869,7 @@
 2026-09-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63691119.3966
 2026-09-28,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63825575.525
 2026-09-29,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63750700.4904
-2026-09-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63687317.1312
+2026-09-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63681247.0476
 2026-10-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63946525.5174
 2026-10-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),64144800.582
 2026-10-05,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),63967941.2505
@@ -19885,7 +19890,7 @@
 2026-10-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),65855037.318
 2026-10-28,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),65806682.5986
 2026-10-29,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),65905357.551
-2026-10-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),65926124.3021
+2026-10-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),65921512.256
 2026-11-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66225354.1118
 2026-11-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66515506.3674
 2026-11-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66445881.831
@@ -19907,10 +19912,11 @@
 2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71495661.5145
 2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71630113.7344
 2026-12-04,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71720541.7995
-2026-12-09,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72006392.3028
+2026-12-09,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72008016.7392
 2026-12-10,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72329592.979
 2026-12-11,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72568380.9792
-2026-12-14,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72801958.376
+2026-12-14,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72800328.9678
+2026-12-15,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),72804705.7518
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -20350,7 +20356,7 @@
 2026-06-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,117337.701
 2026-06-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,118773.216
 2026-06-29,Depósitos: sector privado en pesos,mercados,miles de millones de $,121288.954
-2026-06-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,126415.83200000001
+2026-06-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,126415.281
 2026-07-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,126069.88500000001
 2026-07-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,126044.123
 2026-07-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,126494.834
@@ -20371,7 +20377,7 @@
 2026-07-28,Depósitos: sector privado en pesos,mercados,miles de millones de $,118843.25600000001
 2026-07-29,Depósitos: sector privado en pesos,mercados,miles de millones de $,119872.95300000001
 2026-07-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,121692.095
-2026-07-31,Depósitos: sector privado en pesos,mercados,miles de millones de $,124959.543
+2026-07-31,Depósitos: sector privado en pesos,mercados,miles de millones de $,124955.615
 2026-08-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,123140.359
 2026-08-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,123021.624
 2026-08-05,Depósitos: sector privado en pesos,mercados,miles de millones de $,123270.273
@@ -20391,7 +20397,7 @@
 2026-08-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,119758.36200000001
 2026-08-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,121010.02100000001
 2026-08-28,Depósitos: sector privado en pesos,mercados,miles de millones de $,123459.913
-2026-08-31,Depósitos: sector privado en pesos,mercados,miles de millones de $,126016.82800000001
+2026-08-31,Depósitos: sector privado en pesos,mercados,miles de millones de $,126016.672
 2026-09-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,125489.91100000001
 2026-09-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,125041.329
 2026-09-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,125624.602
@@ -20413,7 +20419,7 @@
 2026-09-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,122872.98700000001
 2026-09-28,Depósitos: sector privado en pesos,mercados,miles de millones de $,122987.383
 2026-09-29,Depósitos: sector privado en pesos,mercados,miles de millones de $,124997.14600000001
-2026-09-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,128705.839
+2026-09-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,128702.95700000001
 2026-10-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,128848.818
 2026-10-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,129184.216
 2026-10-05,Depósitos: sector privado en pesos,mercados,miles de millones de $,127671.446
@@ -20434,7 +20440,7 @@
 2026-10-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,123305.956
 2026-10-28,Depósitos: sector privado en pesos,mercados,miles de millones de $,124531.564
 2026-10-29,Depósitos: sector privado en pesos,mercados,miles de millones de $,126795.883
-2026-10-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,130421.868
+2026-10-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,130418.568
 2026-11-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,129010.018
 2026-11-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,129022.38
 2026-11-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,129721.579
@@ -20456,10 +20462,11 @@
 2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132511.04200000002
 2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133277.116
 2026-12-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,134866.191
-2026-12-09,Depósitos: sector privado en pesos,mercados,miles de millones de $,130245.02
-2026-12-10,Depósitos: sector privado en pesos,mercados,miles de millones de $,130381.327
-2026-12-11,Depósitos: sector privado en pesos,mercados,miles de millones de $,130586.874
-2026-12-14,Depósitos: sector privado en pesos,mercados,miles de millones de $,129811.158
+2026-12-09,Depósitos: sector privado en pesos,mercados,miles de millones de $,130223.215
+2026-12-10,Depósitos: sector privado en pesos,mercados,miles de millones de $,130299.229
+2026-12-11,Depósitos: sector privado en pesos,mercados,miles de millones de $,130546.94900000001
+2026-12-14,Depósitos: sector privado en pesos,mercados,miles de millones de $,129787.45700000001
+2026-12-15,Depósitos: sector privado en pesos,mercados,miles de millones de $,131339.839
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -25758,6 +25765,7 @@
 2026-12-15,Dólar CCL,monetario_financiero,$/USD (venta),1761.8
 2026-12-16,Dólar CCL,monetario_financiero,$/USD (venta),1746.3
 2026-12-17,Dólar CCL,monetario_financiero,$/USD (venta),1746.7
+2026-12-18,Dólar CCL,monetario_financiero,$/USD (venta),1748.2
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -28730,6 +28738,7 @@
 2026-12-15,Dólar MEP,monetario_financiero,$/USD (venta),1665.1
 2026-12-16,Dólar MEP,monetario_financiero,$/USD (venta),1653.6
 2026-12-17,Dólar MEP,monetario_financiero,$/USD (venta),1678.5
+2026-12-18,Dólar MEP,monetario_financiero,$/USD (venta),1661.3
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -34558,6 +34567,7 @@
 2026-12-15,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-16,Dólar blue,monetario_financiero,$/USD (venta),1700.0
 2026-12-17,Dólar blue,monetario_financiero,$/USD (venta),1695.0
+2026-12-18,Dólar blue,monetario_financiero,$/USD (venta),1690.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -40631,6 +40641,7 @@
 2026-12-15,Dólar mayorista (A3500),monetario_financiero,$/USD,1627.9758
 2026-12-16,Dólar mayorista (A3500),monetario_financiero,$/USD,1620.6107
 2026-12-17,Dólar mayorista (A3500),monetario_financiero,$/USD,1617.6793
+2026-12-18,Dólar mayorista (A3500),monetario_financiero,$/USD,1622.943
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -46459,6 +46470,7 @@
 2026-12-15,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-16,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-17,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
+2026-12-18,Dólar oficial,monetario_financiero,$/USD (venta),1650.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -52533,7 +52545,8 @@
 2026-07-01,Exportaciones a Brasil,externo,millones de USD,1131.49923909
 2026-08-01,Exportaciones a Brasil,externo,millones de USD,1167.50455878
 2026-09-01,Exportaciones a Brasil,externo,millones de USD,1206.53309592
-2026-10-01,Exportaciones a Brasil,externo,millones de USD,1213.6737267400001
+2026-10-01,Exportaciones a Brasil,externo,millones de USD,1224.04729346
+2026-11-01,Exportaciones a Brasil,externo,millones de USD,1111.17162703
 2004-01-01,Exportaciones a Chile,externo,millones de USD,255.861631
 2004-02-01,Exportaciones a Chile,externo,millones de USD,272.666551
 2004-03-01,Exportaciones a Chile,externo,millones de USD,299.875763
@@ -52807,7 +52820,8 @@
 2026-07-01,Exportaciones a Chile,externo,millones de USD,495.08744519
 2026-08-01,Exportaciones a Chile,externo,millones de USD,477.22647231999997
 2026-09-01,Exportaciones a Chile,externo,millones de USD,729.65265188
-2026-10-01,Exportaciones a Chile,externo,millones de USD,619.3796471799999
+2026-10-01,Exportaciones a Chile,externo,millones de USD,627.2215730899999
+2026-11-01,Exportaciones a Chile,externo,millones de USD,650.15625901
 2004-01-01,Exportaciones a China,externo,millones de USD,115.773296
 2004-02-01,Exportaciones a China,externo,millones de USD,142.897325
 2004-03-01,Exportaciones a China,externo,millones de USD,127.438156
@@ -53081,7 +53095,8 @@
 2026-07-01,Exportaciones a China,externo,millones de USD,602.89917916
 2026-08-01,Exportaciones a China,externo,millones de USD,522.95375663
 2026-09-01,Exportaciones a China,externo,millones de USD,920.4186234299999
-2026-10-01,Exportaciones a China,externo,millones de USD,1287.15156353
+2026-10-01,Exportaciones a China,externo,millones de USD,1298.72922561
+2026-11-01,Exportaciones a China,externo,millones de USD,930.29149418
 2004-01-01,Exportaciones a Estados Unidos,externo,millones de USD,231.945441
 2004-02-01,Exportaciones a Estados Unidos,externo,millones de USD,257.928988
 2004-03-01,Exportaciones a Estados Unidos,externo,millones de USD,281.172036
@@ -53355,7 +53370,8 @@
 2026-07-01,Exportaciones a Estados Unidos,externo,millones de USD,1078.1700493399999
 2026-08-01,Exportaciones a Estados Unidos,externo,millones de USD,706.23126687
 2026-09-01,Exportaciones a Estados Unidos,externo,millones de USD,996.8738187399999
-2026-10-01,Exportaciones a Estados Unidos,externo,millones de USD,804.40399347
+2026-10-01,Exportaciones a Estados Unidos,externo,millones de USD,807.3674186799999
+2026-11-01,Exportaciones a Estados Unidos,externo,millones de USD,942.7920627000001
 2004-01-01,Exportaciones a India,externo,millones de USD,12.144739
 2004-02-01,Exportaciones a India,externo,millones de USD,67.184491
 2004-03-01,Exportaciones a India,externo,millones de USD,6.630834
@@ -53629,7 +53645,8 @@
 2026-07-01,Exportaciones a India,externo,millones de USD,575.4625998600001
 2026-08-01,Exportaciones a India,externo,millones de USD,590.2975898
 2026-09-01,Exportaciones a India,externo,millones de USD,419.99966127000005
-2026-10-01,Exportaciones a India,externo,millones de USD,379.54051799
+2026-10-01,Exportaciones a India,externo,millones de USD,379.87592594
+2026-11-01,Exportaciones a India,externo,millones de USD,379.35098890999996
 2004-01-01,Exportaciones de automóviles,real,unidades,3275.0
 2004-02-01,Exportaciones de automóviles,real,unidades,6124.0
 2004-03-01,Exportaciones de automóviles,real,unidades,6896.0
@@ -65979,6 +65996,7 @@
 2026-08-01,Importaciones desde Brasil,externo,millones de USD,1494.40836864
 2026-09-01,Importaciones desde Brasil,externo,millones de USD,1384.5159124399997
 2026-10-01,Importaciones desde Brasil,externo,millones de USD,1425.22461392
+2026-11-01,Importaciones desde Brasil,externo,millones de USD,1301.85442117
 2004-01-01,Importaciones desde China,externo,millones de USD,80.133117
 2004-02-01,Importaciones desde China,externo,millones de USD,71.148082
 2004-03-01,Importaciones desde China,externo,millones de USD,71.993925
@@ -66253,6 +66271,7 @@
 2026-08-01,Importaciones desde China,externo,millones de USD,1734.5776607900002
 2026-09-01,Importaciones desde China,externo,millones de USD,1815.5073254200001
 2026-10-01,Importaciones desde China,externo,millones de USD,1725.63471775
+2026-11-01,Importaciones desde China,externo,millones de USD,1664.88085229
 2004-01-01,Importaciones desde Estados Unidos,externo,millones de USD,401.451247
 2004-02-01,Importaciones desde Estados Unidos,externo,millones de USD,196.440265
 2004-03-01,Importaciones desde Estados Unidos,externo,millones de USD,241.052797
@@ -66527,6 +66546,7 @@
 2026-08-01,Importaciones desde Estados Unidos,externo,millones de USD,558.2931260700001
 2026-09-01,Importaciones desde Estados Unidos,externo,millones de USD,626.53595826
 2026-10-01,Importaciones desde Estados Unidos,externo,millones de USD,560.06857458
+2026-11-01,Importaciones desde Estados Unidos,externo,millones de USD,471.5760441000001
 2004-01-01,Importaciones totales,externo,millones de USD,1608.575067
 2004-02-01,Importaciones totales,externo,millones de USD,1363.731431
 2004-03-01,Importaciones totales,externo,millones de USD,1690.058163
@@ -67135,114 +67155,114 @@
 2026-08-31,Inflación esperada próximos 12 meses (REM),monetario_financiero,%,21.0
 2026-09-30,Inflación esperada próximos 12 meses (REM),monetario_financiero,%,21.05
 2026-10-31,Inflación esperada próximos 12 meses (REM),monetario_financiero,%,21.8
-2017-12-01,Inflación interanual (IPC),precios,% i.a.,24.795599999999986
-2018-01-01,Inflación interanual (IPC),precios,% i.a.,25.006226257777907
-2018-02-01,Inflación interanual (IPC),precios,% i.a.,25.437113435867364
-2018-03-01,Inflación interanual (IPC),precios,% i.a.,25.396523331662713
-2018-04-01,Inflación interanual (IPC),precios,% i.a.,25.498156776336266
-2018-05-01,Inflación interanual (IPC),precios,% i.a.,26.290756997415187
-2018-06-01,Inflación interanual (IPC),precios,% i.a.,29.466497746489196
-2018-07-01,Inflación interanual (IPC),precios,% i.a.,31.20915549649692
-2018-08-01,Inflación interanual (IPC),precios,% i.a.,34.42611016112578
-2018-09-01,Inflación interanual (IPC),precios,% i.a.,40.54234047421197
-2018-10-01,Inflación interanual (IPC),precios,% i.a.,45.90968959253574
-2018-11-01,Inflación interanual (IPC),precios,% i.a.,48.46918028993174
-2018-12-01,Inflación interanual (IPC),precios,% i.a.,47.64559006888065
-2019-01-01,Inflación interanual (IPC),precios,% i.a.,49.31257663083408
-2019-02-01,Inflación interanual (IPC),precios,% i.a.,51.275713013779736
-2019-03-01,Inflación interanual (IPC),precios,% i.a.,54.73233993511908
-2019-04-01,Inflación interanual (IPC),precios,% i.a.,55.79512282159131
-2019-05-01,Inflación interanual (IPC),precios,% i.a.,57.29651198193557
-2019-06-01,Inflación interanual (IPC),precios,% i.a.,55.75189582149274
-2019-07-01,Inflación interanual (IPC),precios,% i.a.,54.38663707010072
-2019-08-01,Inflación interanual (IPC),precios,% i.a.,54.48255808705677
-2019-09-01,Inflación interanual (IPC),precios,% i.a.,53.54200569722636
-2019-10-01,Inflación interanual (IPC),precios,% i.a.,50.485307552858984
-2019-11-01,Inflación interanual (IPC),precios,% i.a.,52.09175300658877
-2019-12-01,Inflación interanual (IPC),precios,% i.a.,53.83240201633388
-2020-01-01,Inflación interanual (IPC),precios,% i.a.,52.85572867690067
-2020-02-01,Inflación interanual (IPC),precios,% i.a.,50.27489185520109
-2020-03-01,Inflación interanual (IPC),precios,% i.a.,48.3568665513352
-2020-04-01,Inflación interanual (IPC),precios,% i.a.,45.56293143870713
-2020-05-01,Inflación interanual (IPC),precios,% i.a.,43.42122821471692
-2020-06-01,Inflación interanual (IPC),precios,% i.a.,42.75874911876987
-2020-07-01,Inflación interanual (IPC),precios,% i.a.,42.390430987357576
-2020-08-01,Inflación interanual (IPC),precios,% i.a.,40.6729416458653
-2020-09-01,Inflación interanual (IPC),precios,% i.a.,36.62071923005068
-2020-10-01,Inflación interanual (IPC),precios,% i.a.,37.23904007424079
-2020-11-01,Inflación interanual (IPC),precios,% i.a.,35.79781989182178
-2020-12-01,Inflación interanual (IPC),precios,% i.a.,36.140587812345416
-2021-01-01,Inflación interanual (IPC),precios,% i.a.,38.531980309830004
-2021-02-01,Inflación interanual (IPC),precios,% i.a.,40.651782754865295
-2021-03-01,Inflación interanual (IPC),precios,% i.a.,42.64884970291425
-2021-04-01,Inflación interanual (IPC),precios,% i.a.,46.280152829043075
-2021-05-01,Inflación interanual (IPC),precios,% i.a.,48.84472864674745
-2021-06-01,Inflación interanual (IPC),precios,% i.a.,50.20007839147161
-2021-07-01,Inflación interanual (IPC),precios,% i.a.,51.76617162510582
-2021-08-01,Inflación interanual (IPC),precios,% i.a.,51.423887270992516
-2021-09-01,Inflación interanual (IPC),precios,% i.a.,52.4712170969593
-2021-10-01,Inflación interanual (IPC),precios,% i.a.,52.11165082286735
-2021-11-01,Inflación interanual (IPC),precios,% i.a.,51.18234515503297
-2021-12-01,Inflación interanual (IPC),precios,% i.a.,50.941633543466324
-2022-01-01,Inflación interanual (IPC),precios,% i.a.,50.69016214159103
-2022-02-01,Inflación interanual (IPC),precios,% i.a.,52.31925686439769
-2022-03-01,Inflación interanual (IPC),precios,% i.a.,55.10663032213823
-2022-04-01,Inflación interanual (IPC),precios,% i.a.,58.03800857180077
-2022-05-01,Inflación interanual (IPC),precios,% i.a.,60.67992959624513
-2022-06-01,Inflación interanual (IPC),precios,% i.a.,63.982581648779814
-2022-07-01,Inflación interanual (IPC),precios,% i.a.,71.00245393131924
-2022-08-01,Inflación interanual (IPC),precios,% i.a.,78.51527309675541
-2022-09-01,Inflación interanual (IPC),precios,% i.a.,83.02998239535225
-2022-10-01,Inflación interanual (IPC),precios,% i.a.,88.03568471313712
-2022-11-01,Inflación interanual (IPC),precios,% i.a.,92.41278232270504
-2022-12-01,Inflación interanual (IPC),precios,% i.a.,94.79318233519184
-2023-01-01,Inflación interanual (IPC),precios,% i.a.,98.82908614540362
-2023-02-01,Inflación interanual (IPC),precios,% i.a.,102.5007968469017
-2023-03-01,Inflación interanual (IPC),precios,% i.a.,104.29651896009892
-2023-04-01,Inflación interanual (IPC),precios,% i.a.,108.83405987029037
-2023-05-01,Inflación interanual (IPC),precios,% i.a.,114.2462892370281
-2023-06-01,Inflación interanual (IPC),precios,% i.a.,115.58027347843294
-2023-07-01,Inflación interanual (IPC),precios,% i.a.,113.44999360149153
-2023-08-01,Inflación interanual (IPC),precios,% i.a.,124.36750080888426
-2023-09-01,Inflación interanual (IPC),precios,% i.a.,138.2824450050842
-2023-10-01,Inflación interanual (IPC),precios,% i.a.,142.6614601256336
-2023-11-01,Inflación interanual (IPC),precios,% i.a.,160.92081683813458
-2023-12-01,Inflación interanual (IPC),precios,% i.a.,211.4076437471768
-2024-01-01,Inflación interanual (IPC),precios,% i.a.,254.2482786482557
-2024-02-01,Inflación interanual (IPC),precios,% i.a.,276.2184348735032
-2024-03-01,Inflación interanual (IPC),precios,% i.a.,287.86907470031895
-2024-04-01,Inflación interanual (IPC),precios,% i.a.,289.40487960744707
-2024-05-01,Inflación interanual (IPC),precios,% i.a.,276.41026419668697
-2024-06-01,Inflación interanual (IPC),precios,% i.a.,271.529701338579
-2024-07-01,Inflación interanual (IPC),precios,% i.a.,263.4457278591889
-2024-08-01,Inflación interanual (IPC),precios,% i.a.,236.71661538870933
-2024-09-01,Inflación interanual (IPC),precios,% i.a.,209.00114198983206
-2024-10-01,Inflación interanual (IPC),precios,% i.a.,192.99496489366348
-2024-11-01,Inflación interanual (IPC),precios,% i.a.,166.02501194220528
-2024-12-01,Inflación interanual (IPC),precios,% i.a.,117.76362746413854
-2025-01-01,Inflación interanual (IPC),precios,% i.a.,84.53750815082385
-2025-02-01,Inflación interanual (IPC),precios,% i.a.,66.87414642180414
-2025-03-01,Inflación interanual (IPC),precios,% i.a.,55.93001569937308
-2025-04-01,Inflación interanual (IPC),precios,% i.a.,47.260263669660475
-2025-05-01,Inflación interanual (IPC),precios,% i.a.,43.47866088250909
-2025-06-01,Inflación interanual (IPC),precios,% i.a.,39.42012192141193
-2025-07-01,Inflación interanual (IPC),precios,% i.a.,36.56654485864994
-2025-08-01,Inflación interanual (IPC),precios,% i.a.,33.555932750613174
-2025-09-01,Inflación interanual (IPC),precios,% i.a.,31.757557076022437
-2025-10-01,Inflación interanual (IPC),precios,% i.a.,31.30875634960908
-2025-11-01,Inflación interanual (IPC),precios,% i.a.,31.368193533748425
-2025-12-01,Inflación interanual (IPC),precios,% i.a.,31.548760512645725
-2026-01-01,Inflación interanual (IPC),precios,% i.a.,32.41180643895354
-2026-02-01,Inflación interanual (IPC),precios,% i.a.,33.05147414327099
-2026-03-01,Inflación interanual (IPC),precios,% i.a.,32.60675239884981
-2026-04-01,Inflación interanual (IPC),precios,% i.a.,32.350448153478425
-2026-05-01,Inflación interanual (IPC),precios,% i.a.,33.19652168628491
-2026-06-01,Inflación interanual (IPC),precios,% i.a.,33.54773139850846
-2026-07-01,Inflación interanual (IPC),precios,% i.a.,33.825685205396795
-2026-08-01,Inflación interanual (IPC),precios,% i.a.,33.54117291414029
-2026-09-01,Inflación interanual (IPC),precios,% i.a.,33.354942953352484
-2026-10-01,Inflación interanual (IPC),precios,% i.a.,33.13323015887055
-2026-11-01,Inflación interanual (IPC),precios,% i.a.,31.899254839634384
+2017-12-01,Inflación interanual (IPC),precios,% i.a.,24.8
+2018-01-01,Inflación interanual (IPC),precios,% i.a.,25.0
+2018-02-01,Inflación interanual (IPC),precios,% i.a.,25.4
+2018-03-01,Inflación interanual (IPC),precios,% i.a.,25.4
+2018-04-01,Inflación interanual (IPC),precios,% i.a.,25.5
+2018-05-01,Inflación interanual (IPC),precios,% i.a.,26.3
+2018-06-01,Inflación interanual (IPC),precios,% i.a.,29.5
+2018-07-01,Inflación interanual (IPC),precios,% i.a.,31.2
+2018-08-01,Inflación interanual (IPC),precios,% i.a.,34.4
+2018-09-01,Inflación interanual (IPC),precios,% i.a.,40.5
+2018-10-01,Inflación interanual (IPC),precios,% i.a.,45.9
+2018-11-01,Inflación interanual (IPC),precios,% i.a.,48.5
+2018-12-01,Inflación interanual (IPC),precios,% i.a.,47.6
+2019-01-01,Inflación interanual (IPC),precios,% i.a.,49.3
+2019-02-01,Inflación interanual (IPC),precios,% i.a.,51.3
+2019-03-01,Inflación interanual (IPC),precios,% i.a.,54.7
+2019-04-01,Inflación interanual (IPC),precios,% i.a.,55.8
+2019-05-01,Inflación interanual (IPC),precios,% i.a.,57.3
+2019-06-01,Inflación interanual (IPC),precios,% i.a.,55.8
+2019-07-01,Inflación interanual (IPC),precios,% i.a.,54.4
+2019-08-01,Inflación interanual (IPC),precios,% i.a.,54.5
+2019-09-01,Inflación interanual (IPC),precios,% i.a.,53.5
+2019-10-01,Inflación interanual (IPC),precios,% i.a.,50.5
+2019-11-01,Inflación interanual (IPC),precios,% i.a.,52.1
+2019-12-01,Inflación interanual (IPC),precios,% i.a.,53.8
+2020-01-01,Inflación interanual (IPC),precios,% i.a.,52.9
+2020-02-01,Inflación interanual (IPC),precios,% i.a.,50.3
+2020-03-01,Inflación interanual (IPC),precios,% i.a.,48.4
+2020-04-01,Inflación interanual (IPC),precios,% i.a.,45.6
+2020-05-01,Inflación interanual (IPC),precios,% i.a.,43.4
+2020-06-01,Inflación interanual (IPC),precios,% i.a.,42.8
+2020-07-01,Inflación interanual (IPC),precios,% i.a.,42.4
+2020-08-01,Inflación interanual (IPC),precios,% i.a.,40.7
+2020-09-01,Inflación interanual (IPC),precios,% i.a.,36.6
+2020-10-01,Inflación interanual (IPC),precios,% i.a.,37.2
+2020-11-01,Inflación interanual (IPC),precios,% i.a.,35.8
+2020-12-01,Inflación interanual (IPC),precios,% i.a.,36.1
+2021-01-01,Inflación interanual (IPC),precios,% i.a.,38.5
+2021-02-01,Inflación interanual (IPC),precios,% i.a.,40.7
+2021-03-01,Inflación interanual (IPC),precios,% i.a.,42.6
+2021-04-01,Inflación interanual (IPC),precios,% i.a.,46.3
+2021-05-01,Inflación interanual (IPC),precios,% i.a.,48.8
+2021-06-01,Inflación interanual (IPC),precios,% i.a.,50.2
+2021-07-01,Inflación interanual (IPC),precios,% i.a.,51.8
+2021-08-01,Inflación interanual (IPC),precios,% i.a.,51.4
+2021-09-01,Inflación interanual (IPC),precios,% i.a.,52.5
+2021-10-01,Inflación interanual (IPC),precios,% i.a.,52.1
+2021-11-01,Inflación interanual (IPC),precios,% i.a.,51.2
+2021-12-01,Inflación interanual (IPC),precios,% i.a.,50.9
+2022-01-01,Inflación interanual (IPC),precios,% i.a.,50.7
+2022-02-01,Inflación interanual (IPC),precios,% i.a.,52.3
+2022-03-01,Inflación interanual (IPC),precios,% i.a.,55.1
+2022-04-01,Inflación interanual (IPC),precios,% i.a.,58.0
+2022-05-01,Inflación interanual (IPC),precios,% i.a.,60.7
+2022-06-01,Inflación interanual (IPC),precios,% i.a.,64.0
+2022-07-01,Inflación interanual (IPC),precios,% i.a.,71.0
+2022-08-01,Inflación interanual (IPC),precios,% i.a.,78.5
+2022-09-01,Inflación interanual (IPC),precios,% i.a.,83.0
+2022-10-01,Inflación interanual (IPC),precios,% i.a.,88.0
+2022-11-01,Inflación interanual (IPC),precios,% i.a.,92.4
+2022-12-01,Inflación interanual (IPC),precios,% i.a.,94.8
+2023-01-01,Inflación interanual (IPC),precios,% i.a.,98.8
+2023-02-01,Inflación interanual (IPC),precios,% i.a.,102.5
+2023-03-01,Inflación interanual (IPC),precios,% i.a.,104.3
+2023-04-01,Inflación interanual (IPC),precios,% i.a.,108.8
+2023-05-01,Inflación interanual (IPC),precios,% i.a.,114.2
+2023-06-01,Inflación interanual (IPC),precios,% i.a.,115.6
+2023-07-01,Inflación interanual (IPC),precios,% i.a.,113.4
+2023-08-01,Inflación interanual (IPC),precios,% i.a.,124.4
+2023-09-01,Inflación interanual (IPC),precios,% i.a.,138.3
+2023-10-01,Inflación interanual (IPC),precios,% i.a.,142.7
+2023-11-01,Inflación interanual (IPC),precios,% i.a.,160.9
+2023-12-01,Inflación interanual (IPC),precios,% i.a.,211.4
+2024-01-01,Inflación interanual (IPC),precios,% i.a.,254.2
+2024-02-01,Inflación interanual (IPC),precios,% i.a.,276.2
+2024-03-01,Inflación interanual (IPC),precios,% i.a.,287.9
+2024-04-01,Inflación interanual (IPC),precios,% i.a.,289.4
+2024-05-01,Inflación interanual (IPC),precios,% i.a.,276.4
+2024-06-01,Inflación interanual (IPC),precios,% i.a.,271.5
+2024-07-01,Inflación interanual (IPC),precios,% i.a.,263.4
+2024-08-01,Inflación interanual (IPC),precios,% i.a.,236.7
+2024-09-01,Inflación interanual (IPC),precios,% i.a.,209.0
+2024-10-01,Inflación interanual (IPC),precios,% i.a.,193.0
+2024-11-01,Inflación interanual (IPC),precios,% i.a.,166.0
+2024-12-01,Inflación interanual (IPC),precios,% i.a.,117.8
+2025-01-01,Inflación interanual (IPC),precios,% i.a.,84.5
+2025-02-01,Inflación interanual (IPC),precios,% i.a.,66.9
+2025-03-01,Inflación interanual (IPC),precios,% i.a.,55.9
+2025-04-01,Inflación interanual (IPC),precios,% i.a.,47.3
+2025-05-01,Inflación interanual (IPC),precios,% i.a.,43.5
+2025-06-01,Inflación interanual (IPC),precios,% i.a.,39.4
+2025-07-01,Inflación interanual (IPC),precios,% i.a.,36.6
+2025-08-01,Inflación interanual (IPC),precios,% i.a.,33.6
+2025-09-01,Inflación interanual (IPC),precios,% i.a.,31.8
+2025-10-01,Inflación interanual (IPC),precios,% i.a.,31.3
+2025-11-01,Inflación interanual (IPC),precios,% i.a.,31.4
+2025-12-01,Inflación interanual (IPC),precios,% i.a.,31.5
+2026-01-01,Inflación interanual (IPC),precios,% i.a.,32.4
+2026-02-01,Inflación interanual (IPC),precios,% i.a.,33.1
+2026-03-01,Inflación interanual (IPC),precios,% i.a.,32.6
+2026-04-01,Inflación interanual (IPC),precios,% i.a.,32.4
+2026-05-01,Inflación interanual (IPC),precios,% i.a.,33.2
+2026-06-01,Inflación interanual (IPC),precios,% i.a.,33.5
+2026-07-01,Inflación interanual (IPC),precios,% i.a.,33.8
+2026-08-01,Inflación interanual (IPC),precios,% i.a.,33.5
+2026-09-01,Inflación interanual (IPC),precios,% i.a.,33.4
+2026-10-01,Inflación interanual (IPC),precios,% i.a.,33.1
+2026-11-01,Inflación interanual (IPC),precios,% i.a.,31.9
 2004-01-31,Inflación mensual (IPC),precios,% mensual,0.4
 2004-02-29,Inflación mensual (IPC),precios,% mensual,0.1
 2004-03-31,Inflación mensual (IPC),precios,% mensual,0.6
@@ -67399,11 +67419,11 @@
 2016-10-31,Inflación mensual (IPC),precios,% mensual,2.4
 2016-11-30,Inflación mensual (IPC),precios,% mensual,1.6
 2016-12-31,Inflación mensual (IPC),precios,% mensual,1.2
-2017-01-31,Inflación mensual (IPC),precios,% mensual,1.3
-2017-02-28,Inflación mensual (IPC),precios,% mensual,2.5
+2017-01-31,Inflación mensual (IPC),precios,% mensual,1.6
+2017-02-28,Inflación mensual (IPC),precios,% mensual,2.1
 2017-03-31,Inflación mensual (IPC),precios,% mensual,2.4
-2017-04-30,Inflación mensual (IPC),precios,% mensual,2.6
-2017-05-31,Inflación mensual (IPC),precios,% mensual,1.3
+2017-04-30,Inflación mensual (IPC),precios,% mensual,2.7
+2017-05-31,Inflación mensual (IPC),precios,% mensual,1.4
 2017-06-30,Inflación mensual (IPC),precios,% mensual,1.2
 2017-07-31,Inflación mensual (IPC),precios,% mensual,1.7
 2017-08-31,Inflación mensual (IPC),precios,% mensual,1.4
@@ -67518,720 +67538,720 @@
 2026-09-30,Inflación mensual (IPC),precios,% mensual,1.9
 2026-10-31,Inflación mensual (IPC),precios,% mensual,2.2
 2026-11-30,Inflación mensual (IPC),precios,% mensual,1.5
-2017-01-01,Inflación mensual GBA,precios,% mensual,1.3130000000000086
-2017-02-01,Inflación mensual GBA,precios,% mensual,2.4631587259285492
-2017-03-01,Inflación mensual GBA,precios,% mensual,2.3641609309449585
-2017-04-01,Inflación mensual GBA,precios,% mensual,2.633661670557963
-2017-05-01,Inflación mensual GBA,precios,% mensual,1.2831315966341794
-2017-06-01,Inflación mensual GBA,precios,% mensual,1.3883670844019536
-2017-07-01,Inflación mensual GBA,precios,% mensual,1.7193732181012722
-2017-08-01,Inflación mensual GBA,precios,% mensual,1.4775293868762196
-2017-09-01,Inflación mensual GBA,precios,% mensual,2.0436303178720916
-2017-10-01,Inflación mensual GBA,precios,% mensual,1.2994466183362086
-2017-11-01,Inflación mensual GBA,precios,% mensual,1.167880768377838
-2017-12-01,Inflación mensual GBA,precios,% mensual,3.428703303138869
-2018-01-01,Inflación mensual GBA,precios,% mensual,1.5799045419356617
-2018-02-01,Inflación mensual GBA,precios,% mensual,2.5797014046405664
-2018-03-01,Inflación mensual GBA,precios,% mensual,2.464861429734766
-2018-04-01,Inflación mensual GBA,precios,% mensual,2.573129552338971
-2018-05-01,Inflación mensual GBA,precios,% mensual,1.9293402853846509
-2018-06-01,Inflación mensual GBA,precios,% mensual,3.9247743229688936
-2018-07-01,Inflación mensual GBA,precios,% mensual,2.798600837456955
-2018-08-01,Inflación mensual GBA,precios,% mensual,4.06182226400873
-2018-09-01,Inflación mensual GBA,precios,% mensual,6.64773316784244
-2018-10-01,Inflación mensual GBA,precios,% mensual,5.054435214631914
-2018-11-01,Inflación mensual GBA,precios,% mensual,2.888673255686225
-2018-12-01,Inflación mensual GBA,precios,% mensual,2.829374374570226
-2019-01-01,Inflación mensual GBA,precios,% mensual,2.8191549222265744
-2019-02-01,Inflación mensual GBA,precios,% mensual,3.826122176185298
-2019-03-01,Inflación mensual GBA,precios,% mensual,4.79130901096303
-2019-04-01,Inflación mensual GBA,precios,% mensual,3.2458901509905047
-2019-05-01,Inflación mensual GBA,precios,% mensual,3.0277683505854913
-2019-06-01,Inflación mensual GBA,precios,% mensual,2.6184294266291985
-2019-07-01,Inflación mensual GBA,precios,% mensual,2.1450911689346652
-2019-08-01,Inflación mensual GBA,precios,% mensual,3.8697442254366
-2019-09-01,Inflación mensual GBA,precios,% mensual,5.808182641795101
-2019-10-01,Inflación mensual GBA,precios,% mensual,3.197286357784823
-2019-11-01,Inflación mensual GBA,precios,% mensual,4.070479969839758
-2019-12-01,Inflación mensual GBA,precios,% mensual,3.8314354515238014
-2020-01-01,Inflación mensual GBA,precios,% mensual,1.889838269420574
-2020-02-01,Inflación mensual GBA,precios,% mensual,1.831015461900587
-2020-03-01,Inflación mensual GBA,precios,% mensual,3.5958414599450705
-2020-04-01,Inflación mensual GBA,precios,% mensual,1.3965973965299083
-2020-05-01,Inflación mensual GBA,precios,% mensual,1.5153942769465356
-2020-06-01,Inflación mensual GBA,precios,% mensual,2.048878113948205
-2020-07-01,Inflación mensual GBA,precios,% mensual,1.6420650897843947
-2020-08-01,Inflación mensual GBA,precios,% mensual,2.79429315378652
-2020-09-01,Inflación mensual GBA,precios,% mensual,2.7755258811012595
-2020-10-01,Inflación mensual GBA,precios,% mensual,3.5618447530375352
-2020-11-01,Inflación mensual GBA,precios,% mensual,2.9723456879644505
-2020-12-01,Inflación mensual GBA,precios,% mensual,3.7169694180610113
-2021-01-01,Inflación mensual GBA,precios,% mensual,3.287276750845436
-2021-02-01,Inflación mensual GBA,precios,% mensual,3.605126675010162
-2021-03-01,Inflación mensual GBA,precios,% mensual,5.1968423144926446
-2021-04-01,Inflación mensual GBA,precios,% mensual,4.109185944574922
-2021-05-01,Inflación mensual GBA,precios,% mensual,3.369597563224791
-2021-06-01,Inflación mensual GBA,precios,% mensual,3.0645449418720716
-2021-07-01,Inflación mensual GBA,precios,% mensual,3.0841320010875473
-2021-08-01,Inflación mensual GBA,precios,% mensual,2.60321580140761
-2021-09-01,Inflación mensual GBA,precios,% mensual,3.836910324617304
-2021-10-01,Inflación mensual GBA,precios,% mensual,3.7714114410323907
-2021-11-01,Inflación mensual GBA,precios,% mensual,2.2672956074479167
-2021-12-01,Inflación mensual GBA,precios,% mensual,4.062420893616681
-2022-01-01,Inflación mensual GBA,precios,% mensual,3.9271234002354882
-2022-02-01,Inflación mensual GBA,precios,% mensual,4.563161555042039
-2022-03-01,Inflación mensual GBA,precios,% mensual,6.666890142106197
-2022-04-01,Inflación mensual GBA,precios,% mensual,6.188567885357332
-2022-05-01,Inflación mensual GBA,precios,% mensual,4.771388203958571
-2022-06-01,Inflación mensual GBA,precios,% mensual,5.473708168938818
-2022-07-01,Inflación mensual GBA,precios,% mensual,7.36725927778088
-2022-08-01,Inflación mensual GBA,precios,% mensual,6.950753900936979
-2022-09-01,Inflación mensual GBA,precios,% mensual,6.036053107525796
-2022-10-01,Inflación mensual GBA,precios,% mensual,6.550171748775191
-2022-11-01,Inflación mensual GBA,precios,% mensual,4.9993772500254385
-2022-12-01,Inflación mensual GBA,precios,% mensual,5.343398967072477
-2023-01-01,Inflación mensual GBA,precios,% mensual,5.960427115896394
-2023-02-01,Inflación mensual GBA,precios,% mensual,6.691821193987635
-2023-03-01,Inflación mensual GBA,precios,% mensual,7.817831369516304
-2023-04-01,Inflación mensual GBA,precios,% mensual,8.585818397430401
-2023-05-01,Inflación mensual GBA,precios,% mensual,7.952599411390571
-2023-06-01,Inflación mensual GBA,precios,% mensual,5.821948776275243
-2023-07-01,Inflación mensual GBA,precios,% mensual,6.187319052919094
-2023-08-01,Inflación mensual GBA,precios,% mensual,12.25980935243256
-2023-09-01,Inflación mensual GBA,precios,% mensual,12.179890371797143
-2023-10-01,Inflación mensual GBA,precios,% mensual,8.612751353074799
-2023-11-01,Inflación mensual GBA,precios,% mensual,12.90547952761214
-2023-12-01,Inflación mensual GBA,precios,% mensual,25.08499747596742
-2024-01-01,Inflación mensual GBA,precios,% mensual,19.5518159731064
-2024-02-01,Inflación mensual GBA,precios,% mensual,14.973905493530637
-2024-03-01,Inflación mensual GBA,precios,% mensual,11.482187140392398
-2024-04-01,Inflación mensual GBA,precios,% mensual,9.22718101276756
-2024-05-01,Inflación mensual GBA,precios,% mensual,4.3005823851510305
-2024-06-01,Inflación mensual GBA,precios,% mensual,4.3535999562241745
-2024-07-01,Inflación mensual GBA,precios,% mensual,4.037194287652612
-2024-08-01,Inflación mensual GBA,precios,% mensual,4.137777077664628
-2024-09-01,Inflación mensual GBA,precios,% mensual,3.717751218115861
-2024-10-01,Inflación mensual GBA,precios,% mensual,2.820266304279473
-2024-11-01,Inflación mensual GBA,precios,% mensual,2.601330347244568
-2024-12-01,Inflación mensual GBA,precios,% mensual,2.8655273911321277
-2025-01-01,Inflación mensual GBA,precios,% mensual,2.0234114180589513
-2025-02-01,Inflación mensual GBA,precios,% mensual,2.2348251105860584
-2025-03-01,Inflación mensual GBA,precios,% mensual,3.8542769769347895
-2025-04-01,Inflación mensual GBA,precios,% mensual,2.7577538869369755
-2025-05-01,Inflación mensual GBA,precios,% mensual,1.5008447859677698
-2025-06-01,Inflación mensual GBA,precios,% mensual,2.0243753200644976
-2025-07-01,Inflación mensual GBA,precios,% mensual,1.8679320347811057
-2025-08-01,Inflación mensual GBA,precios,% mensual,1.8715637795281514
-2025-09-01,Inflación mensual GBA,precios,% mensual,2.0953170557133527
-2025-10-01,Inflación mensual GBA,precios,% mensual,2.3965787765641178
-2025-11-01,Inflación mensual GBA,precios,% mensual,2.481975110329704
-2025-12-01,Inflación mensual GBA,precios,% mensual,2.7926969731880025
-2026-01-01,Inflación mensual GBA,precios,% mensual,2.768724964524605
-2026-02-01,Inflación mensual GBA,precios,% mensual,2.6159142906322153
-2026-03-01,Inflación mensual GBA,precios,% mensual,3.410774156758367
-2026-04-01,Inflación mensual GBA,precios,% mensual,2.764955653881307
-2026-05-01,Inflación mensual GBA,precios,% mensual,2.2757552080889143
-2026-06-01,Inflación mensual GBA,precios,% mensual,1.866363954326511
-2026-07-01,Inflación mensual GBA,precios,% mensual,2.267310263976796
-2026-08-01,Inflación mensual GBA,precios,% mensual,1.6398634784437593
-2026-09-01,Inflación mensual GBA,precios,% mensual,2.0067204743381195
-2026-10-01,Inflación mensual GBA,precios,% mensual,1.979658781852045
-2026-11-01,Inflación mensual GBA,precios,% mensual,1.7599125098912705
-2017-01-01,Inflación mensual región Cuyo,precios,% mensual,1.7074000000000034
-2017-02-01,Inflación mensual región Cuyo,precios,% mensual,1.5316486312696886
-2017-03-01,Inflación mensual región Cuyo,precios,% mensual,2.574536242606418
-2017-04-01,Inflación mensual región Cuyo,precios,% mensual,3.3295633275996384
-2017-05-01,Inflación mensual región Cuyo,precios,% mensual,1.6980263242047267
-2017-06-01,Inflación mensual región Cuyo,precios,% mensual,1.0068359190757992
-2017-07-01,Inflación mensual región Cuyo,precios,% mensual,1.4129705825323802
-2017-08-01,Inflación mensual región Cuyo,precios,% mensual,1.3585526546592508
-2017-09-01,Inflación mensual región Cuyo,precios,% mensual,1.739504393107394
-2017-10-01,Inflación mensual región Cuyo,precios,% mensual,1.7169072026413268
-2017-11-01,Inflación mensual región Cuyo,precios,% mensual,1.5641775170490035
-2017-12-01,Inflación mensual región Cuyo,precios,% mensual,3.3444447097197516
-2018-01-01,Inflación mensual región Cuyo,precios,% mensual,1.5014000693064133
-2018-02-01,Inflación mensual región Cuyo,precios,% mensual,2.636126899513558
-2018-03-01,Inflación mensual región Cuyo,precios,% mensual,2.1200859504637792
-2018-04-01,Inflación mensual región Cuyo,precios,% mensual,3.353987966648053
-2018-05-01,Inflación mensual región Cuyo,precios,% mensual,1.80888044594949
-2018-06-01,Inflación mensual región Cuyo,precios,% mensual,3.647774394344494
-2018-07-01,Inflación mensual región Cuyo,precios,% mensual,3.6410586677945167
-2018-08-01,Inflación mensual región Cuyo,precios,% mensual,3.3997282549289354
-2018-09-01,Inflación mensual región Cuyo,precios,% mensual,6.838704221237268
-2018-10-01,Inflación mensual región Cuyo,precios,% mensual,5.9458658808488
-2018-11-01,Inflación mensual región Cuyo,precios,% mensual,3.6610926619094375
-2018-12-01,Inflación mensual región Cuyo,precios,% mensual,2.4948754882892388
-2019-01-01,Inflación mensual región Cuyo,precios,% mensual,2.9291694302602256
-2019-02-01,Inflación mensual región Cuyo,precios,% mensual,3.782009742928305
-2019-03-01,Inflación mensual región Cuyo,precios,% mensual,4.438046439673249
-2019-04-01,Inflación mensual región Cuyo,precios,% mensual,3.347932886623939
-2019-05-01,Inflación mensual región Cuyo,precios,% mensual,2.8824001796475374
-2019-06-01,Inflación mensual región Cuyo,precios,% mensual,2.6252795717275346
-2019-07-01,Inflación mensual región Cuyo,precios,% mensual,2.8020086868046024
-2019-08-01,Inflación mensual región Cuyo,precios,% mensual,4.373712008370845
-2019-09-01,Inflación mensual región Cuyo,precios,% mensual,5.824754083249939
-2019-10-01,Inflación mensual región Cuyo,precios,% mensual,3.7229155265044334
-2019-11-01,Inflación mensual región Cuyo,precios,% mensual,4.5150648934680016
-2019-12-01,Inflación mensual región Cuyo,precios,% mensual,3.2678830007014437
-2020-01-01,Inflación mensual región Cuyo,precios,% mensual,2.513558259461335
-2020-02-01,Inflación mensual región Cuyo,precios,% mensual,2.29479282318088
-2020-03-01,Inflación mensual región Cuyo,precios,% mensual,3.125018466659868
-2020-04-01,Inflación mensual región Cuyo,precios,% mensual,1.2942427764508047
-2020-05-01,Inflación mensual región Cuyo,precios,% mensual,1.346219240611024
-2020-06-01,Inflación mensual región Cuyo,precios,% mensual,2.3283651331019284
-2020-07-01,Inflación mensual región Cuyo,precios,% mensual,2.2655973467418544
-2020-08-01,Inflación mensual región Cuyo,precios,% mensual,2.691557279307011
-2020-09-01,Inflación mensual región Cuyo,precios,% mensual,3.5660735619181816
-2020-10-01,Inflación mensual región Cuyo,precios,% mensual,3.6607839935713926
-2020-11-01,Inflación mensual región Cuyo,precios,% mensual,3.1494685166041148
-2020-12-01,Inflación mensual región Cuyo,precios,% mensual,4.278291695689362
-2021-01-01,Inflación mensual región Cuyo,precios,% mensual,4.459487521906347
-2021-02-01,Inflación mensual región Cuyo,precios,% mensual,4.082080347394412
-2021-03-01,Inflación mensual región Cuyo,precios,% mensual,4.338803227463539
-2021-04-01,Inflación mensual región Cuyo,precios,% mensual,4.169239421379678
-2021-05-01,Inflación mensual región Cuyo,precios,% mensual,3.6358526499834287
-2021-06-01,Inflación mensual región Cuyo,precios,% mensual,3.5469228720880874
-2021-07-01,Inflación mensual región Cuyo,precios,% mensual,3.168655697879297
-2021-08-01,Inflación mensual región Cuyo,precios,% mensual,1.777637025948664
-2021-09-01,Inflación mensual región Cuyo,precios,% mensual,2.86967506267779
-2021-10-01,Inflación mensual región Cuyo,precios,% mensual,3.1060585052738787
-2021-11-01,Inflación mensual región Cuyo,precios,% mensual,2.650096273519398
-2021-12-01,Inflación mensual región Cuyo,precios,% mensual,3.9113286685803494
-2022-01-01,Inflación mensual región Cuyo,precios,% mensual,4.0503028221933635
-2022-02-01,Inflación mensual región Cuyo,precios,% mensual,5.404710819720648
-2022-03-01,Inflación mensual región Cuyo,precios,% mensual,6.793580602898408
-2022-04-01,Inflación mensual región Cuyo,precios,% mensual,5.847449309316732
-2022-05-01,Inflación mensual región Cuyo,precios,% mensual,5.21855739820376
-2022-06-01,Inflación mensual región Cuyo,precios,% mensual,5.296388080052483
-2022-07-01,Inflación mensual región Cuyo,precios,% mensual,7.3314861451222235
-2022-08-01,Inflación mensual región Cuyo,precios,% mensual,6.453942869694074
-2022-09-01,Inflación mensual región Cuyo,precios,% mensual,6.062958085022263
-2022-10-01,Inflación mensual región Cuyo,precios,% mensual,5.9873107604006215
-2022-11-01,Inflación mensual región Cuyo,precios,% mensual,4.9251204613318444
-2022-12-01,Inflación mensual región Cuyo,precios,% mensual,5.003695760414351
-2023-01-01,Inflación mensual región Cuyo,precios,% mensual,6.353177894733331
-2023-02-01,Inflación mensual región Cuyo,precios,% mensual,6.721958083978419
-2023-03-01,Inflación mensual región Cuyo,precios,% mensual,7.85822756712764
-2023-04-01,Inflación mensual región Cuyo,precios,% mensual,7.225272114811965
-2023-05-01,Inflación mensual región Cuyo,precios,% mensual,7.466696747792523
-2023-06-01,Inflación mensual región Cuyo,precios,% mensual,5.3054454716255695
-2023-07-01,Inflación mensual región Cuyo,precios,% mensual,6.3077290324396795
-2023-08-01,Inflación mensual región Cuyo,precios,% mensual,12.326648875119295
-2023-09-01,Inflación mensual región Cuyo,precios,% mensual,13.658008573656444
-2023-10-01,Inflación mensual región Cuyo,precios,% mensual,7.382618035970334
-2023-11-01,Inflación mensual región Cuyo,precios,% mensual,12.757877971198539
-2023-12-01,Inflación mensual región Cuyo,precios,% mensual,25.84609455383633
-2024-01-01,Inflación mensual región Cuyo,precios,% mensual,22.29273320598777
-2024-02-01,Inflación mensual región Cuyo,precios,% mensual,13.535663533264719
-2024-03-01,Inflación mensual región Cuyo,precios,% mensual,9.307506165661383
-2024-04-01,Inflación mensual región Cuyo,precios,% mensual,8.149506140845642
-2024-05-01,Inflación mensual región Cuyo,precios,% mensual,4.266961263219526
-2024-06-01,Inflación mensual región Cuyo,precios,% mensual,5.064780786915302
-2024-07-01,Inflación mensual región Cuyo,precios,% mensual,4.591497541720613
-2024-08-01,Inflación mensual región Cuyo,precios,% mensual,4.517389871767574
-2024-09-01,Inflación mensual región Cuyo,precios,% mensual,3.031806617753996
-2024-10-01,Inflación mensual región Cuyo,precios,% mensual,2.2444358129773745
-2024-11-01,Inflación mensual región Cuyo,precios,% mensual,2.137859932049979
-2024-12-01,Inflación mensual región Cuyo,precios,% mensual,2.3062593615844174
-2025-01-01,Inflación mensual región Cuyo,precios,% mensual,1.9666407829216581
-2025-02-01,Inflación mensual región Cuyo,precios,% mensual,2.6714263653926817
-2025-03-01,Inflación mensual región Cuyo,precios,% mensual,3.522665259162494
-2025-04-01,Inflación mensual región Cuyo,precios,% mensual,2.8546152344188336
-2025-05-01,Inflación mensual región Cuyo,precios,% mensual,1.631775536262281
-2025-06-01,Inflación mensual región Cuyo,precios,% mensual,0.9670807718436425
-2025-07-01,Inflación mensual región Cuyo,precios,% mensual,1.8568573615583395
-2025-08-01,Inflación mensual región Cuyo,precios,% mensual,2.111118079239427
-2025-09-01,Inflación mensual región Cuyo,precios,% mensual,2.150603314010957
-2025-10-01,Inflación mensual región Cuyo,precios,% mensual,2.343511956437627
-2025-11-01,Inflación mensual región Cuyo,precios,% mensual,2.8233870524196236
-2025-12-01,Inflación mensual región Cuyo,precios,% mensual,2.957440241733744
-2026-01-01,Inflación mensual región Cuyo,precios,% mensual,2.9857530006762945
-2026-02-01,Inflación mensual región Cuyo,precios,% mensual,3.408802891863827
-2026-03-01,Inflación mensual región Cuyo,precios,% mensual,3.2053891604192364
-2026-04-01,Inflación mensual región Cuyo,precios,% mensual,2.1236183242472784
-2026-05-01,Inflación mensual región Cuyo,precios,% mensual,2.0761365522881547
-2026-06-01,Inflación mensual región Cuyo,precios,% mensual,1.5938537271019015
-2026-07-01,Inflación mensual región Cuyo,precios,% mensual,1.866927568299248
-2026-08-01,Inflación mensual región Cuyo,precios,% mensual,1.650298739710987
-2026-09-01,Inflación mensual región Cuyo,precios,% mensual,1.868963599126472
-2026-10-01,Inflación mensual región Cuyo,precios,% mensual,2.3047861925663105
-2026-11-01,Inflación mensual región Cuyo,precios,% mensual,1.6221783608518114
-2017-01-01,Inflación mensual región Noreste,precios,% mensual,1.6727000000000158
-2017-02-01,Inflación mensual región Noreste,precios,% mensual,1.7595677108997565
-2017-03-01,Inflación mensual región Noreste,precios,% mensual,2.4417731392389674
-2017-04-01,Inflación mensual región Noreste,precios,% mensual,2.2260067177416465
-2017-05-01,Inflación mensual región Noreste,precios,% mensual,1.925105655609305
-2017-06-01,Inflación mensual región Noreste,precios,% mensual,1.36480819609337
-2017-07-01,Inflación mensual región Noreste,precios,% mensual,1.2808613162551774
-2017-08-01,Inflación mensual región Noreste,precios,% mensual,1.1526442106265744
-2017-09-01,Inflación mensual región Noreste,precios,% mensual,1.2986469412081592
-2017-10-01,Inflación mensual región Noreste,precios,% mensual,1.4912602371348394
-2017-11-01,Inflación mensual región Noreste,precios,% mensual,1.52108604899297
-2017-12-01,Inflación mensual región Noreste,precios,% mensual,2.1552098649913143
-2018-01-01,Inflación mensual región Noreste,precios,% mensual,1.9967172545321876
-2018-02-01,Inflación mensual región Noreste,precios,% mensual,2.0656332887524664
-2018-03-01,Inflación mensual región Noreste,precios,% mensual,2.428169881549236
-2018-04-01,Inflación mensual región Noreste,precios,% mensual,2.6470978484372854
-2018-05-01,Inflación mensual región Noreste,precios,% mensual,2.5538029090892866
-2018-06-01,Inflación mensual región Noreste,precios,% mensual,3.0978422423892704
-2018-07-01,Inflación mensual región Noreste,precios,% mensual,3.4176056761044515
-2018-08-01,Inflación mensual región Noreste,precios,% mensual,3.9854012802921446
-2018-09-01,Inflación mensual región Noreste,precios,% mensual,7.31143776955181
-2018-10-01,Inflación mensual región Noreste,precios,% mensual,4.868340477648503
-2018-11-01,Inflación mensual región Noreste,precios,% mensual,3.0238248175182614
-2018-12-01,Inflación mensual región Noreste,precios,% mensual,2.461906621556742
-2019-01-01,Inflación mensual región Noreste,precios,% mensual,3.4307895368635988
-2019-02-01,Inflación mensual región Noreste,precios,% mensual,4.521758942567855
-2019-03-01,Inflación mensual región Noreste,precios,% mensual,5.146544869164216
-2019-04-01,Inflación mensual región Noreste,precios,% mensual,3.5093875008516573
-2019-05-01,Inflación mensual región Noreste,precios,% mensual,2.7752585481809033
-2019-06-01,Inflación mensual región Noreste,precios,% mensual,2.9187530478014256
-2019-07-01,Inflación mensual región Noreste,precios,% mensual,1.8638495941427857
-2019-08-01,Inflación mensual región Noreste,precios,% mensual,4.461851895002011
-2019-09-01,Inflación mensual región Noreste,precios,% mensual,6.188698129025427
-2019-10-01,Inflación mensual región Noreste,precios,% mensual,3.301536101331548
-2019-11-01,Inflación mensual región Noreste,precios,% mensual,4.29670840187657
-2019-12-01,Inflación mensual región Noreste,precios,% mensual,3.9868707134029346
-2020-01-01,Inflación mensual región Noreste,precios,% mensual,3.093417674585841
-2020-02-01,Inflación mensual región Noreste,precios,% mensual,2.2225544714693957
-2020-03-01,Inflación mensual región Noreste,precios,% mensual,3.4757910693908878
-2020-04-01,Inflación mensual región Noreste,precios,% mensual,2.1417348187262597
-2020-05-01,Inflación mensual región Noreste,precios,% mensual,1.6471551717072597
-2020-06-01,Inflación mensual región Noreste,precios,% mensual,2.306384322131527
-2020-07-01,Inflación mensual región Noreste,precios,% mensual,2.201948382238905
-2020-08-01,Inflación mensual región Noreste,precios,% mensual,2.3424605000084586
-2020-09-01,Inflación mensual región Noreste,precios,% mensual,3.3996790666793064
-2020-10-01,Inflación mensual región Noreste,precios,% mensual,3.746017580802441
-2020-11-01,Inflación mensual región Noreste,precios,% mensual,3.67810862666762
-2020-12-01,Inflación mensual región Noreste,precios,% mensual,5.548968800844678
-2021-01-01,Inflación mensual región Noreste,precios,% mensual,4.314920756555973
-2021-02-01,Inflación mensual región Noreste,precios,% mensual,3.7966819709376542
-2021-03-01,Inflación mensual región Noreste,precios,% mensual,3.3275381484669353
-2021-04-01,Inflación mensual región Noreste,precios,% mensual,4.133863958082551
-2021-05-01,Inflación mensual región Noreste,precios,% mensual,3.1457044157977565
-2021-06-01,Inflación mensual región Noreste,precios,% mensual,2.8534883353045437
-2021-07-01,Inflación mensual región Noreste,precios,% mensual,2.976702435220502
-2021-08-01,Inflación mensual región Noreste,precios,% mensual,2.7374985767552262
-2021-09-01,Inflación mensual región Noreste,precios,% mensual,2.830511776980127
-2021-10-01,Inflación mensual región Noreste,precios,% mensual,3.521419620767352
-2021-11-01,Inflación mensual región Noreste,precios,% mensual,2.9715411682912585
-2021-12-01,Inflación mensual región Noreste,precios,% mensual,4.413003058114517
-2022-01-01,Inflación mensual región Noreste,precios,% mensual,3.423941427345545
-2022-02-01,Inflación mensual región Noreste,precios,% mensual,4.963379077586572
-2022-03-01,Inflación mensual región Noreste,precios,% mensual,7.248512572737842
-2022-04-01,Inflación mensual región Noreste,precios,% mensual,6.024762823969598
-2022-05-01,Inflación mensual región Noreste,precios,% mensual,5.264212909805832
-2022-06-01,Inflación mensual región Noreste,precios,% mensual,4.9237398089115425
-2022-07-01,Inflación mensual región Noreste,precios,% mensual,7.438175921998069
-2022-08-01,Inflación mensual región Noreste,precios,% mensual,7.622516575682581
-2022-09-01,Inflación mensual región Noreste,precios,% mensual,6.846726405209647
-2022-10-01,Inflación mensual región Noreste,precios,% mensual,6.224015674502192
-2022-11-01,Inflación mensual región Noreste,precios,% mensual,4.5301597604330945
-2022-12-01,Inflación mensual región Noreste,precios,% mensual,4.7896149376340125
-2023-01-01,Inflación mensual región Noreste,precios,% mensual,5.646018949012688
-2023-02-01,Inflación mensual región Noreste,precios,% mensual,7.761444320040445
-2023-03-01,Inflación mensual región Noreste,precios,% mensual,6.248253770580181
-2023-04-01,Inflación mensual región Noreste,precios,% mensual,8.33911651937489
-2023-05-01,Inflación mensual región Noreste,precios,% mensual,7.287056498104483
-2023-06-01,Inflación mensual región Noreste,precios,% mensual,6.609558012591066
-2023-07-01,Inflación mensual región Noreste,precios,% mensual,6.2591028386031144
-2023-08-01,Inflación mensual región Noreste,precios,% mensual,14.180495639256051
-2023-09-01,Inflación mensual región Noreste,precios,% mensual,12.953542006163632
-2023-10-01,Inflación mensual región Noreste,precios,% mensual,7.3956982684887596
-2023-11-01,Inflación mensual región Noreste,precios,% mensual,12.825834239127932
-2023-12-01,Inflación mensual región Noreste,precios,% mensual,28.35486133353111
-2024-01-01,Inflación mensual región Noreste,precios,% mensual,19.5039026221669
-2024-02-01,Inflación mensual región Noreste,precios,% mensual,10.89586501875468
-2024-03-01,Inflación mensual región Noreste,precios,% mensual,10.345253032237366
-2024-04-01,Inflación mensual región Noreste,precios,% mensual,6.286962539341889
-2024-05-01,Inflación mensual región Noreste,precios,% mensual,3.7307587374065143
-2024-06-01,Inflación mensual región Noreste,precios,% mensual,4.381811528190704
-2024-07-01,Inflación mensual región Noreste,precios,% mensual,4.606758600499572
-2024-08-01,Inflación mensual región Noreste,precios,% mensual,4.365740094917481
-2024-09-01,Inflación mensual región Noreste,precios,% mensual,3.2656876874425755
-2024-10-01,Inflación mensual región Noreste,precios,% mensual,2.562396739563866
-2024-11-01,Inflación mensual región Noreste,precios,% mensual,1.7763802482029467
-2024-12-01,Inflación mensual región Noreste,precios,% mensual,2.930161743098769
-2025-01-01,Inflación mensual región Noreste,precios,% mensual,2.479652117436437
-2025-02-01,Inflación mensual región Noreste,precios,% mensual,1.9112393132259653
-2025-03-01,Inflación mensual región Noreste,precios,% mensual,3.1283883387685396
-2025-04-01,Inflación mensual región Noreste,precios,% mensual,2.6623690309882653
-2025-05-01,Inflación mensual región Noreste,precios,% mensual,1.2705034032927554
-2025-06-01,Inflación mensual región Noreste,precios,% mensual,1.0597560153735142
-2025-07-01,Inflación mensual región Noreste,precios,% mensual,1.70516663153768
-2025-08-01,Inflación mensual región Noreste,precios,% mensual,1.6846544217424375
-2025-09-01,Inflación mensual región Noreste,precios,% mensual,1.7947295355935866
-2025-10-01,Inflación mensual región Noreste,precios,% mensual,2.184437491468816
-2025-11-01,Inflación mensual región Noreste,precios,% mensual,2.3768836137389338
-2025-12-01,Inflación mensual región Noreste,precios,% mensual,3.375340882872857
-2026-01-01,Inflación mensual región Noreste,precios,% mensual,3.835417670172836
-2026-02-01,Inflación mensual región Noreste,precios,% mensual,3.149929355097969
-2026-03-01,Inflación mensual región Noreste,precios,% mensual,4.14553055631639
-2026-04-01,Inflación mensual región Noreste,precios,% mensual,2.7336601291318985
-2026-05-01,Inflación mensual región Noreste,precios,% mensual,2.6460833194706046
-2026-06-01,Inflación mensual región Noreste,precios,% mensual,1.9295079231709478
-2026-07-01,Inflación mensual región Noreste,precios,% mensual,1.9995218979675045
-2026-08-01,Inflación mensual región Noreste,precios,% mensual,1.7542927253682006
-2026-09-01,Inflación mensual región Noreste,precios,% mensual,1.6988952842774907
-2026-10-01,Inflación mensual región Noreste,precios,% mensual,1.4617325163727601
-2026-11-01,Inflación mensual región Noreste,precios,% mensual,0.6269715641321394
-2017-01-01,Inflación mensual región Noroeste,precios,% mensual,1.6013999999999973
-2017-02-01,Inflación mensual región Noroeste,precios,% mensual,2.076841460846013
-2017-03-01,Inflación mensual región Noroeste,precios,% mensual,3.2238469215082333
-2017-04-01,Inflación mensual región Noroeste,precios,% mensual,2.7159871094297294
-2017-05-01,Inflación mensual región Noroeste,precios,% mensual,1.5217901359189323
-2017-06-01,Inflación mensual región Noroeste,precios,% mensual,0.946289727328109
-2017-07-01,Inflación mensual región Noroeste,precios,% mensual,1.4138486712502285
-2017-08-01,Inflación mensual región Noroeste,precios,% mensual,1.27120015890001
-2017-09-01,Inflación mensual región Noroeste,precios,% mensual,1.762248517131293
-2017-10-01,Inflación mensual región Noroeste,precios,% mensual,1.881334475594354
-2017-11-01,Inflación mensual región Noroeste,precios,% mensual,1.2601473908256944
-2017-12-01,Inflación mensual región Noroeste,precios,% mensual,2.310173983177788
-2018-01-01,Inflación mensual región Noroeste,precios,% mensual,1.8782428225527559
-2018-02-01,Inflación mensual región Noroeste,precios,% mensual,2.043539608631484
-2018-03-01,Inflación mensual región Noroeste,precios,% mensual,3.1043981553127598
-2018-04-01,Inflación mensual región Noroeste,precios,% mensual,2.831186959654186
-2018-05-01,Inflación mensual región Noroeste,precios,% mensual,2.304399706613247
-2018-06-01,Inflación mensual región Noroeste,precios,% mensual,3.4002482557890623
-2018-07-01,Inflación mensual región Noroeste,precios,% mensual,3.4235196392547795
-2018-08-01,Inflación mensual región Noroeste,precios,% mensual,3.975341979605984
-2018-09-01,Inflación mensual región Noroeste,precios,% mensual,5.974173953379158
-2018-10-01,Inflación mensual región Noroeste,precios,% mensual,5.315853965670891
-2018-11-01,Inflación mensual región Noroeste,precios,% mensual,3.2707282554084838
-2018-12-01,Inflación mensual región Noroeste,precios,% mensual,2.265598428926796
-2019-01-01,Inflación mensual región Noroeste,precios,% mensual,3.214219619198988
-2019-02-01,Inflación mensual región Noroeste,precios,% mensual,4.215678364081166
-2019-03-01,Inflación mensual región Noroeste,precios,% mensual,4.87984333331648
-2019-04-01,Inflación mensual región Noroeste,precios,% mensual,3.624812072156569
-2019-05-01,Inflación mensual región Noroeste,precios,% mensual,3.875064486630553
-2019-06-01,Inflación mensual región Noroeste,precios,% mensual,2.823898970756056
-2019-07-01,Inflación mensual región Noroeste,precios,% mensual,1.9774555593432774
-2019-08-01,Inflación mensual región Noroeste,precios,% mensual,4.147701041328267
-2019-09-01,Inflación mensual región Noroeste,precios,% mensual,5.828600840274056
-2019-10-01,Inflación mensual región Noroeste,precios,% mensual,2.8572891299213143
-2019-11-01,Inflación mensual región Noroeste,precios,% mensual,3.858336123654982
-2019-12-01,Inflación mensual región Noroeste,precios,% mensual,3.6890763258673243
-2020-01-01,Inflación mensual región Noroeste,precios,% mensual,2.4337542778990473
-2020-02-01,Inflación mensual región Noroeste,precios,% mensual,1.8290425624644335
-2020-03-01,Inflación mensual región Noroeste,precios,% mensual,3.787714759415417
-2020-04-01,Inflación mensual región Noroeste,precios,% mensual,2.591558078638778
-2020-05-01,Inflación mensual región Noroeste,precios,% mensual,1.674404322410239
-2020-06-01,Inflación mensual región Noroeste,precios,% mensual,2.2102327254348353
-2020-07-01,Inflación mensual región Noroeste,precios,% mensual,1.8938357431879993
-2020-08-01,Inflación mensual región Noroeste,precios,% mensual,2.5544301709592876
-2020-09-01,Inflación mensual región Noroeste,precios,% mensual,2.3186773308560005
-2020-10-01,Inflación mensual región Noroeste,precios,% mensual,4.068586643241523
-2020-11-01,Inflación mensual región Noroeste,precios,% mensual,3.1050664537877193
-2020-12-01,Inflación mensual región Noroeste,precios,% mensual,4.310283734828246
-2021-01-01,Inflación mensual región Noroeste,precios,% mensual,5.51238090988877
-2021-02-01,Inflación mensual región Noroeste,precios,% mensual,3.292361710260727
-2021-03-01,Inflación mensual región Noroeste,precios,% mensual,4.185051947091334
-2021-04-01,Inflación mensual región Noroeste,precios,% mensual,3.9937666118565973
-2021-05-01,Inflación mensual región Noroeste,precios,% mensual,3.2453268469876617
-2021-06-01,Inflación mensual región Noroeste,precios,% mensual,3.2863347983856483
-2021-07-01,Inflación mensual región Noroeste,precios,% mensual,2.752938173241204
-2021-08-01,Inflación mensual región Noroeste,precios,% mensual,2.3828622011282885
-2021-09-01,Inflación mensual región Noroeste,precios,% mensual,3.2608142352426484
-2021-10-01,Inflación mensual región Noroeste,precios,% mensual,3.199318305058485
-2021-11-01,Inflación mensual región Noroeste,precios,% mensual,2.655175559512668
-2021-12-01,Inflación mensual región Noroeste,precios,% mensual,4.0413704164750985
-2022-01-01,Inflación mensual región Noroeste,precios,% mensual,4.036788721264073
-2022-02-01,Inflación mensual región Noroeste,precios,% mensual,4.852363499549561
-2022-03-01,Inflación mensual región Noroeste,precios,% mensual,6.766880323930824
-2022-04-01,Inflación mensual región Noroeste,precios,% mensual,6.365107718151486
-2022-05-01,Inflación mensual región Noroeste,precios,% mensual,5.550517819132006
-2022-06-01,Inflación mensual región Noroeste,precios,% mensual,5.239206375373318
-2022-07-01,Inflación mensual región Noroeste,precios,% mensual,6.7388390429747425
-2022-08-01,Inflación mensual región Noroeste,precios,% mensual,7.6103321296795645
-2022-09-01,Inflación mensual región Noroeste,precios,% mensual,6.141748349065579
-2022-10-01,Inflación mensual región Noroeste,precios,% mensual,6.282145786865523
-2022-11-01,Inflación mensual región Noroeste,precios,% mensual,4.562018534591217
-2022-12-01,Inflación mensual región Noroeste,precios,% mensual,4.659288617966828
-2023-01-01,Inflación mensual región Noroeste,precios,% mensual,6.332393166134542
-2023-02-01,Inflación mensual región Noroeste,precios,% mensual,7.291385735253697
-2023-03-01,Inflación mensual región Noroeste,precios,% mensual,7.33890779925217
-2023-04-01,Inflación mensual región Noroeste,precios,% mensual,7.692554516476324
-2023-05-01,Inflación mensual región Noroeste,precios,% mensual,7.95735270748914
-2023-06-01,Inflación mensual región Noroeste,precios,% mensual,6.621105743700073
-2023-07-01,Inflación mensual región Noroeste,precios,% mensual,6.075200320067076
-2023-08-01,Inflación mensual región Noroeste,precios,% mensual,13.680632267064619
-2023-09-01,Inflación mensual región Noroeste,precios,% mensual,13.177804233588809
-2023-10-01,Inflación mensual región Noroeste,precios,% mensual,7.7189699649289345
-2023-11-01,Inflación mensual región Noroeste,precios,% mensual,11.81174081682368
-2023-12-01,Inflación mensual región Noroeste,precios,% mensual,25.228747326784617
-2024-01-01,Inflación mensual región Noroeste,precios,% mensual,21.711863705681054
-2024-02-01,Inflación mensual región Noroeste,precios,% mensual,11.69122273133536
-2024-03-01,Inflación mensual región Noroeste,precios,% mensual,8.766686708165473
-2024-04-01,Inflación mensual región Noroeste,precios,% mensual,9.102085866196695
-2024-05-01,Inflación mensual región Noroeste,precios,% mensual,4.1700910000279645
-2024-06-01,Inflación mensual región Noroeste,precios,% mensual,4.759406961475765
-2024-07-01,Inflación mensual región Noroeste,precios,% mensual,3.5859446279410845
-2024-08-01,Inflación mensual región Noroeste,precios,% mensual,5.045458980455564
-2024-09-01,Inflación mensual región Noroeste,precios,% mensual,3.4199871840186358
-2024-10-01,Inflación mensual región Noroeste,precios,% mensual,2.551394608495361
-2024-11-01,Inflación mensual región Noroeste,precios,% mensual,1.9266449044730294
-2024-12-01,Inflación mensual región Noroeste,precios,% mensual,2.7169856599032816
-2025-01-01,Inflación mensual región Noroeste,precios,% mensual,2.5850285224909397
-2025-02-01,Inflación mensual región Noroeste,precios,% mensual,2.5751567315128954
-2025-03-01,Inflación mensual región Noroeste,precios,% mensual,4.329242575802583
-2025-04-01,Inflación mensual región Noroeste,precios,% mensual,2.866783096287784
-2025-05-01,Inflación mensual región Noroeste,precios,% mensual,1.2233061689830071
-2025-06-01,Inflación mensual región Noroeste,precios,% mensual,1.2177238193853412
-2025-07-01,Inflación mensual región Noroeste,precios,% mensual,1.676428983872369
-2025-08-01,Inflación mensual región Noroeste,precios,% mensual,1.9677895699320436
-2025-09-01,Inflación mensual región Noroeste,precios,% mensual,2.1947335762450004
-2025-10-01,Inflación mensual región Noroeste,precios,% mensual,2.1381891593889257
-2025-11-01,Inflación mensual región Noroeste,precios,% mensual,2.297268270039643
-2025-12-01,Inflación mensual región Noroeste,precios,% mensual,2.605955409894367
-2026-01-01,Inflación mensual región Noroeste,precios,% mensual,2.8487894970014693
-2026-02-01,Inflación mensual región Noroeste,precios,% mensual,3.541436671445908
-2026-03-01,Inflación mensual región Noroeste,precios,% mensual,3.9524595825896736
-2026-04-01,Inflación mensual región Noroeste,precios,% mensual,2.538709972296105
-2026-05-01,Inflación mensual región Noroeste,precios,% mensual,2.0935539951378646
-2026-06-01,Inflación mensual región Noroeste,precios,% mensual,1.6652936406607477
-2026-07-01,Inflación mensual región Noroeste,precios,% mensual,1.9930441038034097
-2026-08-01,Inflación mensual región Noroeste,precios,% mensual,1.7793106213419785
-2026-09-01,Inflación mensual región Noroeste,precios,% mensual,1.883741701693653
-2026-10-01,Inflación mensual región Noroeste,precios,% mensual,1.6602272531513806
-2026-11-01,Inflación mensual región Noroeste,precios,% mensual,0.6237154182147764
-2017-01-01,Inflación mensual región Pampeana,precios,% mensual,1.7873999999999945
-2017-02-01,Inflación mensual región Pampeana,precios,% mensual,1.7131786449010367
-2017-03-01,Inflación mensual región Pampeana,precios,% mensual,2.208126632358165
-2017-04-01,Inflación mensual región Pampeana,precios,% mensual,2.715907512287674
-2017-05-01,Inflación mensual región Pampeana,precios,% mensual,1.4806166460578307
-2017-06-01,Inflación mensual región Pampeana,precios,% mensual,1.0020806795980164
-2017-07-01,Inflación mensual región Pampeana,precios,% mensual,1.950078003120126
-2017-08-01,Inflación mensual región Pampeana,precios,% mensual,1.3314163004728874
-2017-09-01,Inflación mensual región Pampeana,precios,% mensual,1.915188482107566
-2017-10-01,Inflación mensual región Pampeana,precios,% mensual,1.6857539172699276
-2017-11-01,Inflación mensual región Pampeana,precios,% mensual,1.616808639077072
-2017-12-01,Inflación mensual región Pampeana,precios,% mensual,3.1104682822828966
-2018-01-01,Inflación mensual región Pampeana,precios,% mensual,1.8715646837688782
-2018-02-01,Inflación mensual región Pampeana,precios,% mensual,2.344528125225831
-2018-03-01,Inflación mensual región Pampeana,precios,% mensual,1.9433742152362932
-2018-04-01,Inflación mensual región Pampeana,precios,% mensual,2.8634432539990318
-2018-05-01,Inflación mensual región Pampeana,precios,% mensual,2.2147486450583287
-2018-06-01,Inflación mensual región Pampeana,precios,% mensual,3.7129221548739766
-2018-07-01,Inflación mensual región Pampeana,precios,% mensual,3.302867700261247
-2018-08-01,Inflación mensual región Pampeana,precios,% mensual,3.7373508518312892
-2018-09-01,Inflación mensual región Pampeana,precios,% mensual,6.343776152952607
-2018-10-01,Inflación mensual región Pampeana,precios,% mensual,5.787961345738268
-2018-11-01,Inflación mensual región Pampeana,precios,% mensual,3.2832981420490848
-2018-12-01,Inflación mensual región Pampeana,precios,% mensual,2.305346872170433
-2019-01-01,Inflación mensual región Pampeana,precios,% mensual,2.870878227502338
-2019-02-01,Inflación mensual región Pampeana,precios,% mensual,3.5962698559047324
-2019-03-01,Inflación mensual región Pampeana,precios,% mensual,4.51719439823548
-2019-04-01,Inflación mensual región Pampeana,precios,% mensual,3.666822212306653
-2019-05-01,Inflación mensual región Pampeana,precios,% mensual,2.95185753129914
-2019-06-01,Inflación mensual región Pampeana,precios,% mensual,2.810049157053651
-2019-07-01,Inflación mensual región Pampeana,precios,% mensual,2.2183907587229212
-2019-08-01,Inflación mensual región Pampeana,precios,% mensual,3.8582444193978604
-2019-09-01,Inflación mensual región Pampeana,precios,% mensual,6.053454259281232
-2019-10-01,Inflación mensual región Pampeana,precios,% mensual,3.449420809881487
-2019-11-01,Inflación mensual región Pampeana,precios,% mensual,4.4933364858572356
-2019-12-01,Inflación mensual región Pampeana,precios,% mensual,3.625746634247684
-2020-01-01,Inflación mensual región Pampeana,precios,% mensual,2.5070051206209865
-2020-02-01,Inflación mensual región Pampeana,precios,% mensual,2.250410765309807
-2020-03-01,Inflación mensual región Pampeana,precios,% mensual,3.039891361523517
-2020-04-01,Inflación mensual región Pampeana,precios,% mensual,1.4678438501949387
-2020-05-01,Inflación mensual región Pampeana,precios,% mensual,1.5613504087952368
-2020-06-01,Inflación mensual región Pampeana,precios,% mensual,2.526745055221391
-2020-07-01,Inflación mensual región Pampeana,precios,% mensual,2.1321407749698373
-2020-08-01,Inflación mensual región Pampeana,precios,% mensual,2.629744067530182
-2020-09-01,Inflación mensual región Pampeana,precios,% mensual,2.903936100470661
-2020-10-01,Inflación mensual región Pampeana,precios,% mensual,4.0147184440501915
-2020-11-01,Inflación mensual región Pampeana,precios,% mensual,3.376005932599102
-2020-12-01,Inflación mensual región Pampeana,precios,% mensual,4.191861612825498
-2021-01-01,Inflación mensual región Pampeana,precios,% mensual,4.6229961258070995
-2021-02-01,Inflación mensual región Pampeana,precios,% mensual,3.448475049026478
-2021-03-01,Inflación mensual región Pampeana,precios,% mensual,4.824199004187424
-2021-04-01,Inflación mensual región Pampeana,precios,% mensual,3.9540988912438957
-2021-05-01,Inflación mensual región Pampeana,precios,% mensual,3.230146768047848
-2021-06-01,Inflación mensual región Pampeana,precios,% mensual,3.243117687506958
-2021-07-01,Inflación mensual región Pampeana,precios,% mensual,2.865666252137733
-2021-08-01,Inflación mensual región Pampeana,precios,% mensual,2.263523047907845
-2021-09-01,Inflación mensual región Pampeana,precios,% mensual,3.410011339705177
-2021-10-01,Inflación mensual región Pampeana,precios,% mensual,3.4004334090493638
-2021-11-01,Inflación mensual región Pampeana,precios,% mensual,2.8087595653764286
-2021-12-01,Inflación mensual región Pampeana,precios,% mensual,3.521819470766596
-2022-01-01,Inflación mensual región Pampeana,precios,% mensual,3.8482056642328066
-2022-02-01,Inflación mensual región Pampeana,precios,% mensual,4.665717695334504
-2022-03-01,Inflación mensual región Pampeana,precios,% mensual,6.62778166859892
-2022-04-01,Inflación mensual región Pampeana,precios,% mensual,5.855337700698304
-2022-05-01,Inflación mensual región Pampeana,precios,% mensual,5.277346847693676
-2022-06-01,Inflación mensual región Pampeana,precios,% mensual,5.155215537810287
-2022-07-01,Inflación mensual región Pampeana,precios,% mensual,7.518262902192796
-2022-08-01,Inflación mensual región Pampeana,precios,% mensual,6.925619297622609
-2022-09-01,Inflación mensual región Pampeana,precios,% mensual,6.2639722451166335
-2022-10-01,Inflación mensual región Pampeana,precios,% mensual,6.13961747539975
-2022-11-01,Inflación mensual región Pampeana,precios,% mensual,4.935047164287343
-2022-12-01,Inflación mensual región Pampeana,precios,% mensual,5.0786373469694945
-2023-01-01,Inflación mensual región Pampeana,precios,% mensual,6.073923388710201
-2023-02-01,Inflación mensual región Pampeana,precios,% mensual,6.350693650573325
-2023-03-01,Inflación mensual región Pampeana,precios,% mensual,7.821547434287379
-2023-04-01,Inflación mensual región Pampeana,precios,% mensual,8.54015148955063
-2023-05-01,Inflación mensual región Pampeana,precios,% mensual,7.679030250468832
-2023-06-01,Inflación mensual región Pampeana,precios,% mensual,5.8865053264280265
-2023-07-01,Inflación mensual región Pampeana,precios,% mensual,6.437370522182917
-2023-08-01,Inflación mensual región Pampeana,precios,% mensual,12.241216390812394
-2023-09-01,Inflación mensual región Pampeana,precios,% mensual,13.07483734730237
-2023-10-01,Inflación mensual región Pampeana,precios,% mensual,8.305602613291963
-2023-11-01,Inflación mensual región Pampeana,precios,% mensual,13.011902206014557
-2023-12-01,Inflación mensual región Pampeana,precios,% mensual,25.698049898302866
-2024-01-01,Inflación mensual región Pampeana,precios,% mensual,21.2036819790117
-2024-02-01,Inflación mensual región Pampeana,precios,% mensual,11.889319282549415
-2024-03-01,Inflación mensual región Pampeana,precios,% mensual,11.279330233265373
-2024-04-01,Inflación mensual región Pampeana,precios,% mensual,8.763586088798858
-2024-05-01,Inflación mensual región Pampeana,precios,% mensual,4.015878176221155
-2024-06-01,Inflación mensual región Pampeana,precios,% mensual,4.737693199429116
-2024-07-01,Inflación mensual región Pampeana,precios,% mensual,3.932315774356465
-2024-08-01,Inflación mensual región Pampeana,precios,% mensual,3.9069410474624977
-2024-09-01,Inflación mensual región Pampeana,precios,% mensual,3.2135128597617024
-2024-10-01,Inflación mensual región Pampeana,precios,% mensual,2.565447904444662
-2024-11-01,Inflación mensual región Pampeana,precios,% mensual,2.3137163776276948
-2024-12-01,Inflación mensual región Pampeana,precios,% mensual,2.5251585398556875
-2025-01-01,Inflación mensual región Pampeana,precios,% mensual,2.3479695538445755
-2025-02-01,Inflación mensual región Pampeana,precios,% mensual,2.504929318671434
-2025-03-01,Inflación mensual región Pampeana,precios,% mensual,3.6114210637193223
-2025-04-01,Inflación mensual región Pampeana,precios,% mensual,2.813461452297039
-2025-05-01,Inflación mensual región Pampeana,precios,% mensual,1.568293443176838
-2025-06-01,Inflación mensual región Pampeana,precios,% mensual,1.3087472524450083
-2025-07-01,Inflación mensual región Pampeana,precios,% mensual,1.9929920797073342
-2025-08-01,Inflación mensual región Pampeana,precios,% mensual,1.841381295556399
-2025-09-01,Inflación mensual región Pampeana,precios,% mensual,2.0083347520879924
-2025-10-01,Inflación mensual región Pampeana,precios,% mensual,2.320802249571652
-2025-11-01,Inflación mensual región Pampeana,precios,% mensual,2.475116977049052
-2025-12-01,Inflación mensual región Pampeana,precios,% mensual,2.9144995117684314
-2026-01-01,Inflación mensual región Pampeana,precios,% mensual,2.89771246952073
-2026-02-01,Inflación mensual región Pampeana,precios,% mensual,3.016606860549187
-2026-03-01,Inflación mensual región Pampeana,precios,% mensual,3.2780480562179637
-2026-04-01,Inflación mensual región Pampeana,precios,% mensual,2.393149282368534
-2026-05-01,Inflación mensual región Pampeana,precios,% mensual,1.9998164739185365
-2026-06-01,Inflación mensual región Pampeana,precios,% mensual,2.03479851779389
-2026-07-01,Inflación mensual región Pampeana,precios,% mensual,1.9972985104409258
-2026-08-01,Inflación mensual región Pampeana,precios,% mensual,1.6334220178969794
-2026-09-01,Inflación mensual región Pampeana,precios,% mensual,1.9616230049045003
-2026-10-01,Inflación mensual región Pampeana,precios,% mensual,2.566675619004255
-2026-11-01,Inflación mensual región Pampeana,precios,% mensual,1.4092075004924043
-2017-01-01,Inflación mensual región Patagonia,precios,% mensual,2.5592999999999977
-2017-02-01,Inflación mensual región Patagonia,precios,% mensual,1.6803936844342893
-2017-03-01,Inflación mensual región Patagonia,precios,% mensual,2.142253700757646
-2017-04-01,Inflación mensual región Patagonia,precios,% mensual,2.004380533756689
-2017-05-01,Inflación mensual región Patagonia,precios,% mensual,1.69164403318125
-2017-06-01,Inflación mensual región Patagonia,precios,% mensual,1.1000120373211297
-2017-07-01,Inflación mensual región Patagonia,precios,% mensual,1.4980515661326077
-2017-08-01,Inflación mensual región Patagonia,precios,% mensual,1.697940967643774
-2017-09-01,Inflación mensual región Patagonia,precios,% mensual,1.2930212066232016
-2017-10-01,Inflación mensual región Patagonia,precios,% mensual,1.6376627324060644
-2017-11-01,Inflación mensual región Patagonia,precios,% mensual,1.4577043346991614
-2017-12-01,Inflación mensual región Patagonia,precios,% mensual,2.5117571256816795
-2018-01-01,Inflación mensual región Patagonia,precios,% mensual,2.5656331831395374
-2018-02-01,Inflación mensual región Patagonia,precios,% mensual,2.0337944394035246
-2018-03-01,Inflación mensual región Patagonia,precios,% mensual,3.1149554547516
-2018-04-01,Inflación mensual región Patagonia,precios,% mensual,2.7230271769806302
-2018-05-01,Inflación mensual región Patagonia,precios,% mensual,1.9874570997886032
-2018-06-01,Inflación mensual región Patagonia,precios,% mensual,3.270350763693197
-2018-07-01,Inflación mensual región Patagonia,precios,% mensual,3.2209680664340157
-2018-08-01,Inflación mensual región Patagonia,precios,% mensual,3.6458452352307713
-2018-09-01,Inflación mensual región Patagonia,precios,% mensual,6.564023285085363
-2018-10-01,Inflación mensual región Patagonia,precios,% mensual,5.802314451110457
-2018-11-01,Inflación mensual región Patagonia,precios,% mensual,4.1884696303743585
-2018-12-01,Inflación mensual región Patagonia,precios,% mensual,2.6248383937748754
-2019-01-01,Inflación mensual región Patagonia,precios,% mensual,3.0346128212727974
-2019-02-01,Inflación mensual región Patagonia,precios,% mensual,2.996555407404755
-2019-03-01,Inflación mensual región Patagonia,precios,% mensual,4.29152744436514
-2019-04-01,Inflación mensual región Patagonia,precios,% mensual,3.5469227666182324
-2019-05-01,Inflación mensual región Patagonia,precios,% mensual,3.42331339600066
-2019-06-01,Inflación mensual región Patagonia,precios,% mensual,2.7674416810419045
-2019-07-01,Inflación mensual región Patagonia,precios,% mensual,2.5435188317371793
-2019-08-01,Inflación mensual región Patagonia,precios,% mensual,4.220682182480928
-2019-09-01,Inflación mensual región Patagonia,precios,% mensual,5.261354954064501
-2019-10-01,Inflación mensual región Patagonia,precios,% mensual,3.242272652863809
-2019-11-01,Inflación mensual región Patagonia,precios,% mensual,4.547060181197993
-2019-12-01,Inflación mensual región Patagonia,precios,% mensual,4.15467975207362
-2020-01-01,Inflación mensual región Patagonia,precios,% mensual,2.520951476380695
-2020-02-01,Inflación mensual región Patagonia,precios,% mensual,1.7795919145872308
-2020-03-01,Inflación mensual región Patagonia,precios,% mensual,2.598619504303934
-2020-04-01,Inflación mensual región Patagonia,precios,% mensual,0.6154239569138076
-2020-05-01,Inflación mensual región Patagonia,precios,% mensual,1.5930122714461703
-2020-06-01,Inflación mensual región Patagonia,precios,% mensual,1.9220693189425653
-2020-07-01,Inflación mensual región Patagonia,precios,% mensual,2.7304743719430036
-2020-08-01,Inflación mensual región Patagonia,precios,% mensual,2.90856307128462
-2020-09-01,Inflación mensual región Patagonia,precios,% mensual,2.2723328644406626
-2020-10-01,Inflación mensual región Patagonia,precios,% mensual,3.4622168183348956
-2020-11-01,Inflación mensual región Patagonia,precios,% mensual,2.920307815624068
-2020-12-01,Inflación mensual región Patagonia,precios,% mensual,3.0236917902687566
-2021-01-01,Inflación mensual región Patagonia,precios,% mensual,4.112353292852067
-2021-02-01,Inflación mensual región Patagonia,precios,% mensual,3.855531343923091
-2021-03-01,Inflación mensual región Patagonia,precios,% mensual,4.050153522722777
-2021-04-01,Inflación mensual región Patagonia,precios,% mensual,4.751951670136956
-2021-05-01,Inflación mensual región Patagonia,precios,% mensual,3.514440681033326
-2021-06-01,Inflación mensual región Patagonia,precios,% mensual,3.4460532801019905
-2021-07-01,Inflación mensual región Patagonia,precios,% mensual,3.349432108742967
-2021-08-01,Inflación mensual región Patagonia,precios,% mensual,3.4057785794644246
-2021-09-01,Inflación mensual región Patagonia,precios,% mensual,3.7444097185322267
-2021-10-01,Inflación mensual región Patagonia,precios,% mensual,2.8660826481141877
-2021-11-01,Inflación mensual región Patagonia,precios,% mensual,2.1906232887188404
-2021-12-01,Inflación mensual región Patagonia,precios,% mensual,3.091577600087292
-2022-01-01,Inflación mensual región Patagonia,precios,% mensual,3.592545642741074
-2022-02-01,Inflación mensual región Patagonia,precios,% mensual,4.842140994273136
-2022-03-01,Inflación mensual región Patagonia,precios,% mensual,7.436877206873516
-2022-04-01,Inflación mensual región Patagonia,precios,% mensual,5.886959294013638
-2022-05-01,Inflación mensual región Patagonia,precios,% mensual,4.8683763564224325
-2022-06-01,Inflación mensual región Patagonia,precios,% mensual,5.0819530731697204
-2022-07-01,Inflación mensual región Patagonia,precios,% mensual,8.041723881341234
-2022-08-01,Inflación mensual región Patagonia,precios,% mensual,6.44001696014993
-2022-09-01,Inflación mensual región Patagonia,precios,% mensual,6.130419971796419
-2022-10-01,Inflación mensual región Patagonia,precios,% mensual,6.598064888045907
-2022-11-01,Inflación mensual región Patagonia,precios,% mensual,4.903672543547399
-2022-12-01,Inflación mensual región Patagonia,precios,% mensual,4.534001120764741
-2023-01-01,Inflación mensual región Patagonia,precios,% mensual,5.88898392056818
-2023-02-01,Inflación mensual región Patagonia,precios,% mensual,5.75787312029159
-2023-03-01,Inflación mensual región Patagonia,precios,% mensual,6.963388094678891
-2023-04-01,Inflación mensual región Patagonia,precios,% mensual,8.109391872854799
-2023-05-01,Inflación mensual región Patagonia,precios,% mensual,7.269894647622577
-2023-06-01,Inflación mensual región Patagonia,precios,% mensual,6.778992825619534
-2023-07-01,Inflación mensual región Patagonia,precios,% mensual,7.7981483706818455
-2023-08-01,Inflación mensual región Patagonia,precios,% mensual,12.14601512621385
-2023-09-01,Inflación mensual región Patagonia,precios,% mensual,13.990105394925623
-2023-10-01,Inflación mensual región Patagonia,precios,% mensual,8.175730451777774
-2023-11-01,Inflación mensual región Patagonia,precios,% mensual,11.952718253398121
-2023-12-01,Inflación mensual región Patagonia,precios,% mensual,24.308679453367187
-2024-01-01,Inflación mensual región Patagonia,precios,% mensual,24.190884114252697
-2024-02-01,Inflación mensual región Patagonia,precios,% mensual,11.310171215911048
-2024-03-01,Inflación mensual región Patagonia,precios,% mensual,10.460665809578341
-2024-04-01,Inflación mensual región Patagonia,precios,% mensual,8.453252125631572
-2024-05-01,Inflación mensual región Patagonia,precios,% mensual,4.520328397786022
-2024-06-01,Inflación mensual región Patagonia,precios,% mensual,4.953404447444498
-2024-07-01,Inflación mensual región Patagonia,precios,% mensual,4.1609773460840715
-2024-08-01,Inflación mensual región Patagonia,precios,% mensual,4.611744482560098
-2024-09-01,Inflación mensual región Patagonia,precios,% mensual,3.7263769835657046
-2024-10-01,Inflación mensual región Patagonia,precios,% mensual,3.233803315197492
-2024-11-01,Inflación mensual región Patagonia,precios,% mensual,3.288995202531675
-2024-12-01,Inflación mensual región Patagonia,precios,% mensual,2.6495819913852747
-2025-01-01,Inflación mensual región Patagonia,precios,% mensual,2.5060177814997253
-2025-02-01,Inflación mensual región Patagonia,precios,% mensual,3.20825549934729
-2025-03-01,Inflación mensual región Patagonia,precios,% mensual,3.306661377276421
-2025-04-01,Inflación mensual región Patagonia,precios,% mensual,2.6696144787466736
-2025-05-01,Inflación mensual región Patagonia,precios,% mensual,1.5043927495021148
-2025-06-01,Inflación mensual región Patagonia,precios,% mensual,1.8232502497023129
-2025-07-01,Inflación mensual región Patagonia,precios,% mensual,2.1419155864935258
-2025-08-01,Inflación mensual región Patagonia,precios,% mensual,1.954929666209182
-2025-09-01,Inflación mensual región Patagonia,precios,% mensual,2.395853719983654
-2025-10-01,Inflación mensual región Patagonia,precios,% mensual,2.41478696659132
-2025-11-01,Inflación mensual región Patagonia,precios,% mensual,2.3265529002305385
-2025-12-01,Inflación mensual región Patagonia,precios,% mensual,2.5709516684351064
-2026-01-01,Inflación mensual región Patagonia,precios,% mensual,2.8795886311703267
-2026-02-01,Inflación mensual región Patagonia,precios,% mensual,2.9800953470420666
-2026-03-01,Inflación mensual región Patagonia,precios,% mensual,2.477326539937219
-2026-04-01,Inflación mensual región Patagonia,precios,% mensual,2.6198538029671203
-2026-05-01,Inflación mensual región Patagonia,precios,% mensual,1.6898965719610581
-2026-06-01,Inflación mensual región Patagonia,precios,% mensual,1.620890441281464
-2026-07-01,Inflación mensual región Patagonia,precios,% mensual,2.031709167971618
-2026-08-01,Inflación mensual región Patagonia,precios,% mensual,1.7771611742267046
-2026-09-01,Inflación mensual región Patagonia,precios,% mensual,1.3793380203814154
-2026-10-01,Inflación mensual región Patagonia,precios,% mensual,2.494365152890299
-2026-11-01,Inflación mensual región Patagonia,precios,% mensual,2.157269526662531
+2017-01-01,Inflación mensual GBA,precios,% mensual,1.3
+2017-02-01,Inflación mensual GBA,precios,% mensual,2.5
+2017-03-01,Inflación mensual GBA,precios,% mensual,2.4
+2017-04-01,Inflación mensual GBA,precios,% mensual,2.6
+2017-05-01,Inflación mensual GBA,precios,% mensual,1.3
+2017-06-01,Inflación mensual GBA,precios,% mensual,1.4
+2017-07-01,Inflación mensual GBA,precios,% mensual,1.7
+2017-08-01,Inflación mensual GBA,precios,% mensual,1.5
+2017-09-01,Inflación mensual GBA,precios,% mensual,2.0
+2017-10-01,Inflación mensual GBA,precios,% mensual,1.3
+2017-11-01,Inflación mensual GBA,precios,% mensual,1.2
+2017-12-01,Inflación mensual GBA,precios,% mensual,3.4
+2018-01-01,Inflación mensual GBA,precios,% mensual,1.6
+2018-02-01,Inflación mensual GBA,precios,% mensual,2.6
+2018-03-01,Inflación mensual GBA,precios,% mensual,2.5
+2018-04-01,Inflación mensual GBA,precios,% mensual,2.6
+2018-05-01,Inflación mensual GBA,precios,% mensual,1.9
+2018-06-01,Inflación mensual GBA,precios,% mensual,3.9
+2018-07-01,Inflación mensual GBA,precios,% mensual,2.8
+2018-08-01,Inflación mensual GBA,precios,% mensual,4.1
+2018-09-01,Inflación mensual GBA,precios,% mensual,6.6
+2018-10-01,Inflación mensual GBA,precios,% mensual,5.1
+2018-11-01,Inflación mensual GBA,precios,% mensual,2.9
+2018-12-01,Inflación mensual GBA,precios,% mensual,2.8
+2019-01-01,Inflación mensual GBA,precios,% mensual,2.8
+2019-02-01,Inflación mensual GBA,precios,% mensual,3.8
+2019-03-01,Inflación mensual GBA,precios,% mensual,4.8
+2019-04-01,Inflación mensual GBA,precios,% mensual,3.2
+2019-05-01,Inflación mensual GBA,precios,% mensual,3.0
+2019-06-01,Inflación mensual GBA,precios,% mensual,2.6
+2019-07-01,Inflación mensual GBA,precios,% mensual,2.1
+2019-08-01,Inflación mensual GBA,precios,% mensual,3.9
+2019-09-01,Inflación mensual GBA,precios,% mensual,5.8
+2019-10-01,Inflación mensual GBA,precios,% mensual,3.2
+2019-11-01,Inflación mensual GBA,precios,% mensual,4.1
+2019-12-01,Inflación mensual GBA,precios,% mensual,3.8
+2020-01-01,Inflación mensual GBA,precios,% mensual,1.9
+2020-02-01,Inflación mensual GBA,precios,% mensual,1.8
+2020-03-01,Inflación mensual GBA,precios,% mensual,3.6
+2020-04-01,Inflación mensual GBA,precios,% mensual,1.4
+2020-05-01,Inflación mensual GBA,precios,% mensual,1.5
+2020-06-01,Inflación mensual GBA,precios,% mensual,2.0
+2020-07-01,Inflación mensual GBA,precios,% mensual,1.6
+2020-08-01,Inflación mensual GBA,precios,% mensual,2.8
+2020-09-01,Inflación mensual GBA,precios,% mensual,2.8
+2020-10-01,Inflación mensual GBA,precios,% mensual,3.6
+2020-11-01,Inflación mensual GBA,precios,% mensual,3.0
+2020-12-01,Inflación mensual GBA,precios,% mensual,3.7
+2021-01-01,Inflación mensual GBA,precios,% mensual,3.3
+2021-02-01,Inflación mensual GBA,precios,% mensual,3.6
+2021-03-01,Inflación mensual GBA,precios,% mensual,5.2
+2021-04-01,Inflación mensual GBA,precios,% mensual,4.1
+2021-05-01,Inflación mensual GBA,precios,% mensual,3.4
+2021-06-01,Inflación mensual GBA,precios,% mensual,3.1
+2021-07-01,Inflación mensual GBA,precios,% mensual,3.1
+2021-08-01,Inflación mensual GBA,precios,% mensual,2.6
+2021-09-01,Inflación mensual GBA,precios,% mensual,3.8
+2021-10-01,Inflación mensual GBA,precios,% mensual,3.8
+2021-11-01,Inflación mensual GBA,precios,% mensual,2.3
+2021-12-01,Inflación mensual GBA,precios,% mensual,4.1
+2022-01-01,Inflación mensual GBA,precios,% mensual,3.9
+2022-02-01,Inflación mensual GBA,precios,% mensual,4.6
+2022-03-01,Inflación mensual GBA,precios,% mensual,6.7
+2022-04-01,Inflación mensual GBA,precios,% mensual,6.2
+2022-05-01,Inflación mensual GBA,precios,% mensual,4.8
+2022-06-01,Inflación mensual GBA,precios,% mensual,5.5
+2022-07-01,Inflación mensual GBA,precios,% mensual,7.4
+2022-08-01,Inflación mensual GBA,precios,% mensual,7.0
+2022-09-01,Inflación mensual GBA,precios,% mensual,6.0
+2022-10-01,Inflación mensual GBA,precios,% mensual,6.6
+2022-11-01,Inflación mensual GBA,precios,% mensual,5.0
+2022-12-01,Inflación mensual GBA,precios,% mensual,5.3
+2023-01-01,Inflación mensual GBA,precios,% mensual,6.0
+2023-02-01,Inflación mensual GBA,precios,% mensual,6.7
+2023-03-01,Inflación mensual GBA,precios,% mensual,7.8
+2023-04-01,Inflación mensual GBA,precios,% mensual,8.6
+2023-05-01,Inflación mensual GBA,precios,% mensual,8.0
+2023-06-01,Inflación mensual GBA,precios,% mensual,5.8
+2023-07-01,Inflación mensual GBA,precios,% mensual,6.2
+2023-08-01,Inflación mensual GBA,precios,% mensual,12.3
+2023-09-01,Inflación mensual GBA,precios,% mensual,12.2
+2023-10-01,Inflación mensual GBA,precios,% mensual,8.6
+2023-11-01,Inflación mensual GBA,precios,% mensual,12.9
+2023-12-01,Inflación mensual GBA,precios,% mensual,25.1
+2024-01-01,Inflación mensual GBA,precios,% mensual,19.6
+2024-02-01,Inflación mensual GBA,precios,% mensual,15.0
+2024-03-01,Inflación mensual GBA,precios,% mensual,11.5
+2024-04-01,Inflación mensual GBA,precios,% mensual,9.2
+2024-05-01,Inflación mensual GBA,precios,% mensual,4.3
+2024-06-01,Inflación mensual GBA,precios,% mensual,4.4
+2024-07-01,Inflación mensual GBA,precios,% mensual,4.0
+2024-08-01,Inflación mensual GBA,precios,% mensual,4.1
+2024-09-01,Inflación mensual GBA,precios,% mensual,3.7
+2024-10-01,Inflación mensual GBA,precios,% mensual,2.8
+2024-11-01,Inflación mensual GBA,precios,% mensual,2.6
+2024-12-01,Inflación mensual GBA,precios,% mensual,2.9
+2025-01-01,Inflación mensual GBA,precios,% mensual,2.0
+2025-02-01,Inflación mensual GBA,precios,% mensual,2.2
+2025-03-01,Inflación mensual GBA,precios,% mensual,3.9
+2025-04-01,Inflación mensual GBA,precios,% mensual,2.8
+2025-05-01,Inflación mensual GBA,precios,% mensual,1.5
+2025-06-01,Inflación mensual GBA,precios,% mensual,2.0
+2025-07-01,Inflación mensual GBA,precios,% mensual,1.9
+2025-08-01,Inflación mensual GBA,precios,% mensual,1.9
+2025-09-01,Inflación mensual GBA,precios,% mensual,2.1
+2025-10-01,Inflación mensual GBA,precios,% mensual,2.4
+2025-11-01,Inflación mensual GBA,precios,% mensual,2.5
+2025-12-01,Inflación mensual GBA,precios,% mensual,2.8
+2026-01-01,Inflación mensual GBA,precios,% mensual,2.8
+2026-02-01,Inflación mensual GBA,precios,% mensual,2.6
+2026-03-01,Inflación mensual GBA,precios,% mensual,3.4
+2026-04-01,Inflación mensual GBA,precios,% mensual,2.8
+2026-05-01,Inflación mensual GBA,precios,% mensual,2.3
+2026-06-01,Inflación mensual GBA,precios,% mensual,1.9
+2026-07-01,Inflación mensual GBA,precios,% mensual,2.3
+2026-08-01,Inflación mensual GBA,precios,% mensual,1.6
+2026-09-01,Inflación mensual GBA,precios,% mensual,2.0
+2026-10-01,Inflación mensual GBA,precios,% mensual,2.0
+2026-11-01,Inflación mensual GBA,precios,% mensual,1.8
+2017-01-01,Inflación mensual región Cuyo,precios,% mensual,1.7
+2017-02-01,Inflación mensual región Cuyo,precios,% mensual,1.5
+2017-03-01,Inflación mensual región Cuyo,precios,% mensual,2.6
+2017-04-01,Inflación mensual región Cuyo,precios,% mensual,3.3
+2017-05-01,Inflación mensual región Cuyo,precios,% mensual,1.7
+2017-06-01,Inflación mensual región Cuyo,precios,% mensual,1.0
+2017-07-01,Inflación mensual región Cuyo,precios,% mensual,1.4
+2017-08-01,Inflación mensual región Cuyo,precios,% mensual,1.4
+2017-09-01,Inflación mensual región Cuyo,precios,% mensual,1.7
+2017-10-01,Inflación mensual región Cuyo,precios,% mensual,1.7
+2017-11-01,Inflación mensual región Cuyo,precios,% mensual,1.6
+2017-12-01,Inflación mensual región Cuyo,precios,% mensual,3.3
+2018-01-01,Inflación mensual región Cuyo,precios,% mensual,1.5
+2018-02-01,Inflación mensual región Cuyo,precios,% mensual,2.6
+2018-03-01,Inflación mensual región Cuyo,precios,% mensual,2.1
+2018-04-01,Inflación mensual región Cuyo,precios,% mensual,3.4
+2018-05-01,Inflación mensual región Cuyo,precios,% mensual,1.8
+2018-06-01,Inflación mensual región Cuyo,precios,% mensual,3.6
+2018-07-01,Inflación mensual región Cuyo,precios,% mensual,3.6
+2018-08-01,Inflación mensual región Cuyo,precios,% mensual,3.4
+2018-09-01,Inflación mensual región Cuyo,precios,% mensual,6.8
+2018-10-01,Inflación mensual región Cuyo,precios,% mensual,5.9
+2018-11-01,Inflación mensual región Cuyo,precios,% mensual,3.7
+2018-12-01,Inflación mensual región Cuyo,precios,% mensual,2.5
+2019-01-01,Inflación mensual región Cuyo,precios,% mensual,2.9
+2019-02-01,Inflación mensual región Cuyo,precios,% mensual,3.8
+2019-03-01,Inflación mensual región Cuyo,precios,% mensual,4.4
+2019-04-01,Inflación mensual región Cuyo,precios,% mensual,3.3
+2019-05-01,Inflación mensual región Cuyo,precios,% mensual,2.9
+2019-06-01,Inflación mensual región Cuyo,precios,% mensual,2.6
+2019-07-01,Inflación mensual región Cuyo,precios,% mensual,2.8
+2019-08-01,Inflación mensual región Cuyo,precios,% mensual,4.4
+2019-09-01,Inflación mensual región Cuyo,precios,% mensual,5.8
+2019-10-01,Inflación mensual región Cuyo,precios,% mensual,3.7
+2019-11-01,Inflación mensual región Cuyo,precios,% mensual,4.5
+2019-12-01,Inflación mensual región Cuyo,precios,% mensual,3.3
+2020-01-01,Inflación mensual región Cuyo,precios,% mensual,2.5
+2020-02-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2020-03-01,Inflación mensual región Cuyo,precios,% mensual,3.1
+2020-04-01,Inflación mensual región Cuyo,precios,% mensual,1.3
+2020-05-01,Inflación mensual región Cuyo,precios,% mensual,1.3
+2020-06-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2020-07-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2020-08-01,Inflación mensual región Cuyo,precios,% mensual,2.7
+2020-09-01,Inflación mensual región Cuyo,precios,% mensual,3.6
+2020-10-01,Inflación mensual región Cuyo,precios,% mensual,3.7
+2020-11-01,Inflación mensual región Cuyo,precios,% mensual,3.1
+2020-12-01,Inflación mensual región Cuyo,precios,% mensual,4.3
+2021-01-01,Inflación mensual región Cuyo,precios,% mensual,4.5
+2021-02-01,Inflación mensual región Cuyo,precios,% mensual,4.1
+2021-03-01,Inflación mensual región Cuyo,precios,% mensual,4.3
+2021-04-01,Inflación mensual región Cuyo,precios,% mensual,4.2
+2021-05-01,Inflación mensual región Cuyo,precios,% mensual,3.6
+2021-06-01,Inflación mensual región Cuyo,precios,% mensual,3.5
+2021-07-01,Inflación mensual región Cuyo,precios,% mensual,3.2
+2021-08-01,Inflación mensual región Cuyo,precios,% mensual,1.8
+2021-09-01,Inflación mensual región Cuyo,precios,% mensual,2.9
+2021-10-01,Inflación mensual región Cuyo,precios,% mensual,3.1
+2021-11-01,Inflación mensual región Cuyo,precios,% mensual,2.7
+2021-12-01,Inflación mensual región Cuyo,precios,% mensual,3.9
+2022-01-01,Inflación mensual región Cuyo,precios,% mensual,4.1
+2022-02-01,Inflación mensual región Cuyo,precios,% mensual,5.4
+2022-03-01,Inflación mensual región Cuyo,precios,% mensual,6.8
+2022-04-01,Inflación mensual región Cuyo,precios,% mensual,5.8
+2022-05-01,Inflación mensual región Cuyo,precios,% mensual,5.2
+2022-06-01,Inflación mensual región Cuyo,precios,% mensual,5.3
+2022-07-01,Inflación mensual región Cuyo,precios,% mensual,7.3
+2022-08-01,Inflación mensual región Cuyo,precios,% mensual,6.5
+2022-09-01,Inflación mensual región Cuyo,precios,% mensual,6.1
+2022-10-01,Inflación mensual región Cuyo,precios,% mensual,6.0
+2022-11-01,Inflación mensual región Cuyo,precios,% mensual,4.9
+2022-12-01,Inflación mensual región Cuyo,precios,% mensual,5.0
+2023-01-01,Inflación mensual región Cuyo,precios,% mensual,6.4
+2023-02-01,Inflación mensual región Cuyo,precios,% mensual,6.7
+2023-03-01,Inflación mensual región Cuyo,precios,% mensual,7.9
+2023-04-01,Inflación mensual región Cuyo,precios,% mensual,7.2
+2023-05-01,Inflación mensual región Cuyo,precios,% mensual,7.5
+2023-06-01,Inflación mensual región Cuyo,precios,% mensual,5.3
+2023-07-01,Inflación mensual región Cuyo,precios,% mensual,6.3
+2023-08-01,Inflación mensual región Cuyo,precios,% mensual,12.3
+2023-09-01,Inflación mensual región Cuyo,precios,% mensual,13.7
+2023-10-01,Inflación mensual región Cuyo,precios,% mensual,7.4
+2023-11-01,Inflación mensual región Cuyo,precios,% mensual,12.8
+2023-12-01,Inflación mensual región Cuyo,precios,% mensual,25.8
+2024-01-01,Inflación mensual región Cuyo,precios,% mensual,22.3
+2024-02-01,Inflación mensual región Cuyo,precios,% mensual,13.5
+2024-03-01,Inflación mensual región Cuyo,precios,% mensual,9.3
+2024-04-01,Inflación mensual región Cuyo,precios,% mensual,8.1
+2024-05-01,Inflación mensual región Cuyo,precios,% mensual,4.3
+2024-06-01,Inflación mensual región Cuyo,precios,% mensual,5.1
+2024-07-01,Inflación mensual región Cuyo,precios,% mensual,4.6
+2024-08-01,Inflación mensual región Cuyo,precios,% mensual,4.5
+2024-09-01,Inflación mensual región Cuyo,precios,% mensual,3.0
+2024-10-01,Inflación mensual región Cuyo,precios,% mensual,2.2
+2024-11-01,Inflación mensual región Cuyo,precios,% mensual,2.1
+2024-12-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2025-01-01,Inflación mensual región Cuyo,precios,% mensual,2.0
+2025-02-01,Inflación mensual región Cuyo,precios,% mensual,2.7
+2025-03-01,Inflación mensual región Cuyo,precios,% mensual,3.5
+2025-04-01,Inflación mensual región Cuyo,precios,% mensual,2.9
+2025-05-01,Inflación mensual región Cuyo,precios,% mensual,1.6
+2025-06-01,Inflación mensual región Cuyo,precios,% mensual,1.0
+2025-07-01,Inflación mensual región Cuyo,precios,% mensual,1.9
+2025-08-01,Inflación mensual región Cuyo,precios,% mensual,2.1
+2025-09-01,Inflación mensual región Cuyo,precios,% mensual,2.2
+2025-10-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2025-11-01,Inflación mensual región Cuyo,precios,% mensual,2.8
+2025-12-01,Inflación mensual región Cuyo,precios,% mensual,3.0
+2026-01-01,Inflación mensual región Cuyo,precios,% mensual,3.0
+2026-02-01,Inflación mensual región Cuyo,precios,% mensual,3.4
+2026-03-01,Inflación mensual región Cuyo,precios,% mensual,3.2
+2026-04-01,Inflación mensual región Cuyo,precios,% mensual,2.1
+2026-05-01,Inflación mensual región Cuyo,precios,% mensual,2.1
+2026-06-01,Inflación mensual región Cuyo,precios,% mensual,1.6
+2026-07-01,Inflación mensual región Cuyo,precios,% mensual,1.9
+2026-08-01,Inflación mensual región Cuyo,precios,% mensual,1.7
+2026-09-01,Inflación mensual región Cuyo,precios,% mensual,1.9
+2026-10-01,Inflación mensual región Cuyo,precios,% mensual,2.3
+2026-11-01,Inflación mensual región Cuyo,precios,% mensual,1.6
+2017-01-01,Inflación mensual región Noreste,precios,% mensual,1.7
+2017-02-01,Inflación mensual región Noreste,precios,% mensual,1.8
+2017-03-01,Inflación mensual región Noreste,precios,% mensual,2.4
+2017-04-01,Inflación mensual región Noreste,precios,% mensual,2.2
+2017-05-01,Inflación mensual región Noreste,precios,% mensual,1.9
+2017-06-01,Inflación mensual región Noreste,precios,% mensual,1.4
+2017-07-01,Inflación mensual región Noreste,precios,% mensual,1.3
+2017-08-01,Inflación mensual región Noreste,precios,% mensual,1.2
+2017-09-01,Inflación mensual región Noreste,precios,% mensual,1.3
+2017-10-01,Inflación mensual región Noreste,precios,% mensual,1.5
+2017-11-01,Inflación mensual región Noreste,precios,% mensual,1.5
+2017-12-01,Inflación mensual región Noreste,precios,% mensual,2.2
+2018-01-01,Inflación mensual región Noreste,precios,% mensual,2.0
+2018-02-01,Inflación mensual región Noreste,precios,% mensual,2.1
+2018-03-01,Inflación mensual región Noreste,precios,% mensual,2.4
+2018-04-01,Inflación mensual región Noreste,precios,% mensual,2.6
+2018-05-01,Inflación mensual región Noreste,precios,% mensual,2.6
+2018-06-01,Inflación mensual región Noreste,precios,% mensual,3.1
+2018-07-01,Inflación mensual región Noreste,precios,% mensual,3.4
+2018-08-01,Inflación mensual región Noreste,precios,% mensual,4.0
+2018-09-01,Inflación mensual región Noreste,precios,% mensual,7.3
+2018-10-01,Inflación mensual región Noreste,precios,% mensual,4.9
+2018-11-01,Inflación mensual región Noreste,precios,% mensual,3.0
+2018-12-01,Inflación mensual región Noreste,precios,% mensual,2.5
+2019-01-01,Inflación mensual región Noreste,precios,% mensual,3.4
+2019-02-01,Inflación mensual región Noreste,precios,% mensual,4.5
+2019-03-01,Inflación mensual región Noreste,precios,% mensual,5.1
+2019-04-01,Inflación mensual región Noreste,precios,% mensual,3.5
+2019-05-01,Inflación mensual región Noreste,precios,% mensual,2.8
+2019-06-01,Inflación mensual región Noreste,precios,% mensual,2.9
+2019-07-01,Inflación mensual región Noreste,precios,% mensual,1.9
+2019-08-01,Inflación mensual región Noreste,precios,% mensual,4.5
+2019-09-01,Inflación mensual región Noreste,precios,% mensual,6.2
+2019-10-01,Inflación mensual región Noreste,precios,% mensual,3.3
+2019-11-01,Inflación mensual región Noreste,precios,% mensual,4.3
+2019-12-01,Inflación mensual región Noreste,precios,% mensual,4.0
+2020-01-01,Inflación mensual región Noreste,precios,% mensual,3.1
+2020-02-01,Inflación mensual región Noreste,precios,% mensual,2.2
+2020-03-01,Inflación mensual región Noreste,precios,% mensual,3.5
+2020-04-01,Inflación mensual región Noreste,precios,% mensual,2.1
+2020-05-01,Inflación mensual región Noreste,precios,% mensual,1.6
+2020-06-01,Inflación mensual región Noreste,precios,% mensual,2.3
+2020-07-01,Inflación mensual región Noreste,precios,% mensual,2.2
+2020-08-01,Inflación mensual región Noreste,precios,% mensual,2.3
+2020-09-01,Inflación mensual región Noreste,precios,% mensual,3.4
+2020-10-01,Inflación mensual región Noreste,precios,% mensual,3.7
+2020-11-01,Inflación mensual región Noreste,precios,% mensual,3.7
+2020-12-01,Inflación mensual región Noreste,precios,% mensual,5.5
+2021-01-01,Inflación mensual región Noreste,precios,% mensual,4.3
+2021-02-01,Inflación mensual región Noreste,precios,% mensual,3.8
+2021-03-01,Inflación mensual región Noreste,precios,% mensual,3.3
+2021-04-01,Inflación mensual región Noreste,precios,% mensual,4.1
+2021-05-01,Inflación mensual región Noreste,precios,% mensual,3.1
+2021-06-01,Inflación mensual región Noreste,precios,% mensual,2.9
+2021-07-01,Inflación mensual región Noreste,precios,% mensual,3.0
+2021-08-01,Inflación mensual región Noreste,precios,% mensual,2.7
+2021-09-01,Inflación mensual región Noreste,precios,% mensual,2.8
+2021-10-01,Inflación mensual región Noreste,precios,% mensual,3.5
+2021-11-01,Inflación mensual región Noreste,precios,% mensual,3.0
+2021-12-01,Inflación mensual región Noreste,precios,% mensual,4.4
+2022-01-01,Inflación mensual región Noreste,precios,% mensual,3.4
+2022-02-01,Inflación mensual región Noreste,precios,% mensual,5.0
+2022-03-01,Inflación mensual región Noreste,precios,% mensual,7.2
+2022-04-01,Inflación mensual región Noreste,precios,% mensual,6.0
+2022-05-01,Inflación mensual región Noreste,precios,% mensual,5.3
+2022-06-01,Inflación mensual región Noreste,precios,% mensual,4.9
+2022-07-01,Inflación mensual región Noreste,precios,% mensual,7.4
+2022-08-01,Inflación mensual región Noreste,precios,% mensual,7.6
+2022-09-01,Inflación mensual región Noreste,precios,% mensual,6.8
+2022-10-01,Inflación mensual región Noreste,precios,% mensual,6.2
+2022-11-01,Inflación mensual región Noreste,precios,% mensual,4.5
+2022-12-01,Inflación mensual región Noreste,precios,% mensual,4.8
+2023-01-01,Inflación mensual región Noreste,precios,% mensual,5.6
+2023-02-01,Inflación mensual región Noreste,precios,% mensual,7.8
+2023-03-01,Inflación mensual región Noreste,precios,% mensual,6.2
+2023-04-01,Inflación mensual región Noreste,precios,% mensual,8.3
+2023-05-01,Inflación mensual región Noreste,precios,% mensual,7.3
+2023-06-01,Inflación mensual región Noreste,precios,% mensual,6.6
+2023-07-01,Inflación mensual región Noreste,precios,% mensual,6.3
+2023-08-01,Inflación mensual región Noreste,precios,% mensual,14.2
+2023-09-01,Inflación mensual región Noreste,precios,% mensual,13.0
+2023-10-01,Inflación mensual región Noreste,precios,% mensual,7.4
+2023-11-01,Inflación mensual región Noreste,precios,% mensual,12.8
+2023-12-01,Inflación mensual región Noreste,precios,% mensual,28.4
+2024-01-01,Inflación mensual región Noreste,precios,% mensual,19.5
+2024-02-01,Inflación mensual región Noreste,precios,% mensual,10.9
+2024-03-01,Inflación mensual región Noreste,precios,% mensual,10.3
+2024-04-01,Inflación mensual región Noreste,precios,% mensual,6.3
+2024-05-01,Inflación mensual región Noreste,precios,% mensual,3.7
+2024-06-01,Inflación mensual región Noreste,precios,% mensual,4.4
+2024-07-01,Inflación mensual región Noreste,precios,% mensual,4.6
+2024-08-01,Inflación mensual región Noreste,precios,% mensual,4.4
+2024-09-01,Inflación mensual región Noreste,precios,% mensual,3.3
+2024-10-01,Inflación mensual región Noreste,precios,% mensual,2.6
+2024-11-01,Inflación mensual región Noreste,precios,% mensual,1.8
+2024-12-01,Inflación mensual región Noreste,precios,% mensual,2.9
+2025-01-01,Inflación mensual región Noreste,precios,% mensual,2.5
+2025-02-01,Inflación mensual región Noreste,precios,% mensual,1.9
+2025-03-01,Inflación mensual región Noreste,precios,% mensual,3.1
+2025-04-01,Inflación mensual región Noreste,precios,% mensual,2.7
+2025-05-01,Inflación mensual región Noreste,precios,% mensual,1.3
+2025-06-01,Inflación mensual región Noreste,precios,% mensual,1.1
+2025-07-01,Inflación mensual región Noreste,precios,% mensual,1.7
+2025-08-01,Inflación mensual región Noreste,precios,% mensual,1.7
+2025-09-01,Inflación mensual región Noreste,precios,% mensual,1.8
+2025-10-01,Inflación mensual región Noreste,precios,% mensual,2.2
+2025-11-01,Inflación mensual región Noreste,precios,% mensual,2.4
+2025-12-01,Inflación mensual región Noreste,precios,% mensual,3.4
+2026-01-01,Inflación mensual región Noreste,precios,% mensual,3.8
+2026-02-01,Inflación mensual región Noreste,precios,% mensual,3.1
+2026-03-01,Inflación mensual región Noreste,precios,% mensual,4.1
+2026-04-01,Inflación mensual región Noreste,precios,% mensual,2.7
+2026-05-01,Inflación mensual región Noreste,precios,% mensual,2.6
+2026-06-01,Inflación mensual región Noreste,precios,% mensual,1.9
+2026-07-01,Inflación mensual región Noreste,precios,% mensual,2.0
+2026-08-01,Inflación mensual región Noreste,precios,% mensual,1.8
+2026-09-01,Inflación mensual región Noreste,precios,% mensual,1.7
+2026-10-01,Inflación mensual región Noreste,precios,% mensual,1.5
+2026-11-01,Inflación mensual región Noreste,precios,% mensual,0.6
+2017-01-01,Inflación mensual región Noroeste,precios,% mensual,1.6
+2017-02-01,Inflación mensual región Noroeste,precios,% mensual,2.1
+2017-03-01,Inflación mensual región Noroeste,precios,% mensual,3.2
+2017-04-01,Inflación mensual región Noroeste,precios,% mensual,2.7
+2017-05-01,Inflación mensual región Noroeste,precios,% mensual,1.5
+2017-06-01,Inflación mensual región Noroeste,precios,% mensual,0.9
+2017-07-01,Inflación mensual región Noroeste,precios,% mensual,1.4
+2017-08-01,Inflación mensual región Noroeste,precios,% mensual,1.3
+2017-09-01,Inflación mensual región Noroeste,precios,% mensual,1.8
+2017-10-01,Inflación mensual región Noroeste,precios,% mensual,1.9
+2017-11-01,Inflación mensual región Noroeste,precios,% mensual,1.3
+2017-12-01,Inflación mensual región Noroeste,precios,% mensual,2.3
+2018-01-01,Inflación mensual región Noroeste,precios,% mensual,1.9
+2018-02-01,Inflación mensual región Noroeste,precios,% mensual,2.0
+2018-03-01,Inflación mensual región Noroeste,precios,% mensual,3.1
+2018-04-01,Inflación mensual región Noroeste,precios,% mensual,2.8
+2018-05-01,Inflación mensual región Noroeste,precios,% mensual,2.3
+2018-06-01,Inflación mensual región Noroeste,precios,% mensual,3.4
+2018-07-01,Inflación mensual región Noroeste,precios,% mensual,3.4
+2018-08-01,Inflación mensual región Noroeste,precios,% mensual,4.0
+2018-09-01,Inflación mensual región Noroeste,precios,% mensual,6.0
+2018-10-01,Inflación mensual región Noroeste,precios,% mensual,5.3
+2018-11-01,Inflación mensual región Noroeste,precios,% mensual,3.3
+2018-12-01,Inflación mensual región Noroeste,precios,% mensual,2.3
+2019-01-01,Inflación mensual región Noroeste,precios,% mensual,3.2
+2019-02-01,Inflación mensual región Noroeste,precios,% mensual,4.2
+2019-03-01,Inflación mensual región Noroeste,precios,% mensual,4.9
+2019-04-01,Inflación mensual región Noroeste,precios,% mensual,3.6
+2019-05-01,Inflación mensual región Noroeste,precios,% mensual,3.9
+2019-06-01,Inflación mensual región Noroeste,precios,% mensual,2.8
+2019-07-01,Inflación mensual región Noroeste,precios,% mensual,2.0
+2019-08-01,Inflación mensual región Noroeste,precios,% mensual,4.1
+2019-09-01,Inflación mensual región Noroeste,precios,% mensual,5.8
+2019-10-01,Inflación mensual región Noroeste,precios,% mensual,2.9
+2019-11-01,Inflación mensual región Noroeste,precios,% mensual,3.9
+2019-12-01,Inflación mensual región Noroeste,precios,% mensual,3.7
+2020-01-01,Inflación mensual región Noroeste,precios,% mensual,2.4
+2020-02-01,Inflación mensual región Noroeste,precios,% mensual,1.8
+2020-03-01,Inflación mensual región Noroeste,precios,% mensual,3.8
+2020-04-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2020-05-01,Inflación mensual región Noroeste,precios,% mensual,1.7
+2020-06-01,Inflación mensual región Noroeste,precios,% mensual,2.2
+2020-07-01,Inflación mensual región Noroeste,precios,% mensual,1.9
+2020-08-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2020-09-01,Inflación mensual región Noroeste,precios,% mensual,2.3
+2020-10-01,Inflación mensual región Noroeste,precios,% mensual,4.1
+2020-11-01,Inflación mensual región Noroeste,precios,% mensual,3.1
+2020-12-01,Inflación mensual región Noroeste,precios,% mensual,4.3
+2021-01-01,Inflación mensual región Noroeste,precios,% mensual,5.5
+2021-02-01,Inflación mensual región Noroeste,precios,% mensual,3.3
+2021-03-01,Inflación mensual región Noroeste,precios,% mensual,4.2
+2021-04-01,Inflación mensual región Noroeste,precios,% mensual,4.0
+2021-05-01,Inflación mensual región Noroeste,precios,% mensual,3.2
+2021-06-01,Inflación mensual región Noroeste,precios,% mensual,3.3
+2021-07-01,Inflación mensual región Noroeste,precios,% mensual,2.8
+2021-08-01,Inflación mensual región Noroeste,precios,% mensual,2.4
+2021-09-01,Inflación mensual región Noroeste,precios,% mensual,3.3
+2021-10-01,Inflación mensual región Noroeste,precios,% mensual,3.2
+2021-11-01,Inflación mensual región Noroeste,precios,% mensual,2.7
+2021-12-01,Inflación mensual región Noroeste,precios,% mensual,4.0
+2022-01-01,Inflación mensual región Noroeste,precios,% mensual,4.0
+2022-02-01,Inflación mensual región Noroeste,precios,% mensual,4.9
+2022-03-01,Inflación mensual región Noroeste,precios,% mensual,6.8
+2022-04-01,Inflación mensual región Noroeste,precios,% mensual,6.4
+2022-05-01,Inflación mensual región Noroeste,precios,% mensual,5.6
+2022-06-01,Inflación mensual región Noroeste,precios,% mensual,5.2
+2022-07-01,Inflación mensual región Noroeste,precios,% mensual,6.7
+2022-08-01,Inflación mensual región Noroeste,precios,% mensual,7.6
+2022-09-01,Inflación mensual región Noroeste,precios,% mensual,6.1
+2022-10-01,Inflación mensual región Noroeste,precios,% mensual,6.3
+2022-11-01,Inflación mensual región Noroeste,precios,% mensual,4.6
+2022-12-01,Inflación mensual región Noroeste,precios,% mensual,4.7
+2023-01-01,Inflación mensual región Noroeste,precios,% mensual,6.3
+2023-02-01,Inflación mensual región Noroeste,precios,% mensual,7.3
+2023-03-01,Inflación mensual región Noroeste,precios,% mensual,7.3
+2023-04-01,Inflación mensual región Noroeste,precios,% mensual,7.7
+2023-05-01,Inflación mensual región Noroeste,precios,% mensual,8.0
+2023-06-01,Inflación mensual región Noroeste,precios,% mensual,6.6
+2023-07-01,Inflación mensual región Noroeste,precios,% mensual,6.1
+2023-08-01,Inflación mensual región Noroeste,precios,% mensual,13.7
+2023-09-01,Inflación mensual región Noroeste,precios,% mensual,13.2
+2023-10-01,Inflación mensual región Noroeste,precios,% mensual,7.7
+2023-11-01,Inflación mensual región Noroeste,precios,% mensual,11.8
+2023-12-01,Inflación mensual región Noroeste,precios,% mensual,25.2
+2024-01-01,Inflación mensual región Noroeste,precios,% mensual,21.7
+2024-02-01,Inflación mensual región Noroeste,precios,% mensual,11.7
+2024-03-01,Inflación mensual región Noroeste,precios,% mensual,8.8
+2024-04-01,Inflación mensual región Noroeste,precios,% mensual,9.1
+2024-05-01,Inflación mensual región Noroeste,precios,% mensual,4.2
+2024-06-01,Inflación mensual región Noroeste,precios,% mensual,4.8
+2024-07-01,Inflación mensual región Noroeste,precios,% mensual,3.6
+2024-08-01,Inflación mensual región Noroeste,precios,% mensual,5.0
+2024-09-01,Inflación mensual región Noroeste,precios,% mensual,3.4
+2024-10-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2024-11-01,Inflación mensual región Noroeste,precios,% mensual,1.9
+2024-12-01,Inflación mensual región Noroeste,precios,% mensual,2.7
+2025-01-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2025-02-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2025-03-01,Inflación mensual región Noroeste,precios,% mensual,4.3
+2025-04-01,Inflación mensual región Noroeste,precios,% mensual,2.9
+2025-05-01,Inflación mensual región Noroeste,precios,% mensual,1.2
+2025-06-01,Inflación mensual región Noroeste,precios,% mensual,1.2
+2025-07-01,Inflación mensual región Noroeste,precios,% mensual,1.7
+2025-08-01,Inflación mensual región Noroeste,precios,% mensual,2.0
+2025-09-01,Inflación mensual región Noroeste,precios,% mensual,2.2
+2025-10-01,Inflación mensual región Noroeste,precios,% mensual,2.1
+2025-11-01,Inflación mensual región Noroeste,precios,% mensual,2.3
+2025-12-01,Inflación mensual región Noroeste,precios,% mensual,2.6
+2026-01-01,Inflación mensual región Noroeste,precios,% mensual,2.8
+2026-02-01,Inflación mensual región Noroeste,precios,% mensual,3.5
+2026-03-01,Inflación mensual región Noroeste,precios,% mensual,4.0
+2026-04-01,Inflación mensual región Noroeste,precios,% mensual,2.5
+2026-05-01,Inflación mensual región Noroeste,precios,% mensual,2.1
+2026-06-01,Inflación mensual región Noroeste,precios,% mensual,1.7
+2026-07-01,Inflación mensual región Noroeste,precios,% mensual,2.0
+2026-08-01,Inflación mensual región Noroeste,precios,% mensual,1.8
+2026-09-01,Inflación mensual región Noroeste,precios,% mensual,1.9
+2026-10-01,Inflación mensual región Noroeste,precios,% mensual,1.7
+2026-11-01,Inflación mensual región Noroeste,precios,% mensual,0.6
+2017-01-01,Inflación mensual región Pampeana,precios,% mensual,1.8
+2017-02-01,Inflación mensual región Pampeana,precios,% mensual,1.7
+2017-03-01,Inflación mensual región Pampeana,precios,% mensual,2.2
+2017-04-01,Inflación mensual región Pampeana,precios,% mensual,2.7
+2017-05-01,Inflación mensual región Pampeana,precios,% mensual,1.5
+2017-06-01,Inflación mensual región Pampeana,precios,% mensual,1.0
+2017-07-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2017-08-01,Inflación mensual región Pampeana,precios,% mensual,1.3
+2017-09-01,Inflación mensual región Pampeana,precios,% mensual,1.9
+2017-10-01,Inflación mensual región Pampeana,precios,% mensual,1.7
+2017-11-01,Inflación mensual región Pampeana,precios,% mensual,1.6
+2017-12-01,Inflación mensual región Pampeana,precios,% mensual,3.1
+2018-01-01,Inflación mensual región Pampeana,precios,% mensual,1.9
+2018-02-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2018-03-01,Inflación mensual región Pampeana,precios,% mensual,1.9
+2018-04-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2018-05-01,Inflación mensual región Pampeana,precios,% mensual,2.2
+2018-06-01,Inflación mensual región Pampeana,precios,% mensual,3.7
+2018-07-01,Inflación mensual región Pampeana,precios,% mensual,3.3
+2018-08-01,Inflación mensual región Pampeana,precios,% mensual,3.7
+2018-09-01,Inflación mensual región Pampeana,precios,% mensual,6.3
+2018-10-01,Inflación mensual región Pampeana,precios,% mensual,5.8
+2018-11-01,Inflación mensual región Pampeana,precios,% mensual,3.3
+2018-12-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2019-01-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2019-02-01,Inflación mensual región Pampeana,precios,% mensual,3.6
+2019-03-01,Inflación mensual región Pampeana,precios,% mensual,4.5
+2019-04-01,Inflación mensual región Pampeana,precios,% mensual,3.7
+2019-05-01,Inflación mensual región Pampeana,precios,% mensual,3.0
+2019-06-01,Inflación mensual región Pampeana,precios,% mensual,2.8
+2019-07-01,Inflación mensual región Pampeana,precios,% mensual,2.2
+2019-08-01,Inflación mensual región Pampeana,precios,% mensual,3.9
+2019-09-01,Inflación mensual región Pampeana,precios,% mensual,6.1
+2019-10-01,Inflación mensual región Pampeana,precios,% mensual,3.4
+2019-11-01,Inflación mensual región Pampeana,precios,% mensual,4.5
+2019-12-01,Inflación mensual región Pampeana,precios,% mensual,3.6
+2020-01-01,Inflación mensual región Pampeana,precios,% mensual,2.5
+2020-02-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2020-03-01,Inflación mensual región Pampeana,precios,% mensual,3.0
+2020-04-01,Inflación mensual región Pampeana,precios,% mensual,1.5
+2020-05-01,Inflación mensual región Pampeana,precios,% mensual,1.6
+2020-06-01,Inflación mensual región Pampeana,precios,% mensual,2.5
+2020-07-01,Inflación mensual región Pampeana,precios,% mensual,2.1
+2020-08-01,Inflación mensual región Pampeana,precios,% mensual,2.6
+2020-09-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2020-10-01,Inflación mensual región Pampeana,precios,% mensual,4.0
+2020-11-01,Inflación mensual región Pampeana,precios,% mensual,3.4
+2020-12-01,Inflación mensual región Pampeana,precios,% mensual,4.2
+2021-01-01,Inflación mensual región Pampeana,precios,% mensual,4.6
+2021-02-01,Inflación mensual región Pampeana,precios,% mensual,3.4
+2021-03-01,Inflación mensual región Pampeana,precios,% mensual,4.8
+2021-04-01,Inflación mensual región Pampeana,precios,% mensual,4.0
+2021-05-01,Inflación mensual región Pampeana,precios,% mensual,3.2
+2021-06-01,Inflación mensual región Pampeana,precios,% mensual,3.2
+2021-07-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2021-08-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2021-09-01,Inflación mensual región Pampeana,precios,% mensual,3.4
+2021-10-01,Inflación mensual región Pampeana,precios,% mensual,3.4
+2021-11-01,Inflación mensual región Pampeana,precios,% mensual,2.8
+2021-12-01,Inflación mensual región Pampeana,precios,% mensual,3.5
+2022-01-01,Inflación mensual región Pampeana,precios,% mensual,3.8
+2022-02-01,Inflación mensual región Pampeana,precios,% mensual,4.7
+2022-03-01,Inflación mensual región Pampeana,precios,% mensual,6.6
+2022-04-01,Inflación mensual región Pampeana,precios,% mensual,5.9
+2022-05-01,Inflación mensual región Pampeana,precios,% mensual,5.3
+2022-06-01,Inflación mensual región Pampeana,precios,% mensual,5.2
+2022-07-01,Inflación mensual región Pampeana,precios,% mensual,7.5
+2022-08-01,Inflación mensual región Pampeana,precios,% mensual,6.9
+2022-09-01,Inflación mensual región Pampeana,precios,% mensual,6.3
+2022-10-01,Inflación mensual región Pampeana,precios,% mensual,6.1
+2022-11-01,Inflación mensual región Pampeana,precios,% mensual,4.9
+2022-12-01,Inflación mensual región Pampeana,precios,% mensual,5.1
+2023-01-01,Inflación mensual región Pampeana,precios,% mensual,6.1
+2023-02-01,Inflación mensual región Pampeana,precios,% mensual,6.4
+2023-03-01,Inflación mensual región Pampeana,precios,% mensual,7.8
+2023-04-01,Inflación mensual región Pampeana,precios,% mensual,8.5
+2023-05-01,Inflación mensual región Pampeana,precios,% mensual,7.7
+2023-06-01,Inflación mensual región Pampeana,precios,% mensual,5.9
+2023-07-01,Inflación mensual región Pampeana,precios,% mensual,6.4
+2023-08-01,Inflación mensual región Pampeana,precios,% mensual,12.2
+2023-09-01,Inflación mensual región Pampeana,precios,% mensual,13.1
+2023-10-01,Inflación mensual región Pampeana,precios,% mensual,8.3
+2023-11-01,Inflación mensual región Pampeana,precios,% mensual,13.0
+2023-12-01,Inflación mensual región Pampeana,precios,% mensual,25.7
+2024-01-01,Inflación mensual región Pampeana,precios,% mensual,21.2
+2024-02-01,Inflación mensual región Pampeana,precios,% mensual,11.9
+2024-03-01,Inflación mensual región Pampeana,precios,% mensual,11.3
+2024-04-01,Inflación mensual región Pampeana,precios,% mensual,8.8
+2024-05-01,Inflación mensual región Pampeana,precios,% mensual,4.0
+2024-06-01,Inflación mensual región Pampeana,precios,% mensual,4.7
+2024-07-01,Inflación mensual región Pampeana,precios,% mensual,3.9
+2024-08-01,Inflación mensual región Pampeana,precios,% mensual,3.9
+2024-09-01,Inflación mensual región Pampeana,precios,% mensual,3.2
+2024-10-01,Inflación mensual región Pampeana,precios,% mensual,2.6
+2024-11-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2024-12-01,Inflación mensual región Pampeana,precios,% mensual,2.5
+2025-01-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2025-02-01,Inflación mensual región Pampeana,precios,% mensual,2.5
+2025-03-01,Inflación mensual región Pampeana,precios,% mensual,3.6
+2025-04-01,Inflación mensual región Pampeana,precios,% mensual,2.8
+2025-05-01,Inflación mensual región Pampeana,precios,% mensual,1.6
+2025-06-01,Inflación mensual región Pampeana,precios,% mensual,1.3
+2025-07-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2025-08-01,Inflación mensual región Pampeana,precios,% mensual,1.8
+2025-09-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2025-10-01,Inflación mensual región Pampeana,precios,% mensual,2.3
+2025-11-01,Inflación mensual región Pampeana,precios,% mensual,2.5
+2025-12-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2026-01-01,Inflación mensual región Pampeana,precios,% mensual,2.9
+2026-02-01,Inflación mensual región Pampeana,precios,% mensual,3.0
+2026-03-01,Inflación mensual región Pampeana,precios,% mensual,3.3
+2026-04-01,Inflación mensual región Pampeana,precios,% mensual,2.4
+2026-05-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2026-06-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2026-07-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2026-08-01,Inflación mensual región Pampeana,precios,% mensual,1.6
+2026-09-01,Inflación mensual región Pampeana,precios,% mensual,2.0
+2026-10-01,Inflación mensual región Pampeana,precios,% mensual,2.6
+2026-11-01,Inflación mensual región Pampeana,precios,% mensual,1.4
+2017-01-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2017-02-01,Inflación mensual región Patagonia,precios,% mensual,1.7
+2017-03-01,Inflación mensual región Patagonia,precios,% mensual,2.1
+2017-04-01,Inflación mensual región Patagonia,precios,% mensual,2.0
+2017-05-01,Inflación mensual región Patagonia,precios,% mensual,1.7
+2017-06-01,Inflación mensual región Patagonia,precios,% mensual,1.1
+2017-07-01,Inflación mensual región Patagonia,precios,% mensual,1.5
+2017-08-01,Inflación mensual región Patagonia,precios,% mensual,1.7
+2017-09-01,Inflación mensual región Patagonia,precios,% mensual,1.3
+2017-10-01,Inflación mensual región Patagonia,precios,% mensual,1.6
+2017-11-01,Inflación mensual región Patagonia,precios,% mensual,1.5
+2017-12-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2018-01-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2018-02-01,Inflación mensual región Patagonia,precios,% mensual,2.0
+2018-03-01,Inflación mensual región Patagonia,precios,% mensual,3.1
+2018-04-01,Inflación mensual región Patagonia,precios,% mensual,2.7
+2018-05-01,Inflación mensual región Patagonia,precios,% mensual,2.0
+2018-06-01,Inflación mensual región Patagonia,precios,% mensual,3.3
+2018-07-01,Inflación mensual región Patagonia,precios,% mensual,3.2
+2018-08-01,Inflación mensual región Patagonia,precios,% mensual,3.6
+2018-09-01,Inflación mensual región Patagonia,precios,% mensual,6.6
+2018-10-01,Inflación mensual región Patagonia,precios,% mensual,5.8
+2018-11-01,Inflación mensual región Patagonia,precios,% mensual,4.2
+2018-12-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2019-01-01,Inflación mensual región Patagonia,precios,% mensual,3.0
+2019-02-01,Inflación mensual región Patagonia,precios,% mensual,3.0
+2019-03-01,Inflación mensual región Patagonia,precios,% mensual,4.3
+2019-04-01,Inflación mensual región Patagonia,precios,% mensual,3.5
+2019-05-01,Inflación mensual región Patagonia,precios,% mensual,3.4
+2019-06-01,Inflación mensual región Patagonia,precios,% mensual,2.8
+2019-07-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2019-08-01,Inflación mensual región Patagonia,precios,% mensual,4.2
+2019-09-01,Inflación mensual región Patagonia,precios,% mensual,5.3
+2019-10-01,Inflación mensual región Patagonia,precios,% mensual,3.2
+2019-11-01,Inflación mensual región Patagonia,precios,% mensual,4.5
+2019-12-01,Inflación mensual región Patagonia,precios,% mensual,4.2
+2020-01-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2020-02-01,Inflación mensual región Patagonia,precios,% mensual,1.8
+2020-03-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2020-04-01,Inflación mensual región Patagonia,precios,% mensual,0.6
+2020-05-01,Inflación mensual región Patagonia,precios,% mensual,1.6
+2020-06-01,Inflación mensual región Patagonia,precios,% mensual,1.9
+2020-07-01,Inflación mensual región Patagonia,precios,% mensual,2.7
+2020-08-01,Inflación mensual región Patagonia,precios,% mensual,2.9
+2020-09-01,Inflación mensual región Patagonia,precios,% mensual,2.3
+2020-10-01,Inflación mensual región Patagonia,precios,% mensual,3.5
+2020-11-01,Inflación mensual región Patagonia,precios,% mensual,2.9
+2020-12-01,Inflación mensual región Patagonia,precios,% mensual,3.0
+2021-01-01,Inflación mensual región Patagonia,precios,% mensual,4.1
+2021-02-01,Inflación mensual región Patagonia,precios,% mensual,3.9
+2021-03-01,Inflación mensual región Patagonia,precios,% mensual,4.1
+2021-04-01,Inflación mensual región Patagonia,precios,% mensual,4.8
+2021-05-01,Inflación mensual región Patagonia,precios,% mensual,3.5
+2021-06-01,Inflación mensual región Patagonia,precios,% mensual,3.4
+2021-07-01,Inflación mensual región Patagonia,precios,% mensual,3.3
+2021-08-01,Inflación mensual región Patagonia,precios,% mensual,3.4
+2021-09-01,Inflación mensual región Patagonia,precios,% mensual,3.7
+2021-10-01,Inflación mensual región Patagonia,precios,% mensual,2.9
+2021-11-01,Inflación mensual región Patagonia,precios,% mensual,2.2
+2021-12-01,Inflación mensual región Patagonia,precios,% mensual,3.1
+2022-01-01,Inflación mensual región Patagonia,precios,% mensual,3.6
+2022-02-01,Inflación mensual región Patagonia,precios,% mensual,4.8
+2022-03-01,Inflación mensual región Patagonia,precios,% mensual,7.4
+2022-04-01,Inflación mensual región Patagonia,precios,% mensual,5.9
+2022-05-01,Inflación mensual región Patagonia,precios,% mensual,4.9
+2022-06-01,Inflación mensual región Patagonia,precios,% mensual,5.1
+2022-07-01,Inflación mensual región Patagonia,precios,% mensual,8.0
+2022-08-01,Inflación mensual región Patagonia,precios,% mensual,6.4
+2022-09-01,Inflación mensual región Patagonia,precios,% mensual,6.1
+2022-10-01,Inflación mensual región Patagonia,precios,% mensual,6.6
+2022-11-01,Inflación mensual región Patagonia,precios,% mensual,4.9
+2022-12-01,Inflación mensual región Patagonia,precios,% mensual,4.5
+2023-01-01,Inflación mensual región Patagonia,precios,% mensual,5.9
+2023-02-01,Inflación mensual región Patagonia,precios,% mensual,5.8
+2023-03-01,Inflación mensual región Patagonia,precios,% mensual,7.0
+2023-04-01,Inflación mensual región Patagonia,precios,% mensual,8.1
+2023-05-01,Inflación mensual región Patagonia,precios,% mensual,7.3
+2023-06-01,Inflación mensual región Patagonia,precios,% mensual,6.8
+2023-07-01,Inflación mensual región Patagonia,precios,% mensual,7.8
+2023-08-01,Inflación mensual región Patagonia,precios,% mensual,12.1
+2023-09-01,Inflación mensual región Patagonia,precios,% mensual,14.0
+2023-10-01,Inflación mensual región Patagonia,precios,% mensual,8.2
+2023-11-01,Inflación mensual región Patagonia,precios,% mensual,12.0
+2023-12-01,Inflación mensual región Patagonia,precios,% mensual,24.3
+2024-01-01,Inflación mensual región Patagonia,precios,% mensual,24.2
+2024-02-01,Inflación mensual región Patagonia,precios,% mensual,11.3
+2024-03-01,Inflación mensual región Patagonia,precios,% mensual,10.5
+2024-04-01,Inflación mensual región Patagonia,precios,% mensual,8.5
+2024-05-01,Inflación mensual región Patagonia,precios,% mensual,4.5
+2024-06-01,Inflación mensual región Patagonia,precios,% mensual,5.0
+2024-07-01,Inflación mensual región Patagonia,precios,% mensual,4.2
+2024-08-01,Inflación mensual región Patagonia,precios,% mensual,4.6
+2024-09-01,Inflación mensual región Patagonia,precios,% mensual,3.7
+2024-10-01,Inflación mensual región Patagonia,precios,% mensual,3.2
+2024-11-01,Inflación mensual región Patagonia,precios,% mensual,3.3
+2024-12-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2025-01-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2025-02-01,Inflación mensual región Patagonia,precios,% mensual,3.2
+2025-03-01,Inflación mensual región Patagonia,precios,% mensual,3.3
+2025-04-01,Inflación mensual región Patagonia,precios,% mensual,2.7
+2025-05-01,Inflación mensual región Patagonia,precios,% mensual,1.5
+2025-06-01,Inflación mensual región Patagonia,precios,% mensual,1.8
+2025-07-01,Inflación mensual región Patagonia,precios,% mensual,2.1
+2025-08-01,Inflación mensual región Patagonia,precios,% mensual,2.0
+2025-09-01,Inflación mensual región Patagonia,precios,% mensual,2.4
+2025-10-01,Inflación mensual región Patagonia,precios,% mensual,2.4
+2025-11-01,Inflación mensual región Patagonia,precios,% mensual,2.3
+2025-12-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2026-01-01,Inflación mensual región Patagonia,precios,% mensual,2.9
+2026-02-01,Inflación mensual región Patagonia,precios,% mensual,3.0
+2026-03-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2026-04-01,Inflación mensual región Patagonia,precios,% mensual,2.6
+2026-05-01,Inflación mensual región Patagonia,precios,% mensual,1.7
+2026-06-01,Inflación mensual región Patagonia,precios,% mensual,1.6
+2026-07-01,Inflación mensual región Patagonia,precios,% mensual,2.0
+2026-08-01,Inflación mensual región Patagonia,precios,% mensual,1.8
+2026-09-01,Inflación mensual región Patagonia,precios,% mensual,1.4
+2026-10-01,Inflación mensual región Patagonia,precios,% mensual,2.5
+2026-11-01,Inflación mensual región Patagonia,precios,% mensual,2.2
 2012-01-01,Insumos de la construcción: cemento portland,real,índice 2004=100,170.37070757050964
 2012-02-01,Insumos de la construcción: cemento portland,real,índice 2004=100,151.0468085106383
 2012-03-01,Insumos de la construcción: cemento portland,real,índice 2004=100,188.5820880752103
@@ -69608,12 +69628,12 @@
 2026-03-01,M2 (agregado total),monetario_financiero,millones de $,81240371.19354838
 2026-04-01,M2 (agregado total),monetario_financiero,millones de $,80630352.1
 2026-05-01,M2 (agregado total),monetario_financiero,millones de $,83372948.06451613
-2026-06-01,M2 (agregado total),monetario_financiero,millones de $,86790875.16666667
-2026-07-01,M2 (agregado total),monetario_financiero,millones de $,90486028.38709678
-2026-08-01,M2 (agregado total),monetario_financiero,millones de $,91472048.74193548
-2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806244.36666666
-2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92567342.03225806
-2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96735654.93333334
+2026-06-01,M2 (agregado total),monetario_financiero,millones de $,86790883.66666667
+2026-07-01,M2 (agregado total),monetario_financiero,millones de $,90485414.03225806
+2026-08-01,M2 (agregado total),monetario_financiero,millones de $,91470809.58064516
+2026-09-01,M2 (agregado total),monetario_financiero,millones de $,91806263.7
+2026-10-01,M2 (agregado total),monetario_financiero,millones de $,92567378.03225806
+2026-11-01,M2 (agregado total),monetario_financiero,millones de $,96735673.53333333
 2021-01-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,12.32832612763838
 2021-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,10.97873646052826
 2021-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,11.166689191931646
@@ -69635,8 +69655,8 @@
 2025-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.6892351492148645
 2025-10-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.381956610698941
 2026-01-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.28881354962412
-2026-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.019173512240358
-2026-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.233861236182213
+2026-04-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.019173782971308
+2026-07-01,M2 transaccional privado (% del PBI),monetario_financiero,% del PBI,6.233861850519061
 2021-01-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,118570.89900222173
 2021-02-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,114338.23597076572
 2021-03-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,108860.777175655
@@ -69702,12 +69722,12 @@
 2026-03-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65450.58025166143
 2026-04-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,63877.34490671852
 2026-05-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65004.68332673483
-2026-06-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,67119.49492339962
-2026-07-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,70843.17837040738
-2026-08-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,68047.3213462877
-2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.16345197755
-2026-10-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65203.25060454839
-2026-11-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66889.69855275865
+2026-06-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,67119.50357247014
+2026-07-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,70843.18219558372
+2026-08-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,68047.31778511868
+2026-09-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66290.18310301885
+2026-10-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,65203.286540032255
+2026-11-01,M2 transaccional privado (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,66889.71684087421
 2004-01-01,M3 (agregado amplio),monetario_financiero,millones de $,111552.85260988695
 2004-02-01,M3 (agregado amplio),monetario_financiero,millones de $,113522.60910809808
 2004-03-01,M3 (agregado amplio),monetario_financiero,millones de $,111814.67715273975
@@ -75332,7 +75352,7 @@
 2026-08-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,77125738.44068389
 2026-09-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,79289708.31281334
 2026-10-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,81193402.06380323
-2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83906059.35685332
+2026-11-01,Préstamos a Empresas (Comerciales),monetario_financiero,millones de $,83906051.25685333
 2004-01-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15448.187840000002
 2004-02-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15354.979072413797
 2004-03-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,15329.782274193547
@@ -75607,7 +75627,7 @@
 2026-08-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,64121572.0797
 2026-09-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,65242692.165680006
 2026-10-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,67048492.462799996
-2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375541.59619333
+2026-11-01,Préstamos a Familias (Consumo + Garantía real),monetario_financiero,millones de $,68375403.59619333
 2004-01-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30373.08829666667
 2004-02-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30484.796503448273
 2004-03-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,30816.393158064522
@@ -75882,7 +75902,7 @@
 2026-08-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,141247310.5203839
 2026-09-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,144532400.47849333
 2026-10-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,148241894.52660325
-2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,152281600.95304665
+2026-11-01,Préstamos al sector privado,monetario_financiero,millones de $ corrientes,152281454.85304663
 2017-03-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.1673987522748536
 2017-04-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),-0.38107108018772634
 2017-05-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.21691115591637722
@@ -75999,7 +76019,7 @@
 2026-08-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),1.2899380912666507
 2026-09-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.9504136970956898
 2026-10-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.510008694748198
-2026-11-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.651668850733777
+2026-11-01,"Préstamos al sector privado, variación % real mensual",monetario_financiero,% mensual (real),0.6516364918880481
 2004-01-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,655.8666666666667
 2004-02-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,674.448275862069
 2004-03-01,Préstamos en dólares: documentos,monetario_financiero,millones de USD,671.516129032258
@@ -76669,7 +76689,7 @@
 2026-08-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11704.359712913601
 2026-09-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11122.146242146648
 2026-10-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11125.82264516129
-2026-11-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11342.774086539313
+2026-11-01,Préstamos en pesos: adelantos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,11342.592781379299
 2016-12-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24278.20421259313
 2017-01-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24829.35300591043
 2017-02-01,Préstamos en pesos: documentos (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24376.367596872515
@@ -77029,7 +77049,7 @@
 2026-08-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22501.51487578019
 2026-09-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22383.636655776852
 2026-10-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22349.69322580645
-2026-11-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22337.95571208462
+2026-11-01,Préstamos en pesos: personales (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,22337.9819130114
 2016-12-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6639.078744948097
 2017-01-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6860.505616564198
 2017-02-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,7018.848460527591
@@ -77149,7 +77169,7 @@
 2026-08-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6546.343012974825
 2026-09-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6601.627992480039
 2026-10-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6641.866225806451
-2026-11-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.164016788546
+2026-11-01,Préstamos en pesos: prendarios (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,6642.43354486869
 2016-12-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28618.76419291268
 2017-01-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,29127.189355453127
 2017-02-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,28482.946899859784
@@ -77269,7 +77289,7 @@
 2026-08-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24658.468490412975
 2026-09-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24165.24695581102
 2026-10-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24273.16293548387
-2026-11-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24184.648021711113
+2026-11-01,Préstamos en pesos: tarjetas (pesos constantes),monetario_financiero,miles de millones de $ de oct-2026,24184.21636308404
 2016-04-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.828856935414313
 2016-05-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.7099434317382665
 2016-06-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,4.635835613936749
@@ -77369,7 +77389,7 @@
 2024-04-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.0577012194512223
 2024-05-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.1921065942387514
 2024-06-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.3023692958805237
-2024-07-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.412616980902576
+2024-07-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.412616997195577
 2024-08-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.3941841291349677
 2024-09-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.44404937363598
 2024-10-01,"RIPTE medido en canastas básicas (CBT, GBA)",social,canastas,3.590770650293344
@@ -78799,6 +78819,7 @@
 2026-12-11,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49688.0
 2026-12-14,Reservas internacionales (BCRA),monetario_financiero,millones de USD,49734.0
 2026-12-15,Reservas internacionales (BCRA),monetario_financiero,millones de USD,50127.0
+2026-12-16,Reservas internacionales (BCRA),monetario_financiero,millones de USD,50251.0
 2004-01-01,Resto (importaciones por uso),externo,millones de USD,7.012686
 2004-02-01,Resto (importaciones por uso),externo,millones de USD,8.426854
 2004-03-01,Resto (importaciones por uso),externo,millones de USD,11.993789
@@ -85987,6 +86008,7 @@
 2026-12-15,Riesgo país (EMBI),monetario_financiero,puntos básicos,947.0
 2026-12-16,Riesgo país (EMBI),monetario_financiero,puntos básicos,877.0
 2026-12-17,Riesgo país (EMBI),monetario_financiero,puntos básicos,816.0
+2026-12-18,Riesgo país (EMBI),monetario_financiero,puntos básicos,805.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
@@ -89088,6 +89110,7 @@
 2026-12-15,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,886.6099999999999
 2026-12-16,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,816.0247999999999
 2026-12-17,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,734.8136000000001
+2026-12-18,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,740.8442
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -89207,7 +89230,7 @@
 2026-08-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.10539580384966
 2026-09-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,147.67134328987174
 2026-10-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,148.24189452660323
-2026-11-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,149.99695777562232
+2026-11-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,149.99681386752445
 2021-09-23,TIR AL30 (USD),mercados,% anual,20.4514
 2021-09-24,TIR AL30 (USD),mercados,% anual,20.661
 2021-09-27,TIR AL30 (USD),mercados,% anual,20.7733
@@ -90481,6 +90504,7 @@
 2026-12-15,TIR AL30 (USD),mercados,% anual,16.2262
 2026-12-16,TIR AL30 (USD),mercados,% anual,15.3884
 2026-12-17,TIR AL30 (USD),mercados,% anual,13.5974
+2026-12-18,TIR AL30 (USD),mercados,% anual,14.5395
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -91753,6 +91777,7 @@
 2026-12-15,TIR GD30 (USD),mercados,% anual,13.5361
 2026-12-16,TIR GD30 (USD),mercados,% anual,12.8612
 2026-12-17,TIR GD30 (USD),mercados,% anual,12.1228
+2026-12-18,TIR GD30 (USD),mercados,% anual,12.1869
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -93024,6 +93049,7 @@
 2026-12-15,TIR GD35 (USD),mercados,% anual,13.0245
 2026-12-16,TIR GD35 (USD),mercados,% anual,12.7936
 2026-12-17,TIR GD35 (USD),mercados,% anual,12.1794
+2026-12-18,TIR GD35 (USD),mercados,% anual,12.2065
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
@@ -93575,6 +93601,7 @@
 2026-12-14,Tasa BADLAR (bancos privados),mercados,% TNA,22.8125
 2026-12-15,Tasa BADLAR (bancos privados),mercados,% TNA,23.6875
 2026-12-16,Tasa BADLAR (bancos privados),mercados,% TNA,23.9375
+2026-12-17,Tasa BADLAR (bancos privados),mercados,% TNA,23.9375
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -102310,6 +102337,7 @@
 2026-12-14,Tasa TAMAR (total bancos),monetario_financiero,% TNA,23.8125
 2026-12-15,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.375
 2026-12-16,Tasa TAMAR (total bancos),monetario_financiero,% TNA,25.4375
+2026-12-17,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.4375
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -102840,6 +102868,7 @@
 2026-12-14,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.3125
 2026-12-15,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.125
 2026-12-16,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.6875
+2026-12-17,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.375
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -103324,6 +103353,7 @@
 2026-12-14,Tasa TM20,mercados,% TNA,22.375
 2026-12-15,Tasa TM20,mercados,% TNA,23.5625
 2026-12-16,Tasa TM20,mercados,% TNA,24.0625
+2026-12-17,Tasa TM20,mercados,% TNA,23.5625
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -105457,7 +105487,8 @@
 2026-12-11,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.0
 2026-12-14,Tasa call interbancaria (BAIBAR),mercados,% TNA,24.07
 2026-12-15,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.88
-2026-12-16,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.96
+2026-12-16,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.99
+2026-12-17,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.2
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -105499,6 +105530,7 @@
 2025-10-01,Tasa de actividad,social,%,48.6
 2026-01-01,Tasa de actividad,social,%,48.6
 2026-04-01,Tasa de actividad,social,%,48.9
+2026-07-01,Tasa de actividad,social,%,48.6
 2004-01-01,Tasa de desempleo,social,% de la PEA,14.276928695265866
 2004-04-01,Tasa de desempleo,social,% de la PEA,14.653478151314452
 2004-07-01,Tasa de desempleo,social,% de la PEA,13.131339344451609
@@ -105552,41 +105584,42 @@
 2017-01-01,Tasa de desempleo,social,% de la PEA,9.2
 2017-04-01,Tasa de desempleo,social,% de la PEA,8.7
 2017-07-01,Tasa de desempleo,social,% de la PEA,8.3
-2017-10-01,Tasa de desempleo,social,% de la PEA,7.200000000000001
+2017-10-01,Tasa de desempleo,social,% de la PEA,7.2
 2018-01-01,Tasa de desempleo,social,% de la PEA,9.1
 2018-04-01,Tasa de desempleo,social,% de la PEA,9.6
 2018-07-01,Tasa de desempleo,social,% de la PEA,9.0
 2018-10-01,Tasa de desempleo,social,% de la PEA,9.1
-2019-01-01,Tasa de desempleo,social,% de la PEA,10.100000000000001
+2019-01-01,Tasa de desempleo,social,% de la PEA,10.1
 2019-04-01,Tasa de desempleo,social,% de la PEA,10.6
 2019-07-01,Tasa de desempleo,social,% de la PEA,9.7
 2019-10-01,Tasa de desempleo,social,% de la PEA,8.9
 2020-01-01,Tasa de desempleo,social,% de la PEA,10.4
-2020-04-01,Tasa de desempleo,social,% de la PEA,13.100000000000001
-2020-07-01,Tasa de desempleo,social,% de la PEA,11.700000000000001
-2020-10-01,Tasa de desempleo,social,% de la PEA,10.9579322139272
+2020-04-01,Tasa de desempleo,social,% de la PEA,13.1
+2020-07-01,Tasa de desempleo,social,% de la PEA,11.7
+2020-10-01,Tasa de desempleo,social,% de la PEA,11.0
 2021-01-01,Tasa de desempleo,social,% de la PEA,10.2
-2021-04-01,Tasa de desempleo,social,% de la PEA,9.60090333606911
+2021-04-01,Tasa de desempleo,social,% de la PEA,9.6
 2021-07-01,Tasa de desempleo,social,% de la PEA,8.2
-2021-10-01,Tasa de desempleo,social,% de la PEA,7.000000000000001
-2022-01-01,Tasa de desempleo,social,% de la PEA,7.000000000000001
+2021-10-01,Tasa de desempleo,social,% de la PEA,7.0
+2022-01-01,Tasa de desempleo,social,% de la PEA,7.0
 2022-04-01,Tasa de desempleo,social,% de la PEA,6.9
 2022-07-01,Tasa de desempleo,social,% de la PEA,7.1
-2022-10-01,Tasa de desempleo,social,% de la PEA,6.281803915884609
-2023-01-01,Tasa de desempleo,social,% de la PEA,6.87452753758732
+2022-10-01,Tasa de desempleo,social,% de la PEA,6.3
+2023-01-01,Tasa de desempleo,social,% de la PEA,6.9
 2023-04-01,Tasa de desempleo,social,% de la PEA,6.2
-2023-07-01,Tasa de desempleo,social,% de la PEA,5.72602987094246
+2023-07-01,Tasa de desempleo,social,% de la PEA,5.7
 2023-10-01,Tasa de desempleo,social,% de la PEA,5.7
 2024-01-01,Tasa de desempleo,social,% de la PEA,7.7
-2024-04-01,Tasa de desempleo,social,% de la PEA,7.56441257608806
+2024-04-01,Tasa de desempleo,social,% de la PEA,7.6
 2024-07-01,Tasa de desempleo,social,% de la PEA,6.9
 2024-10-01,Tasa de desempleo,social,% de la PEA,6.4
 2025-01-01,Tasa de desempleo,social,% de la PEA,7.9
-2025-04-01,Tasa de desempleo,social,% de la PEA,7.57623890941418
-2025-07-01,Tasa de desempleo,social,% de la PEA,6.6000000000000005
+2025-04-01,Tasa de desempleo,social,% de la PEA,7.6
+2025-07-01,Tasa de desempleo,social,% de la PEA,6.6
 2025-10-01,Tasa de desempleo,social,% de la PEA,7.5
 2026-01-01,Tasa de desempleo,social,% de la PEA,7.8
 2026-04-01,Tasa de desempleo,social,% de la PEA,7.9
+2026-07-01,Tasa de desempleo,social,% de la PEA,8.3
 2016-04-01,Tasa de empleo,social,%,41.7
 2016-07-01,Tasa de empleo,social,%,42.1
 2016-10-01,Tasa de empleo,social,%,41.9
@@ -105628,6 +105661,7 @@
 2025-10-01,Tasa de empleo,social,%,45.0
 2026-01-01,Tasa de empleo,social,%,44.8
 2026-04-01,Tasa de empleo,social,%,45.0
+2026-07-01,Tasa de empleo,social,%,44.6
 2004-01-01,Tasa de informalidad laboral (asalariados sin descuento jubilatorio),social,%,48.7
 2004-04-01,Tasa de informalidad laboral (asalariados sin descuento jubilatorio),social,%,48.3
 2004-07-01,Tasa de informalidad laboral (asalariados sin descuento jubilatorio),social,%,47.7
@@ -105718,30 +105752,30 @@
 2026-04-01,Tasa de informalidad laboral (asalariados sin descuento jubilatorio),social,%,37.9
 2024-10-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-149.74496489366348
 2024-11-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-126.9375
-2024-12-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-83.88862746413854
-2025-01-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-54.350008150823854
-2025-02-28,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-37.56164642180414
-2025-03-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-23.86751569937308
-2025-04-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-12.260263669660475
-2025-05-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-10.60366088250909
-2025-06-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-5.857621921411933
-2025-07-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,3.370955141350059
-2025-08-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,30.131567249386826
-2025-09-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,8.492442923977563
-2025-10-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,7.50374365039092
-2025-11-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-0.8681935337484248
-2025-12-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-4.486260512645725
-2026-01-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-1.8493064389535405
-2026-02-28,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-3.238974143270987
-2026-03-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-7.231752398849807
-2026-04-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.975448153478425
-2026-05-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-11.63402168628491
-2026-06-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-11.61023139850846
-2026-07-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-12.263185205396795
-2026-08-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.97867291414029
-2026-09-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.604942953352484
-2026-10-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.570730158870553
-2026-11-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-8.399254839634384
+2024-12-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-83.925
+2025-01-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-54.3125
+2025-02-28,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-37.587500000000006
+2025-03-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-23.8375
+2025-04-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-12.299999999999997
+2025-05-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-10.625
+2025-06-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-5.837499999999999
+2025-07-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,3.3374999999999986
+2025-08-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,30.0875
+2025-09-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,8.45
+2025-10-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,7.512499999999999
+2025-11-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-0.8999999999999986
+2025-12-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-4.4375
+2026-01-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-1.8374999999999986
+2026-02-28,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-3.2875000000000014
+2026-03-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-7.225000000000001
+2026-04-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-10.024999999999999
+2026-05-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-11.637500000000003
+2026-06-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-11.5625
+2026-07-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-12.237499999999997
+2026-08-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.9375
+2026-09-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.649999999999999
+2026-10-31,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-9.537500000000001
+2026-11-30,Tasa de interés real (TAMAR - inflación interanual),monetario_financiero,% anual,-8.399999999999999
 2024-12-09,Tasa de pases entre terceros a 1 día,mercados,% TNA,35.203
 2024-12-10,Tasa de pases entre terceros a 1 día,mercados,% TNA,35.161
 2024-12-11,Tasa de pases entre terceros a 1 día,mercados,% TNA,35.568
@@ -106226,6 +106260,7 @@
 2026-12-14,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.62
 2026-12-15,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.72
 2026-12-16,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.65
+2026-12-17,Tasa de pases entre terceros a 1 día,mercados,% TNA,23.48
 2024-09-02,Tasa de plazo fijo a 30 días,mercados,% TNA,37.43
 2024-09-03,Tasa de plazo fijo a 30 días,mercados,% TNA,37.3
 2024-09-04,Tasa de plazo fijo a 30 días,mercados,% TNA,37.24
@@ -106777,6 +106812,7 @@
 2026-12-14,Tasa de plazo fijo a 30 días,mercados,% TNA,21.41
 2026-12-15,Tasa de plazo fijo a 30 días,mercados,% TNA,22.31
 2026-12-16,Tasa de plazo fijo a 30 días,mercados,% TNA,23.06
+2026-12-17,Tasa de plazo fijo a 30 días,mercados,% TNA,22.71
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0
@@ -112631,6 +112667,7 @@
 2025-10-01,Tasa de subocupación,social,%,11.3
 2026-01-01,Tasa de subocupación,social,%,11.1
 2026-04-01,Tasa de subocupación,social,%,11.5
+2026-07-01,Tasa de subocupación,social,%,11.5
 2024-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,13.301884945069364
 2024-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,13.51299492264526
 2024-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.938096721082658
@@ -112656,32 +112693,32 @@
 2026-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,4.367910161698374
 2026-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,4.516855521990282
 2026-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.682406646679026
-2024-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-47.7951627150465
-2024-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-44.78496049769398
-2024-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-35.86116037911602
-2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.984011212289293
-2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.94210063454429
-2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.993894427842866
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.110248089675084
-2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.5966482029938462
-2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.12416785390759744
-2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.471618585398556
-2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.29387270585729
-2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.771350592567622
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.592267937360589
-2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.881323103321365
-2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.6526882642182597
-2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.1327081069028697
-2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.9005465725286044
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.0599765273198964
-2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.6883700122455245
-2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.032377352885721
-2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.934632697320464
-2026-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.4694521680704895
-2026-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.433531442134676
-2026-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.127136042025027
-2026-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.143763773359655
-2026-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.315028528751752
+2024-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-47.79605983759602
+2024-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-44.77976863537483
+2024-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-35.87187154644488
+2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
+2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
+2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
+2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
+2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
+2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
+2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
+2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
+2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
+2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
+2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
+2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
+2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
+2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
+2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423
+2026-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.451689342012646
+2026-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.404366070670374
+2026-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.159180202871639
+2026-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.120081671183286
+2026-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.3155690946981125
 2004-01-01,Tipo de cambio real multilateral,monetario_financiero,índice,159.9526770656531
 2004-01-02,Tipo de cambio real multilateral,monetario_financiero,índice,160.01208911290698
 2004-01-03,Tipo de cambio real multilateral,monetario_financiero,índice,160.01343923213625
@@ -132587,3 +132624,4 @@
 2026-12-16,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.27
 2026-12-17,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.3
 2026-12-18,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.33
+2026-12-19,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.36
