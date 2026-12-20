@@ -9921,6 +9921,7 @@
 2026-12-16,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.158054711246197
 2026-12-17,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.182370820668703
 2026-12-18,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.951515151515152
+2026-12-19,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.951515151515152
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -10761,6 +10762,7 @@
 2026-12-17,CER (Coeficiente de Estabilización de Referencia),mercados,índice,890.70374206907
 2026-12-18,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.13163006703
 2026-12-19,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.55972361946
+2026-12-20,CER (Coeficiente de Estabilización de Referencia),mercados,índice,891.98802282511
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -14816,6 +14818,7 @@
 2026-12-16,Canje MEP/CCL,mercados,%,5.605950653120462
 2026-12-17,Canje MEP/CCL,mercados,%,4.063151623473349
 2026-12-18,Canje MEP/CCL,mercados,%,5.2308433154758305
+2026-12-19,Canje MEP/CCL,mercados,%,5.2308433154758305
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -25766,6 +25769,7 @@
 2026-12-16,Dólar CCL,monetario_financiero,$/USD (venta),1746.3
 2026-12-17,Dólar CCL,monetario_financiero,$/USD (venta),1746.7
 2026-12-18,Dólar CCL,monetario_financiero,$/USD (venta),1748.2
+2026-12-19,Dólar CCL,monetario_financiero,$/USD (venta),1748.2
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -28739,6 +28743,7 @@
 2026-12-16,Dólar MEP,monetario_financiero,$/USD (venta),1653.6
 2026-12-17,Dólar MEP,monetario_financiero,$/USD (venta),1678.5
 2026-12-18,Dólar MEP,monetario_financiero,$/USD (venta),1661.3
+2026-12-19,Dólar MEP,monetario_financiero,$/USD (venta),1661.3
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -34568,6 +34573,7 @@
 2026-12-16,Dólar blue,monetario_financiero,$/USD (venta),1700.0
 2026-12-17,Dólar blue,monetario_financiero,$/USD (venta),1695.0
 2026-12-18,Dólar blue,monetario_financiero,$/USD (venta),1690.0
+2026-12-19,Dólar blue,monetario_financiero,$/USD (venta),1690.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -46471,6 +46477,7 @@
 2026-12-16,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-17,Dólar oficial,monetario_financiero,$/USD (venta),1645.0
 2026-12-18,Dólar oficial,monetario_financiero,$/USD (venta),1650.0
+2026-12-19,Dólar oficial,monetario_financiero,$/USD (venta),1650.0
 2004-01-01,EMAE (actividad económica),real,índice 2004=100,92.62750602691052
 2004-02-01,EMAE (actividad económica),real,índice 2004=100,90.18617931655959
 2004-03-01,EMAE (actividad económica),real,índice 2004=100,101.88329804238073
@@ -132625,3 +132632,4 @@
 2026-12-17,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.3
 2026-12-18,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.33
 2026-12-19,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.36
+2026-12-20,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.39

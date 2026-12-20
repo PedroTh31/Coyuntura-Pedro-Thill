@@ -17,13 +17,6 @@
       "error_autenticacion": false,
       "fallbacks": [],
       "fecha": "2026-12-11",
-      "hora": "15:49:24"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-12-11",
       "hora": "16:33:20"
     },
     {
@@ -393,6 +386,20 @@
       ],
       "fecha": "2026-12-19",
       "hora": "06:45:08"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [
+        "148.3_IESTACINAL_DICI_M_25:interanual",
+        "148.3_IESTACINAL_DICI_M_25:mensual",
+        "148.3_INUCLEONAL_DICI_M_19:interanual",
+        "148.3_INUCLEONAL_DICI_M_19:mensual",
+        "148.3_IREGULANAL_DICI_M_22:interanual",
+        "148.3_IREGULANAL_DICI_M_22:mensual"
+      ],
+      "fecha": "2026-12-20",
+      "hora": "06:43:13"
     }
   ],
   "fallback_dg_vacios": [],
@@ -426,8 +433,8 @@
     "146.3_ISALUDNAL_DICI_M_18": 0,
     "146.3_ITRANSPNAL_DICI_M_23": 0,
     "146.3_IVIVIENNAL_DICI_M_52": 0,
-    "148.3_IESTACINAL_DICI_M_25:interanual": 12,
-    "148.3_IESTACINAL_DICI_M_25:mensual": 12,
+    "148.3_IESTACINAL_DICI_M_25:interanual": 13,
+    "148.3_IESTACINAL_DICI_M_25:mensual": 13,
     "148.3_INIVELANA_DICI_M_26:mensual": 0,
     "148.3_INIVELGBA_DICI_M_21:mensual": 0,
     "148.3_INIVELNAL_DICI_M_26": 0,
@@ -436,10 +443,10 @@
     "148.3_INIVELNIA_DICI_M_27:mensual": 0,
     "148.3_INIVELNOA_DICI_M_21:mensual": 0,
     "148.3_INIVELUYO_DICI_M_22:mensual": 0,
-    "148.3_INUCLEONAL_DICI_M_19:interanual": 12,
-    "148.3_INUCLEONAL_DICI_M_19:mensual": 12,
-    "148.3_IREGULANAL_DICI_M_22:interanual": 12,
-    "148.3_IREGULANAL_DICI_M_22:mensual": 12,
+    "148.3_INUCLEONAL_DICI_M_19:interanual": 13,
+    "148.3_INUCLEONAL_DICI_M_19:mensual": 13,
+    "148.3_IREGULANAL_DICI_M_22:interanual": 13,
+    "148.3_IREGULANAL_DICI_M_22:mensual": 13,
     "149.1_SOR_PRIADO_OCTU_0_25": 0,
     "149.1_SOR_PRIADO_OCTU_0_28": 0,
     "149.1_SOR_PUBICO_OCTU_0_14": 0,
