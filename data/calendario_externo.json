@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -246,7 +246,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -516,15 +516,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1019,11 +1019,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1108,7 +1108,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1193,7 +1193,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1373,7 +1373,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2108,7 +2108,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2185,7 +2185,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2310,7 +2310,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2878,13 +2878,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3185,11 +3185,21 @@
      "titulo_en": "BCRA Communication “B” 13277 (in Spanish): OPASI 2 – Garantía de los depósitos – Tasas de referencia",
      "titulo_fuente": "OPASI 2 – Garantía de los depósitos – Tasas de referencia",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13277.pdf"
+    },
+    {
+     "fecha": "2026-12-21",
+     "hora": null,
+     "numero": 8528,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8528: Régimen Informativo Contable Mensual. Efectivo Mínimo y Aplicación de Recursos (R.I. - E.M. - A.R.). Adecuaciones",
+     "titulo_en": "BCRA Communication “A” 8528 (in Spanish): Régimen Informativo Contable Mensual. Efectivo Mínimo y Aplicación de Recursos (R.I. - E.M. - A.R.). Adecuaciones",
+     "titulo_fuente": "Régimen Informativo Contable Mensual. Efectivo Mínimo y Aplicación de Recursos (R.I. - E.M. - A.R.). Adecuaciones",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8528.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3764,7 +3774,7 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3779,7 +3789,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3854,7 +3864,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
@@ -3987,7 +3997,7 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-21T06:30:55-03:00",
+   "bajado": "2026-12-21T11:30:58-03:00",
    "items": []
   }
  }
