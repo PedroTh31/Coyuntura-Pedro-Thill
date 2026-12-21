@@ -375,18 +375,27 @@ class TestRebaseVista(unittest.TestCase):
     def test_rebasa_en_el_primer_mes_del_desde_sin_tocar_el_original(self):
         h = pd.DataFrame({"fecha": pd.to_datetime(["2025-12-01", "2026-01-01", "2026-02-01"] * 2),
                           "indicador": ["A"] * 3 + ["B"] * 3, "valor": [50.0, 200.0, 220.0, 1.0, 4.0, 5.0]})
-        inds = [{"nombre": "O", "vista": "overlay", "series": ["A", "B"], "rebase_vista": True, "desde": "2026-01-01"}]
+        inds = [{"nombre": "O", "vista": "overlay", "series": ["A", "B"], "rebase_vista": True, "desde": "2026-01-01",
+                 "base_propia": True}]
         r = dashboard.rebase_vista(h, inds)
         self.assertEqual([round(v, 9) for v in r[r.indicador == "A"]["valor"].tolist()], [25.0, 100.0, 110.0])
         self.assertEqual([round(v, 9) for v in r[r.indicador == "B"]["valor"].tolist()], [25.0, 100.0, 125.0])
         self.assertEqual(h["valor"].iloc[1], 200.0)
+
+    def test_sin_base_propia_rebasa_en_dic_2023(self):
+        # mejoras de Norberto, Bloque 1.1: base común dic-2023 = 100
+        h = pd.DataFrame({"fecha": pd.to_datetime(["2023-11-01", "2023-12-01", "2024-01-01"]),
+                          "indicador": ["A"] * 3, "valor": [40.0, 50.0, 200.0]})
+        inds = [{"nombre": "O", "vista": "overlay", "series": ["A"], "rebase_vista": True, "desde": "2026-01-01"}]
+        r = dashboard.rebase_vista(h, inds)
+        self.assertEqual([round(v, 9) for v in r["valor"].tolist()], [80.0, 100.0, 400.0])
 
     def test_tabla_ultimos_con_unidad_de_la_card(self):
         # las series se guardan en millones de $, pero la tabla muestra el índice rebasado
         h = pd.DataFrame({"fecha": pd.to_datetime(["2026-01-01", "2026-02-01"] * 2),
                           "indicador": ["A"] * 2 + ["B"] * 2, "valor": [200.0, 220.0, 4.0, 5.0]})
         ov = {"nombre": "O", "vista": "overlay", "series": ["A", "B"], "rebase_vista": True,
-              "desde": "2026-01-01", "unidad": "índice, ene-2026 = 100"}
+              "desde": "2026-01-01", "unidad": "índice, ene-2026 = 100", "base_propia": True}
         por_nombre = {"A": {"nombre": "A", "unidad": "millones de $"}, "B": {"nombre": "B", "unidad": "millones de $"},
                       "O": ov}
         html = dashboard._tabla_ultimos(ov, dashboard.rebase_vista(h, [ov]), por_nombre)

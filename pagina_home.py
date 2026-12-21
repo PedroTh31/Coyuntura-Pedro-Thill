@@ -22,6 +22,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
+import base_indice
 import dashboard
 import frescura as F
 import i18n
@@ -173,6 +174,7 @@ def armar_datos_clave(datos_clave: list[dict], cards: dict[str, dict], tema_de: 
                       historico: pd.DataFrame, indicadores: list[dict], ctx: F.Contexto | None) -> list[dict]:
     """Un dict por dato clave: etiqueta, valor, unidad, cambio, frescura (HTML), href, mini.
     `cards`: {nombre: card} de todas las páginas de tema; `tema_de`: {ítem: slug del tema}."""
+    historico, indicadores, _ = base_indice.rebasar(historico, indicadores)   # misma base que las cards (dic-2023)
     por_nombre = {i["nombre"]: i for i in indicadores}
     out = []
     for d in datos_clave:

@@ -36,6 +36,16 @@ def cargar(ruta: Path = RUTA) -> tuple[dict, ...]:
     return tuple(filas)
 
 
+CORTO_DE_FACTO = ("Gob. de facto", "De facto gov.")
+
+
 def para_js() -> list[dict]:
-    """[{fecha, es, en}] para el plugin del navegador."""
-    return [{"fecha": str(g["fecha"]), "es": g["es"], "en": g["en"]} for g in cargar()]
+    """[{fecha, es, en, corto, corto_en}] para el plugin del navegador. Los rótulos van horizontales (mejoras de
+    Norberto, Bloque 1.3): en el gráfico, los gobiernos de facto van con la forma corta; la lista, en la nota."""
+    out = []
+    for g in cargar():
+        d = {"fecha": str(g["fecha"]), "es": g["es"], "en": g["en"]}
+        if g.get("de_facto"):
+            d["corto"], d["corto_en"] = CORTO_DE_FACTO
+        out.append(d)
+    return out

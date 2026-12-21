@@ -105,7 +105,15 @@ class TestHtml(unittest.TestCase):
     def test_plugin_registrado(self):
         src = (RAIZ / "dashboard.py").read_text(encoding="utf-8")
         self.assertIn("Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero, lineasGobierno)", src)
-        self.assertIn("localStorage.getItem('coy_gobiernos') === '1'", src)
+        # mejoras de Norberto, Bloque 1.3: prendido de entrada salvo que alguien lo haya apagado
+        self.assertIn("localStorage.getItem('coy_gobiernos') !== '0'", src)
+
+    def test_de_facto_con_rotulo_corto(self):
+        filas = gobiernos.para_js()
+        df = [g for g in filas if g["es"].startswith("Gobierno de facto")]
+        self.assertTrue(df)
+        self.assertTrue(all(g["corto"] == "Gob. de facto" and g["corto_en"] == "De facto gov." for g in df))
+        self.assertTrue(all("corto" not in g for g in filas if not g["es"].startswith("Gobierno de facto")))
 
 
 if __name__ == "__main__":

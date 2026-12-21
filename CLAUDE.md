@@ -332,6 +332,21 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
   Tablas: `sitio.JS_TABLAS` mete toda `table.tabla` en un `.tabla-scroll` y le pone `.desborda` si es más ancha que la
   pantalla (primera columna fija y sombra). Minis con carga diferida (`perezoso`, IntersectionObserver). Prueba con
   Playwright en iPhone SE/14 (WebKit sin requestFullscreen) y Pixel 7, ES y EN. Tests: `TestRevisionMobile`.
+- **Gráficos: base dic-2023, Máx, gobiernos y "Elegí tu rango"** (mejoras de Norberto, Bloque 1, 18/12/2026;
+  `PROMPT_mejoras_norberto.md`). (1) `base_indice.py`: toda serie cuya `unidad` empieza con "índice" se DIBUJA con
+  dic-2023 = 100 (promedio del período que contiene dic-2023 según la frecuencia: diciembre, 4.º trimestre, 2.º semestre o
+  2023), en una copia del histórico (`dashboard.generar` y `pagina_home.armar_datos_clave`); unidad "índice dic-2023 = 100"
+  y la frase `base_indice.NOTA_ES/EN` al final de la nota. Histórico, CSV de /descargas/ y diccionario conservan la base de
+  la fuente. `rebase_vista` también rebasa en dic-2023. `base_propia: true` = no se rebasa (CER, ICL, confianza del
+  consumidor, PTF/ARKLEMS con base en su primer año). Una serie sin dato en dic-2023 queda con su base y sale un
+  `::warning title=Base dic-2023`. (2) Vista inicial = Máx (5A en las cards sin Máx); máx./mín. del pie = toda la serie.
+  (3) Botón "Gobiernos" PRENDIDO de entrada (localStorage `coy_gobiernos` = '0' sólo si alguien lo apagó); rótulos
+  horizontales en hasta 3 renglones (2 en el celular), los de facto como "Gob. de facto" (`gobiernos.para_js`), y el
+  gobierno en curso al principio del rango en el borde izquierdo. (4) "Rango…" -> "Elegí tu rango" con Desde/Hasta
+  precargados con la primera y la última fecha. (5) Eje parejo: el eje X es categórico y las diarias largas llevan el
+  tramo de más de 2 años submuestreado (`MAX_PUNTOS_VIEJOS`); si el rango toma los dos tramos, el JS (`parejo`, con
+  `paso_viejo`/`corte_reciente` de la serie) le aplica el mismo paso al reciente, para que el tiempo no se comprima a la
+  izquierda en Máx; las líneas de gobierno van en el primer punto visible desde la asunción. Tests: `tests/test_base_indice.py`.
 - **Estado del mercado en el header de la home** (12/12/2026): "mercado: en rueda, cada 30 s" sólo en día hábil de 11 a
   17 h AR; si no, "mercado: cierre del vie 11/12" (`pagina_home.estado_mercado`; el navegador lo recalcula cada minuto,
   `JS_MERCADO`, con los feriados en `data-feriados`). Tests: `TestEstadoMercado`.

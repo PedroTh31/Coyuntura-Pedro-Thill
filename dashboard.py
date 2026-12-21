@@ -22,6 +22,7 @@ import dataclasses
 import titulares
 import transformaciones
 import gobiernos
+import base_indice
 import sitio
 import descargas
 import i18n
@@ -830,15 +831,23 @@ def _ids_csv(ind, fuentes_csv):
 
 def rebase_vista(historico, indicadores):
     """`rebase_vista: true` en un overlay (yaml): cada serie que dibuja se guarda en niveles y se rebasa a
-    100 recién acá, en el primer mes del `desde` de la card (si ese mes no tiene dato, en el primero
+    100 recién acá: en dic-2023 (base común de los índices, `base_indice.py`, mejoras de Norberto) o, con
+    `base_propia: true`, en el primer mes del `desde` de la card (si ese mes no tiene dato, en el primero
     posterior). Así una respuesta parcial de la fuente nunca mezcla bases en el histórico guardado
-    (#23 de PENDIENTES). Devuelve una copia; las series sin dato desde el `desde` quedan como estaban."""
+    (#23 de PENDIENTES). Devuelve una copia; las series sin dato en la base quedan como estaban."""
     overlays = [i for i in indicadores if i.get("vista") == "overlay" and i.get("rebase_vista")]
     if not overlays:
         return historico
     h = historico.copy()
     fechas = pd.to_datetime(h["fecha"])
     for ind in overlays:
+        if not ind.get("base_propia"):
+            for nombre in ind["series"]:
+                filas = (h["indicador"] == nombre)
+                b = base_indice.base_de(h.loc[filas, "fecha"], h.loc[filas, "valor"]) if filas.any() else None
+                if b:
+                    h.loc[filas, "valor"] = h.loc[filas, "valor"] / b * 100
+            continue
         base_fecha = pd.to_datetime(ind.get("desde", DESDE_GENERAL)).to_period("M").to_timestamp()
         for nombre in ind["series"]:
             filas = (h["indicador"] == nombre)
@@ -992,16 +1001,19 @@ def _csv_en(ids):
             f"or matching): {', '.join(sorted(ids))}.")
 
 
-def _nota_con_fuente(nota, usos, ids_csv=None):
+def _nota_con_fuente(nota, usos, ids_csv=None, base_comun=False):
     """Nota metodológica + 'Fuente: INDEC (API ...)' o 'Fuente: INDEC vía ...' (Bloque A4) + 'Datos vía
-    CSV de distribución de datos.gob.ar' mientras se use ese fallback (fuentes_datos_gob.py)."""
+    CSV de distribución de datos.gob.ar' mientras se use ese fallback (fuentes_datos_gob.py) + la base común
+    dic-2023 = 100 de los índices (base_indice.py)."""
     from fuentes_indec import describir_fuente
     from fuentes_datos_gob import describir_csv
-    partes = [p for p in (nota, describir_fuente(usos), describir_csv(ids_csv or [])) if p]
+    base_es = base_indice.NOTA_ES if base_comun else None
+    partes = [p for p in (nota, describir_fuente(usos), describir_csv(ids_csv or []), base_es) if p]
     completa = " ".join(partes) if partes else nota
     base_en = i18n.nota_en(nota)
     if completa and (base_en or not nota):
-        en = [p for p in (base_en, _fuente_en(describir_fuente(usos)), _csv_en(ids_csv or [])) if p]
+        en = [p for p in (base_en, _fuente_en(describir_fuente(usos)), _csv_en(ids_csv or []),
+                          base_indice.NOTA_EN if base_comun else None) if p]
         if en:
             _NOTA_EN[completa] = " ".join(en)
     return completa
@@ -1215,6 +1227,10 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
         anio = hoy.year
     OUT.mkdir(parents=True, exist_ok=True)
     historico = rebase_vista(historico, config_indicadores)   # overlays en niveles -> base 100 al dibujar
+    # Mejoras de Norberto, Bloque 1.1: todo índice con dic-2023 = 100 (sólo al dibujar; unidad nueva en la copia).
+    historico, config_indicadores, _sin_base = base_indice.rebasar(historico, config_indicadores)
+    for n in _sin_base:
+        print(f"::warning title=Base dic-2023::'{n}' no tiene dato en dic-2023: queda con la base de la fuente")
     historico = cortar_comun(historico, config_indicadores)   # overlays hasta el último período común
     charts, series_js, semaforo, fecha_sem = [], [], [], ""
     tablas = defaultdict(list)
@@ -1227,7 +1243,7 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
         nombre = ind["nombre"]; bloque = ind["bloque"]; grupo = ind.get("grupo", "Otros")
         unidad = ind.get("unidad", "")
         usos = _usos_indec(ind, fuentes_indec)
-        nota = _nota_con_fuente(ind.get("nota"), usos, _ids_csv(ind, fuentes_csv))
+        nota = _nota_con_fuente(ind.get("nota"), usos, _ids_csv(ind, fuentes_csv), ind.get("base_comun"))
         solo_serie = bool(tema is not None and ind.get("solo_componente") and ind.get("pagina_serie") == tema["slug"])
         if ind.get("solo_componente") and not solo_serie:
             continue  # sólo alimenta un 'vista' compuesta; no tiene tarjeta propia
@@ -1318,7 +1334,8 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
                       and frescura.frecuencia_de(ind, serie["fecha"]) in (None, "diaria") else None)
         charts.append(dict(i=idx, nombre=nombre, bloque=bloque, grupo=grupo,
             unidad=unidad, valor=titulares.fmt_valor(ult, unidad), pct=pct, marca_fecha=marca_fecha,
-            maxv=titulares.fmt_valor(s["valor"].max(), unidad), minv=titulares.fmt_valor(s["valor"].min(), unidad),
+            # máx./mín. de toda la serie: la vista inicial es Máx (mejoras de Norberto, Bloque 1.2)
+            maxv=titulares.fmt_valor(serie["valor"].max(), unidad), minv=titulares.fmt_valor(serie["valor"].min(), unidad),
             nota_num=nota_num,
             sube_es_bueno=ind.get("sube_es_bueno", False), neutral=ind.get("neutral", False),
             subtitulo=ind.get("subtitulo"), acumulando=acumulando, sin_filtros=bool(acumulando),
@@ -1341,6 +1358,7 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
             corte_reciente = serie["fecha"].max() - pd.DateOffset(years=2)
             reciente = serie[serie["fecha"] >= corte_reciente]
             vieja = serie[serie["fecha"] < corte_reciente]
+            paso = 1
             if len(vieja) > MAX_PUNTOS_VIEJOS:
                 paso = -(-len(vieja) // MAX_PUNTOS_VIEJOS)  # ceil division
                 vieja = vieja.iloc[::paso]
@@ -1361,7 +1379,10 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
                 x=s_x, y=s_y,  # Datos filtrados (default)
                 full_x=full_x, full_y=full_y, full_dates=full_dates,  # Todos los datos
                 min_date=serie["fecha"].min().isoformat(), max_date=serie["fecha"].max().isoformat(),
-                eventos=ind.get("eventos")))
+                eventos=ind.get("eventos"),
+                # eje categórico: con el tramo viejo submuestreado, el JS (parejo) le aplica el mismo paso al
+                # reciente cuando el rango toma los dos, para que el tiempo no se comprima a la izquierda
+                paso_viejo=paso if paso > 1 else None, corte_reciente=corte_reciente.isoformat() if paso > 1 else None))
             if grave:
                 _extender_hasta_hoy(series_js[-1], hoy)
         idx += 1
@@ -1572,20 +1593,22 @@ def _card_cell(c, solo_grafico=False):
     # Marca "sin datos nuevos desde MM/AAAA" (dinámica, ver generar(); sólo páginas sin línea de frescura)
     marca_html = f'<div class="marca-fecha">⏸ {c["marca_fecha"]}</div>' if c.get("marca_fecha") else ""
     marca_html += _aviso_html(c)
-    # Selector de rango (D5): "Vista: desde mmm-aa · 6M · 1A · 5A · Máx · Rango…". La vista inicial es el
-    # `desde` del yaml. Mismos atributos de siempre (class="filtro" data-rango="..."): el JS de filtrado
-    # (calcFechaCorte/filtrarDatos/aplicarFiltro) no cambia salvo el corte nuevo de 6 meses.
+    # Selector de rango (D5): "Vista: desde mmm-aa · 6M · 1A · 5A · Máx · Elegí tu rango". Mejoras de Norberto
+    # (Bloque 1.2 y 1.4): la vista inicial es Máx (5A en las cards sin Máx), para que el gráfico cuente la historia
+    # larga y se achique desde ahí; "Rango…" pasa a ser "Elegí tu rango" con Desde/Hasta (el JS los completa con
+    # la primera y la última fecha de la serie). Mismos atributos de siempre (class="filtro" data-rango="...").
     filtros = ""
     if not c.get("sin_filtros"):
         opciones = [("default", c.get("desde_txt") or "Inicial"), ("6m", "6M"), ("1a", "1A"), ("5a", "5A"),
-                    ("todo", "Máx"), ("personalizado", "Rango…")]
+                    ("todo", "Máx"), ("personalizado", "Elegí tu rango")]
         if c.get("escala_larga") == "sin_max":   # negativos en niveles: sin log posible, sin Máx
             opciones = [o for o in opciones if o[0] != "todo"]
-        botones = "".join(f'<button class="filtro{" active" if k == "default" else ""}" data-rango="{k}">{t}</button>'
-                          for k, t in opciones)
+        inicial = "todo" if any(k == "todo" for k, _ in opciones) else "5a"
+        botones = "".join(f'<button class="filtro{" active" if k == inicial else ""}{" rango-btn" if k == "personalizado" else ""}"'
+                          f' data-rango="{k}">{t}</button>' for k, t in opciones)
         filtros = (f'<div class="filtros" data-idx="{i}"><span class="vista">Vista:</span>{botones}</div>'
-                   f'<div class="rango-custom" data-idx="{i}"><input type="date" class="rango-desde">'
-                   '<span>a</span><input type="date" class="rango-hasta"><button class="rango-aplicar">Aplicar</button></div>')
+                   f'<div class="rango-custom" data-idx="{i}"><label>Desde <input type="date" class="rango-desde"></label>'
+                   '<label>Hasta <input type="date" class="rango-hasta"></label><button class="rango-aplicar">Aplicar</button></div>')
     # Selector de rezago (Punto 2.1 del checklist storytelling): variantes precalculadas en Python
     # (_serie_combo_rezago), el click sólo cambia qué array se muestra.
     rezago_btns = ""
@@ -2610,35 +2633,49 @@ const lineaCero = {
     ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
   },
 };
-// Bloque 6.1 (ronda post-Twitter): líneas de gobierno, grises punteadas e iguales para todos, con el rótulo vertical
-// arriba. Sólo si el botón "Gobiernos" está prendido (chart.$gob) y la asunción cae dentro del rango visible: la línea
-// va entre el último dato anterior a la asunción y el primero desde ella. Un rótulo que se pisaría con el anterior no
-// se escribe (la línea sí).
+// Bloque 6.1 (ronda post-Twitter): líneas de gobierno, grises punteadas e iguales para todos. Sólo si el botón
+// "Gobiernos" está prendido (chart.$gob) y la asunción cae dentro del rango visible: la línea va entre el último dato
+// anterior a la asunción y el primero desde ella. Mejoras de Norberto (Bloque 1.3): rótulos HORIZONTALES arriba, a la
+// derecha de su línea, en hasta 3 renglones para que no se pisen (el rótulo que no entra en ninguno no se escribe; la
+// línea sí), más el gobierno en curso al principio del rango, en el borde izquierdo. En el gráfico va la forma
+// corta (g.corto, "Gob. de facto"); el detalle, en la nota.
 const lineasGobierno = {
   id:'lineasGobierno',
   afterDatasetsDraw(chart) {
     const s = chart.$serie;
     if (!chart.$gob || !s || !s.full_dates || !s.full_x) return;
-    const pos = new Map(chart.data.labels.map((l, k) => [l, k]));
     const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
-    let previo = -Infinity;
+    const alto = CELULAR ? 14 : 13, renglones = CELULAR ? 2 : 3, fin = new Array(renglones).fill(-Infinity);
     ctx.save();
-    ctx.font = `${CELULAR ? 11 : 10}px ${FUENTE}`; ctx.textBaseline = 'bottom';
+    ctx.font = `11px ${FUENTE}`; ctx.textBaseline = 'top';
+    const rotulo = (txt, x0, r) => {
+      const w = ctx.measureText(txt).width, y0 = a.top + 2 + r * alto;
+      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(x0 - 2, y0 - 1, w + 4, alto - 1);   // legible sobre la serie
+      ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, x0, y0);
+      fin[r] = x0 + w;
+    };
+    // el gobierno en curso al principio del rango visible, en el borde izquierdo (sin línea)
+    const k0 = s.full_x.indexOf(chart.data.labels[0]);
+    const d0 = k0 >= 0 ? s.full_dates[k0].slice(0, 10) : null;
+    const previo = d0 ? GOBIERNOS.filter(g => g.fecha <= d0).pop() : null;
+    if (previo) rotulo(en ? (previo.corto_en || previo.en) : (previo.corto || previo.es), a.left + 3, 0);
+    // primer punto VISIBLE desde la asunción (con el eje submuestreado, el día exacto puede no estar dibujado)
+    const kDe = new Map(s.full_x.map((l, k) => [l, k]));
+    const fechaDe = (l) => { const k = kDe.get(l); return k === undefined ? null : s.full_dates[k].slice(0, 10); };
     GOBIERNOS.forEach(g => {
-      const k = s.full_dates.findIndex(d => d.slice(0, 10) >= g.fecha);
-      if (k <= 0) return;
-      const j = pos.get(s.full_x[k]);
-      if (j === undefined || j <= 0) return;
+      if (s.full_dates[0].slice(0, 10) >= g.fecha) return;
+      const j = chart.data.labels.findIndex(l => { const f = fechaDe(l); return f !== null && f >= g.fecha; });
+      if (j <= 0) return;
       const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
       ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
       ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
-      if (px - previo >= (CELULAR ? 16 : 12)) {   // en el celular, sólo rótulos que no se pisan (la línea va igual)
-        ctx.save(); ctx.translate(px + 2, a.top + 2); ctx.rotate(Math.PI / 2);
-        const txt = en ? g.en : g.es, w = ctx.measureText(txt).width;
-        ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(-1, -12, w + 2, 13);   // legible sobre la serie
-        ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, 0, 0); ctx.restore();
-        previo = px;
-      }
+      ctx.setLineDash([]);
+      const txt = en ? (g.corto_en || g.en) : (g.corto || g.es), w = ctx.measureText(txt).width;
+      // a la derecha de la línea; si no entra antes del borde, a la izquierda
+      const x0 = px + 3 + w <= a.right ? px + 3 : px - 3 - w;
+      if (x0 < a.left) return;
+      const r = fin.findIndex(f => x0 >= f + 6);
+      if (r >= 0) rotulo(txt, x0, r);
     });
     ctx.restore();
   },
@@ -2697,6 +2734,16 @@ function calcFechaCorte(rango) {
     case 'todo': return '1900-01-01';
     default: return null;
   }
+}
+
+// Densidad pareja en el eje categórico: si el rango toma el tramo viejo submuestreado (paso_viejo, Python), el
+// reciente va con el mismo paso, contado desde el último dato (que queda siempre). Sin esto, en Máx 20 años de
+// una diaria ocupaban la mitad del ancho y los 2 últimos la otra mitad.
+function parejo(s, indices) {
+  if (!s.paso_viejo || !indices.length || s.full_dates[indices[0]] >= s.corte_reciente) return indices;
+  const viejos = indices.filter(i => s.full_dates[i] < s.corte_reciente);
+  const nuevos = indices.filter(i => s.full_dates[i] >= s.corte_reciente);
+  return viejos.concat(nuevos.filter((_, k) => (nuevos.length - 1 - k) % s.paso_viejo === 0));
 }
 
 function filtrarDatos(s, rango) {
@@ -2779,7 +2826,7 @@ function filtrarDatos(s, rango) {
     return { x: s.x, y: s.y, flujo: s.flujo };
   }
   const fechaCorte = calcFechaCorte(rango);
-  const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+  const indices = parejo(s, s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0));
   if (indices.length === 0) {
     return { x: s.x, y: s.y, flujo: s.flujo };
   }
@@ -2832,7 +2879,7 @@ function calcularEjeIncidencia(s, indices) {
 // usuario en vez de uno de los 5 rangos fijos).
 function filtrarDatosPersonalizado(s, desde, hasta) {
   const hastaCmp = hasta + 'T23:59:59';
-  const indices = s.full_dates.map((d, i) => (d >= desde && d <= hastaCmp) ? i : -1).filter(i => i >= 0);
+  const indices = parejo(s, s.full_dates.map((d, i) => (d >= desde && d <= hastaCmp) ? i : -1).filter(i => i >= 0));
   if (s.kind === 'overlay' || s.kind === 'incidencia') {
     const resultado = { x: indices.map(i => s.full_x[i]), datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) })) };
     if (s.kind === 'incidencia') resultado.eje = calcularEjeIncidencia(s, indices);
@@ -3364,7 +3411,22 @@ document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
   });
 });
 
-// Botón "Gobiernos" (Bloque 6.1): apagado de entrada; el navegador recuerda la elección para todas las series.
+// Mejoras de Norberto (Bloque 1.2 y 1.4): cada gráfico abre en el rango activo que marcó Python (Máx, o 5A en las
+// cards sin Máx) y "Elegí tu rango" arranca con la primera y la última fecha de la serie.
+document.querySelectorAll('.filtros[data-idx] .filtro[data-rango].active').forEach(btn => {
+  const idx = parseInt(btn.closest('.filtros').dataset.idx), s = SERIE_POR_I[idx];
+  if (!s || !charts[idx]) return;
+  const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+  if (custom && s.full_dates && s.full_dates.length) {
+    const d0 = s.full_dates[0].slice(0, 10), d1 = s.full_dates[s.full_dates.length - 1].slice(0, 10);
+    custom.querySelectorAll('input[type=date]').forEach(inp => { inp.min = d0; inp.max = d1; });
+    custom.querySelector('.rango-desde').value = d0; custom.querySelector('.rango-hasta').value = d1;
+  }
+  if (btn.dataset.rango !== 'default' && s.full_dates) reaplicarRango(idx, s);
+});
+
+// Botón "Gobiernos" (Bloque 6.1; mejoras de Norberto, Bloque 1.3): PRENDIDO de entrada; el navegador recuerda si
+// alguien lo apagó, para todas las series.
 document.querySelectorAll('.gob-sel .filtro[data-gob]').forEach(btn => {
   const idx = parseInt(btn.closest('.gob-sel').dataset.idx);
   const poner = (on) => {
@@ -3374,8 +3436,8 @@ document.querySelectorAll('.gob-sel .filtro[data-gob]').forEach(btn => {
     const nt = document.querySelector(`.gob-nota[data-idx='${idx}']`); if (nt) nt.hidden = !on;
     ch.update('none');
   };
-  let on = false;
-  try { on = localStorage.getItem('coy_gobiernos') === '1'; } catch (e) { /* sin almacenamiento */ }
+  let on = true;
+  try { on = localStorage.getItem('coy_gobiernos') !== '0'; } catch (e) { /* sin almacenamiento */ }
   poner(on);
   btn.addEventListener('click', () => {
     const nuevo = !btn.classList.contains('active');
