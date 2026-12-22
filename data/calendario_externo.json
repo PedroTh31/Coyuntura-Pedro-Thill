@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -246,7 +246,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -516,15 +516,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1019,11 +1019,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1108,7 +1108,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1193,7 +1193,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1373,7 +1373,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2108,7 +2108,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2185,7 +2185,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2310,7 +2310,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2459,7 +2459,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2878,13 +2878,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3205,11 +3205,21 @@
      "titulo_en": "BCRA Communication “B” 13278 (in Spanish): Medio Electrónico de Pago (MEP). Cámaras Electrónicas de Compensación (CEC). Horarios Especiales",
      "titulo_fuente": "Medio Electrónico de Pago (MEP). Cámaras Electrónicas de Compensación (CEC). Horarios Especiales",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/B13278.pdf"
+    },
+    {
+     "fecha": "2026-12-22",
+     "hora": null,
+     "numero": 8529,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8529: Disposiciones judiciales originadas en juicios entablados por ARCA. Actualización del texto ordenado",
+     "titulo_en": "BCRA Communication “A” 8529 (in Spanish): Disposiciones judiciales originadas en juicios entablados por ARCA. Actualización del texto ordenado",
+     "titulo_fuente": "Disposiciones judiciales originadas en juicios entablados por ARCA. Actualización del texto ordenado",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8529.pdf"
     }
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -3824,7 +3834,7 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -3839,7 +3849,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -3914,7 +3924,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-22T11:30:58-03:00",
+   "bajado": "2026-12-22T14:18:53-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",
