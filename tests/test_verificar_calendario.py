@@ -134,7 +134,8 @@ class TestVentanas(unittest.TestCase):
                           for p in v] for k, v in POR_MES.items()}
         d, s, _, _ = V.verificar(date(2026, 11, 7), cfg(), {"meses": {}},
                                  lambda a, m, exigir_publicaciones=False: renombrada[(a, m)], oficiales_ok)
-        self.assertEqual([k for k, _ in s], ["falta:ipc"])
+        self.assertEqual([k for k, _ in s if not k.startswith("sin_tema:")], ["falta:ipc"])
+        self.assertTrue(any(k.startswith("sin_tema:") for k, _ in s))   # el título nuevo tampoco tiene página temática
 
 
 class TestFeriadosYDiasHabiles(unittest.TestCase):

@@ -22,6 +22,7 @@ import pandas as pd
 
 import calendario_indec as C
 import frescura as F
+import indec_temas
 
 DIAS_SEMANA = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]
 ORDINALES = {1: "primer", 2: "segundo", 3: "tercer", 4: "cuarto"}
@@ -155,13 +156,10 @@ def fin_ventana(ctx: F.Contexto) -> date:
     return semanas(ctx.hoy)[0]
 
 
-URL_CALENDARIO_INDEC = "https://www.indec.gob.ar/indec/web/Calendario-Fecha-0"
-
-
 def link_indec(d: dict) -> str:
-    """Bloque 3 (todo clickeable): el informe que linkea el calendario del INDEC si ya salió; si no, el calendario
-    oficial del INDEC."""
-    return d.get("link") or URL_CALENDARIO_INDEC
+    """Bloque 3 (todo clickeable): el informe que linkea el calendario del INDEC si ya salió; si no, la página
+    temática de esa estadística en indec.gob.ar (ronda dic-26, Bloque 3: nunca el calendario del INDEC)."""
+    return indec_temas.link(d)
 
 
 def _link(e: dict) -> str | None:

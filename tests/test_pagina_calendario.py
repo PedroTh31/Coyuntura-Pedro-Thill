@@ -209,9 +209,11 @@ class TestHtml(unittest.TestCase):
 
     def test_las_publicaciones_que_no_usa_el_monitor_van_ocultas(self):
         h = self._html()
-        # Bloque 3: con link (el calendario oficial si no salió) y en el grupo "INDEC: otras", oculto de entrada
+        # Bloque 3: con link (la página temática si no salió: ronda dic-26, nunca el calendario del INDEC) y en el
+        # grupo "INDEC: otras", oculto de entrada
         self.assertIn('<div class="m-otra" data-g="indec_otras" data-k="datos"><a href="https://www.indec.gob.ar/indec/web/'
-                      'Calendario-Fecha-0">Índice de producción industrial pesquero (IPI pesquero)</a></div>', h)
+                      'Nivel4-Tema-3-50-169">Índice de producción industrial pesquero (IPI pesquero)</a></div>', h)
+        self.assertNotIn('Calendario-Fecha-0">', h.split("Fechas:")[0])
         self.assertIn(".m-otra { display:none;", h)
         self.assertIn('data-f="indec_otras"', h)
         self.assertIn("q.has('ocultar') ? q.get('ocultar') : 'indec_otras,bcra_com_c'", h)

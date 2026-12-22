@@ -113,6 +113,13 @@ def verificar(hoy: date, cfg: dict, cache: dict, bajar=C.bajar_mes, oficiales=fe
                           f"No aparece '{p['nombre']}' en el calendario del INDEC entre este mes y los "
                           f"{p['meses_siguientes_alerta']} siguientes: posible cambio de título "
                           f"(patrón: {p['titulo_regex']})."))
+    # Ronda dic-26, Bloque 3: un título del calendario sin página temática linkea a "Informes técnicos" hasta
+    # sumarlo a fuentes/indec_temas.yaml (sólo los que todavía no salieron: los publicados ya traen su informe).
+    import indec_temas
+    from agenda import _sin_periodo
+    for t in indec_temas.sin_tema([_sin_periodo(x.titulo) for x in pubs if x.fecha >= hoy and not x.link]):
+        semanales.append((f"sin_tema:{t[:60]}", f"La publicación del INDEC '{t}' no tiene página temática en "
+                          "fuentes/indec_temas.yaml: su evento linkea a 'Informes técnicos' del INDEC hasta sumarla."))
     try:
         semanales += chequear_feriados(cfg, hoy, oficiales)
     except Exception as e:

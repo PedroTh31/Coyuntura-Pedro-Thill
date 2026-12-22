@@ -42,19 +42,27 @@ CFG = {"publicaciones": [
 ]}
 
 
-def _pubs(*filas):
-    return [{"fecha": f, "hora": h, "periodo": F.parsear_periodo_indec(p)} for f, h, p in filas]
+TITULOS = {"ipc": "Índice de precios al consumidor (IPC). Cobertura nacional", "salarios": "Índice de salarios",
+           "ica": "Intercambio comercial argentino (ICA). Bienes", "eph": "Mercado de trabajo. Tasas e indicadores socioeconómicos (EPH)",
+           "avance": "Informe de avance del nivel de actividad"}
+URL_IPC = "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31"
+URL_SALARIOS = "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-61"
+
+
+def _pubs(*filas, clave=None):
+    return [{"fecha": f, "hora": h, "periodo": F.parsear_periodo_indec(p),
+             **({"titulo": f"{TITULOS[clave]}. {p}"} if clave else {})} for f, h, p in filas]
 
 
 FECHAS = {
     "ipc": _pubs(("2026-10-13", "16:00", "Septiembre de 2026"), ("2026-11-12", "16:00", "Octubre de 2026"),
-                 ("2026-12-15", "16:00", "Noviembre de 2026"), ("2027-01-14", "16:00", "Diciembre de 2026")),
+                 ("2026-12-15", "16:00", "Noviembre de 2026"), ("2027-01-14", "16:00", "Diciembre de 2026"), clave="ipc"),
     "salarios": _pubs(("2026-10-21", "16:00", "Agosto de 2026"), ("2026-11-13", "16:00", "Septiembre de 2026"),
-                      ("2026-12-16", "16:00", "Octubre de 2026")),
+                      ("2026-12-16", "16:00", "Octubre de 2026"), clave="salarios"),
     "ica": _pubs(("2026-10-19", "16:00", "Septiembre de 2026"), ("2026-11-19", "16:00", "Octubre de 2026"),
-                 ("2026-12-18", "16:00", "Noviembre de 2026")),
-    "eph": _pubs(("2026-09-17", "16:00", "Segundo trimestre de 2026"), ("2026-12-18", "16:00", "Tercer trimestre de 2026")),
-    "avance": _pubs(("2026-09-17", "16:00", "Segundo trimestre de 2026"), ("2026-12-16", "16:00", "Tercer trimestre de 2026")),
+                 ("2026-12-18", "16:00", "Noviembre de 2026"), clave="ica"),
+    "eph": _pubs(("2026-09-17", "16:00", "Segundo trimestre de 2026"), ("2026-12-18", "16:00", "Tercer trimestre de 2026"), clave="eph"),
+    "avance": _pubs(("2026-09-17", "16:00", "Segundo trimestre de 2026"), ("2026-12-16", "16:00", "Tercer trimestre de 2026"), clave="avance"),
 }
 BAJADO = "2026-11-07T06:20:00-03:00"
 MESES = {m: BAJADO for m in ("2026-09", "2026-10", "2026-11", "2026-12", "2027-01", "2027-02")}
@@ -97,7 +105,7 @@ class TestCalendario(unittest.TestCase):
     def test_dia_del_ipc(self):
         c = cal(datetime(2026, 11, 12, 6, 30))
         self.assertEqual(c["hoy"], [{"titulo": "IPC de octubre", "fuente": "INDEC", "hora": "16 h",
-                                     "url": A.URL_CALENDARIO_INDEC}])   # sin informe todavía: el calendario oficial
+                                     "url": URL_IPC}])   # sin informe todavía: la página temática (ronda dic-26)
         self.assertEqual([s["titulos"] for s in c["semana"]], [["Índice de salarios de septiembre"]])
         self.assertFalse(c["primer_habil_semana"])
 
@@ -330,7 +338,7 @@ class TestAgendaBloque3(unittest.TestCase):
                                    if d["fecha"] == "2026-11-12" else d for d in FECHAS["ipc"]])
         c = cal(datetime(2026, 11, 12, 18, 0), fechas=fechas)
         self.assertTrue(c["hoy"][0]["url"].endswith("ipc_11_26.pdf"))
-        self.assertEqual(c["semana"][0]["urls"], [A.URL_CALENDARIO_INDEC])
+        self.assertEqual(c["semana"][0]["urls"], [URL_SALARIOS])   # futuro: página temática, nunca el calendario
 
     def test_mail_sin_organismos_fuera_del_mail(self):
         c = ctx(datetime(2026, 11, 12, 6, 30))

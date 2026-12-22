@@ -469,7 +469,8 @@ externos:
     url: "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm"
     url_indice_mes: "https://www.federalreserve.gov/newsevents/calendar.htm"
     eventos:
-      - {tipo: decision, titulo: "Decisión de tasa (FOMC)"}
+  # ronda dic-26, Bloque 3: link a la página de las decisiones (verificada el 22/12/2026), no al calendario de reuniones
+      - {tipo: decision, titulo: "Decisión de tasa (FOMC)", url: "https://www.federalreserve.gov/monetarypolicy/fomc.htm"}
     # RSS oficial de comunicados de política monetaria (https://www.federalreserve.gov/feeds/feeds.htm).
     publicados:
       url: "https://www.federalreserve.gov/feeds/press_monetary.xml"
@@ -482,7 +483,8 @@ externos:
     meses_alerta: 3
     url: "https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html"
     eventos:
-      - {tipo: decision, titulo: "Decisión de tasa (BCE)",
+  # ronda dic-26, Bloque 3: link a la página de las decisiones (verificada el 22/12/2026), no al calendario de reuniones
+      - {tipo: decision, titulo: "Decisión de tasa (BCE)", url: "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html",
          regex: "^Governing Council of the ECB: monetary policy meeting\\b.*\\(Day 2\\)"}
   - id: boj
     en_mail: false   # Bloque 3 (decisión de Pedro del 04/12/2026): sólo en la página de la Agenda
@@ -493,7 +495,8 @@ externos:
     # Columna "Date of MPM": la decisión es el último día de la reunión ("immediately after", sin hora).
     url: "https://www.boj.or.jp/en/mopo/mpmsche_minu/index.htm"
     eventos:
-      - {tipo: decision, titulo: "Decisión de tasa (BoJ)"}
+  # ronda dic-26, Bloque 3: link a la página de las decisiones (verificada el 22/12/2026), no al calendario de reuniones
+      - {tipo: decision, titulo: "Decisión de tasa (BoJ)", url: "https://www.boj.or.jp/en/mopo/mpmdeci/state_all/index.htm"}
   - id: boe
     en_mail: false   # Bloque 3 (decisión de Pedro del 04/12/2026): sólo en la página de la Agenda
     organismo: "BoE"
@@ -502,7 +505,8 @@ externos:
     # "MPC announcements on Bank Rate": un anuncio por fila de "<año> confirmed dates" (sin hora).
     url: "https://www.bankofengland.co.uk/monetary-policy/upcoming-mpc-dates"
     eventos:
-      - {tipo: decision, titulo: "Decisión de tasa (BoE)"}
+  # ronda dic-26, Bloque 3: link a la página de las decisiones (verificada el 22/12/2026), no al calendario de reuniones
+      - {tipo: decision, titulo: "Decisión de tasa (BoE)", url: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/monetary-policy-summary-and-minutes"}
   - id: bcra
     organismo: "BCRA"
     zona: "America/Argentina/Buenos_Aires"

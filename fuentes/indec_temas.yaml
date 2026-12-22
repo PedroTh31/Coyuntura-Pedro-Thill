@@ -1,0 +1,73 @@
+# Página temática del INDEC de cada publicación del calendario (ronda dic-26, Bloque 3): adonde linkea un evento del
+# INDEC ANTES de publicarse (después linkea el informe que trae el calendario). Nunca al calendario del INDEC.
+#
+# `empieza`: comienzo del título del calendario del INDEC (sin mayúsculas ni el período; gana el más largo).
+# `url`: página Nivel4 del INDEC (www.indec.gob.ar/indec/web/Nivel4-Tema-...).
+# `evidencia`:
+#   - pdf:<prefijo>  = verificado el 22/12/2026: los informes de prensa de esa publicación que linkeó el calendario
+#     (/uploads/informesdeprensa/<prefijo>_MM_AA...pdf) son los que lista esa página temática (y ninguna otra).
+#   - nombre        = la página temática lleva el nombre de la publicación (sin informe linkeado todavía, o el
+#     prefijo aparece en dos páginas: se eligió la del mismo nombre).
+# Un título del calendario sin entrada acá linkea a "Informes técnicos" del INDEC y verificar_calendario.py avisa a
+# Pedro (semanal) para sumarlo. Para revisar: la página del tema es /Nivel4/Tema/<a>/<b>/<c> (fragmento HTML que
+# carga el sitio con requests; la página completa se arma con JS).
+temas:
+  - {empieza: "accesos a internet", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-26-153", evidencia: "pdf:internet"}
+  - {empieza: "argentine foreign trade statistics", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40", evidencia: "pdf:i_argent"}
+  - {empieza: "balanza de pagos", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-35-45", evidencia: "pdf:bal"}
+  - {empieza: "bases de microdatos de la encuesta permanente de hogares", url: "https://www.indec.gob.ar/indec/web/Institucional-Indec-BasesDeDatos-1", evidencia: "link del calendario a las bases de la EPH"}
+  - {empieza: "complejos exportadores", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-39", evidencia: "pdf:complejos"}
+  - {empieza: "cuenta de energía", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-1-51-175", evidencia: "pdf:cuenta_energia"}
+  - {empieza: "cuenta de emisiones al aire", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-1-51-176", evidencia: "nombre"}
+  - {empieza: "cuenta de generación del ingreso", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-49", evidencia: "pdf:cgi"}
+  - {empieza: "remuneración al trabajo asalariado", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-49", evidencia: "pdf:cgi_sexo_edad"}
+  - {empieza: "cuenta satélite de cultura", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-28-154", evidencia: "nombre (pdf:csc también en Cuentas satélite)"}
+  - {empieza: "cuenta satélite de turismo", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-141", evidencia: "nombre (pdf:cst)"}
+  - {empieza: "cuentas por sectores institucionales", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-118", evidencia: "pdf:cuentas_resto_del_mundo, cuentas_sectores_institucionales, cuentas_sociedades_financieras"}
+  - {empieza: "formación bruta de capital fijo del sector gobierno", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-118", evidencia: "pdf:formacion_capital_fijo"}
+  - {empieza: "dosier estadístico de personas mayores", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-21-130", evidencia: "nombre (Personas mayores)"}
+  - {empieza: "dosier estadístico en conmemoración del día mundial del niño", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-2-21-132", evidencia: "nombre (Niños, niñas y adolescentes)"}
+  - {empieza: "dosier estadístico en conmemoración del", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-44-171", evidencia: "nombre (Perspectiva de género: Día Internacional de la Mujer)"}
+  - {empieza: "dotación de personal de la administración pública", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-10-102", evidencia: "pdf:dotacion_personal_apn"}
+  - {empieza: "encuesta permanente de hogares (eph) total urbano. evolución de la distribución", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-60", evidencia: "nombre (pdf:eph_total_urbano_ingresos)"}
+  - {empieza: "encuesta permanente de hogares (eph) total urbano", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58", evidencia: "nombre (pdf:eph_total_urbano)"}
+  - {empieza: "eph total urbano", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58", evidencia: "nombre (pdf:eph_total_urbano)"}
+  - {empieza: "evolución de la distribución del ingreso", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-60", evidencia: "nombre (Distribución del ingreso; pdf:ingresos)"}
+  - {empieza: "encuesta nacional a grandes empresas", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-4-50", evidencia: "nombre (pdf:enge)"}
+  - {empieza: "encuesta de tendencia de negocios. industria manufacturera", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-52-187", evidencia: "pdf:etn_industria_manufacturera"}
+  - {empieza: "encuesta de tendencia de negocios. supermercados", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-52-186", evidencia: "pdf:etn_super_mayoristas"}
+  - {empieza: "encuesta de autoservicios mayoristas", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-1-168", evidencia: "pdf:autoservicios_mayoristas"}
+  - {empieza: "encuesta de comercios de electrodomésticos", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-1-37", evidencia: "pdf:electro"}
+  - {empieza: "encuesta de supermercados", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-1-34", evidencia: "pdf:super"}
+  - {empieza: "encuesta nacional de centros de compras", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-1-36", evidencia: "pdf:com"}
+  - {empieza: "encuesta de ocupación hotelera", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-13-56", evidencia: "nombre (pdf:eoh)"}
+  - {empieza: "estadísticas de productos industriales", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-18", evidencia: "nombre (Productos industriales)"}
+  - {empieza: "estadísticas de turismo internacional", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-13-55", evidencia: "pdf:eti"}
+  - {empieza: "estimador mensual de actividad económica", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-48", evidencia: "pdf:emae"}
+  - {empieza: "incidencia de la pobreza y la indigencia", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-46-152", evidencia: "pdf:eph_pobreza"}
+  - {empieza: "indicador sintético de servicios públicos", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-11-53", evidencia: "pdf:issp"}
+  - {empieza: "indicadores de condiciones de vida de los hogares", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-27-144", evidencia: "pdf:eph_indicadores_hogares"}
+  - {empieza: "indicadores de coyuntura de la actividad de la construcción", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-3-42", evidencia: "pdf:isac"}
+  - {empieza: "indicadores del sector energético", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-36-145", evidencia: "pdf:indicadores_energeticos"}
+  - {empieza: "industria farmacéutica", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-19", evidencia: "pdf:farm"}
+  - {empieza: "informe de avance del nivel de actividad", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47", evidencia: "pdf:pib"}
+  - {empieza: "informe de la industria de maquinaria agrícola", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-20", evidencia: "pdf:maq_agricola"}
+  - {empieza: "ingreso nacional y ahorro nacional", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-47", evidencia: "pdf:ingreso_ahorro_nac"}
+  - {empieza: "intercambio comercial argentino", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-40", evidencia: "pdf:ica"}
+  - {empieza: "medición de la productividad", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-9-190", evidencia: "nombre (Productividad y stock de capital)"}
+  - {empieza: "mercado de trabajo. tasas e indicadores", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-58", evidencia: "pdf:mercado_trabajo_eph"}
+  - {empieza: "origen provincial de las exportaciones", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-79", evidencia: "pdf:opex"}
+  - {empieza: "sistema de índices de precios mayoristas", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-32", evidencia: "pdf:ipm"}
+  - {empieza: "utilización de la capacidad instalada", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-15", evidencia: "pdf:capacidad"}
+  - {empieza: "valorización mensual de la canasta básica", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-149", evidencia: "pdf:canasta"}
+  - {empieza: "valorización mensual de la canasta de crianza", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-43-173", evidencia: "pdf:canasta_crianza"}
+  - {empieza: "índice de precios al consumidor", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-31", evidencia: "pdf:ipc"}
+  - {empieza: "índice de producción industrial manufacturero", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14", evidencia: "pdf:ipi_manufacturero"}
+  - {empieza: "índice de producción industrial minero", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-7-172", evidencia: "pdf:ipi_minero"}
+  - {empieza: "índice de producción industrial pesquero", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-50-169", evidencia: "pdf:ipi_pesquero"}
+  - {empieza: "índice de salarios", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-4-31-61", evidencia: "pdf:salarios"}
+  - {empieza: "índice del costo de la construcción", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-5-33", evidencia: "pdf:icc"}
+  - {empieza: "índices de patentamientos", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-11-160", evidencia: "pdf:patentamientos"}
+  - {empieza: "índices de precios y cantidades del comercio exterior", url: "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-2-41", evidencia: "nombre (pdf:ipcext también en Precios)"}
+  - {empieza: "indec informa", url: "https://www.indec.gob.ar/indec/web/Institucional-Indec-Publicaciones", evidencia: "nombre (Publicaciones del INDEC, que lista INDEC Informa)"}
+  - {empieza: "sistema integrado de estadísticas sociales", url: "https://shiny.indec.gob.ar/sies/", evidencia: "link del calendario (aplicación del SIES)"}

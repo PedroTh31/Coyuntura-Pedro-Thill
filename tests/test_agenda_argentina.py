@@ -89,7 +89,7 @@ class TestEventos(unittest.TestCase):
         cache = {"anunciados": {"fed": {"eventos": [{"tipo": "decision", "fecha": "2026-12-09", "hora": "14:00"}]}},
                  "publicados": {}}
         ev = X.eventos(cache, CFG, date(2026, 12, 6))[0]
-        self.assertEqual(ev["link"], "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm")
+        self.assertEqual(ev["link"], "https://www.federalreserve.gov/monetarypolicy/fomc.htm")   # dic-26: no el calendario
 
 
 class TestPagina(unittest.TestCase):
