@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1008,16 +1008,19 @@
     {
      "fecha": "2026-12-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/bal_12_2616B6832B36.pdf",
      "titulo": "Balanza de pagos, posición de inversión internacional y deuda externa. Tercer trimestre de 2026"
     },
     {
      "fecha": "2026-12-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_super_mayoristas_12_262FA2C22C53.pdf",
      "titulo": "Encuesta de tendencia de negocios. Supermercados y autoservicios mayoristas. Expectativas diciembre de 2026-febrero de 2027"
     },
     {
      "fecha": "2026-12-22",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/etn_industria_manufacturera_12_26EC63067613.pdf",
      "titulo": "Encuesta de tendencia de negocios. Industria manufacturera. Expectativas diciembre de 2026-febrero de 2027"
     },
     {
@@ -1063,7 +1066,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-06",
@@ -1193,7 +1196,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1343,7 +1346,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1518,7 +1521,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-22T14:18:44-03:00",
+   "bajado": "2026-12-22T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-07",
