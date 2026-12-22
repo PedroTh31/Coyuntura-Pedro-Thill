@@ -1434,6 +1434,9 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
     if fuente == "trabajo_ripte":   # Secretaría de Trabajo: PDF + tabla de la página, con controles
         import fuentes_trabajo
         return fuentes_trabajo.serie(start_date)
+    if fuente == "oede_remuneracion":   # remuneración por rama CIIU, Secretaría de Trabajo (fuentes_oede.py)
+        import fuentes_oede
+        return fuentes_oede.serie(indicador["ciiu"], start_date)
     if fuente == "uca_odsa":   # pobreza e indigencia de la UCA, fuente privada (fuentes_uca.py, Bloque 10d.5)
         import fuentes_uca
         return fuentes_uca.serie(indicador.get("campo", "pobreza"))

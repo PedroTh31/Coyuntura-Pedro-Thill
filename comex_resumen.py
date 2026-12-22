@@ -53,7 +53,7 @@ def armar(historico: pd.DataFrame) -> dict | None:
         meses = pd.period_range(pd.Period(f"{p.year}-01", "M"), p, freq="M")
         return float(s[meses].sum()) if all(m in s.index for m in meses) else None
 
-    def modo(f):
+    def modo(f, con_mm=False):
         expo, impo = f("Exportaciones totales", per), f("Importaciones totales", per)
         saldo = f("Saldo comercial", per)
         expo_a, impo_a, saldo_a = (f("Exportaciones totales", ant), f("Importaciones totales", ant),
@@ -63,13 +63,17 @@ def armar(historico: pd.DataFrame) -> dict | None:
             out = [{"nombre": n, "monto": f(n, per), "pct": f(n, per) / total * 100 if total else None,
                     "ia": _var(f(n, per), f(n, ant))} for n in nombres]
             return sorted(out, key=lambda x: -x["monto"])
-        return {"totales": [{"nombre": "Exportaciones totales", "monto": expo, "ia": _var(expo, expo_a)},
-                            {"nombre": "Importaciones totales", "monto": impo, "ia": _var(impo, impo_a)},
+        tot = [{"nombre": "Exportaciones totales", "monto": expo, "ia": _var(expo, expo_a)},
+               {"nombre": "Importaciones totales", "monto": impo, "ia": _var(impo, impo_a)}]
+        if con_mm:   # mejoras de Norberto, Bloque 2.1: también contra el mes anterior (sin desestacionalizar)
+            for t in tot:
+                t["mm"] = _var(t["monto"], f(t["nombre"], per - 1))
+        return {"totales": tot + [
                             {"nombre": "Saldo comercial", "monto": saldo,
                              "dif": saldo - saldo_a if saldo_a is not None else None}],
                 "rubros": filas(RUBROS, expo), "usos": filas(USOS, impo)}
 
-    return {"periodo": str(per), "mes": modo(val), "acum": modo(acum)}
+    return {"periodo": str(per), "mes": modo(val, con_mm=True), "acum": modo(acum)}
 
 
 def _n(v: float, dec: int = 0) -> str:
@@ -88,6 +92,14 @@ def _ia(v: float | None) -> str:
     cls = " neg" if v < 0 else ""
     en = f"{flecha} {v:,.1f}% y/y"
     return f'<span class="ce-ia{cls}"{i18n.attr_en(en)}>{flecha} {_n(v, 1)}% i.a.</span>'
+
+
+def _mm(v: float | None) -> str:
+    if v is None:
+        return '<span class="ce-ia">s/d m/m</span>'
+    flecha = "▲" if v > 0 else ("▼" if v < 0 else "=")
+    cls = " neg" if v < 0 else ""
+    return f'<span class="ce-ia{cls}"{i18n.attr_en(f"{flecha} {v:,.1f}% m/m")}>{flecha} {_n(v, 1)}% m/m</span>'
 
 
 def _bloque(rubros: list[dict], titulo_es: str, titulo_en: str) -> str:
@@ -115,6 +127,8 @@ def _vista(m: dict, k: str, visible: bool, links: dict) -> str:
                    f'{sg}{_n(abs(d))} vs. año anterior</span>')
         else:
             sub = _ia(t["ia"])
+            if "mm" in t:
+                sub += " · " + _mm(t["mm"])
         cls = " neg" if t["monto"] < 0 else ""
         tiles.append(f'<div class="ce-t"><div class="ce-tn">{nombre}</div>'
                      f'<div class="ce-tv{cls}">{_n(t["monto"])}</div><div class="ce-ts">{sub}</div></div>')
@@ -160,11 +174,11 @@ JS = """<script>(function(){
 })();</script>"""
 
 NOTA_ES = ("Fuente: INDEC, Intercambio Comercial Argentino (ICA), en millones de USD corrientes. Variación interanual "
-           "contra el mismo mes (o el mismo período acumulado) del año anterior; el saldo, como diferencia en millones de "
-           "USD. Los cuatro grandes rubros suman las exportaciones totales y los usos económicos, las importaciones totales.")
+           "contra el mismo mes (o el mismo período acumulado) del año anterior y, en el mes, también contra el mes "
+           "anterior (m/m, sin desestacionalizar); el saldo, como diferencia en millones de USD. Los cuatro grandes rubros suman las exportaciones totales y los usos económicos, las importaciones totales.")
 NOTA_EN = ("Source: INDEC, Argentine Foreign Trade (ICA), in millions of current USD. Year-on-year change against the same "
-           "month (or the same year-to-date period) of the previous year; the balance, as a difference in millions of "
-           "USD. The four main categories add up to total exports and the economic uses to total imports.")
+           "month (or the same year-to-date period) of the previous year and, for the month, also against the previous "
+           "month (m/m, not seasonally adjusted); the balance, as a difference in millions of USD. The four main categories add up to total exports and the economic uses to total imports.")
 
 
 def html(panel: dict | None, links: dict | None = None) -> str:

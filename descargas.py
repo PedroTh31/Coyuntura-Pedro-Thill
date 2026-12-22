@@ -121,7 +121,7 @@ def codigo(ind: dict, equivalencias: dict | None = None) -> str:
     for k in ("pesos", "dolares"):
         if isinstance(ind.get(k), list):
             partes.append(f"BCRA idVariable {', '.join(str(x) for x in ind[k])}")
-    for k in ("ticker", "symbol", "casa", "endpoint", "serie", "campo", "plazo", "variable", "pais"):
+    for k in ("ticker", "symbol", "casa", "endpoint", "serie", "campo", "plazo", "variable", "pais", "ciiu"):
         if ind.get(k) and not ind.get("calculo"):
             partes.append(f"{k}: {ind[k]}")
     ids = [ind[k] for k in _IDS_COMPONENTES if ind.get(k)]

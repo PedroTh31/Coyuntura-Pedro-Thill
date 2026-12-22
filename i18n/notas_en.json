@@ -566,5 +566,45 @@
  "2e49cde88709": {
   "serie": "Canastas básicas en términos reales (frente al IPC)",
   "en": "Value of the basic food basket (CBA) and the total basic basket (CBT) of \"Hogar 2\" (INDEC API, table <a href=\"https://api.indec.gob.ar/datasets/valorizacion_canastas_cba_cbt\" target=\"_blank\" rel=\"noopener\">valorizacion_canastas_cba_cbt</a>) divided by INDEC's national CPI (148.3_INIVELNAL_DICI_M_26), index Dec-2023 = 100. Above 100, the baskets became more expensive than prices as a whole since Dec-2023 (the CBA is measured in Greater Buenos Aires; the CPI, nationwide)."
+ },
+ "879b2f124754": {
+  "serie": "Expo · Pescados y mariscos elaborados",
+  "en": "FOB exports of the sub-category, in millions of current USD: INDEC, Argentine Foreign Trade, monthly series by category from datos.gob.ar (dataset 75, distribution 75.3). Feeds the 'Exports by sector' panel of Foreign trade."
+ },
+ "b7f756891377": {
+  "serie": "Remuneración promedio del sector privado registrado",
+  "en": "Average total monthly pay of registered private-sector employees (Total registered private sector), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "22817a1ef2b6": {
+  "serie": "Remuneración · Elaboración de aceites y grasas vegetales",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 1514, manufacture of vegetable oils and fats), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "40550e999ba1": {
+  "serie": "Remuneración · Cultivo de cereales y oleaginosas",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 0111, growing of cereals, oilseeds and forage crops), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "c666febb2598": {
+  "serie": "Remuneración · Extracción de petróleo y gas",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 1110, extraction of crude oil and natural gas), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "deae889ae91c": {
+  "serie": "Remuneración · Minería metalífera",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 13, mining of metal ores (the 4-digit breakdown is under statistical confidentiality)), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "5cb606f5dcf5": {
+  "serie": "Remuneración · Producción de carne",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 1511, production and processing of meat and meat products), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "2d1dd8527e18": {
+  "serie": "Remuneración · Fabricación de vehículos automotores",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 3410, manufacture of motor vehicles), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "b5f9c3a00bc6": {
+  "serie": "Remuneración · Productos químicos",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 24, chemical products), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "2917417a5dda": {
+  "serie": "Remuneración · Pesca",
+  "en": "Average total monthly pay of registered private-sector employees (ISIC 05, fishing and related activities), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
  }
 }
