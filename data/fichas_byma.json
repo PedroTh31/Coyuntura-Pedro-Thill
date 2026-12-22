@@ -2159,6 +2159,16 @@
 "interes": "A descuento.",
 "moneda": "Dólares"
 },
+"TZV8C": {
+"codigoIsin": "AR0691226150",
+"denominacion": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2026-03-31 00:00:00.0",
+"fechaVencimiento": "2028-06-30 00:00:00.0",
+"formaAmortizacion": "Íntegra al vencimiento al tipo de cambio aplicable.",
+"interes": "Cero cupon",
+"moneda": "Dólares"
+},
 "TZV8D": {
 "codigoIsin": "AR0691226150",
 "denominacion": "BONO DEL TESORO NACIONAL VINCULADO AL DÓLAR ESTADOUNIDENSE CERO CUPÓN CON VENCIMIENTO 30 DE JUNIO DE 2028",
