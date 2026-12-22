@@ -34,6 +34,7 @@ import pagos
 import deuda_pesos
 import comex_resumen
 import comex_sectores
+import deuda_tenedores
 import cal_tesoro
 import calendario_externo
 import fetchers
@@ -1204,7 +1205,7 @@ def _post_byma(url, cuerpo):
 # Fuentes del encabezado de cada panel inyectado (extra_html); sin entrada, data912 (tablas de acciones, Hoy en el mercado).
 FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912", "BYMA", "BCRA", "Secretaría de Finanzas"],
                  temas.FUTUROS: ["A3 Mercados", "BCRA"], temas.PANEL_LIDER: ["BYMA", "data912", "ArgentinaDatos"],
-                 temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],
+                 temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],   # + VN y acreedores de Finanzas (Bloque 3 de Norberto)
                  temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"],
                  temas.DEUDA_PESOS: ["Secretaría de Finanzas"], temas.COMEX: ["INDEC"],
                  temas.SECTORES: ["apis.datos.gob.ar", "Secretaría de Trabajo", "BCRA"]}
@@ -1323,9 +1324,20 @@ def _panel_pagos(cfg):
         for f in faltan:
             print(f"::warning title=Calendario de pagos::{f['ticker']}: {f['motivo']}")
         panel = pagos.armar(ev_usd + ev_ars, nombres, provisorios, hoy, hasta)
+        # Mejoras de Norberto, Bloque 3: monto total de cada pago en dólares (VN en circulación de Finanzas) y la
+        # deuda por acreedor. Si Finanzas falla, queda la caché; sin caché, el calendario sale sin montos totales.
+        resumen = None
+        try:
+            resumen = pagos.agregar_montos(panel["eventos"], deuda_tenedores.actualizar())
+            if resumen:
+                if resumen["sin_vn"]:
+                    print(f"::warning title=Calendario de pagos::sin VN en circulación al {resumen['fecha']}: {', '.join(resumen['sin_vn'])}")
+                print(f"Calendario de pagos: montos totales de {len(resumen['con_vn'])} títulos (VN al {resumen['fecha']})")
+        except Exception as e:
+            print(f"::warning title=Calendario de pagos::sin montos totales: {type(e).__name__}: {e}")
         _PANELES["pagos"] = panel
         print(f"Calendario de pagos: {len(ev_usd)} pagos en dólares, {len(ev_ars)} en pesos, {len(panel['sin_rueda'])} días sin rueda")
-        return pagos.html(panel, faltan)
+        return pagos.html(panel, faltan, resumen)
     except Exception as e:
         print(f"::warning title=Calendario de pagos::no se pudo armar: {type(e).__name__}: {e}")
         return None

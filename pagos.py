@@ -31,6 +31,11 @@ FAMILIAS_EN = {"Bonares": "Bonares", "Globales": "Globals", "Bopreales": "Boprea
                "CER": "CER", "CER con cupón": "CER with coupon", "TAMAR": "TAMAR", "Duales": "Dual", "Dollar linked": "Dollar linked"}
 
 
+def _n(v: float, dec: int = 0) -> str:
+    t = f"{v:,.{dec}f}"
+    return t.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
 def _concepto(renta: float, amort: float, final: bool) -> str:
     if final:
         return "vencimiento"
@@ -66,7 +71,8 @@ def eventos_usd(universo: list[dict], flujo_mae, oficiales: dict, desde: date, h
             if desde <= d <= hasta:
                 ev.append({"fecha": d.isoformat(), "ticker": t, "familia": b["familia"], "moneda": "usd",
                            "concepto": _concepto(renta, amort, d == ultimo), "renta": round(renta, 4),
-                           "amortizacion": round(amort, 4), "monto": round(renta + amort, 4), "origen": origen})
+                           "amortizacion": round(amort, 4), "monto": round(renta + amort, 4), "origen": origen,
+                           "ley": b.get("ley"), "vencimiento_final": ultimo.isoformat()})
     return ev, faltan
 
 
@@ -114,13 +120,43 @@ def armar(eventos: list, feriados: dict, provisorios: set, desde: date, hasta: d
     return {"desde": desde.isoformat(), "hasta": hasta.isoformat(), "eventos": eventos, "sin_rueda": sin_rueda}
 
 
+def agregar_montos(eventos: list, tenedores: dict | None) -> dict | None:
+    """Mejoras de Norberto, Bloque 3: monto total de cada pago en dólares del Tesoro = VN original en circulación
+    (Finanzas, hoja A.1.9, deuda_tenedores.py) / 100 × pago por 100 VN original, en millones de USD (claves
+    `renta_musd`, `amort_musd`, `total_musd` en el evento). Devuelve el resumen para el panel: totales por mes, fecha
+    del dato, títulos sin VN y la deuda por acreedor (agregada: Finanzas no publica la tenencia por bono). Los
+    Bopreales son deuda del BCRA, no del Tesoro: no tienen VN en esa hoja."""
+    if not tenedores or not tenedores.get("titulos"):
+        return None
+    import deuda_tenedores
+    usd = [e for e in eventos if e.get("moneda") == "usd"]
+    bonos = {e["ticker"]: {"ticker": e["ticker"], "ley": e.get("ley"), "vencimiento": e.get("vencimiento_final")}
+             for e in usd if e.get("familia") != "Bopreales"}
+    vn = deuda_tenedores.vn_por_ticker(tenedores["titulos"], list(bonos.values()))
+    meses: dict[str, dict] = {}
+    for e in usd:
+        if e["ticker"] not in vn:
+            continue
+        k = vn[e["ticker"]] / 100 / 1000   # miles de USD -> millones, por 100 VN
+        e["renta_musd"], e["amort_musd"] = round(e["renta"] * k, 1), round(e["amortizacion"] * k, 1)
+        e["total_musd"] = round(e["renta_musd"] + e["amort_musd"], 1)
+        m = meses.setdefault(e["fecha"][:7], {"mes": e["fecha"][:7], "renta": 0.0, "amort": 0.0})
+        m["renta"] += e["renta"] * k
+        m["amort"] += e["amortizacion"] * k
+    por_mes = [{"mes": m["mes"], "renta": round(m["renta"], 1), "amort": round(m["amort"], 1),
+                "total": round(m["renta"] + m["amort"], 1)} for _, m in sorted(meses.items())]
+    return {"fecha": tenedores["fecha"], "por_mes": por_mes, "con_vn": sorted(vn),
+            "sin_vn": sorted(set(bonos) - set(vn)), "acreedores": tenedores.get("acreedores")}
+
+
 def eventos_agenda(panel: dict | None, url: str) -> list[dict]:
     """Bloque 3 (Agenda): un evento por día con pagos de deuda, en el formato de calendario_externo.eventos
     (organismo "Deuda", estado 'fijo', link a la página de pagos). Lo que vence se nombra aparte de la renta y las
     amortizaciones."""
     por_dia: dict[str, dict] = {}
     for e in (panel or {}).get("eventos", []):
-        d = por_dia.setdefault(e["fecha"], {"usd": [], "ars": [], "vence": []})
+        d = por_dia.setdefault(e["fecha"], {"usd": [], "ars": [], "vence": [], "musd": 0.0})
+        d["musd"] += e.get("total_musd") or 0.0
         lista = d["vence"] if e["concepto"] == "vencimiento" else d[e["moneda"]]
         if e["ticker"] not in lista:
             lista.append(e["ticker"])
@@ -133,6 +169,8 @@ def eventos_agenda(panel: dict | None, url: str) -> list[dict]:
             es.append("en pesos: " + ", ".join(d["ars"])); en.append("in pesos: " + ", ".join(d["ars"]))
         if d["vence"]:
             es.append("vencen " + ", ".join(d["vence"])); en.append("maturing: " + ", ".join(d["vence"]))
+        if d["musd"] >= 0.05:   # Bloque 3 de Norberto: lo que paga el Tesoro en dólares ese día, en millones
+            es.append(f"USD {_n(d['musd'], 0)} M en total"); en.append(f"USD {d['musd']:,.0f} M in total")
         salida.append({"org": "pagos", "organismo": "Deuda", "tipo": "pago", "fecha": f, "fecha_ar": f, "hora": None,
                        "hora_ar": None, "hora_txt": "", "estado": "fijo", "link": url, "url": url, "en_mail": True,
                        "titulo": "Pagos de deuda: " + " · ".join(es), "titulo_en": "Debt payments: " + " · ".join(en)})
@@ -152,6 +190,12 @@ CSS = """
   .pg-t tr.mes td { font-weight:700; padding-top:14px; border-bottom:1px solid var(--texto-3); color:var(--texto); }
   .pg-t tr.fer td { color:var(--texto-3); font-style:italic; }
   .pg-nh { color:var(--negativo); font-size:12px; }
+  .pg-res { margin:4px 0 18px; }
+  .pg-res .pg-ten { border-left:3px solid var(--principal-1); padding:6px 12px; margin:10px 0; font-size:var(--t-m, 15px); }
+  .pg-res .pg-ten b { color:var(--principal-1); }
+  .pg-res table { max-width:560px; }
+  .pg-res td:first-child, .pg-res th:first-child { text-align:left; }
+  .pg-res td.num, .pg-res th.num { text-align:right; font-variant-numeric:tabular-nums; }
 </style>"""
 
 JS = r"""
@@ -186,20 +230,20 @@ window.addEventListener('load', function () {
     filas.sort((a, b) => a.f < b.f ? -1 : a.f > b.f ? 1 : (a.s ? -1 : 1));
     let mes = '', html = `<thead><tr><th>${L('Fecha', 'Date')}</th><th>${L('Título', 'Bond')}</th><th>${L('Familia', 'Family')}</th>
       <th>${L('Moneda', 'Currency')}</th><th>${L('Concepto', 'Item')}</th><th class="num">${L('Renta', 'Interest')}</th>
-      <th class="num">${L('Amortización', 'Amortization')}</th><th class="num">${L('Total por 100 VN', 'Total per 100 FV')}</th></tr></thead><tbody>`;
+      <th class="num">${L('Amortización', 'Amortization')}</th><th class="num">${L('Total por 100 VN', 'Total per 100 FV')}</th><th class="num">${L('Pago total (USD M)', 'Total payment (USD M)')}</th></tr></thead><tbody>`;
     filas.forEach(x => {
       const k = x.f.slice(0, 7);
-      if (k !== mes) { mes = k; html += `<tr class="mes"><td colspan="8">${(en() ? MONTHS : MESES)[+k.slice(5) - 1]} ${k.slice(0, 4)}</td></tr>`; }
-      if (x.s) { html += `<tr class="fer"><td>${dia(x.f)}</td><td colspan="7">${L('Sin rueda ni liquidación', 'No trading or settlement')}: ${en() ? x.s.nombre_en : x.s.nombre}${x.s.provisorio ? L(' (provisorio)', ' (provisional)') : ''}</td></tr>`; return; }
+      if (k !== mes) { mes = k; html += `<tr class="mes"><td colspan="9">${(en() ? MONTHS : MESES)[+k.slice(5) - 1]} ${k.slice(0, 4)}</td></tr>`; }
+      if (x.s) { html += `<tr class="fer"><td>${dia(x.f)}</td><td colspan="8">${L('Sin rueda ni liquidación', 'No trading or settlement')}: ${en() ? x.s.nombre_en : x.s.nombre}${x.s.provisorio ? L(' (provisorio)', ' (provisional)') : ''}</td></tr>`; return; }
       const e = x.e, mon = e.moneda === 'usd' ? 'USD' : (e.ajuste === 'dl' ? L('pesos (dollar linked)', 'pesos (dollar linked)') : L('pesos', 'pesos'));
       const aj = e.ajuste ? L(AJ[e.ajuste][0], AJ[e.ajuste][1]) : '';
       const tot = e.monto != null ? n(e.monto, 4) + (e.ajuste === 'cer' ? ' × CER' : '') : aj;
       html += `<tr><td>${dia(e.fecha)}${e.no_habil ? ` <span class="pg-nh" title="${L('cae en un día no hábil', 'falls on a non-business day')}">${L('no hábil', 'non-business day')}</span>` : ''}</td>
         <td class="sec">${e.ticker}</td><td>${en() ? (FAM_EN[e.familia] || e.familia) : e.familia}</td><td>${mon}</td>
         <td>${L(CONC[e.concepto][0], CONC[e.concepto][1])}</td><td class="num">${e.renta != null ? n(e.renta, 4) : '–'}</td>
-        <td class="num">${e.amortizacion != null ? n(e.amortizacion, 4) : '–'}</td><td class="num">${tot}</td></tr>`;
+        <td class="num">${e.amortizacion != null ? n(e.amortizacion, 4) : '–'}</td><td class="num">${tot}</td><td class="num">${e.total_musd != null ? n(e.total_musd, 1) : '–'}</td></tr>`;
     });
-    if (!filas.length) html += `<tr><td colspan="8">${L('Sin pagos en la ventana con este filtro.', 'No payments in the window with this filter.')}</td></tr>`;
+    if (!filas.length) html += `<tr><td colspan="9">${L('Sin pagos en la ventana con este filtro.', 'No payments in the window with this filter.')}</td></tr>`;
     root.querySelector('.pg-t').innerHTML = html + '</tbody>';
   }
   sm.addEventListener('change', () => { opciones(); dibujar(); });
@@ -231,7 +275,66 @@ NOTA_EN = ("Payments from {desde} to {hasta} per 100 of original face value. Dol
            "publishes them).{faltan}")
 
 
-def html(panel: dict | None, faltan: list | None = None) -> str:
+MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"]
+MESES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+
+NOTA_RES_ES = ("Monto total = valor nominal original en circulación de cada título (Secretaría de Finanzas, Datos "
+               "trimestrales de la deuda, hoja A.1.9, al {fecha}) / 100 × el pago por 100 de valor nominal original. Con "
+               "el VN de esa fecha: si después hubo canjes, recompras o reaperturas, el monto real cambia. Bonos del Tesoro "
+               "en dólares (Globales, Bonares y BONTE/AO); los Bopreales son deuda del BCRA y no entran.{sin_vn} Tenencia: "
+               "cuadro \"Deuda Bruta de la Administración Central por acreedor\" del informe trimestral de Finanzas, para "
+               "TODA la deuda bruta (todas las monedas e instrumentos). Finanzas no publica la tenencia bono por bono: por eso "
+               "no se reparte cada pago entre público y privado.")
+NOTA_RES_EN = ("Total amount = original face value outstanding of each bond (Finance Secretariat, Quarterly debt data, "
+               "sheet A.1.9, as of {fecha}) / 100 × the payment per 100 of original face value. With the face value at that "
+               "date: later swaps, buybacks or reopenings change the actual amount. Treasury dollar bonds (Globals, Bonares "
+               "and BONTE/AO); Bopreales are BCRA debt and are not included.{sin_vn} Holders: table \"Central "
+               "Administration gross debt by creditor\" of the Finance Secretariat quarterly report, for ALL gross debt (all "
+               "currencies and instruments). The Secretariat does not publish holdings bond by bond, so payments are not "
+               "split between public and private holders.")
+
+
+def html_resumen(res: dict | None) -> str:
+    """Pagos del Tesoro en dólares por mes (millones de USD) y quién tiene la deuda (agregado de Finanzas)."""
+    if not res or not res.get("por_mes"):
+        return ""
+    fd = pd.Timestamp(res["fecha"]).strftime("%d/%m/%Y")
+    filas, tr, ta = "", 0.0, 0.0
+    for m in res["por_mes"]:
+        q = pd.Period(m["mes"], "M")
+        es, en = f"{MESES_ES[q.month - 1]}-{q.year % 100:02d}", f"{MESES_EN[q.month - 1]}-{q.year % 100:02d}"
+        filas += (f'<tr><td{i18n.attr_en(en)}>{es}</td><td class="num">{_n(m["renta"], 0)}</td>'
+                  f'<td class="num">{_n(m["amort"], 0)}</td><td class="num">{_n(m["total"], 0)}</td></tr>')
+        tr, ta = tr + m["renta"], ta + m["amort"]
+    filas += (f'<tr><th{i18n.attr_en("Total")}>Total</th><td class="num"><b>{_n(tr, 0)}</b></td>'
+              f'<td class="num"><b>{_n(ta, 0)}</b></td><td class="num"><b>{_n(tr + ta, 0)}</b></td></tr>')
+    enc = (f'<tr><th{i18n.attr_en("Month")}>Mes</th><th class="num"{i18n.attr_en("Interest")}>Intereses</th>'
+           f'<th class="num"{i18n.attr_en("Principal")}>Capital</th><th class="num"{i18n.attr_en("Total")}>Total</th></tr>')
+    ten = ""
+    a = res.get("acreedores")
+    if a:
+        fa = pd.Timestamp(a["fecha"]).strftime("%d/%m/%Y")
+        otros = 100 - a["publico"]["pct"] - a["privado"]["pct"]
+        t_es = (f'De toda la deuda bruta de la Administración Central al {fa} (USD {_n(a["total"]["musd"] / 1000, 0)} mil M), '
+                f'<b>{_n(a["privado"]["pct"], 1)}%</b> está en manos del sector privado, <b>{_n(a["publico"]["pct"], 1)}%</b> '
+                f'en agencias del sector público (BCRA, FGS, Banco Nación y otras) y {_n(otros, 1)}% en organismos '
+                f'multilaterales y bilaterales u otros.')
+        t_en = (f'Of all Central Administration gross debt as of {fa} (USD {a["total"]["musd"] / 1000:,.0f} bn), '
+                f'<b>{a["privado"]["pct"]:.1f}%</b> is held by the private sector, <b>{a["publico"]["pct"]:.1f}%</b> by '
+                f'public-sector agencies (BCRA, FGS, Banco Nación and others) and {otros:.1f}% by multilateral and '
+                f'bilateral lenders or others.')
+        ten = f'<p class="pg-ten"{i18n.attr_en_html(t_en)}>{t_es}</p>'
+    sin = res.get("sin_vn") or []
+    s_es = f" Sin VN en esa fecha (emitidos después o sin coincidencia única): {', '.join(sin)}." if sin else ""
+    s_en = f" No face value at that date (issued later or no unique match): {', '.join(sin)}." if sin else ""
+    nota, nota_en = NOTA_RES_ES.format(fecha=fd, sin_vn=s_es), NOTA_RES_EN.format(fecha=fd, sin_vn=s_en)
+    return ('<div class="pg-res">'
+            f'<h3 class="sub"{i18n.attr_en("Treasury dollar payments, in millions of USD")}>Pagos del Tesoro en dólares, en millones de USD</h3>'
+            f'<div class="tabla-scroll"><table class="tabla"><thead>{enc}</thead><tbody>{filas}</tbody></table></div>'
+            + ten + f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p></div>')
+
+
+def html(panel: dict | None, faltan: list | None = None, resumen: dict | None = None) -> str:
     if not panel or not panel.get("eventos"):
         return '<p class="nota">Calendario de pagos no disponible en esta corrida.</p>'
     fd = lambda s: pd.Timestamp(s).strftime("%d/%m/%Y")   # noqa: E731
@@ -245,7 +348,8 @@ def html(panel: dict | None, faltan: list | None = None) -> str:
            f'<label><span{i18n.attr_en("Family")}>Familia</span> <select data-f="familia"></select></label>'
            f'<label><span{i18n.attr_en("Bond")}>Título</span> <select data-f="ticker"></select></label></div>')
     return (CSS + '<div id="calendario-pagos">'
-            f'<h3 class="sub"{i18n.attr_en("Next 12 months")}>Próximos 12 meses</h3>' + sel
+            + html_resumen(resumen)
+            + f'<h3 class="sub"{i18n.attr_en("Next 12 months")}>Próximos 12 meses</h3>' + sel
             + '<div class="tabla-scroll"><table class="tabla pg-t"></table></div>'
             f'<p class="nota"{i18n.attr_en_html(escape(nota_en))}>{escape(nota)}</p></div>'
             + JS.replace("__PANEL__", json.dumps(panel, ensure_ascii=False))

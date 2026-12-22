@@ -1,0 +1,109 @@
+{
+ "links": {
+  "fecha": "2026-06-30",
+  "xlsx": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx",
+  "pdf": "https://www.argentina.gob.ar/sites/default/files/presentacion_grafica_2do_trim_26.pdf"
+ },
+ "fecha": "2026-06-30",
+ "titulos": [
+  {
+   "denominacion": "BONO GLOBAL/U$S/STEP UP/09-07-2030",
+   "ley": "NY",
+   "vencimiento": "2030-07-09",
+   "vno_miles": 13587430.959
+  },
+  {
+   "denominacion": "BONO GLOBAL/U$S/STEP UP/09-07-2035",
+   "ley": "NY",
+   "vencimiento": "2035-07-09",
+   "vno_miles": 20436349.734
+  },
+  {
+   "denominacion": "BONO GLOBAL/U$S/STEP UP/09-01-2038",
+   "ley": "NY",
+   "vencimiento": "2038-01-09",
+   "vno_miles": 11385023.365
+  },
+  {
+   "denominacion": "BONO GLOBAL/U$S/STEP UP/09-07-2041",
+   "ley": "NY",
+   "vencimiento": "2041-07-09",
+   "vno_miles": 10482111.279
+  },
+  {
+   "denominacion": "BONO GLOBAL/U$S/1,00%/09-07-2029",
+   "ley": "NY",
+   "vencimiento": "2029-07-09",
+   "vno_miles": 2620524.443
+  },
+  {
+   "denominacion": "BONO GLOBAL/U$S/STEP UP/09-07-2046",
+   "ley": "NY",
+   "vencimiento": "2046-07-09",
+   "vno_miles": 2091997.124
+  },
+  {
+   "denominacion": "BONO R.A./U$S/STEP UP/09-07-2030",
+   "ley": "ARG",
+   "vencimiento": "2030-07-09",
+   "vno_miles": 13091800.18
+  },
+  {
+   "denominacion": "BONO R.A./U$S/STEP UP/09-07-2035",
+   "ley": "ARG",
+   "vencimiento": "2035-07-09",
+   "vno_miles": 20243999.549
+  },
+  {
+   "denominacion": "BONO R.A./U$S/STEP UP/09-01-2038",
+   "ley": "ARG",
+   "vencimiento": "2038-01-09",
+   "vno_miles": 12324977.546
+  },
+  {
+   "denominacion": "BONO R.A./U$S/STEP UP/09-07-2041",
+   "ley": "ARG",
+   "vencimiento": "2041-07-09",
+   "vno_miles": 1542233.749
+  },
+  {
+   "denominacion": "BONO R.A./U$S/1,00%/09-07-2029",
+   "ley": "ARG",
+   "vencimiento": "2029-07-09",
+   "vno_miles": 1394118.658
+  },
+  {
+   "denominacion": "BONTE/U$S/6,50%/30-11-2029",
+   "ley": "ARG",
+   "vencimiento": "2029-11-30",
+   "vno_miles": 1000000.0
+  },
+  {
+   "denominacion": "BONTE/U$S/6,00%/29-10-2027",
+   "ley": "ARG",
+   "vencimiento": "2027-10-29",
+   "vno_miles": 2000370.497
+  },
+  {
+   "denominacion": "BONTE/U$S/6,00%/31-10-2028",
+   "ley": "ARG",
+   "vencimiento": "2028-10-31",
+   "vno_miles": 2000369.685
+  }
+ ],
+ "acreedores": {
+  "publico": {
+   "musd": 197213.0,
+   "pct": 41.6
+  },
+  "privado": {
+   "musd": 177738.0,
+   "pct": 37.5
+  },
+  "total": {
+   "musd": 474198.0,
+   "pct": 100.0
+  },
+  "fecha": "2026-06-30"
+ }
+}
