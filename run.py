@@ -33,6 +33,7 @@ import futuros
 import pagos
 import deuda_pesos
 import vencimientos_deuda
+import informes
 import comex_resumen
 import comex_sectores
 import deuda_tenedores
@@ -947,6 +948,13 @@ def main(modo: str = "completa"):
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
+    # Ronda dic-26, Bloque 5: informes publicados (el menú "Informes" de todas las páginas sale de acá).
+    try:
+        lista_informes = informes.cargar(hoy_ar().date())
+    except Exception as e:
+        print(f"::warning title=Informes::no se pudieron leer: {type(e).__name__}: {e}")
+        lista_informes = []
+    sitio.INFORMES_MENU[:] = informes.menu(lista_informes)
     # Ronda Twitter, Bloque 1: inglés (docs/i18n/en.js, sólo lo carga quien elige EN). Si el diccionario está
     # roto, el sitio sale igual en español y queda el aviso.
     try:
@@ -1045,6 +1053,16 @@ def main(modo: str = "completa"):
                                             f"../{sitio.slug(ind['nombre'], ind)}/")
     # #37 (decisión de Pedro del 07/12/2026): la card "Dólar futuro (DDF)" del MAE se sacó; queda /futuros/ (A3).
     pagina_home.generar_redireccion("serie/dolar-futuro/index.html", "../../futuros/")
+    # Ronda dic-26, Bloque 5: páginas de los informes (usan los gráficos de las páginas de serie de esta corrida) y
+    # el sitemap de todo el sitio. Nunca cortan el pipeline.
+    try:
+        informes.generar(lista_informes, temas_nav, ahora_txt=ahora_txt)
+    except Exception as e:
+        print(f"::warning title=Informes::no se pudieron generar: {type(e).__name__}: {e}")
+    try:
+        informes.escribir_sitemap(informes=lista_informes)
+    except Exception as e:
+        print(f"::warning title=Sitemap::no se pudo generar: {type(e).__name__}: {e}")
     print("Listo -> data/series_largo.csv, data/series_ancho.csv, docs/ (home, temas, series, calendario)")
 
     # Mercados: UST (Tesoro / H.15) y extras vacíos -> como mucho un mail a Pedro.

@@ -266,7 +266,8 @@
   "indigencia_uca": "Indigencia (UCA)",
   "indigencia_uca_limite_inferior": "Indigencia (UCA, límite inferior)",
   "indigencia_uca_limite_superior": "Indigencia (UCA, límite superior)",
-  "indigencia_indec_y_uca": "Indigencia: INDEC y UCA"
+  "indigencia_indec_y_uca": "Indigencia: INDEC y UCA",
+  "menu_informes": "Informes"
  },
  "meses": {
   "ene": "ene",

@@ -6,3 +6,4 @@ openpyxl>=3.1
 xlrd>=2.0
 pdfplumber>=0.11
 statsmodels>=0.14   # desestacionalización propia (desest.py, STL)
+markdown>=3.5   # informes (ronda dic-26, Bloque 5)

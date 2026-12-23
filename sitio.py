@@ -298,18 +298,22 @@ URL_SUSCRIBIRSE = "https://docs.google.com/forms/d/e/1FAIpQLSfru-d7NkUjgkyUdtMt-
 URL_BAJA = ""   # 1200 × 630, versionada en docs/ (og_imagen.py)
 
 
-def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "") -> str:
+def meta_compartir(titulo: str, descripcion: str = "", ruta: str = "", imagen: str | None = None,
+                   tipo: str = "website") -> str:
     """Metadatos para compartir (ronda Twitter, Bloque 1): descripción, Open Graph y tarjeta de Twitter/X.
     `ruta`: la de la página dentro del sitio ("", "precios/", "serie/emae/"); va absoluta en og:url.
     Imagen: la fija del sitio (docs/img/compartir.png, la arma og_imagen.py; opción (a) de Pedro, sin datos)."""
     limpio = lambda t: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t or "")).strip()
     titulo, descripcion = limpio(titulo), limpio(descripcion)[:300]
     url = URL_SITIO + ruta
-    tags = [("name", "description", descripcion), ("property", "og:type", "website"),
+    # Informes (ronda dic-26, Bloque 5): imagen propia (`imagen:` del informe, absoluta o dentro del sitio) y tipo
+    # "article"; sin imagen propia, la del sitio.
+    img = imagen if imagen and imagen.startswith("http") else URL_SITIO + (imagen or IMAGEN_COMPARTIR)
+    tags = [("name", "description", descripcion), ("property", "og:type", tipo),
             ("property", "og:site_name", NOMBRE_SITIO), ("property", "og:title", titulo),
             ("property", "og:description", descripcion), ("property", "og:url", url),
-            ("property", "og:locale", "es_AR"), ("property", "og:image", URL_SITIO + IMAGEN_COMPARTIR),
-            ("property", "og:image:width", "1200"), ("property", "og:image:height", "630"),
+            ("property", "og:locale", "es_AR"), ("property", "og:image", img),
+            ("property", "og:image:width", "" if imagen else "1200"), ("property", "og:image:height", "" if imagen else "630"),
             ("property", "og:image:alt", f"{NOMBRE_SITIO}, por {AUTOR}"),
             ("name", "twitter:card", "summary_large_image"),
             ("name", "twitter:title", titulo), ("name", "twitter:description", descripcion)]
@@ -386,6 +390,9 @@ ORDEN_MACRO = ["actividad", "precios", "empleo-y-salarios", "pobreza", "sector-e
 ORDEN_MERCADOS = ["mercados", "dolar-y-reservas", "tasas", "bonos-en-dolares", "bonos-en-pesos", "futuros", "cruces"]
 ROTULO_MENU = {"mercados": "Hoy en el mercado", "cruces": "Cruces macro-finanzas", "pagos": "Calendario de pagos de deuda"}
 NAV_MACRO, NAV_MERCADOS = "Macro", "Mercados"
+NAV_INFORMES = "Informes"
+# [(carpeta, rótulo, rótulo en inglés)] de las subsecciones de Informes con algo publicado (informes.menu, desde run.py).
+INFORMES_MENU: list[tuple[str, str, str]] = []
 
 # Revisión mobile (12/12/2026): toda tabla .tabla va dentro de un .tabla-scroll (scroll propio, nunca rompe el ancho de
 # la página) y el contenedor lleva .desborda cuando la tabla es más ancha que la pantalla (primera columna fija y sombra
@@ -416,10 +423,13 @@ def menu_temas(temas_nav=None) -> dict[str, list[tuple[str, str]]]:
     return out
 
 
-def _desplegable(rotulo: str, links: list[tuple[str, str, bool]], abierto_activo: bool) -> str:
-    """<details> con los links [(texto, href, activo)]; el menú que contiene la página actual va marcado."""
+def _desplegable(rotulo: str, links: list[tuple[str, str, bool]], abierto_activo: bool,
+                 en: dict[str, str] | None = None) -> str:
+    """<details> con los links [(texto, href, activo)]; el menú que contiene la página actual va marcado. `en`:
+    {texto: rótulo en inglés} para los que el diccionario traduciría distinto (ej. "Coyuntura" de Informes)."""
     act = ' class="activo"'
-    lis = "".join(f'<a href="{escape(h)}"{act if a else ""}>{escape(t)}</a>' for t, h, a in links)
+    en = en or {}
+    lis = "".join(f'<a href="{escape(h)}"{act if a else ""}{i18n.attr_en(en.get(t))}>{escape(t)}</a>' for t, h, a in links)
     return (f'<details class="menu{" activo" if abierto_activo else ""}"><summary>{escape(rotulo)}</summary>'
             f'<div class="menu-l">{lis}</div></details>')
 
@@ -439,9 +449,14 @@ def nav_sitio(raiz: str, activo: str, temas_nav=None) -> str:
              ("Estado de las series", f"{raiz}estado/", False), ("Acerca y metodología", f"{raiz}acerca/", False)]
     act = ' class="activo"'
     pulso = f'<a href="{escape(raiz or "./")}"{act if activo == NAV_HOME else ""}>{escape(NAV_HOME)}</a>'
+    # Informes (ronda dic-26, Bloque 5): sólo las subsecciones con algún informe publicado (INFORMES_MENU lo llena
+    # run.py antes de armar las páginas); sin ninguna, el menú no aparece.
+    informes = [(r, f"{raiz}informes/{c}/", activo == f"informes/{c}") for c, r, _ in INFORMES_MENU]
     return (pulso
             + _desplegable(NAV_MACRO, macro, any(a for _, _, a in macro))
             + _desplegable(NAV_MERCADOS, mercados, any(a for _, _, a in mercados))
+            + (_desplegable(NAV_INFORMES, informes, any(a for _, _, a in informes),
+                            {r: e for _, r, e in INFORMES_MENU}) if informes else "")
             + _desplegable(NAV_AGENDA, agenda, activo == NAV_AGENDA or any(a for _, _, a in agenda))
             + _desplegable(NAV_DATOS, datos, activo == NAV_DATOS)
             + JS_MENU)

@@ -266,7 +266,8 @@
   "indigencia_uca": "Extreme poverty (UCA)",
   "indigencia_uca_limite_inferior": "Extreme poverty (UCA, lower bound)",
   "indigencia_uca_limite_superior": "Extreme poverty (UCA, upper bound)",
-  "indigencia_indec_y_uca": "Extreme poverty: INDEC and UCA"
+  "indigencia_indec_y_uca": "Extreme poverty: INDEC and UCA",
+  "menu_informes": "Reports"
  },
  "meses": {
   "ene": "Jan",

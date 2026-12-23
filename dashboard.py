@@ -2062,6 +2062,10 @@ def _transformaciones_card(ind, sj, historico):
     return datos or None
 
 
+# Ronda dic-26, Bloque 5: {slug de la serie: card, serie JS, nota, fuentes} de las páginas de serie de esta corrida.
+GRAFICOS: dict = {}
+
+
 def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, historico, por_nombre, ctx,
                      fuentes_indec, config):
     """Una página por card (E3/E4): docs/serie/<slug>/index.html. Cabecera (titular, descripción, valor,
@@ -2118,6 +2122,9 @@ def _escribir_series(charts, series_js, notas_dict, tema, temas_nav, etiquetas, 
                   "miga": f'<a href="../../">{sitio.NAV_HOME}</a> › <a href="../../{tema["slug"]}/">{tema["titulo"]}</a> › {c["nombre"]}',
                   "cabeza": _cabeza_serie(card, ind, f, resumen, ctx, proximas), "despues": despues,
                   "secciones": [{"titulo": "", "items": [c["nombre"]]}]}
+        # Ronda dic-26, Bloque 5: los informes embeben este mismo gráfico por el slug de la serie.
+        GRAFICOS[c["slug"]] = {"card": card, "sj": sj[0] if sj else None, "nota": texto, "fuentes": fuentes,
+                               "etiquetas": etiquetas, "nombre": c["nombre"]}
         _escribir_html([card], sj, [], "", {}, notas, archivo_salida=f"serie/{c['slug']}/index.html",
                        fuentes_pagina=fuentes, etiquetas=etiquetas, tema=pagina, temas_nav=temas_nav,
                        raiz="../../")
@@ -2197,6 +2204,8 @@ def _seccion_tema(tema, charts, grupo_tabla, semaforo, fecha_sem, semaforo_fuent
         if partes:
             cuerpo += (f'<h3 class="grupo">{sec["titulo"]}</h3>' if sec.get("titulo") else "") + "".join(partes)
     miga = f'<div class="miga">{tema["miga"]}</div>' if tema.get("miga") else ""
+    if tema.get("cuerpo_html") is not None:   # informe (ronda dic-26, Bloque 5): texto con los gráficos ya puestos
+        return f'<section class="bloque serie informe" id="informe">{miga}{tema["cuerpo_html"]}</section>'
     if tema.get("serie"):
         return (f'<section class="bloque serie" id="serie">{miga}{tema.get("cabeza", "")}{cuerpo}'
                 f'{tema.get("despues", "")}</section>')
@@ -3618,7 +3627,8 @@ __I18N_PIE__
             .replace("__TITULO__", titulo_pagina if tema is None else f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}')
             .replace("__META__", "" if tema is None else sitio.meta_compartir(
                 f'{tema.get("titulo_html", tema["titulo"])} · {titulo_pagina}', _desc_compartir(tema, charts),
-                archivo_salida.replace("index.html", "")))
+                archivo_salida.replace("index.html", ""), imagen=tema.get("og_imagen"),
+                tipo=tema.get("og_tipo", "website")) + tema.get("head_extra", ""))
             .replace("__PIE__", pie_html if pie_html is not None else
                      "Pasá el cursor sobre cualquier gráfico para ver el valor. Editá indicadores en indicadores.yaml.")
             .replace("__SECCIONES__", secciones)
@@ -3630,3 +3640,74 @@ __I18N_PIE__
             .replace("__DATA__", json.dumps([_rotulos_anuales(sj) for sj in series_js], ensure_ascii=False)))
     (OUT / archivo_salida).parent.mkdir(parents=True, exist_ok=True)
     (OUT / archivo_salida).write_text(html, encoding="utf-8")
+
+
+
+def escribir_informe(archivo_salida: str, cuerpo_html: str, graficos: list[dict], *, titulo: str, meta_desc: str,
+                     miga: str, nav_activo: str, temas_nav=None, raiz: str = "../../../", og_imagen: str | None = None,
+                     head_extra: str = "") -> list[str]:
+    """Ronda dic-26, Bloque 5: página de un informe con el mismo armazón y JS de las páginas de serie. `cuerpo_html`
+    trae una marca <!--GRAF{k}--> por gráfico; `graficos` = [{"slug", "desde", "hasta"}]. Cada gráfico es el de la
+    página de su serie (GRAFICOS), sin titular ni valor del día (el informe tiene fecha), con su nota numerada y un
+    link a la serie. Devuelve los slugs que no existen (van como "gráfico no disponible")."""
+    cards, sjs, notas, faltan, fuentes = [], [], {}, [], []
+    for k, g in enumerate(graficos):
+        reg = GRAFICOS.get(g["slug"])
+        if reg is None or reg["sj"] is None:
+            faltan.append(g["slug"])
+            celda = (f'<div class="inf-falta" data-en="Chart not available: {escape(g["slug"])}">Gráfico no disponible: '
+                     f'{escape(g["slug"])}</div>')
+        else:
+            c = {kk: v for kk, v in reg["card"].items() if kk not in ("trans", "titular", "titular_en", "frescura",
+                                                                      "marca_fecha")}
+            c.update(i=k, sin_valor=True, slug=None)
+            if reg["nota"]:
+                n = notas.setdefault(reg["nota"], {"numero": len(notas) + 1, "indicadores": []})
+                n["indicadores"].append(c["nombre"])
+                c["nota_num"] = n["numero"]
+            else:
+                c.pop("nota_num", None)
+            sj = {kk: v for kk, v in reg["sj"].items() if kk != "trans"}
+            sj["i"] = k
+            cards.append(c)
+            sjs.append(sj)
+            for f in (reg["fuentes"] or "").split(", "):
+                if f and f not in fuentes:
+                    fuentes.append(f)
+            celda = _card_cell(c).replace(
+                '<button class="fs-btn"', '<button class="png-btn" title="Descargar PNG" aria-label="Descargar el '
+                'gráfico como PNG">PNG ↓</button><button class="fs-btn"', 1)
+            ini = "".join(f' data-ini-{x}="{escape(g[x])}"' for x in ("desde", "hasta") if g.get(x))
+            celda = (f'<div class="grid una inf-graf" data-idx="{k}"{ini}>{celda}</div>'
+                     f'<p class="inf-serie"><a href="{raiz}serie/{g["slug"]}/" data-en="See the series →">'
+                     'Ver la serie →</a></p>')
+        cuerpo_html = cuerpo_html.replace(f"<!--GRAF{k}-->", celda)
+    cuerpo_html += _JS_RANGO_INFORME
+    etiquetas = {}
+    for g in graficos:
+        etiquetas.update((GRAFICOS.get(g["slug"]) or {}).get("etiquetas") or {})
+    pagina = {"titulo": titulo, "titulo_html": titulo, "serie": True, "meta_desc": meta_desc, "nav_activo": nav_activo,
+              "miga": miga, "cuerpo_html": cuerpo_html, "og_imagen": og_imagen, "og_tipo": "article",
+              "head_extra": head_extra, "secciones": []}
+    _escribir_html(cards, sjs, [], "", {}, notas, archivo_salida=archivo_salida,
+                   fuentes_pagina=", ".join(fuentes) or "elaboración propia", etiquetas=etiquetas, tema=pagina,
+                   temas_nav=temas_nav, raiz=raiz)
+    return faltan
+
+
+# Rango con el que abre cada gráfico de un informe (`desde`/`hasta` de la marca): el mismo "Elegí tu rango" de la
+# página de la serie, aplicado al cargar (corre después del script principal, que arma los gráficos).
+_JS_RANGO_INFORME = """<script>document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.inf-graf[data-ini-desde], .inf-graf[data-ini-hasta]').forEach(function (w) {
+    var idx = w.dataset.idx, cu = document.querySelector(".rango-custom[data-idx='" + idx + "']");
+    var bt = document.querySelector(".filtros[data-idx='" + idx + "'] .rango-btn");
+    if (!cu || !bt) return;
+    var d = cu.querySelector('.rango-desde'), h = cu.querySelector('.rango-hasta');
+    var lim = function (v, inp) { if (inp.min && v < inp.min) return inp.min; if (inp.max && v > inp.max) return inp.max; return v; };
+    bt.click();
+    if (w.dataset.iniDesde) d.value = lim(w.dataset.iniDesde, d);
+    if (w.dataset.iniHasta) h.value = lim(w.dataset.iniHasta, h);
+    cu.querySelector('.rango-aplicar').click();
+    cu.style.display = 'none';
+  });
+});</script>"""
