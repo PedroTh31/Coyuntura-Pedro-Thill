@@ -267,7 +267,11 @@
   "indigencia_uca_limite_inferior": "Extreme poverty (UCA, lower bound)",
   "indigencia_uca_limite_superior": "Extreme poverty (UCA, upper bound)",
   "indigencia_indec_y_uca": "Extreme poverty: INDEC and UCA",
-  "menu_informes": "Reports"
+  "menu_informes": "Reports",
+  "itcrm_punteada": "Dashed line: our own estimate.",
+  "itcrm_tooltip": "(our own estimate)",
+  "c_azul": "blue",
+  "c_bordo": "burgundy"
  },
  "meses": {
   "ene": "Jan",
@@ -373,7 +377,9 @@
   "resumen_del_mes": "Month summary",
   "por_sector": "By sector",
   "vencimientos_de_la_deuda": "Debt maturities",
-  "vd_link_bonos": "Maturity profile of all Treasury debt, by holder, currency and instrument"
+  "vd_link_bonos": "Maturity profile of all Treasury debt, by holder, currency and instrument",
+  "mon_seccion": "Currencies",
+  "mon_panel": "World currencies"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",
@@ -419,7 +425,8 @@
   "b10b_029": "pp",
   "millones_corrientes": "millions of current $",
   "billones_oct26": "trillions of Oct-2026 $",
-  "corrientes": "current ARS"
+  "corrientes": "current ARS",
+  "mon_por_usd": "units per dollar"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Activity and employment by sector",
@@ -1032,7 +1039,40 @@
   "remuneracion_fabricacion_de_vehiculos_automotores": "Wages · Motor vehicle manufacturing",
   "remuneracion_productos_quimicos": "Wages · Chemicals",
   "remuneracion_pesca": "Wages · Fishing",
-  "remuneracion_promedio_del_sector_privado_registrado": "Average wage in the registered private sector"
+  "remuneracion_promedio_del_sector_privado_registrado": "Average wage in the registered private sector",
+  "tcr_multi_est": "Multilateral real exchange rate (with our own estimate)",
+  "tcr_multi_card": "Multilateral real exchange rate, official and estimated",
+  "tcr_planilla": "BCRA spreadsheet",
+  "tcr_multi_etq": "Multilateral",
+  "tcr_multi_etq2": "Multilateral RER",
+  "tcr_bil": "Bilateral real exchange rate",
+  "tcr_bil_zona_euro": "Bilateral real exchange rate · Euro area",
+  "tcr_bil_china": "Bilateral real exchange rate · China",
+  "tcr_bil_estados_unidos": "Bilateral real exchange rate · United States",
+  "tcr_bil_brasil": "Bilateral real exchange rate · Brazil",
+  "tcr_etq_ez": "Euro area",
+  "mon_card": "Currencies against the dollar",
+  "mon_libra_esterlina": "Per dollar · Pound sterling",
+  "mon_yen_japonés": "Per dollar · Japanese yen",
+  "mon_peso_mexicano": "Per dollar · Mexican peso",
+  "mon_peso_chileno": "Per dollar · Chilean peso",
+  "mon_yuan_chino": "Per dollar · Chinese yuan",
+  "mon_euro": "Per dollar · Euro",
+  "mon_real_brasileño": "Per dollar · Brazilian real",
+  "mon_n_libra_esterlina": "Pound sterling",
+  "mon_n_yen_japonés": "Japanese yen",
+  "mon_n_peso_mexicano": "Mexican peso",
+  "mon_n_peso_chileno": "Chilean peso",
+  "mon_n_yuan_chino": "Chinese yuan",
+  "mon_n_euro": "Euro",
+  "mon_n_real_brasileño": "Brazilian real",
+  "mon_libra": "Pound",
+  "mon_yen": "Yen",
+  "mon_pmex": "Mexican peso",
+  "mon_yuan": "Yuan",
+  "mon_real": "Real",
+  "mon_sub": "Value and change: Brazilian real. If it rises, the currency depreciates",
+  "tcr_etq_eeuu": "United States"
  },
  "fuentes": {
   "api_del_indec": "INDEC API",
@@ -1040,7 +1080,9 @@
   "secretaria_de_trabajo": "Labor Secretariat",
   "tesoro_de_ee_uu": "US Treasury",
   "ministerio_de_economia": "Ministry of Economy",
-  "b10_036": "UTDT"
+  "b10_036": "UTDT",
+  "ocde": "OECD",
+  "fmi": "IMF"
  },
  "acerca": {
   "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "A monitor of Argentina's economy built with public data. It updates itself: macro data every business day at 5:30 pm (after INDEC's 4 pm releases); market data every 30 seconds during trading hours (11 am to 5 pm), with the close at 5:30 pm. Project started on",
@@ -1295,7 +1337,8 @@
   "b8_103": "The call rate",
   "b10b_032": "GDP",
   "stock_prestamos": "The stock of loans to the private sector",
-  "stock_prestamos_real": "The real stock of loans to the private sector"
+  "stock_prestamos_real": "The real stock of loans to the private sector",
+  "tcr_brasil": "The real exchange rate with Brazil"
  },
  "calendario": {
   "c00": "✓ already in the monitor",

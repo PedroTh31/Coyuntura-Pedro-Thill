@@ -267,7 +267,11 @@
   "indigencia_uca_limite_inferior": "Indigencia (UCA, límite inferior)",
   "indigencia_uca_limite_superior": "Indigencia (UCA, límite superior)",
   "indigencia_indec_y_uca": "Indigencia: INDEC y UCA",
-  "menu_informes": "Informes"
+  "menu_informes": "Informes",
+  "itcrm_punteada": "Línea punteada: estimación propia.",
+  "itcrm_tooltip": "(estimación propia)",
+  "c_azul": "azul",
+  "c_bordo": "bordó"
  },
  "meses": {
   "ene": "ene",
@@ -373,7 +377,9 @@
   "resumen_del_mes": "Resumen del mes",
   "por_sector": "Por sector",
   "vencimientos_de_la_deuda": "Vencimientos de la deuda",
-  "vd_link_bonos": "Perfil de vencimientos de toda la deuda del Tesoro, por tenedor, moneda e instrumento"
+  "vd_link_bonos": "Perfil de vencimientos de toda la deuda del Tesoro, por tenedor, moneda e instrumento",
+  "mon_seccion": "Monedas",
+  "mon_panel": "Monedas del mundo"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",
@@ -419,7 +425,8 @@
   "b10b_029": "pp",
   "millones_corrientes": "millones de $ corrientes",
   "billones_oct26": "billones de $ de oct-2026",
-  "corrientes": "$ corrientes"
+  "corrientes": "$ corrientes",
+  "mon_por_usd": "unidades por dólar"
  },
  "series": {
   "actividad_y_empleo_por_sector": "Actividad y empleo por sector",
@@ -1032,7 +1039,40 @@
   "remuneracion_fabricacion_de_vehiculos_automotores": "Remuneración · Fabricación de vehículos automotores",
   "remuneracion_productos_quimicos": "Remuneración · Productos químicos",
   "remuneracion_pesca": "Remuneración · Pesca",
-  "remuneracion_promedio_del_sector_privado_registrado": "Remuneración promedio del sector privado registrado"
+  "remuneracion_promedio_del_sector_privado_registrado": "Remuneración promedio del sector privado registrado",
+  "tcr_multi_est": "Tipo de cambio real multilateral (con estimación propia)",
+  "tcr_multi_card": "Tipo de cambio real multilateral, oficial y estimado",
+  "tcr_planilla": "Planilla del BCRA",
+  "tcr_multi_etq": "Multilateral",
+  "tcr_multi_etq2": "TCR multilateral",
+  "tcr_bil": "Tipo de cambio real bilateral",
+  "tcr_bil_zona_euro": "Tipo de cambio real bilateral · Zona Euro",
+  "tcr_bil_china": "Tipo de cambio real bilateral · China",
+  "tcr_bil_estados_unidos": "Tipo de cambio real bilateral · Estados Unidos",
+  "tcr_bil_brasil": "Tipo de cambio real bilateral · Brasil",
+  "tcr_etq_ez": "Zona Euro",
+  "mon_card": "Monedas frente al dólar",
+  "mon_libra_esterlina": "Por dólar · Libra esterlina",
+  "mon_yen_japonés": "Por dólar · Yen japonés",
+  "mon_peso_mexicano": "Por dólar · Peso mexicano",
+  "mon_peso_chileno": "Por dólar · Peso chileno",
+  "mon_yuan_chino": "Por dólar · Yuan chino",
+  "mon_euro": "Por dólar · Euro",
+  "mon_real_brasileño": "Por dólar · Real brasileño",
+  "mon_n_libra_esterlina": "Libra esterlina",
+  "mon_n_yen_japonés": "Yen japonés",
+  "mon_n_peso_mexicano": "Peso mexicano",
+  "mon_n_peso_chileno": "Peso chileno",
+  "mon_n_yuan_chino": "Yuan chino",
+  "mon_n_euro": "Euro",
+  "mon_n_real_brasileño": "Real brasileño",
+  "mon_libra": "Libra",
+  "mon_yen": "Yen",
+  "mon_pmex": "Peso mex.",
+  "mon_yuan": "Yuan",
+  "mon_real": "Real",
+  "mon_sub": "Valor y variación: real brasileño. Si sube, la moneda se deprecia",
+  "tcr_etq_eeuu": "Estados Unidos"
  },
  "fuentes": {
   "api_del_indec": "API del INDEC",
@@ -1040,7 +1080,9 @@
   "secretaria_de_trabajo": "Secretaría de Trabajo",
   "tesoro_de_ee_uu": "Tesoro de EE.UU.",
   "ministerio_de_economia": "Ministerio de Economía",
-  "b10_036": "UTDT"
+  "b10_036": "UTDT",
+  "ocde": "OCDE",
+  "fmi": "FMI"
  },
  "acerca": {
   "un_monitor_de_la_coyuntura_economica_argentina_hecho_con_datos_publico": "Un monitor de la coyuntura económica argentina hecho con datos públicos. Se actualiza solo: los datos macro, cada día hábil a las 17:30 (después de las publicaciones del INDEC de las 16 h); los de mercado, en rueda cada 30 segundos de 11 a 17 h, con el cierre a las 17:30. Proyecto iniciado el",
@@ -1295,7 +1337,8 @@
   "b8_103": "La tasa call",
   "b10b_032": "El PBI",
   "stock_prestamos": "El stock de préstamos al sector privado",
-  "stock_prestamos_real": "El stock real de préstamos al sector privado"
+  "stock_prestamos_real": "El stock real de préstamos al sector privado",
+  "tcr_brasil": "El tipo de cambio real con Brasil"
  },
  "calendario": {
   "c00": "✓ ya está en el monitor",

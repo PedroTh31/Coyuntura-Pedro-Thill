@@ -27,11 +27,12 @@ DEUDA_PESOS = "Colocaciones del Tesoro en pesos"   # deuda_pesos.py (Bloque 10e 
 COMEX = "Resumen del comercio exterior"   # comex_resumen.py (Bloque 10d.6 post-Twitter)
 SECTORES = "Exportaciones por sector"   # comex_sectores.py (mejoras de Norberto, Bloque 2)
 VENCIMIENTOS = "Vencimientos de la deuda del Tesoro"   # vencimientos_deuda.py (ronda dic-26, Bloque 2)
+MONEDAS = "Monedas del mundo"   # monedas.py (ronda dic-26, Bloque 4)
 EXTRAS = (MURO, ACCIONES, BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS, PANEL_LIDER, PAGOS, CRUCES, DEUDA_PESOS, COMEX, SECTORES,
-          VENCIMIENTOS)
+          VENCIMIENTOS, MONEDAS)
 # Paneles del día armados por su módulo (no son una serie del yaml): la portada los cuenta aparte.
 PANELES = (BONOS, MERCADO_HOY, BONOS_PESOS, FUTUROS, PANEL_LIDER, PAGOS, CRUCES, DEUDA_PESOS, COMEX, SECTORES, VENCIMIENTOS,
-           ACCIONES)
+           ACCIONES, MONEDAS)
 SIN_TEMA = "Sin tema asignado"
 # Tema de respaldo para un ítem que no figura en `temas:` (nunca desaparece callado: va ahí con warning).
 TEMA_DE_BLOQUE = {"precios": "precios", "real": "actividad", "social": "empleo-y-salarios",

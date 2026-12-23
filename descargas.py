@@ -35,6 +35,7 @@ CALCULOS = {
     "tasa_real_expost": "tasa nominal menos inflación interanual", "tasa_real_fisher": "tasa real (ecuación de Fisher)",
     "reservas_ajustadas": "reservas brutas menos swap con China y organismos internacionales",
     "combinado": "promedio ponderado de índices", "spread_bono_ust": "TIR del bono menos el Treasury de igual duración",
+    "itcrm": "tipo de cambio real del BCRA hasta el último mes con precios y estimación propia después",
     "pct_pbi": "porcentaje del PBI nominal anual (últimos 4 trimestres)",
     "empalme": "empalme hacia atrás de una serie vieja con la nueva (variaciones de la vieja antes del año de enlace)",
     "contribucion_ia": "contribución al crecimiento interanual del PBI (puntos porcentuales)",
@@ -121,7 +122,7 @@ def codigo(ind: dict, equivalencias: dict | None = None) -> str:
     for k in ("pesos", "dolares"):
         if isinstance(ind.get(k), list):
             partes.append(f"BCRA idVariable {', '.join(str(x) for x in ind[k])}")
-    for k in ("ticker", "symbol", "casa", "endpoint", "serie", "campo", "plazo", "variable", "pais", "ciiu"):
+    for k in ("ticker", "symbol", "casa", "endpoint", "serie", "campo", "plazo", "variable", "pais", "ciiu", "moneda"):
         if ind.get(k) and not ind.get("calculo"):
             partes.append(f"{k}: {ind[k]}")
     ids = [ind[k] for k in _IDS_COMPONENTES if ind.get(k)]

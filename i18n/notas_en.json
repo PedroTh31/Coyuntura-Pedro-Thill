@@ -19,10 +19,6 @@
   "serie": "Brecha cambiaria (CCL/oficial)",
   "en": "Gap calculated as (CCL/official - 1) × 100 from ArgentinaDatos daily quotes."
  },
- "1ed377725689": {
-  "serie": "Tipo de cambio real multilateral",
-  "en": "Daily series (116.4_TCRZE_2015_D_36_4). Replaces the monthly 116.3_TCRMA_0_M_36, discontinued by the BCRA on datos.gob.ar since 12/2024. The daily series is also published with a lag (~5-6 months) because it depends on the CPIs of several countries."
- },
  "f56726d559d6": {
   "serie": "Riesgo país (EMBI)",
   "en": "Country risk = JP Morgan's EMBI+ Argentina (Emerging Markets Bond Index Plus), the yield spread of Argentine sovereign bonds over equivalent US Treasury bonds, in basis points. The figure comes through the ArgentinaDatos API (api.argentinadatos.com), which in turn takes the value published by Ámbito Financiero (mercados.ambito.com/riesgopais)."
@@ -606,5 +602,69 @@
  "2917417a5dda": {
   "serie": "Remuneración · Pesca",
   "en": "Average total monthly pay of registered private-sector employees (ISIC 05, fishing and related activities), in current pesos. Labor Secretariat, Employment and Business Dynamics Observatory (OEDE), wage bulletin, monthly series (Excel 'Evolution of the wages of registered workers', tables 7 to 9, since Jan-1995). Includes the mid-year and year-end bonus: June and December jump; that is why it is compared against the same month of the previous year."
+ },
+ "7b02005703ec": {
+  "serie": "Tipo de cambio real multilateral",
+  "en": "Official BCRA series (ITCRMSerie.xlsx spreadsheet, daily, base 17-12-2015 = 100 at the source), as published. It rises when the peso depreciates in real terms. Since 01/08/2026 the spreadsheet holds the relative prices of the 13 partners fixed (verified on 23/12/2026): that stretch only reflects the nominal exchange rate and is not net of inflation."
+ },
+ "a3914c90ba1b": {
+  "serie": "Tipo de cambio real multilateral (con estimación propia)",
+  "en": "Official BCRA series (ITCRMSerie.xlsx spreadsheet, 13 trading partners) up to the last month with updated relative prices. From that day to today, the monitor's own estimate: it is spliced to the official series using each currency's quote from the BCRA exchange API, each partner's CPI (OECD; IMF for Uruguay and Vietnam) and Argentina's CPI (INDEC), spreading each month's inflation evenly across its days, as the BCRA does. The multilateral index weights the 13 partners with the latest official weights (chained geometric mean). A month with no published CPI repeats the last known monthly change; for Argentina, the REM median is used. When the BCRA updates the spreadsheet, its figure replaces the estimate. Backtest (68-day extensions between Feb-2025 and May-2026): mean error of 0.4% and maximum of 1.0%; most of it comes from China, whose monthly CPI the BCRA distributes differently."
+ },
+ "3e89ef0d6b45": {
+  "serie": "Tipo de cambio real multilateral, oficial y estimado",
+  "en": "The context line is the official BCRA series as published. Since 01/08/2026 that spreadsheet holds relative prices fixed, so it is not net of later inflation: that is why the main line follows the official one only up to the last month with prices and is our own estimate afterwards. From that day to today, the monitor's own estimate: it is spliced to the official series using each currency's quote from the BCRA exchange API, each partner's CPI (OECD; IMF for Uruguay and Vietnam) and Argentina's CPI (INDEC), spreading each month's inflation evenly across its days, as the BCRA does. The 13 partners are weighted with the latest official weights. A month with no published CPI repeats the last known monthly change; for Argentina, the REM median is used. Backtest (68-day extensions between Feb-2025 and May-2026): mean error of 0.4% and maximum of 1.0%. It rises when the peso depreciates in real terms. It replaces the datos.gob.ar series (116.4_TCRZE_2015_D_36_4), with no new data since January 2026."
+ },
+ "f16f4ab35d54": {
+  "serie": "Tipo de cambio real bilateral · Zona Euro",
+  "en": "Bilateral real exchange rate with the Euro area, monthly average. Official BCRA series (ITCRMSerie.xlsx spreadsheet) up to the last month with updated relative prices. Afterwards, our own estimate: BCRA exchange API quotes, CPI of the Euro area (OECD) and Argentina's CPI (INDEC). It rises when the peso depreciates in real terms."
+ },
+ "6a70233249f7": {
+  "serie": "Tipo de cambio real bilateral · China",
+  "en": "Bilateral real exchange rate with China, monthly average. Official BCRA series (ITCRMSerie.xlsx spreadsheet) up to the last month with updated relative prices. Afterwards, our own estimate: BCRA exchange API quotes, CPI of China (OECD) and Argentina's CPI (INDEC). It rises when the peso depreciates in real terms."
+ },
+ "e559cee3c1dc": {
+  "serie": "Tipo de cambio real bilateral · Estados Unidos",
+  "en": "Bilateral real exchange rate with the United States, monthly average. Official BCRA series (ITCRMSerie.xlsx spreadsheet) up to the last month with updated relative prices. Afterwards, our own estimate: BCRA exchange API quotes, CPI of the United States (OECD) and Argentina's CPI (INDEC). It rises when the peso depreciates in real terms."
+ },
+ "a96856f33c5e": {
+  "serie": "Tipo de cambio real bilateral · Brasil",
+  "en": "Bilateral real exchange rate with Brazil, monthly average. Official BCRA series (ITCRMSerie.xlsx spreadsheet) up to the last month with updated relative prices. Afterwards, our own estimate: BCRA exchange API quotes, CPI of Brazil (OECD) and Argentina's CPI (INDEC). It rises when the peso depreciates in real terms."
+ },
+ "5c3c8aa5b49e": {
+  "serie": "Tipo de cambio real bilateral",
+  "en": "Monthly averages. Up to the last month with updated relative prices these are the BCRA's official bilateral rates (ITCRMSerie.xlsx spreadsheet). Afterwards, our own estimate: BCRA exchange API quotes, each partner's CPI (OECD) and Argentina's CPI (INDEC); a month with no published CPI repeats the last known monthly change. It rises when the peso depreciates in real terms against that currency. In the bilateral rate with China the estimate may deviate by up to 5% within a quarter, because the BCRA distributes its monthly inflation differently."
+ },
+ "2cfaf2763fde": {
+  "serie": "Por dólar · Libra esterlina",
+  "en": "Pound sterling: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "451fc582ebd6": {
+  "serie": "Por dólar · Yen japonés",
+  "en": "Japanese yen: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "f5d014a8a9de": {
+  "serie": "Por dólar · Peso mexicano",
+  "en": "Mexican peso: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "b47832eba0c1": {
+  "serie": "Por dólar · Peso chileno",
+  "en": "Chilean peso: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "5cc8bbbb49bc": {
+  "serie": "Por dólar · Yuan chino",
+  "en": "Chinese yuan: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "82ce081d28ab": {
+  "serie": "Por dólar · Euro",
+  "en": "Euro: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "646b741a90a2": {
+  "serie": "Por dólar · Real brasileño",
+  "en": "Brazilian real: units per dollar, monthly average of business days. Cross of the quotes from the BCRA exchange statistics API (pesos per dollar over pesos per unit of the currency). Closed months only."
+ },
+ "8c00ec0ec75e": {
+  "serie": "Monedas frente al dólar",
+  "en": "Units of each currency per dollar, monthly average of business days, rebased to Dec-2023 = 100: if it rises, the currency depreciates against the dollar. Quotes from the BCRA exchange statistics API; closed months only. Euro and pound are also shown in units per dollar so they can be compared."
  }
 }

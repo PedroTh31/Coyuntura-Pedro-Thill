@@ -1446,4 +1446,10 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
     if fuente in ("arklems", "pwt"):   # estructurales, anuales: toda la historia (fuentes_estructural.py)
         import fuentes_estructural
         return fuentes_estructural.serie(fuente, indicador["campo"])
+    if fuente == "bcra_itcrm":   # tipo de cambio real, planilla oficial del BCRA (fuentes_itcrm.py, ronda dic-26)
+        import fuentes_itcrm
+        return fuentes_itcrm.serie_oficial(indicador["campo"], start_date)
+    if fuente == "bcra_moneda":   # unidades por dólar, promedio mensual (monedas.py, ronda dic-26)
+        import monedas
+        return monedas.serie(indicador["moneda"], start_date)
     raise ValueError(f"Fuente desconocida: {fuente}")

@@ -564,6 +564,18 @@ def _serie_overlay(idx, ind, historico):
         full_dates=[d.isoformat() for d in fechas_full],
         datasets=datasets, radio_punto=ind.get("radio_punto", 0), cruce=cruce, banda_texto=ind.get("banda_texto"),
         escala_log=ind.get("escala_log", False), barras=ind.get("barras", False))
+    if ind.get("contexto_visible"):
+        serie_js["contexto_visible"] = True
+    # `estimado: itcrm` (fuentes_itcrm.marcar): desde esa fecha las series de `estimadas` son estimación propia y van
+    # punteadas. Índice de la primera fecha estimada en el eje completo (el JS saca de ahí los rótulos).
+    if ind.get("estimado_desde"):
+        corte = pd.Timestamp(ind["estimado_desde"])
+        i0 = next((i for i, d in enumerate(fechas_full) if d > corte), None)
+        if i0 is not None:
+            serie_js["estimado_i"] = i0
+            card["estimado"] = True
+            for d in datasets:
+                d["estimada"] = d["label"] in (ind.get("estimadas") or ind["series"])
     return card, serie_js
 
 
@@ -899,7 +911,7 @@ def _usos_indec(ind, fuentes_indec):
 FUENTES_HEADER_DEFAULT = "API del INDEC · apis.datos.gob.ar · ArgentinaDatos · BCRA"
 ORDEN_FUENTES = ["API del INDEC", "apis.datos.gob.ar", "ArgentinaDatos", "BCRA",
                  "Secretaría de Finanzas", "Secretaría de Trabajo", "BYMA", "MAE", "A3 Mercados", "Tesoro de EE.UU.", "data912",
-                 "ARKLEMS", "Penn World Table", "UTDT", "UCA (ODSA)"]
+                 "ARKLEMS", "Penn World Table", "UTDT", "UCA (ODSA)", "OCDE", "FMI"]
 ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "ArgentinaDatos",
                    "dolar": "ArgentinaDatos", "bcra": "BCRA", "rem_bcra": "BCRA", "rem_12m": "BCRA",
                    "bcra_morosidad_lineas": "BCRA", "deuda_bruta": "Secretaría de Finanzas",
@@ -907,13 +919,13 @@ ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "Argentin
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
                    "trabajo_ripte": "Secretaría de Trabajo", "oede_remuneracion": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
                    "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table",
-                   "utdt_icg": "UTDT", "uca_odsa": "UCA (ODSA)"}
+                   "utdt_icg": "UTDT", "uca_odsa": "UCA (ODSA)", "bcra_itcrm": "BCRA", "bcra_moneda": "BCRA"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
                       "argentinadatos": "ArgentinaDatos"}
 # Fuentes que un `calculo:` usa por fuera de sus ids de datos.gob (ver _calcular en run.py).
-FUENTES_CALCULO = {"brecha": ["ArgentinaDatos"], "reservas_ajustadas": ["BCRA"],
+FUENTES_CALCULO = {"brecha": ["ArgentinaDatos"], "itcrm": ["BCRA", "OCDE", "FMI"], "reservas_ajustadas": ["BCRA"],
                    "tasa_real_expost": ["BCRA"], "tasa_real_fisher": ["BCRA"], "spread_bono_ust": ["data912", "MAE", "BYMA", "Tesoro de EE.UU."],
                    "deuda_pbi": ["Secretaría de Finanzas", "ArgentinaDatos"]}
 CAMPOS_ID_DG = ("id", "base_id", "nominal_id", "deflactor_id", "numerador_id", "denominador_id",
@@ -1785,6 +1797,8 @@ def _card_compacta(c):
         grafico = f'<div class="mbox"><canvas data-mini="{c["i"]}" aria-label="{c["nombre"]}"></canvas></div>'
     marca = f'<div class="marca-fecha">⏸ {c["marca_fecha"]}</div>' if c.get("marca_fecha") else ""
     marca += _aviso_html(c)
+    if c.get("estimado"):   # tramo de estimación propia: se dice también en la card del tema
+        marca += f'<div class="aviso-card">{c["subtitulo"]}</div>'
     pie = [x for x in ("Fuente: INDEC" if c.get("fuente_indec") else "",
                        f'*{c["nota_num"]}' if c.get("nota_num") else "") if x]
     sello = c.get("sello") or ""
@@ -2951,7 +2965,7 @@ const overlayOpts = (s) => ({
   // spanGaps: series superpuestas de frecuencias distintas (ej. trimestral + diaria) dejan huecos (null)
   // en el eje compartido; sin esto la de menor frecuencia no se dibuja como línea.
   spanGaps: true,
-  plugins:{ tooltip:{ callbacks:{ label: tooltipU(s.unidad),
+  plugins:{ tooltip:{ callbacks:{ label:(c) => tooltipU(s.unidad)(c) + (c.dataset.estimado && c.dataset.estimado.has(c.label) ? ' ' + tx('(estimación propia)') : ''),
       afterBody:(items) => (s.cruce && items.length && items[0].label === s.cruce.fecha) ? [`◆ ${s.cruce.texto}`] : [] } } },
   scales:{ x: ejeX(), y: ejeY({ type: s.escala_log ? 'logarithmic' : 'linear' }) },
   elements:{ point:{ radius: s.radio_punto || 0 } },
@@ -3150,6 +3164,9 @@ SERIES.forEach(s => {
   } else if (s.kind === 'overlay') {
     const n = s.datasets.filter(d => !d.banda).length;
     let nb = 0;
+    // Con un tramo de estimación propia, el punteado significa sólo eso; `contexto_visible`: muchas líneas comparables
+    const claro = s.estimado_i != null || s.contexto_visible;
+    const colOv = (r) => claro && r === 3 ? alfa(TEMA.texto_3, .6) : NIVEL[r], trazoOv = (r) => claro ? [] : TRAZO[r];
     const dss = s.datasets.map((d, i) => {
       if (d.banda) return { label:d.label, data:d.y, borderWidth:0, borderColor:'rgba(0,0,0,0)', pointRadius:0,
         pointHoverRadius:0, backgroundColor:alfa(TEMA.principal_3, .22), fill: nb++ === 0 ? false : '-1', order:9 };
@@ -3158,14 +3175,21 @@ SERIES.forEach(s => {
         const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
         return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
       }
-      return { label:d.leyenda || d.label, data:d.y, borderColor:col, backgroundColor:col, borderWidth:ANCHO[r], borderDash:TRAZO[r], order:r,
+      return { label:d.leyenda || d.label, data:d.y, borderColor:colOv(r), backgroundColor:colOv(r), borderWidth:ANCHO[r], borderDash:trazoOv(r), order:r,
                etiqueta:{ texto: d.etq || ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
                           color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
     });
+    if (s.estimado_i != null) {   // tramo de estimación propia: punteado, y dicho en el tooltip
+      const est = new Set(s.full_x.slice(s.estimado_i));
+      dss.forEach((d, i) => { if (!s.datasets[i].estimada) return;
+        d.estimado = est;
+        d.segment = { borderDash: (c) => est.has(c.chart.data.labels[c.p1DataIndex]) ? [4, 3] : undefined }; });
+      extra = 'Línea punteada: estimación propia.';
+    }
     charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
       options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
     ley = s.datasets.filter(d => !d.banda).map((d, i) => { const r = nivel(i, n);
-      return { label:d.leyenda || d.label, color:NIVEL[r], linea:!s.barras, ancho:ANCHO[r], dash:TRAZO[r].length > 0 }; }).reverse();
+      return { label:d.leyenda || d.label, color:colOv(r), linea:!s.barras, ancho:ANCHO[r], dash:trazoOv(r).length > 0 }; }).reverse();
     if (s.banda_texto && s.datasets.some(d => d.banda)) extra = (extra ? extra + ' ' : '') + s.banda_texto;
     if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
     if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';

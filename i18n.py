@@ -30,6 +30,7 @@ PATRONES: list[tuple[str, str, str]] = [
     (r"^También en (.+)$", "", "Also in ⟪$1⟫"),
     (r"^› (.+)$", "", "› ⟪$1⟫"),
     (r"^⏸ ([^·]+):(?= |$)", "", "⏸ ⟪$1⟫:"),   # hasta los últimos dos puntos antes del primer " · ": hay nombres con ":" ("Pasivos remunerados: LEFI")
+    (r"^Oficial del BCRA hasta el (\d{2}/\d{2}/\d{4}); después, estimación propia$", "", "Official BCRA data up to $1; our own estimate afterwards"),
     # Pagos de deuda de la agenda (pagos.eventos_agenda; partes separadas por " · ")
     (r"^Pagos de deuda: ", "", "Debt payments: "),
     (r"(^|· |: )en dólares: ", "g", "$1in dollars: "),

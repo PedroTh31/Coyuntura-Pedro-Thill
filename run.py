@@ -55,6 +55,8 @@ import fuentes_indec
 import fuentes_datos_gob
 import fuentes_trabajo
 import fuentes_mercados
+import fuentes_itcrm
+import monedas
 import red
 import corridas
 
@@ -232,6 +234,9 @@ def _calcular(ind, start):
     if tipo == "empalme":   # `nueva` y `vieja` (lados de _lado: `<lado>_id` o `<lado>: {...}`) + `anio_enlace`
         desde = ind.get("desde_historia") or start
         return empalmar(_lado(ind, "nueva", desde), _lado(ind, "vieja", desde), int(ind["anio_enlace"]))
+    if tipo == "itcrm":   # planilla del BCRA hasta el último mes con precios + estimación propia (fuentes_itcrm.py)
+        return fuentes_itcrm.serie_estimada(ind["campo"], _dg(ind["ipc_id"], None), ind.get("desde_historia") or start,
+                                            por_mes=ind.get("agregacion_mensual") == "promedio_corridos")
     if tipo == "contribucion_ia":   # `componentes: [{id, signo}]` + `pbi_id` (+ `resto: true`)
         partes = [(_dg(c["id"], start), int(c.get("signo", 1))) for c in ind["componentes"]]
         return contribucion_ia(partes, _dg(ind["pbi_id"], start), bool(ind.get("resto")))
@@ -920,6 +925,7 @@ def main(modo: str = "completa"):
     chequear_plausibilidad(historico, indicadores + financiera_propios)
 
     todos = indicadores + indicadores_financiera
+    fuentes_itcrm.marcar(todos)   # tipo de cambio real: desde cuándo es estimación propia
     # Línea de frescura de cada card (Bloque B2; desde E2 también las de la ex pestaña financiera, D4). Usa
     # la caché del calendario que acaba de bajar verificar_calendario.py (corre antes en coyuntura.yml; en
     # el fallback del mail, la última commiteada); si algo falla, las páginas salen sin la línea.
@@ -945,6 +951,7 @@ def main(modo: str = "completa"):
     panel_comex = _panel_comex(cfg, historico)
     panel_sectores = _panel_sectores(cfg, historico)
     panel_venc = _panel_vencimientos()
+    panel_monedas = _panel_monedas()
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -966,7 +973,7 @@ def main(modo: str = "completa"):
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
                                             panel_futuros, panel_lider, panel_pagos, panel_cruces, panel_deuda, panel_comex,
-                                            panel_sectores, panel_venc)
+                                            panel_sectores, panel_venc, panel_monedas=panel_monedas)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -1090,7 +1097,7 @@ def _ctx_solo(ctx, indicadores):
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
                    panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None,
-                   panel_deuda=None, panel_comex=None, panel_sectores=None, panel_venc=None):
+                   panel_deuda=None, panel_comex=None, panel_sectores=None, panel_venc=None, panel_monedas=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -1101,7 +1108,7 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                  + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else [])
                  + ([temas.CRUCES] if panel_cruces else []) + ([temas.DEUDA_PESOS] if panel_deuda else [])
                  + ([temas.COMEX] if panel_comex else []) + ([temas.SECTORES] if panel_sectores else [])
-                 + ([temas.VENCIMIENTOS] if panel_venc else []))
+                 + ([temas.VENCIMIENTOS] if panel_venc else []) + ([temas.MONEDAS] if panel_monedas else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -1149,6 +1156,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.SECTORES] = panel_sectores
         if panel_venc and temas.VENCIMIENTOS in its:
             eh[temas.VENCIMIENTOS] = panel_venc
+        if panel_monedas and temas.MONEDAS in its:
+            eh[temas.MONEDAS] = panel_monedas
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1232,7 +1241,7 @@ FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912"
                  temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"],
                  temas.DEUDA_PESOS: ["Secretaría de Finanzas"], temas.COMEX: ["INDEC"],
                  temas.SECTORES: ["apis.datos.gob.ar", "Secretaría de Trabajo", "BCRA"],
-                 temas.VENCIMIENTOS: ["Secretaría de Finanzas"]}
+                 temas.VENCIMIENTOS: ["Secretaría de Finanzas"], temas.MONEDAS: ["BCRA", "OCDE", "FMI"]}
 # Ronda dic-26, Bloque 2: desde Bonos en dólares, al perfil de vencimientos de toda la deuda (en Fiscal y deuda).
 _LINK_VENCIMIENTOS = ('<p class="nota"><a href="../fiscal-y-deuda/#vencimientos-deuda">Perfil de vencimientos de toda '
                       'la deuda del Tesoro, por tenedor, moneda e instrumento</a> →</p>')
@@ -1320,6 +1329,19 @@ def _panel_vencimientos():
         return vencimientos_deuda.html(panel) if panel else None
     except Exception as e:
         print(f"::warning title=Vencimientos de la deuda::no se pudo armar: {type(e).__name__}: {e}")
+        return None
+
+
+def _panel_monedas():
+    """Ronda dic-26, Bloque 4: monedas del mundo y mapa de calor del peso (monedas.py), en Mercado. Nunca corta el
+    pipeline."""
+    try:
+        est = fuentes_itcrm.estado()
+        p = monedas.armar(monedas.bajar(pd.Timestamp(hoy_ar())), est.get("real"))
+        print(f"Monedas del mundo: {len(p['filas'])} monedas, cotizaciones del {p['fecha']:%d/%m/%Y}")
+        return monedas.html(p, est, link_real="../serie/tipo-de-cambio-real-bilateral/")
+    except Exception as e:
+        print(f"::warning title=Monedas del mundo::no se pudo armar: {type(e).__name__}: {e}")
         return None
 
 
