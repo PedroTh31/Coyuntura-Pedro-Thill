@@ -370,7 +370,9 @@
   "b10_035": "Consumer Confidence",
   "colocaciones_del_tesoro": "Treasury placements",
   "resumen_del_mes": "Month summary",
-  "por_sector": "By sector"
+  "por_sector": "By sector",
+  "vencimientos_de_la_deuda": "Debt maturities",
+  "vd_link_bonos": "Maturity profile of all Treasury debt, by holder, currency and instrument"
  },
  "unidades": {
   "usd_venta": "ARS/USD (selling)",

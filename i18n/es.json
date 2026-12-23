@@ -370,7 +370,9 @@
   "b10_035": "Confianza del Consumidor",
   "colocaciones_del_tesoro": "Colocaciones del Tesoro",
   "resumen_del_mes": "Resumen del mes",
-  "por_sector": "Por sector"
+  "por_sector": "Por sector",
+  "vencimientos_de_la_deuda": "Vencimientos de la deuda",
+  "vd_link_bonos": "Perfil de vencimientos de toda la deuda del Tesoro, por tenedor, moneda e instrumento"
  },
  "unidades": {
   "usd_venta": "$/USD (venta)",

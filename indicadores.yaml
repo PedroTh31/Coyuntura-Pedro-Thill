@@ -163,6 +163,9 @@ temas:
       - titulo: Deuda
         items: ["Deuda pública bruta (Administración Central)", "Deuda pública bruta / PBI",
                 "Deuda/PBI vs. tipo de cambio real"]
+      # Ronda dic-26, Bloque 2 (22/12/2026): perfil de vencimientos de Finanzas (vencimientos_deuda.py).
+      - titulo: Vencimientos de la deuda
+        items: ["Vencimientos de la deuda del Tesoro"]
       - titulo: Recaudación
         items: ["Recaudación tributaria (pesos constantes)", "Recaudación por impuesto (pesos constantes)",
                 "Presión tributaria nacional (% del PBI)"]

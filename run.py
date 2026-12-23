@@ -32,6 +32,7 @@ import curva_pesos
 import futuros
 import pagos
 import deuda_pesos
+import vencimientos_deuda
 import comex_resumen
 import comex_sectores
 import deuda_tenedores
@@ -942,6 +943,7 @@ def main(modo: str = "completa"):
     panel_deuda = _panel_deuda() if indicadores_financiera else None
     panel_comex = _panel_comex(cfg, historico)
     panel_sectores = _panel_sectores(cfg, historico)
+    panel_venc = _panel_vencimientos()
     tablas_acciones = (dashboard.tabla_acciones("Acciones más operadas (MERVAL)", acciones, fecha_hoy) +
                        dashboard.tabla_acciones("CEDEARs más operados", cedears, fecha_hoy)) if acciones or cedears else ""
 
@@ -956,7 +958,7 @@ def main(modo: str = "completa"):
                                             fuentes_por_indicador, frescura_ctx, extra_charts, tablas_acciones,
                                             fuentes_csv, panel_bonos, panel_mercado, panel_pesos,
                                             panel_futuros, panel_lider, panel_pagos, panel_cruces, panel_deuda, panel_comex,
-                                            panel_sectores)
+                                            panel_sectores, panel_venc)
     temas_nav = [(t["titulo"], t["slug"]) for t in temas_cfg]
 
     # Bloque B3: agenda del mail diario + aviso semanal a Pedro de publicaciones atrasadas. Usa las
@@ -1070,7 +1072,7 @@ def _ctx_solo(ctx, indicadores):
 def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuentes_por_indicador, frescura_ctx,
                    extra_charts, tablas_acciones, fuentes_csv=None, panel_bonos=None, panel_mercado=None,
                    panel_pesos=None, panel_futuros=None, panel_lider=None, panel_pagos=None, panel_cruces=None,
-                   panel_deuda=None, panel_comex=None, panel_sectores=None):
+                   panel_deuda=None, panel_comex=None, panel_sectores=None, panel_venc=None):
     """Bloque E2/E3: docs/<tema>/index.html por cada tema del bloque `temas:` del yaml (cards compactas con
     mini gráfico) y docs/serie/<slug>/index.html por cada card (la card completa). Devuelve ({nombre: card}
     de todas las páginas, temas)."""
@@ -1080,7 +1082,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
                  + ([temas.BONOS_PESOS] if panel_pesos else []) + ([temas.FUTUROS] if panel_futuros else [])
                  + ([temas.PANEL_LIDER] if panel_lider else []) + ([temas.PAGOS] if panel_pagos else [])
                  + ([temas.CRUCES] if panel_cruces else []) + ([temas.DEUDA_PESOS] if panel_deuda else [])
-                 + ([temas.COMEX] if panel_comex else []) + ([temas.SECTORES] if panel_sectores else []))
+                 + ([temas.COMEX] if panel_comex else []) + ([temas.SECTORES] if panel_sectores else [])
+                 + ([temas.VENCIMIENTOS] if panel_venc else []))
     temas_cfg, sin_tema, inexistentes = temas.completar(cfg.get("temas") or [], lista, presentes)
     for it in sin_tema:
         print(f"::warning title=Temas::'{it}' no está en ningún tema de indicadores.yaml: va a '{temas.SIN_TEMA}'")
@@ -1107,7 +1110,7 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
         ecs = [ec for ec in extra_charts if ec["card"]["nombre"] in its]
         eh = {temas.ACCIONES: tablas_acciones} if tablas_acciones and temas.ACCIONES in its else {}
         if panel_bonos and temas.BONOS in its:
-            eh[temas.BONOS] = panel_bonos
+            eh[temas.BONOS] = panel_bonos + (_LINK_VENCIMIENTOS if panel_venc else "")
         if panel_mercado and temas.MERCADO_HOY in its:
             eh[temas.MERCADO_HOY] = panel_mercado
         if panel_pesos and temas.BONOS_PESOS in its:
@@ -1126,6 +1129,8 @@ def _generar_temas(cfg, historico, indicadores, financiera_propios, todos, fuent
             eh[temas.COMEX] = panel_comex
         if panel_sectores and temas.SECTORES in its:
             eh[temas.SECTORES] = panel_sectores
+        if panel_venc and temas.VENCIMIENTOS in its:
+            eh[temas.VENCIMIENTOS] = panel_venc
         try:
             cards = dashboard.generar(
                 historico, inds, archivo_salida=f"{t['slug']}/index.html", extra_html=eh, extra_charts=ecs,
@@ -1208,7 +1213,11 @@ FUENTES_PANEL = {temas.BONOS: ["data912", "BYMA"], temas.BONOS_PESOS: ["data912"
                  temas.PAGOS: ["MAE", "Secretaría de Finanzas", "BYMA"],   # + VN y acreedores de Finanzas (Bloque 3 de Norberto)
                  temas.CRUCES: ["data912", "BYMA", "A3 Mercados", "BCRA"],
                  temas.DEUDA_PESOS: ["Secretaría de Finanzas"], temas.COMEX: ["INDEC"],
-                 temas.SECTORES: ["apis.datos.gob.ar", "Secretaría de Trabajo", "BCRA"]}
+                 temas.SECTORES: ["apis.datos.gob.ar", "Secretaría de Trabajo", "BCRA"],
+                 temas.VENCIMIENTOS: ["Secretaría de Finanzas"]}
+# Ronda dic-26, Bloque 2: desde Bonos en dólares, al perfil de vencimientos de toda la deuda (en Fiscal y deuda).
+_LINK_VENCIMIENTOS = ('<p class="nota"><a href="../fiscal-y-deuda/#vencimientos-deuda">Perfil de vencimientos de toda '
+                      'la deuda del Tesoro, por tenedor, moneda e instrumento</a> →</p>')
 # Paneles ya armados en esta corrida que usa otro panel (el calendario de pagos usa los títulos del de bonos en pesos).
 _PANELES: dict = {}
 
@@ -1278,6 +1287,21 @@ def _panel_sectores(cfg, historico):
         return comex_sectores.html(panel)
     except Exception as e:
         print(f"::warning title=Exportaciones por sector::no se pudo armar: {type(e).__name__}: {e}")
+        return None
+
+
+def _panel_vencimientos():
+    """Ronda dic-26, Bloque 2: perfil de vencimientos de la deuda de la Administración Central (vencimientos_deuda.py),
+    del Excel y el informe trimestral de Finanzas (sólo se bajan si cambió el trimestre). Nunca corta el pipeline."""
+    try:
+        panel = vencimientos_deuda.armar(vencimientos_deuda.actualizar(), hoy_ar().date())
+        if panel:
+            r = panel["resumen"]
+            print(f"Vencimientos de la deuda: perfil al {panel['fecha']}, {r['anio']} USD "
+                  f"{(r['capital'] + r['interes']) / 1000:.1f} mil M")
+        return vencimientos_deuda.html(panel) if panel else None
+    except Exception as e:
+        print(f"::warning title=Vencimientos de la deuda::no se pudo armar: {type(e).__name__}: {e}")
         return None
 
 
