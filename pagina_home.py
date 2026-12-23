@@ -123,6 +123,9 @@ perezoso(document.querySelectorAll('canvas[data-mini]'), cv => {
 
 
 # Párrafos de Acerca en inglés (versión en inglés del sitio, data-en-html: llevan links)
+# Agradecimiento (pedido de Pedro, 23/12/2026): línea chica bajo "De dónde salen los datos" de Acerca.
+AGRADECIMIENTO = "Gracias a Norberto Mangiacone, economista de la UNLP, por sus comentarios."
+AGRADECIMIENTO_EN = "Thanks to Norberto Mangiacone, economist at UNLP, for his comments."
 ACERCA_FUENTES_EN = (
     "From official and public sources, queried directly: the INDEC API (with datos.gob.ar or ArgentinaDatos as backup), "
     "apis.datos.gob.ar, the BCRA API and its spreadsheets, the Ministry of Economy (public debt), BYMA, the Mercado Abierto "
@@ -423,6 +426,7 @@ CSS_ACERCA = """
   article.acerca { max-width:760px; }
   article.acerca h2 { font-size:19px; margin:26px 0 6px; padding-top:8px; border-top:1px solid var(--texto); }
   article.acerca p { font-size:15px; margin:6px 0; }
+  article.acerca p.gracias { font-size:var(--t-s) !important; color:var(--texto-3); font-style:italic; }
   ul.lee { list-style:none; padding:0; margin:8px 0; }
   ul.lee li { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); gap:18px; border-top:1px solid var(--linea); padding:8px 0; font-size:14px; }
   ul.lee li > span:last-child { color:var(--texto-2); font-size:13px; }
@@ -448,6 +452,7 @@ respaldo), apis.datos.gob.ar, la API del BCRA y sus planillas, el Ministerio de 
 Abierto Electrónico y, para el rendimiento de los bonos del Tesoro de EE.UU., el propio Tesoro de EE.UU. (con la serie H.15
 de la Reserva Federal como respaldo). Cuando un dato se calcula o se aproxima (por ejemplo, el spread soberano o las
 reservas ajustadas), el gráfico lo dice en el rótulo y en su nota con asterisco.</p>
+<p class="gracias"{i18n.attr_en(AGRADECIMIENTO_EN)}>{escape(AGRADECIMIENTO)}</p>
 <h2 id="leer">Cómo leer cada dato</h2>
 <ul class="lee">
  <li><span><b>El titular</b> lo arma una regla fija a partir del dato. No lo escribe una persona ni una IA.</span><span>“La inflación mensual sube a 1,9% en septiembre”</span></li>
