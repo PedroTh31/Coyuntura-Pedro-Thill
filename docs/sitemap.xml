@@ -29,6 +29,7 @@
 <url><loc>https://radareconomico.com.ar/serie/agregados-monetarios/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/asistencia-monetaria-del-bcra-al-tesoro/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/balance-cambiario/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/balance-cambiario-cuentas-y-reservas/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/balance-comercial-energetico/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/base-monetaria/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/base-monetaria-y-m2-transaccional-en-pesos-constantes/</loc></url>
@@ -45,14 +46,19 @@
 <url><loc>https://radareconomico.com.ar/serie/componentes-de-la-demanda/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/componentes-del-indice-de-confianza-en-el-gobierno/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/composicion-de-la-base-monetaria/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/compra-y-venta-de-dolares-del-sector-privado/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/compras-netas-de-divisas-por-contraparte/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/confianza-del-consumidor-por-region/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/construccion/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/contribucion-al-crecimiento-del-pbi/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/costo-de-la-construccion/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/cuenta-corriente-cambiaria-por-componente/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/cuenta-financiera-cambiaria-por-componente/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/curva-de-rendimientos/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/demanda-de-electricidad/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/depositos-bancarios/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/depositos-del-gobierno-en-el-bcra-en-dolares/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/depositos-del-gobierno-en-el-bcra-en-pesos/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/depositos-en-moneda-extranjera/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/depositos-sector-privado-en-pesos/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/deuda-pbi-vs-tipo-de-cambio-real/</loc></url>
@@ -89,8 +95,11 @@
 <url><loc>https://radareconomico.com.ar/serie/inflacion-mensual-por-region/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/insumos-de-la-construccion-cemento-portland/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/inversion-total-construccion-y-equipo/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/lineas-de-credito-del-exterior-a-los-bancos/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/lineas-de-pobreza-e-indigencia-hogar-de-4-integrantes/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/liquidez-de-los-bancos/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/mineria/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/monedas-frente-al-dolar/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/morosidad-de-familias-por-linea-de-credito/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/morosidad-del-credito/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/muro-de-vencimientos/</loc></url>
@@ -121,6 +130,7 @@
 <url><loc>https://radareconomico.com.ar/serie/recaudacion-tributaria/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/reservas-ajustadas/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/reservas-internacionales/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/reservas-internacionales-desde-1940/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/resultado-fiscal/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/resultado-primario-vs-intereses-de-deuda/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/riesgo-pais/</loc></url>
@@ -145,7 +155,9 @@
 <url><loc>https://radareconomico.com.ar/serie/tasa-tamar-bancos-privados/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/tasas-activas-por-linea-de-credito/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/tasas-del-mercado-de-dinero/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/tasas-uva-hipotecarios-y-plazo-fijo/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/terminos-del-intercambio/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/tipo-de-cambio-real-bilateral/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/tipo-de-cambio-real-multilateral/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/trabajo-registrado/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/trabajo-registrado-por-modalidad/</loc></url>
@@ -153,5 +165,6 @@
 <url><loc>https://radareconomico.com.ar/serie/ventas-en-autoservicios-mayoristas/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/ventas-en-centros-de-compras/</loc></url>
 <url><loc>https://radareconomico.com.ar/serie/ventas-en-supermercados/</loc></url>
+<url><loc>https://radareconomico.com.ar/serie/viajes-y-consumos-con-tarjeta/</loc></url>
 <url><loc>https://radareconomico.com.ar/tasas/</loc></url>
 </urlset>

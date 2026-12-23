@@ -1,0 +1,1558 @@
+<!doctype html><html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reservas internacionales desde 1940 · radAR</title>
+<meta name="description" content="Las reservas de noviembre están 17,6% por encima de las de un año antes · 20.º mes seguido por encima del año anterior. Último dato: 47.434 millones de USD. Período: nov-26. Fuente: BCRA.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="radAR">
+<meta property="og:title" content="Reservas internacionales desde 1940 · radAR">
+<meta property="og:description" content="Las reservas de noviembre están 17,6% por encima de las de un año antes · 20.º mes seguido por encima del año anterior. Último dato: 47.434 millones de USD. Período: nov-26. Fuente: BCRA.">
+<meta property="og:url" content="https://radareconomico.com.ar/serie/reservas-internacionales-desde-1940/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://radareconomico.com.ar/img/compartir.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="radAR, por Pedro Thill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Reservas internacionales desde 1940 · radAR">
+<meta name="twitter:description" content="Las reservas de noviembre están 17,6% por encima de las de un año antes · 20.º mes seguido por encima del año anterior. Último dato: 47.434 millones de USD. Período: nov-26. Fuente: BCRA.">
+<link rel="canonical" href="https://radareconomico.com.ar/serie/reservas-internacionales-desde-1940/"><link rel="icon" type="image/svg+xml" href="../../img/favicon.svg"><link rel="icon" type="image/png" sizes="32x32" href="../../img/favicon-32.png"><link rel="apple-touch-icon" href="../../img/apple-touch-icon.png"><script>(function(){var L='es',q=null;try{q=new URLSearchParams(location.search).get('lang');}catch(e){}if(q!=='en'&&q!=='es')q=null;try{if(q)localStorage.setItem('lang',q);L=q||localStorage.getItem('lang')||'es';}catch(e){L=q||'es';}if(L!=='en')L='es';window.LANG=L;window.LOC=L==='en'?'en-US':'es-AR';window.tx=function(s){return s;};document.documentElement.lang=L;if(L==='en')document.write('<script src="../../i18n/en.js?v=4236b19905"><\/script>');document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-lang-toggle]');if(!b)return;e.preventDefault();var n=window.LANG==='en'?'es':'en';try{localStorage.setItem('lang',n);}catch(_){}var u=new URL(location.href);u.searchParams.delete('lang');if(n==='en')u.searchParams.set('lang','en');location.replace(u.toString());});})();</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  /* Bloque C: colores y tipografía de tema.py (una sola fuente de verdad, la misma que el mail). */
+  :root {
+    --principal-1: #1F3A5F;
+    --principal-2: #4A6FA5;
+    --principal-3: #7696C2;
+    --principal-contexto: #DCE5F0;
+    --texto: #111111;
+    --texto-2: #4A5A68;
+    --texto-3: #677987;
+    --negativo: #A3505C;
+    --atrasado: #2E3A45;
+    --franja-fondo: #EEF1F4;
+    --franja-borde: #4A5A68;
+    --fondo: #FFFFFF;
+    --fuente-titulares: Helvetica, Arial, sans-serif;
+    --fuente-marca: Georgia, "Times New Roman", Times, serif;
+    --linea:#E3E8ED; --grilla:#EEEEEE;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; line-height:1.45; -webkit-font-smoothing:antialiased; }
+  a { color:var(--principal-2); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1180px; margin:0 auto; padding:0 32px; }
+  main.wrap { padding-bottom:60px; }
+  header.masthead { border-top:4px solid var(--principal-1); padding:26px 0 16px; }
+  header h1 { font-size:30px; line-height:1.15; margin:0; font-weight:700; letter-spacing:-.01em; }
+  nav.secciones { position:sticky; top:0; z-index:20; background:var(--fondo); border-bottom:1px solid var(--linea); }
+  nav.secciones .wrap { display:flex; align-items:center; gap:22px; overflow-x:auto; scrollbar-width:none; }
+  nav.secciones .wrap::-webkit-scrollbar { display:none; }
+  nav.secciones a { flex:none; font-size:14px; color:var(--texto-2); padding:12px 0 10px; border-bottom:3px solid transparent; }
+  nav.secciones a.activo { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones a:hover { color:var(--texto); text-decoration:none; }
+  nav.secciones a.nav-pagina { margin-left:auto; color:var(--principal-2); font-weight:600; }
+  nav.secciones a.nav-pagina + a.nav-pagina { margin-left:0; }
+  header h1 a.h1-link { color:inherit; } header h1 a.h1-link:hover { text-decoration:none; }
+  /* Bloque E3: página de tema (cards compactas) y de serie (card completa a todo el ancho). */
+  .miga { font-size:12px; color:var(--texto-3); padding-top:10px; }
+  .miga a { color:var(--texto-2); }
+  section.bloque .miga + h2 { margin-top:6px; }
+  section.bloque.serie { border:0; }
+  .tema-bajada { font-size:14px; color:var(--texto-2); margin:8px 0 0; max-width:820px; }
+  .grid.ccgrid { grid-template-columns:repeat(3, minmax(0, 1fr)); column-gap:34px; }
+  .grid.una { grid-template-columns:minmax(0, 1fr); }
+  .s-cab { display:grid; grid-template-columns:minmax(0, 3fr) minmax(0, 2fr); column-gap:40px; padding:10px 0 4px; }
+  .s-tit { font-size:26px; line-height:1.2; margin:6px 0 0; }
+  .s-desc { font-size:14px; color:var(--texto-2); margin:8px 0 0; }
+  .s-val .cv { font-size:34px; }
+  .s-der .chg { margin-top:2px; } .s-der .cf { margin-top:6px; font-size:12px; }
+  .s-prox { margin-top:10px; padding:8px 10px; border-left:3px solid var(--principal-1); background:var(--franja-fondo); font-size:13px; color:var(--texto-2); }
+  .s-prox-l { display:block; font-size:10px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); margin-bottom:2px; }
+  .s-prox b { color:var(--texto); }
+  .grid.una .cell { border-top:0; padding-top:0; }
+  .s-ctx-tit { font-size:16px; font-weight:700; margin:8px 0 2px; }
+  .tabla.s-ctx td, .tabla.s-ult td { font-weight:400; }
+  .tabla.s-ult { max-width:760px; }
+  .s-otras { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:30px; margin:8px 0 0; padding-left:18px; font-size:14px; }
+  .s-otras li { margin:3px 0; }
+  .grid.una .cbox { height:360px; }   /* 09/12/2026: a 100% de zoom se veía enorme (pedido de Pedro) */
+  a.cc { display:flex; flex-direction:column; color:inherit; border-top:1px solid var(--linea); padding:14px 0 18px; min-width:0; }
+  a.cc:hover { text-decoration:none; } a.cc:hover .ct { color:var(--principal-2); }
+  a.cc .ct { font-size:16px; margin-top:4px; padding-right:0; }
+  a.cc .cn { padding-right:0; }
+  a.cc .cv { font-size:22px; }
+  .mbox { position:relative; height:84px; margin:10px 0 6px; }
+  .mtexto { font-size:12px; color:var(--texto-3); background:var(--franja-fondo); padding:12px 10px; margin:10px 0 6px; }
+  a.cc .cf { margin-top:2px; }
+  .cc-pie { display:flex; justify-content:space-between; gap:10px; font-size:11px; color:var(--texto-3); margin-top:auto; padding-top:8px; }
+  .cc-ver { color:var(--principal-2); font-weight:600; white-space:nowrap; }   /* Calendario + Financiera/Macro, juntos a la derecha */
+  section.bloque { padding-top:34px; scroll-margin-top:44px; }
+  section.bloque > h2 { font-size:24px; margin:0; padding-top:10px; border-top:1px solid var(--texto); font-weight:700; }
+  h3.grupo { font-size:12px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; margin:26px 0 0; }
+  .sub { font-size:14px; font-weight:700; margin:26px 0 8px; color:var(--texto); }
+  .ref { color:var(--texto-3); font-weight:400; font-size:13px; }
+  header .sub { font-size:14px; color:var(--texto-2); margin:6px 0 0; font-weight:400; }   /* después de .sub (notas) */
+  .nota { color:var(--texto-2); font-size:12px; margin:4px 0 12px; }
+  .notas-list { margin:10px 0 14px 20px; padding:0; font-size:12px; color:var(--texto-2); }
+  .notas-list li { margin:6px 0; scroll-margin-top:50px; }
+  .notas-list strong { color:var(--texto); }
+  .grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); column-gap:44px; }
+  .cell { position:relative; border-top:1px solid var(--linea); padding:16px 0 22px; min-width:0; background:var(--fondo); }
+  .fs-btn { position:absolute; top:12px; right:0; z-index:5; width:28px; height:28px; padding:0; border:0;
+    background:none; color:var(--texto-3); font-size:16px; line-height:1; cursor:pointer; opacity:.7; }
+  .fs-btn:hover { opacity:1; color:var(--texto); }
+  .png-btn { position:absolute; top:12px; right:32px; z-index:5; height:28px; padding:0 6px; border:0; background:none; font-family:inherit;
+    color:var(--texto-3); font-size:13px; font-weight:600; letter-spacing:.03em; cursor:pointer; opacity:.8; }
+  .png-btn:hover { opacity:1; color:var(--texto); }
+  /* Pantalla completa = modal propio (revisión mobile, 12/12/2026): la Fullscreen API no existe en el iPhone para
+     elementos que no sean <video>, y el plan B anterior (la card con position:fixed) dejaba el fondo scrolleando y sin
+     botón de cerrar a la vista. El .cell se muda al modal y vuelve a su lugar al cerrar. */
+  .fs-modal { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; z-index:3000; background:var(--fondo);
+    display:none; flex-direction:column; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+  .fs-modal.abierto { display:flex; }
+  .fs-barra { flex:none; display:flex; align-items:center; gap:10px; padding:6px 8px 6px 16px; border-bottom:1px solid var(--linea); }
+  .fs-tit { flex:1; min-width:0; font-weight:700; font-size:var(--t-m); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fs-cerrar { flex:none; width:48px; height:48px; border:0; border-radius:50%; background:var(--principal-contexto);
+    color:var(--principal-1); font-size:24px; line-height:1; cursor:pointer; }
+  .fs-aviso { display:none; flex:none; margin:8px 16px 0; padding:6px 10px; background:var(--franja-fondo); color:var(--texto-2);
+    font-size:var(--t-s); border-left:3px solid var(--principal-1); }
+  .fs-cuerpo { flex:1 1 auto; min-height:0; overflow:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:8px 16px 16px; }
+  .fs-modal .cell { display:flex; flex-direction:column; min-height:100%; border-top:0; padding:0; }
+  .fs-modal .cell > .fs-btn { display:none; }
+  .fs-modal .cbox { flex:none; height:max(220px, calc(100vh - 200px)) !important; height:max(220px, calc(100dvh - 200px)) !important; }
+  .fs-modal .png-btn { display:none; }
+  /* Teléfono en horizontal: barra fina y el gráfico ocupa el alto visible (los botones de vista quedan debajo). */
+  @media (max-height:500px) {
+    .fs-barra { padding:2px 8px 2px 16px; } .fs-cerrar { width:44px; height:44px; font-size:20px; }
+    .fs-modal .cbox { height:max(180px, calc(100vh - 64px)) !important; height:max(180px, calc(100dvh - 64px)) !important; }
+  }
+  html.fs-abierto, html.fs-abierto body { overflow:hidden !important; overscroll-behavior:none; }
+  @media (orientation:portrait) and (max-width:760px) { .fs-modal .fs-aviso { display:block; } }
+  .cn { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--texto-3); font-weight:600; padding-right:30px; }
+  .ct { font-size:18px; line-height:1.28; font-weight:700; margin:5px 0 0; color:var(--texto); padding-right:30px; }
+  .csub { font-size:13px; color:var(--texto-2); margin-top:3px; line-height:1.35; }
+  .cm { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 10px; margin-top:8px; }
+  .cv { font-size:26px; font-weight:700; color:var(--principal-1); font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+  .uni { font-size:13px; color:var(--texto-2); }
+  /* D3: variación en gris azulado, sin juicio (el color `negativo` queda reservado a los valores negativos). */
+  .chg { font-size:13px; color:var(--texto-2); font-variant-numeric:tabular-nums; }
+  .chg .tri { font-size:11px; margin-right:3px; }
+  /* Línea de frescura (Bloque B2, frescura.py). Grises de la paleta del Bloque C + principal_2 para
+     "al día". NUNCA el color `negativo` de tema.py (en el Bloque C es el de los valores negativos) ni rojo.
+     El estado nunca va sólo en color: lleva ícono y texto. */
+  .cf { font-size:11px; color:var(--texto-3); margin-top:5px; line-height:1.35; }
+  .cf .per { color:var(--texto-2); font-weight:600; }
+  .cf .ok { color:var(--principal-2); font-weight:600; }
+  .cf .atr { color:var(--atrasado); font-weight:700; }
+  .cf.grave { color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde); padding:4px 8px; border-radius:0 4px 4px 0; }
+  .cf.grave .per { color:var(--atrasado); }
+  .aviso-card { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .marca-fecha { font-size:11px; color:var(--atrasado); background:var(--franja-fondo); border-left:3px solid var(--franja-borde);
+    padding:4px 8px; border-radius:0 4px 4px 0; margin-top:6px; }
+  .cdesc { font-size:13px; line-height:1.4; color:var(--texto-2); margin:10px 0 4px; }
+  .cdesc:empty { display:none; }
+  .ley { display:inline-block; max-width:100%; margin-right:12px; }
+  .sw { display:inline-block; width:10px; height:10px; margin-right:5px; vertical-align:-1px; }
+  .sw.sw-l { width:18px; height:0; vertical-align:middle; margin-bottom:2px; }
+  .ley-x { display:inline-block; }
+  .acumulando { color:var(--texto-2); font-size:12px; text-align:center; padding:20px 14px; background:var(--franja-fondo); margin-top:10px; }
+  .cbox { position:relative; height:250px; margin-top:4px; }
+  .escala-log { position:absolute; top:0; left:0; z-index:1; font-size:11px; line-height:1; color:var(--texto-2);
+    background:var(--franja-fondo); padding:2px 6px; letter-spacing:.02em; }
+  .escala-log[hidden] { display:none; }
+  /* Pedro quiere TODAS las tarjetas del mismo tamaño por ahora (flags grande/sin_filtros siguen en el yaml):
+     .cbox-grande { height:400px; } .cell-ancha { grid-column: span 2; } */
+  .filtros, .rezago-btns { display:flex; align-items:baseline; flex-wrap:wrap; gap:2px 4px; font-size:14px; color:var(--texto-3); margin-top:8px; }
+  .vista { margin-right:6px; }
+  .filtro, .rezago-btn { font:inherit; background:none; border:0; padding:4px 7px; color:var(--texto-2); cursor:pointer; border-bottom:2px solid transparent; }
+  .filtro:hover, .rezago-btn:hover { color:var(--texto); }
+  .trans-nota { font-size:13px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .gob-nota { font-size:13px; color:var(--texto-3); margin:4px 0 0; max-width:720px; }
+  .filtro.active, .rezago-btn.active { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  .rango-custom { display:none; align-items:center; gap:6px; margin-top:6px; font-size:12px; color:var(--texto-2); }
+  .rango-custom input[type=date] { font:inherit; font-size:12px; padding:2px 4px; border:1px solid var(--linea); background:var(--fondo); color:var(--texto); }
+  .rango-aplicar { font:inherit; font-size:12px; background:var(--principal-1); color:#fff; border:0; padding:3px 10px; cursor:pointer; }
+  .fuente-pie { font-size:11px; color:var(--texto-3); line-height:1.45; margin-top:6px; }
+  .fuente-pie a { color:var(--texto-3); text-decoration:underline; text-decoration-color:#C9D3DC; }
+  .fuente-tabla { margin:4px 0 14px; }
+  .tabla { width:100%; border-collapse:collapse; font-size:13px; margin-bottom:8px; font-variant-numeric:tabular-nums; }
+  .tabla th { text-align:right; color:var(--texto-3); font-weight:600; font-size:11px; text-transform:uppercase; letter-spacing:.04em; padding:6px 10px; border-bottom:1px solid var(--texto); }
+  .tabla th:first-child { text-align:left; }
+  .tabla td { padding:7px 10px; text-align:right; border-bottom:1px solid var(--linea); font-weight:600; }
+  .tabla td.sec { text-align:left; font-weight:400; }
+  .tabla td.num { color:var(--texto); font-weight:400; }
+  footer { margin:40px 0 0; padding-top:12px; border-top:1px solid var(--texto); font-size:11px; color:var(--texto-3); }
+  @media (max-width:980px) and (min-width:761px) { .grid.ccgrid { grid-template-columns:repeat(2, minmax(0, 1fr)); } }
+  @media (max-width:760px) {
+    .wrap { padding:0 16px; }
+    header.masthead { padding:18px 0 12px; }
+    header h1 { font-size:23px; }
+    header .sub { font-size:13px; }
+    .grid, .grid.ccgrid { grid-template-columns:minmax(0, 1fr); }
+    .grid.una .cbox { height:300px; }
+    .s-cab { grid-template-columns:minmax(0, 1fr); row-gap:10px; }
+    .s-tit { font-size:21px; } .s-val .cv { font-size:28px; }
+    .s-otras { grid-template-columns:minmax(0, 1fr); }
+    section.bloque { padding-top:24px; }
+    section.bloque > h2 { font-size:21px; }
+    .ct { font-size:17px; }
+    .cv { font-size:24px; }
+    .cbox { height:220px; }
+    nav.secciones a { font-size:13px; }
+    .tabla { font-size:12px; } .tabla td, .tabla th { padding:6px 5px; }
+  }
+
+  /* --- E5 · A+B: cabecera en principal-1 con título en serif y filete doble --- */
+  header.masthead { background:var(--principal-1); color:#fff; border-top:0; padding:22px 0 14px; text-align:center; }
+  header.masthead .wrap { padding-bottom:12px; border-bottom:3px double rgba(255,255,255,.65); }
+  header.masthead h1 { font-family:var(--fuente-marca); font-size:36px; letter-spacing:-.005em; color:#fff; }
+  header.masthead h1 a { color:#fff; } header.masthead h1 a:hover { text-decoration:none; }
+  header.masthead .sub { color:rgba(255,255,255,.82); }
+  header.masthead .sub a { color:#fff; }
+  /* C1 (bloque de identidad visual): firma bajo el título, serif itálica; el nombre en redonda y negrita. */
+  header.masthead .firma { font-family:var(--fuente-titulares); font-size:15px; color:#fff; margin-top:4px; }
+  header.masthead .firma a { color:#fff; font-style:normal; font-weight:700; }
+  .h-suscribite { margin:18px 0 0; padding:10px 14px; background:var(--principal-contexto); font-size:var(--t-m);
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; }
+  .h-suscribite a.btn-suscribite { font-weight:700; background:var(--principal-1); color:#fff; text-decoration:none;
+    padding:0 16px; min-height:44px; display:inline-flex; align-items:center; border-radius:4px; white-space:nowrap; }
+  header.masthead .bajada-sitio { font-size:13px; color:var(--principal-contexto); margin-top:2px; text-transform:uppercase;
+    letter-spacing:.14em; font-weight:700; }
+  /* Botón de LinkedIn (pre-lanzamiento, 11/12/2026): en el pie y en Acerca; fuera del header desde el 12/12/2026. */
+  .li-btn { display:inline-block; margin-left:6px; vertical-align:-2px; line-height:0; color:inherit; text-decoration:none !important; opacity:.9; }
+  .li-btn:hover { opacity:1; }
+  .li-btn rect { fill:currentColor; }
+  .li-btn text { fill:#fff; font:700 10px Arial, Helvetica, sans-serif; }
+  footer .li-btn text { fill:var(--principal-1); }
+  .autor-n .li-btn { vertical-align:6px; margin-left:10px; }
+  .autor-n .li-btn svg { width:24px; height:24px; }
+  /* Marca "radAR" (11/12/2026): el AR en el celeste de contexto. */
+  header.masthead h1 .marca-ar { color:var(--principal-contexto); }
+  header.masthead .firma a:hover { text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* Ronda Twitter, Bloque 1: botón ES/EN junto a la firma. */
+  header.masthead .firma .idioma { font-family:var(--fuente, inherit); font-style:normal; font-size:11px; font-weight:700;
+    letter-spacing:.06em; color:#fff; background:transparent; border:1px solid rgba(255,255,255,.6); border-radius:3px;
+    padding:2px 7px; margin-left:10px; vertical-align:3px; cursor:pointer; }
+  header.masthead .firma .idioma:hover { background:rgba(255,255,255,.15); border-color:#fff; }
+  /* C3: el nombre como encabezado de Acerca. */
+  .autor { border-top:3px double var(--principal-1); border-bottom:1px solid var(--linea); padding:18px 0 16px; margin:8px 0 22px; }
+  .autor-k { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--texto-3); }
+  .autor-n { font-family:var(--fuente-titulares); font-size:40px; font-weight:700; color:var(--principal-1); line-height:1.1; margin:4px 0; }
+  .autor-d { font-size:15px; color:var(--texto-2); }
+  /* Centrado seguro: con justify-content:center, si los ítems no entran se cortan a los dos lados y el primero
+     (Pulso) queda inalcanzable; con márgenes automáticos se centra si entra y si no arranca en el borde. */
+  nav.secciones .wrap > a:first-child { margin-left:auto; } nav.secciones .wrap > a:last-child { margin-right:auto; }
+  @media (min-width:1100px) {
+    nav.secciones .wrap { gap:0 15px; flex-wrap:wrap; justify-content:center; overflow-x:visible; }
+    nav.secciones a { font-size:13px; }
+    nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  }
+  /* Menú (ronda post-Twitter, Bloque 0.3): Pulso + 4 desplegables en un renglón, también en el celular. */
+  nav.secciones .wrap { overflow:visible; justify-content:center; gap:0 26px; flex-wrap:nowrap; }
+  nav.secciones .wrap > a:first-child, nav.secciones .wrap > a:last-child { margin:0; }
+  nav.secciones details.menu { position:relative; flex:none; }
+  nav.secciones details.menu > summary { list-style:none; cursor:pointer; font-size:14px; color:var(--texto-2);
+    padding:12px 0 10px; border-bottom:3px solid transparent; user-select:none; }
+  nav.secciones details.menu > summary::-webkit-details-marker { display:none; }
+  nav.secciones details.menu > summary::after { content:"▾"; font-size:10px; margin-left:4px; vertical-align:1px; }
+  nav.secciones details.menu[open] > summary::after { content:"▴"; }
+  nav.secciones details.menu > summary:hover, nav.secciones details.menu[open] > summary { color:var(--texto); }
+  nav.secciones details.menu.activo > summary { color:var(--texto); font-weight:700; border-bottom-color:var(--principal-1); }
+  nav.secciones .menu-l { position:absolute; top:100%; left:-14px; z-index:30; min-width:230px; background:var(--fondo);
+    border:1px solid var(--linea); border-top:3px solid var(--principal-1); box-shadow:0 8px 22px rgba(0,0,0,.12);
+    padding:6px 0; display:flex; flex-direction:column; }
+  nav.secciones .menu-l a { padding:8px 16px; border:0; font-size:14px; white-space:nowrap; color:var(--texto-2); }
+  nav.secciones .menu-l a:hover { background:var(--principal-contexto); color:var(--texto); }
+  nav.secciones .menu-l a.activo { color:var(--texto); font-weight:700; border:0; box-shadow:inset 3px 0 0 var(--principal-1); }
+  @media (max-width:760px) {
+    nav.secciones .wrap { position:relative; justify-content:space-between; gap:0 8px; }
+    nav.secciones details.menu { position:static; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:13px; }
+    nav.secciones .menu-l { left:0; right:0; min-width:0; max-height:70vh; overflow-y:auto; }
+    nav.secciones .menu-l a { white-space:normal; padding:11px 16px; }
+  }
+  @media (min-width:1100px) { nav.secciones .wrap { flex-wrap:nowrap; } }
+  /* Anclas: la barra de navegación es fija (sticky), así que todo destino de un #ancla (cards, secciones,
+     notas) se detiene debajo de ella y no queda tapado. Alto de la barra ~45px + aire. */
+  [id] { scroll-margin-top:60px; }
+  /* --- E5 · A: titulares y títulos de página en serif; kickers, valores y datos siguen en sans --- */
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3 {
+    font-family:var(--fuente-titulares); letter-spacing:0; }
+  .ct { font-weight:700; }
+  /* --- E5 · B: pie en principal-1 a todo el ancho (sin scroll horizontal: box-shadow + clip-path) --- */
+  main.wrap { padding-bottom:0; }
+  footer, footer.pie { background:var(--principal-1); color:rgba(255,255,255,.85); border-top:0; margin-top:48px;
+    padding:18px 0 22px; box-shadow:0 0 0 100vmax var(--principal-1); clip-path:inset(0 -100vmax); font-size:12px; }
+  footer a, footer.pie a { color:#fff; text-decoration:underline; text-decoration-color:rgba(255,255,255,.45); }
+  /* --- E5 · C: estampillas de fecha (franja Hoy/Esta semana de la home y calendario) --- */
+  .tile { display:inline-flex; flex-direction:column; align-items:center; justify-content:center; width:40px; flex:none;
+    border:1px solid var(--principal-1); background:var(--fondo); color:var(--principal-1); line-height:1; padding:3px 0 4px; }
+  .tile-d { font-size:9px; text-transform:uppercase; letter-spacing:.06em; }
+  .tile-n { font-size:16px; font-weight:700; margin:2px 0 1px; }
+  .tile-m { font-size:9px; text-transform:uppercase; color:var(--texto-3); }
+  /* --- E5 · C: sello de frescura en la card del tema (mismo código que la línea del B2: borde lleno = al
+     día, punteado = atrasado, gris con fondo = sin datos nuevos, gris claro = sin calendario) --- */
+  .cc-cab { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+  .cc-tx { min-width:0; }
+  a.cc.con-sello > .cf:not(.grave) { display:none; }   /* la línea completa sigue en la página de la serie */
+  .sello { flex:none; display:flex; flex-direction:column; align-items:flex-end; width:max-content; max-width:118px;
+    border:1px solid var(--principal-1); background:var(--fondo); padding:3px 6px 4px; font-size:10px; line-height:1.25; text-align:right; }
+  .sello .se-per { font-size:13px; font-weight:700; color:var(--principal-1); letter-spacing:.02em; }
+  .sello .se-est { color:var(--principal-2); font-weight:700; text-transform:uppercase; letter-spacing:.05em; font-size:9px; }
+  .sello .se-det { color:var(--texto-3); }
+  .sello-atr { border-style:dashed; border-color:var(--atrasado); } .sello-atr .se-est { color:var(--atrasado); }
+  .sello-grave { border-color:var(--franja-borde); background:var(--franja-fondo); }
+  .sello-grave .se-per, .sello-grave .se-est { color:var(--atrasado); }
+  .sello-neutro { border-color:var(--linea); } .sello-neutro .se-per { color:var(--texto-2); }
+  .s-prox { background:var(--fondo); border:1px solid var(--principal-1); }
+  /* Revisión en celular (ronda Twitter, Bloque 1, 02/12/2026): en la página de serie los botones PNG y pantalla
+     completa flotan a la derecha y la leyenda los rodea (en posición absoluta la tapaban); tablas con scroll propio. */
+  .cell:has(> .png-btn) > .fs-btn, .cell > .png-btn { position:static; float:right; margin-left:2px; }
+  .cell > .png-btn ~ .cbox { clear:both; }
+  .tabla-scroll { overflow-x:auto; }
+  @media (max-width:760px) {
+    header.masthead { padding:16px 0 10px; }
+    header.masthead h1 { font-size:27px; }
+    header.masthead .firma { font-size:16px; }
+    .autor-n { font-size:30px; }
+    /* botones de al menos ~32 px de alto para el dedo; nada de letra de 9 px */
+    header.masthead .firma .idioma { padding:6px 10px; }
+    .filtro, .rezago-btn { padding:7px 7px; }
+    .tile-d, .tile-m, .sello .se-est, .org { font-size:10px; }
+  }
+  /* --- 10d.1 post-Twitter (decisión de Pedro, 09/12/2026): escala tipográfica única. Una familia (sans; la serif sólo
+     en la marca) y 7 tamaños, cada uno con un rol: 36 marca · 28 título de página · 22 sección y valor · 18 titular de
+     card · 15 texto · 13 secundario · 11 rótulos y pies. Va al final y con !important porque cada módulo traía sus
+     tamaños propios; un estilo nuevo usa estas variables en vez de un tamaño suelto. --- */
+  :root { --t-xs:11px; --t-s:13px; --t-m:15px; --t-l:18px; --t-xl:22px; --t-xxl:28px; }
+  .ct, .s-tit, section.bloque > h2, .h-tit h2, .tm-h b, .cal-h2, .acerca h2, .acerca h3, article.acerca h2, main h2,
+  .autor-n, .ag-d .dd { font-family:var(--fuente-titulares) !important; font-style:normal; }
+  section.bloque > h2, main h2, .s-tit { font-size:var(--t-xxl) !important; font-weight:700 !important;
+    letter-spacing:-.015em !important; line-height:1.2 !important; }
+  .h-tit h2, article.acerca h2 { font-size:var(--t-xl) !important; font-weight:700 !important; letter-spacing:-.01em !important; }
+  .ct, a.cc .ct, .tm-h b, .s-ctx-tit { font-size:var(--t-l) !important; font-weight:700 !important;
+    letter-spacing:-.005em !important; line-height:1.3 !important; }
+  h3.grupo, .kicker, .tabla th, .ag-ev .org, .autor-k, .se-est, .tile-d, .tile-m, .s-prox-l { font-size:var(--t-xs) !important;
+    font-weight:600 !important; letter-spacing:.06em !important; }
+  .cv, a.cc .cv, .dk-v .cv { font-size:var(--t-xl) !important; font-weight:700 !important; }
+  .bajada, .tema-bajada, .s-desc, .sub, ul.lee li, .ag-ev, .filtros, .rezago-btns, nav.secciones a,
+  nav.secciones details.menu > summary, nav.secciones .menu-l a, article.acerca p { font-size:var(--t-m) !important; }
+  .cdesc, .csub, .chg, .uni, .dk-n, .h-sub, .miga, .nota, .notas-list, .tabla, a.tm p, .trans-nota, .gob-nota, .avisos,
+  .h-nada, .ver, header .sub, header.masthead .bajada-sitio { font-size:var(--t-s) !important; }
+  .cf, .cn, .cc-pie, .fuente-pie, footer, footer.pie, .sello, .sello .se-per, .ag-ev .hr { font-size:var(--t-xs) !important; }
+  @media (max-width:760px) {
+    section.bloque > h2, main h2, .s-tit { font-size:24px !important; }
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { font-size:var(--t-s) !important; }
+  }
+  /* --- Revisión mobile (12/12/2026, pre-lanzamiento) --- */
+  /* Tablas: scroll horizontal DENTRO de la tabla con la primera columna fija; sombra a la derecha si hay más. */
+  /* Un canvas todavía sin dibujar (carga diferida) no puede ensanchar la página: su ancho intrínseco es 300 px. */
+  .mbox canvas, .cbox canvas { display:block; max-width:100%; }
+  .tabla-scroll { overflow-x:auto; -webkit-overflow-scrolling:touch; overscroll-behavior-x:contain; }
+  .tabla-scroll.desborda { box-shadow:inset -14px 0 12px -12px rgba(0,0,0,.28); }
+  .tabla-scroll.desborda .tabla th:first-child, .tabla-scroll.desborda .tabla td:first-child {
+    position:sticky; left:0; z-index:1; background:var(--fondo); box-shadow:1px 0 0 var(--linea); }
+  .tabla-scroll.desborda .tabla td, .tabla-scroll.desborda .tabla th { white-space:nowrap; }
+  @media (max-width:760px) {
+    /* Header compacto: marca, bajada y firma en ~100 px (antes 150-170, un cuarto de la pantalla). */
+    header.masthead { padding:10px 0 6px !important; }
+    header.masthead .wrap { padding-bottom:6px; }
+    header.masthead h1 { font-size:var(--t-xxl) !important; line-height:1.1; }
+    header.masthead .bajada-sitio { font-size:var(--t-xs) !important; letter-spacing:.14em; margin-top:1px; }
+    header.masthead .firma { font-size:var(--t-s) !important; margin-top:2px; }
+    header.masthead .sub { font-size:var(--t-xs) !important; line-height:1.3; margin-top:3px; }
+    /* El botón ES/EN se ve chico pero el área táctil es de 44 px. */
+    header.masthead .firma .idioma { position:relative; padding:2px 8px !important; }
+    header.masthead .firma .idioma::after { content:""; position:absolute; inset:-12px -10px; }
+    /* Menú: cada renglón de los desplegables y cada título, de 44 px o más para el dedo. */
+    nav.secciones details.menu > summary, nav.secciones .wrap > a { padding:13px 0 11px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .menu-l a { padding:13px 18px !important; min-height:44px; box-sizing:border-box; }
+    nav.secciones .wrap > a, nav.secciones details.menu > summary { min-width:44px; text-align:center; }
+    header.masthead .firma > a { position:relative; }
+    header.masthead .firma > a::after { content:""; position:absolute; inset:-14px -4px; }
+    nav.secciones .menu-l { max-height:calc(100dvh - 160px); }
+  }
+  /* Objetivos táctiles de 44 px (botones de vista, transformaciones, escala, gobiernos, PNG, pantalla completa, filtros
+     de la Agenda) en pantallas táctiles y angostas. */
+  @media (pointer:coarse), (max-width:760px) {
+    .filtros, .rezago-btns { gap:6px 6px !important; align-items:center !important; }
+    .filtro, .rezago-btn, .btn-vista, .tab, .chip, .chip-t, .sem-nav button, .mh-sel button, .al-sel button, .bu-sel button, .ce-sel button, .cp-sel button,
+    .dp-sel button, .fu-sel button, .pg-sel select, .pg-sel button {
+      min-height:44px; min-width:44px; box-sizing:border-box; }
+    .filtro, .rezago-btn { padding:0 10px !important; }
+    .chip { padding:0 12px; }
+    .fs-btn, .png-btn { min-height:44px; min-width:44px; height:44px !important; }
+    .fs-btn { width:44px !important; font-size:var(--t-l) !important; }
+    /* Agenda: copiar enlace / descargar .ics / suscribirse, y las filas del diccionario de Descargas. */
+    .acciones button, .acciones a { min-height:44px; display:inline-flex; align-items:center; }
+    .acciones { gap:0 16px !important; }
+    details.dic summary { min-height:44px; display:flex; align-items:center; }
+    /* Coyuntura: el link a la serie ocupa toda la celda del nombre de la fila (antes sólo el texto, 14 px de alto). */
+    .hm th.hm-fila a::after { content:""; position:absolute; inset:0; }   /* th.hm-fila es sticky: es la referencia */
+  }
+  /* Flechas de variación y día de la semana de la agenda de la home: el mínimo de la escala (antes 10-10,5 px). */
+  .chg .tri, .ag-d .dn { font-size:var(--t-xs) !important; }
+  /* Segunda pasada mobile (12/12/2026). iOS agranda la página al tocar un campo con letra de menos de 16 px. */
+  @media (pointer:coarse), (max-width:760px) {
+    input, select, textarea { font-size:16px !important; }
+  }
+  /* Una palabra larga de una nota (fórmulas, links) no puede ensanchar la página. */
+  .nota, .notas-list, .cdesc, .csub, .trans-nota, .gob-nota, .avisos, main p, main li { overflow-wrap:anywhere; }
+  /* Rótulos de organismo de la Agenda: el mínimo de la escala (antes 9-10 px). */
+  .org { font-size:var(--t-xs) !important; }
+
+</style></head>
+<body>
+<header class="masthead"><div class="wrap">
+  <h1><a href="../../" class="h1-link">rad<span class="marca-ar">AR</span></a></h1>
+  <div class="bajada-sitio">Monitor de coyuntura</div><div class="firma">por <a href="../../acerca/">Pedro Thill</a> <button type="button" class="idioma" data-lang-toggle title="Read in English" aria-label="Cambiar idioma / change language">EN</button></div>
+  <div class="sub">Actualizado 23/12/2026 20:37 · fuentes: BCRA</div>
+</div></header>
+<nav class="secciones"><div class="wrap"><a href="../../">Pulso</a><details class="menu activo"><summary>Macro</summary><div class="menu-l"><a href="../../coyuntura/">Coyuntura</a><a href="../../actividad/">Actividad</a><a href="../../precios/">Precios</a><a href="../../empleo-y-salarios/">Empleo y salarios</a><a href="../../pobreza/">Pobreza</a><a href="../../sector-externo/">Comercio exterior</a><a href="../../fiscal-y-deuda/">Fiscal y deuda</a><a href="../../dinero/">Dinero</a><a href="../../credito/">Crédito</a><a href="../../expectativas/">Expectativas y confianza</a><a href="../../estructural/" class="activo">Estructural</a></div></details><details class="menu"><summary>Mercados</summary><div class="menu-l"><a href="../../mercados/">Hoy en el mercado</a><a href="../../dolar-y-reservas/">Dólar y reservas</a><a href="../../tasas/">Tasas</a><a href="../../bonos-en-dolares/">Bonos en dólares</a><a href="../../bonos-en-pesos/">Bonos en pesos</a><a href="../../futuros/">Futuros</a><a href="../../cruces/">Cruces macro-finanzas</a></div></details><details class="menu"><summary>Agenda</summary><div class="menu-l"><a href="../../calendario/?vista=semana">Esta semana</a><a href="../../calendario/?vista=mes">Mes</a><a href="../../pagos/">Calendario de pagos de deuda</a><a href="../../calendario/agenda.ics">Suscribirse al calendario (.ics)</a></div></details><details class="menu"><summary>Datos</summary><div class="menu-l"><a href="../../descargas/">Descargas (CSV)</a><a href="../../descargas/#diccionario">Diccionario de series</a><a href="../../estado/">Estado de las series</a><a href="../../acerca/">Acerca y metodología</a></div></details><script>(function(){var ms=document.querySelectorAll('nav.secciones details.menu');ms.forEach(function(d){d.addEventListener('toggle',function(){if(d.open)ms.forEach(function(o){if(o!==d)o.open=false;});});});document.addEventListener('click',function(e){ms.forEach(function(d){if(d.open&&!d.contains(e.target))d.open=false;});});document.addEventListener('keydown',function(e){if(e.key==='Escape')ms.forEach(function(d){d.open=false;});});})();</script><script>(function(){function rev(){document.querySelectorAll('table.tabla').forEach(function(t){var w=t.parentElement;if(!w.classList.contains('tabla-scroll')){w=document.createElement('div');w.className='tabla-scroll';t.parentNode.insertBefore(w,t);w.appendChild(t);}w.classList.toggle('desborda',t.scrollWidth>w.clientWidth+1);});}function ini(){rev();window.addEventListener('resize',rev);if(window.MutationObserver){var p=null;new MutationObserver(function(){clearTimeout(p);p=setTimeout(rev,150);}).observe(document.body,{childList:true,subtree:true});}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',ini);else ini();})();</script></div></nav>
+<main class="wrap">
+  <section class="bloque serie" id="serie"><div class="miga"><a href="../../">Pulso</a> › <a href="../../estructural/">Estructural</a> › Reservas internacionales desde 1940</div><div class="s-cab"><div class="s-izq"><div class="cn">Reservas internacionales desde 1940</div><h2 class="s-tit" data-en="Reserves in November are 17.6% above a year earlier · 20th straight month above the previous year">Las reservas de noviembre están 17,6% por encima de las de un año antes · 20.º mes seguido por encima del año anterior</h2></div><div class="s-der"><div class="s-val"><span class="cv">47.434</span> <span class="uni">millones de USD</span></div><div class="chg"><span class="tri">▲</span>+17,6% vs. nov-25</div><div class="cf" title="Esta serie no tiene un calendario oficial de publicación."><span class="per">nov-26</span> · próximo: sin calendario oficial</div><div class="s-prox"><span class="s-prox-l">Próximo dato</span>sin calendario oficial (la fuente no anuncia fechas; el monitor no las estima)</div></div></div><div class="grid una"><div class="cell" id="grafico"><button class="fs-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button><button class="png-btn" title="Descargar PNG" aria-label="Descargar el gráfico como PNG">PNG ↓</button><div class="cdesc" data-idx="0"></div><div class="cbox"><canvas id="ch0"></canvas></div><div class="filtros" data-idx="0"><span class="vista">Vista:</span><button class="filtro" data-rango="default">desde ene-40</button><button class="filtro" data-rango="6m">6M</button><button class="filtro" data-rango="1a">1A</button><button class="filtro" data-rango="5a">5A</button><button class="filtro active" data-rango="todo">Máx</button><button class="filtro rango-btn" data-rango="personalizado">Elegí tu rango</button></div><div class="rango-custom" data-idx="0"><label>Desde <input type="date" class="rango-desde"></label><label>Hasta <input type="date" class="rango-hasta"></label><button class="rango-aplicar">Aplicar</button></div><div class="filtros trans-sel" data-idx="0"><span class="vista">Ver:</span><button class="filtro active" data-trans="nivel">Nivel</button><button class="filtro" data-trans="mm">m/m</button><button class="filtro" data-trans="ia">i.a.</button><button class="filtro" data-trans="acum">Acum. año</button><button class="filtro" data-trans="mm3">Media móvil 3m</button><button class="filtro" data-trans="desest">Desest. propia</button><button class="filtro" data-trans="mm_desest">m/m desest.</button><button class="filtro" data-trans="t3_desest">3m/3m desest.</button></div><p class="trans-nota" data-idx="0" hidden></p><div class="filtros gob-sel" data-idx="0"><button class="filtro" data-gob aria-pressed="false">Gobiernos</button></div><p class="gob-nota" data-idx="0" data-en="Government lines: each president&#x27;s inauguration date according to their official page at Casa Rosada; for de facto governments, the date the previous president was overthrown, listing all de facto presidents of the period. No line of their own: re-elections (Perón in 1952, Menem in 1995, Fernández de Kirchner in 2011) and interim presidents in constitutional periods (Lastiri, 13/07 to 12/10/1973; Puerta, Rodríguez Saá and Camaño, 21/12/2001 to 01/01/2002)." hidden>Líneas de gobierno: fecha de asunción de cada presidente según su página oficial en Casa Rosada; en los gobiernos de facto, la fecha del derrocamiento del presidente anterior, con todos los presidentes de facto del período. Sin línea propia: las reelecciones (Perón en 1952, Menem en 1995, Fernández de Kirchner en 2011) y los interinos de períodos constitucionales (Lastiri, del 13/07 al 12/10/1973; Puerta, Rodríguez Saá y Camaño, del 21/12/2001 al 01/01/2002).</p><div class="fuente-pie"><span class="mxmn" data-idx="0">máx. 71.663 · mín. 24</span> · <a href="#nota-1">*1</a></div></div></div><h3 class="grupo">Últimos 13 datos</h3><div class="tabla-scroll"><table class="tabla s-ult"><thead><tr><th>Período</th><th>Reservas internacionales desde 1940</th></tr></thead><tbody><tr><td class="sec">nov-26</td><td class="num">47.434</td></tr><tr><td class="sec">oct-26</td><td class="num">48.565</td></tr><tr><td class="sec">sep-26</td><td class="num">46.092</td></tr><tr><td class="sec">ago-26</td><td class="num">48.259</td></tr><tr><td class="sec">jul-26</td><td class="num">47.599</td></tr><tr><td class="sec">jun-26</td><td class="num">44.870</td></tr><tr><td class="sec">may-26</td><td class="num">48.193</td></tr><tr><td class="sec">abr-26</td><td class="num">44.516</td></tr><tr><td class="sec">mar-26</td><td class="num">42.052</td></tr><tr><td class="sec">feb-26</td><td class="num">45.566</td></tr><tr><td class="sec">ene-26</td><td class="num">44.503</td></tr><tr><td class="sec">dic-25</td><td class="num">41.095</td></tr><tr><td class="sec">nov-25</td><td class="num">40.335</td></tr></tbody></table></div><p class="nota">millones de USD</p><h3 class="grupo">Descargar datos</h3><ul class="s-desc-csv"><li><a href="../../datos/reservas-internacionales-desde-1940.csv" download>Reservas internacionales desde 1940</a> (CSV)</li></ul><p class="bajada">Fecha ISO (primer día del período en mensuales y trimestrales), punto decimal, UTF-8. <a href="../../descargas/">Todas las series</a></p><h3 class="grupo">También en Estructural</h3><ul class="s-otras"><li><a href="../pbi-per-capita-de-largo-plazo/">PBI per cápita de largo plazo (ARKLEMS)</a></li><li><a href="../productividad-total-de-los-factores/">Productividad total de los factores (PTF)</a></li><li><a href="../fuentes-del-crecimiento-producto-capital-y-trabajo/">Fuentes del crecimiento: producto, capital y trabajo (ARKLEMS)</a></li><li><a href="../ptf-de-argentina-relativa-a-ee-uu/">PTF de Argentina relativa a EE.UU. (Penn World Table)</a></li><li><a href="../inversion-total-construccion-y-equipo/">Inversión (% del PBI): total, construcción y equipo</a></li><li><a href="../gasto-publico-consolidado/">Gasto público consolidado (% del PBI)</a></li></ul></section>
+  <h3 class="sub">Notas metodológicas y fuentes</h3><ul class="notas-list"><li id="nota-1"><strong>*1</strong> <span data-en-html="BCRA international reserves at the end of each month, in millions of current dollars, since Feb-1940 (BCRA Monetary Statistics API v4.0, variable 1605). These are gross reserves and are not adjusted for US inflation: a 1940 dollar bought much more than one today, so levels from different decades are not comparable in purchasing power. The latest months match the month-end figure of the daily reserves series.">Reservas internacionales del BCRA a fin de cada mes, en millones de dólares corrientes, desde feb-1940 (API de Estadísticas Monetarias del BCRA v4.0, variable 1605). Son reservas brutas y no descuentan la inflación de Estados Unidos: un dólar de 1940 compraba mucho más que uno de hoy, así que los niveles de décadas distintas no son comparables en poder de compra. Los últimos meses coinciden con el cierre de mes de la serie diaria de reservas.</span></li></ul>
+  <footer>Gráficos interactivos: pasá el cursor (o tocá) para ver cada valor.<br><a href="https://radareconomico.com.ar/">radAReconomico.com.ar</a> · radAR, por Pedro Thill<a class="li-btn" href="https://www.linkedin.com/in/pedro-thill-286076218/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn: Pedro Thill"><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><rect width="16" height="16" rx="3"/><text x="8" y="12.2" text-anchor="middle">in</text></svg></a>. Proyecto iniciado el <span>9 de julio de 2026</span>. <a href="https://docs.google.com/forms/d/e/1FAIpQLSfru-d7NkUjgkyUdtMt-o9hNBpc9q88bI8Hit_B9gnEoGSYCQ/viewform" target="_blank" rel="noopener">Suscribite al mail diario</a> · <a href="../../acerca/">Acerca del monitor</a> · <a href="../../descargas/">Descargas (CSV)</a> · Contacto: <a href="mailto:pedrothill31@gmail.com">mail</a> · <a href="https://www.linkedin.com/in/pedro-thill-286076218/" rel="noopener">LinkedIn</a></footer>
+</main>
+<script>
+const SERIES = (window.i18nDatos || (x => x))([{"i": 0, "unidad": "millones de USD", "eje_periodo": true, "kind": "line", "x": ["feb-40", "mar-40", "abr-40", "may-40", "jun-40", "jul-40", "ago-40", "sep-40", "oct-40", "nov-40", "dic-40", "ene-41", "feb-41", "mar-41", "abr-41", "may-41", "jun-41", "jul-41", "ago-41", "sep-41", "oct-41", "nov-41", "dic-41", "ene-42", "feb-42", "mar-42", "abr-42", "may-42", "jun-42", "jul-42", "ago-42", "sep-42", "oct-42", "nov-42", "dic-42", "ene-43", "feb-43", "mar-43", "abr-43", "may-43", "jun-43", "jul-43", "ago-43", "sep-43", "oct-43", "nov-43", "dic-43", "ene-44", "feb-44", "mar-44", "abr-44", "may-44", "jun-44", "jul-44", "ago-44", "sep-44", "oct-44", "nov-44", "dic-44", "ene-45", "feb-45", "mar-45", "abr-45", "may-45", "jun-45", "jul-45", "ago-45", "sep-45", "oct-45", "nov-45", "dic-45", "ene-46", "feb-46", "mar-46", "abr-46", "may-46", "jun-46", "jul-46", "ago-46", "sep-46", "oct-46", "nov-46", "dic-46", "ene-47", "feb-47", "mar-47", "abr-47", "may-47", "jun-47", "jul-47", "ago-47", "sep-47", "oct-47", "nov-47", "dic-47", "ene-48", "feb-48", "mar-48", "abr-48", "may-48", "jun-48", "jul-48", "ago-48", "sep-48", "oct-48", "nov-48", "dic-48", "ene-49", "feb-49", "mar-49", "abr-49", "may-49", "jun-49", "jul-49", "ago-49", "sep-49", "oct-49", "nov-49", "dic-49", "ene-50", "feb-50", "mar-50", "abr-50", "may-50", "jun-50", "jul-50", "ago-50", "sep-50", "oct-50", "nov-50", "dic-50", "ene-51", "feb-51", "mar-51", "abr-51", "may-51", "jun-51", "jul-51", "ago-51", "sep-51", "oct-51", "nov-51", "dic-51", "ene-52", "feb-52", "mar-52", "abr-52", "may-52", "jun-52", "jul-52", "ago-52", "sep-52", "oct-52", "nov-52", "dic-52", "ene-53", "feb-53", "mar-53", "abr-53", "may-53", "jun-53", "jul-53", "ago-53", "sep-53", "oct-53", "nov-53", "dic-53", "ene-54", "feb-54", "mar-54", "abr-54", "may-54", "jun-54", "jul-54", "ago-54", "sep-54", "oct-54", "nov-54", "dic-54", "ene-55", "feb-55", "mar-55", "abr-55", "may-55", "jun-55", "jul-55", "ago-55", "sep-55", "oct-55", "nov-55", "dic-55", "ene-56", "feb-56", "mar-56", "abr-56", "may-56", "jun-56", "jul-56", "ago-56", "sep-56", "oct-56", "nov-56", "dic-56", "ene-57", "feb-57", "mar-57", "abr-57", "may-57", "jun-57", "jul-57", "ago-57", "sep-57", "oct-57", "nov-57", "dic-57", "ene-58", "feb-58", "mar-58", "abr-58", "may-58", "jun-58", "jul-58", "ago-58", "sep-58", "oct-58", "nov-58", "dic-58", "ene-59", "feb-59", "mar-59", "abr-59", "may-59", "jun-59", "jul-59", "ago-59", "sep-59", "oct-59", "nov-59", "dic-59", "ene-60", "feb-60", "mar-60", "abr-60", "may-60", "jun-60", "jul-60", "ago-60", "sep-60", "oct-60", "nov-60", "dic-60", "ene-61", "feb-61", "mar-61", "abr-61", "may-61", "jun-61", "jul-61", "ago-61", "sep-61", "oct-61", "nov-61", "dic-61", "ene-62", "feb-62", "mar-62", "abr-62", "may-62", "jun-62", "jul-62", "ago-62", "sep-62", "oct-62", "nov-62", "dic-62", "ene-63", "feb-63", "mar-63", "abr-63", "may-63", "jun-63", "jul-63", "ago-63", "sep-63", "oct-63", "nov-63", "dic-63", "ene-64", "feb-64", "mar-64", "abr-64", "may-64", "jun-64", "jul-64", "ago-64", "sep-64", "oct-64", "nov-64", "dic-64", "ene-65", "feb-65", "mar-65", "abr-65", "may-65", "jun-65", "jul-65", "ago-65", "sep-65", "oct-65", "nov-65", "dic-65", "ene-66", "feb-66", "mar-66", "abr-66", "may-66", "jun-66", "jul-66", "ago-66", "sep-66", "oct-66", "nov-66", "dic-66", "ene-67", "feb-67", "mar-67", "abr-67", "may-67", "jun-67", "jul-67", "ago-67", "sep-67", "oct-67", "nov-67", "dic-67", "ene-68", "feb-68", "mar-68", "abr-68", "may-68", "jun-68", "jul-68", "ago-68", "sep-68", "oct-68", "nov-68", "dic-68", "ene-69", "feb-69", "mar-69", "abr-69", "may-69", "jun-69", "jul-69", "ago-69", "sep-69", "oct-69", "nov-69", "dic-69", "ene-70", "feb-70", "mar-70", "abr-70", "may-70", "jun-70", "jul-70", "ago-70", "sep-70", "oct-70", "nov-70", "dic-70", "ene-71", "feb-71", "mar-71", "abr-71", "may-71", "jun-71", "jul-71", "ago-71", "sep-71", "oct-71", "nov-71", "dic-71", "ene-72", "feb-72", "mar-72", "abr-72", "may-72", "jun-72", "jul-72", "ago-72", "sep-72", "oct-72", "nov-72", "dic-72", "ene-73", "feb-73", "mar-73", "abr-73", "may-73", "jun-73", "jul-73", "ago-73", "sep-73", "oct-73", "nov-73", "dic-73", "ene-74", "feb-74", "mar-74", "abr-74", "may-74", "jun-74", "jul-74", "ago-74", "sep-74", "oct-74", "nov-74", "dic-74", "ene-75", "feb-75", "mar-75", "abr-75", "may-75", "jun-75", "jul-75", "ago-75", "sep-75", "oct-75", "nov-75", "dic-75", "ene-76", "feb-76", "mar-76", "abr-76", "may-76", "jun-76", "jul-76", "ago-76", "sep-76", "oct-76", "nov-76", "dic-76", "ene-77", "feb-77", "mar-77", "abr-77", "may-77", "jun-77", "jul-77", "ago-77", "sep-77", "oct-77", "nov-77", "dic-77", "ene-78", "feb-78", "mar-78", "abr-78", "may-78", "jun-78", "jul-78", "ago-78", "sep-78", "oct-78", "nov-78", "dic-78", "ene-79", "feb-79", "mar-79", "abr-79", "may-79", "jun-79", "jul-79", "ago-79", "sep-79", "oct-79", "nov-79", "dic-79", "ene-80", "feb-80", "mar-80", "abr-80", "may-80", "jun-80", "jul-80", "ago-80", "sep-80", "oct-80", "nov-80", "dic-80", "ene-81", "feb-81", "mar-81", "abr-81", "may-81", "jun-81", "jul-81", "ago-81", "sep-81", "oct-81", "nov-81", "dic-81", "ene-82", "feb-82", "mar-82", "abr-82", "may-82", "jun-82", "jul-82", "ago-82", "sep-82", "oct-82", "nov-82", "dic-82", "ene-83", "feb-83", "mar-83", "abr-83", "may-83", "jun-83", "jul-83", "ago-83", "sep-83", "oct-83", "nov-83", "dic-83", "ene-84", "feb-84", "mar-84", "abr-84", "may-84", "jun-84", "jul-84", "ago-84", "sep-84", "oct-84", "nov-84", "dic-84", "ene-85", "feb-85", "mar-85", "abr-85", "may-85", "jun-85", "jul-85", "ago-85", "sep-85", "oct-85", "nov-85", "dic-85", "ene-86", "feb-86", "mar-86", "abr-86", "may-86", "jun-86", "jul-86", "ago-86", "sep-86", "oct-86", "nov-86", "dic-86", "ene-87", "feb-87", "mar-87", "abr-87", "may-87", "jun-87", "jul-87", "ago-87", "sep-87", "oct-87", "nov-87", "dic-87", "ene-88", "feb-88", "mar-88", "abr-88", "may-88", "jun-88", "jul-88", "ago-88", "sep-88", "oct-88", "nov-88", "dic-88", "ene-89", "feb-89", "mar-89", "abr-89", "may-89", "jun-89", "jul-89", "ago-89", "sep-89", "oct-89", "nov-89", "dic-89", "ene-90", "feb-90", "mar-90", "abr-90", "may-90", "jun-90", "jul-90", "ago-90", "sep-90", "oct-90", "nov-90", "dic-90", "ene-91", "feb-91", "mar-91", "abr-91", "may-91", "jun-91", "jul-91", "ago-91", "sep-91", "oct-91", "nov-91", "dic-91", "ene-92", "feb-92", "mar-92", "abr-92", "may-92", "jun-92", "jul-92", "ago-92", "sep-92", "oct-92", "nov-92", "dic-92", "ene-93", "feb-93", "mar-93", "abr-93", "may-93", "jun-93", "jul-93", "ago-93", "sep-93", "oct-93", "nov-93", "dic-93", "ene-94", "feb-94", "mar-94", "abr-94", "may-94", "jun-94", "jul-94", "ago-94", "sep-94", "oct-94", "nov-94", "dic-94", "ene-95", "feb-95", "mar-95", "abr-95", "may-95", "jun-95", "jul-95", "ago-95", "sep-95", "oct-95", "nov-95", "dic-95", "ene-96", "feb-96", "mar-96", "abr-96", "may-96", "jun-96", "jul-96", "ago-96", "sep-96", "oct-96", "nov-96", "dic-96", "ene-97", "feb-97", "mar-97", "abr-97", "may-97", "jun-97", "jul-97", "ago-97", "sep-97", "oct-97", "nov-97", "dic-97", "ene-98", "feb-98", "mar-98", "abr-98", "may-98", "jun-98", "jul-98", "ago-98", "sep-98", "oct-98", "nov-98", "dic-98", "ene-99", "feb-99", "mar-99", "abr-99", "may-99", "jun-99", "jul-99", "ago-99", "sep-99", "oct-99", "nov-99", "dic-99", "ene-00", "feb-00", "mar-00", "abr-00", "may-00", "jun-00", "jul-00", "ago-00", "sep-00", "oct-00", "nov-00", "dic-00", "ene-01", "feb-01", "mar-01", "abr-01", "may-01", "jun-01", "jul-01", "ago-01", "sep-01", "oct-01", "nov-01", "dic-01", "ene-02", "feb-02", "mar-02", "abr-02", "may-02", "jun-02", "jul-02", "ago-02", "sep-02", "oct-02", "nov-02", "dic-02", "ene-03", "feb-03", "mar-03", "abr-03", "may-03", "jun-03", "jul-03", "ago-03", "sep-03", "oct-03", "nov-03", "dic-03", "ene-04", "feb-04", "mar-04", "abr-04", "may-04", "jun-04", "jul-04", "ago-04", "sep-04", "oct-04", "nov-04", "dic-04", "ene-05", "feb-05", "mar-05", "abr-05", "may-05", "jun-05", "jul-05", "ago-05", "sep-05", "oct-05", "nov-05", "dic-05", "ene-06", "feb-06", "mar-06", "abr-06", "may-06", "jun-06", "jul-06", "ago-06", "sep-06", "oct-06", "nov-06", "dic-06", "ene-07", "feb-07", "mar-07", "abr-07", "may-07", "jun-07", "jul-07", "ago-07", "sep-07", "oct-07", "nov-07", "dic-07", "ene-08", "feb-08", "mar-08", "abr-08", "may-08", "jun-08", "jul-08", "ago-08", "sep-08", "oct-08", "nov-08", "dic-08", "ene-09", "feb-09", "mar-09", "abr-09", "may-09", "jun-09", "jul-09", "ago-09", "sep-09", "oct-09", "nov-09", "dic-09", "ene-10", "feb-10", "mar-10", "abr-10", "may-10", "jun-10", "jul-10", "ago-10", "sep-10", "oct-10", "nov-10", "dic-10", "ene-11", "feb-11", "mar-11", "abr-11", "may-11", "jun-11", "jul-11", "ago-11", "sep-11", "oct-11", "nov-11", "dic-11", "ene-12", "feb-12", "mar-12", "abr-12", "may-12", "jun-12", "jul-12", "ago-12", "sep-12", "oct-12", "nov-12", "dic-12", "ene-13", "feb-13", "mar-13", "abr-13", "may-13", "jun-13", "jul-13", "ago-13", "sep-13", "oct-13", "nov-13", "dic-13", "ene-14", "feb-14", "mar-14", "abr-14", "may-14", "jun-14", "jul-14", "ago-14", "sep-14", "oct-14", "nov-14", "dic-14", "ene-15", "feb-15", "mar-15", "abr-15", "may-15", "jun-15", "jul-15", "ago-15", "sep-15", "oct-15", "nov-15", "dic-15", "ene-16", "feb-16", "mar-16", "abr-16", "may-16", "jun-16", "jul-16", "ago-16", "sep-16", "oct-16", "nov-16", "dic-16", "ene-17", "feb-17", "mar-17", "abr-17", "may-17", "jun-17", "jul-17", "ago-17", "sep-17", "oct-17", "nov-17", "dic-17", "ene-18", "feb-18", "mar-18", "abr-18", "may-18", "jun-18", "jul-18", "ago-18", "sep-18", "oct-18", "nov-18", "dic-18", "ene-19", "feb-19", "mar-19", "abr-19", "may-19", "jun-19", "jul-19", "ago-19", "sep-19", "oct-19", "nov-19", "dic-19", "ene-20", "feb-20", "mar-20", "abr-20", "may-20", "jun-20", "jul-20", "ago-20", "sep-20", "oct-20", "nov-20", "dic-20", "ene-21", "feb-21", "mar-21", "abr-21", "may-21", "jun-21", "jul-21", "ago-21", "sep-21", "oct-21", "nov-21", "dic-21", "ene-22", "feb-22", "mar-22", "abr-22", "may-22", "jun-22", "jul-22", "ago-22", "sep-22", "oct-22", "nov-22", "dic-22", "ene-23", "feb-23", "mar-23", "abr-23", "may-23", "jun-23", "jul-23", "ago-23", "sep-23", "oct-23", "nov-23", "dic-23", "ene-24", "feb-24", "mar-24", "abr-24", "may-24", "jun-24", "jul-24", "ago-24", "sep-24", "oct-24", "nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "y": [490.1, 495.4, 494.9, 496.5, 491.4, 486.9, 483.3, 477.4, 471.3, 467.4, 469.0, 488.4, 490.7, 495.8, 499.8, 502.0, 521.9, 541.0, 551.6, 550.4, 551.3, 557.2, 561.1, 552.2, 560.8, 573.8, 523.4, 536.9, 541.0, 548.3, 555.4, 576.5, 610.6, 631.3, 683.2, 685.2, 701.8, 734.3, 773.1, 802.4, 832.8, 860.9, 888.0, 925.7, 959.7, 973.2, 994.4, 1123.4, 1167.6, 1178.8, 1174.5, 1181.8, 1206.9, 1214.1, 1245.1, 1263.3, 1275.7, 1276.8, 1296.2, 1340.3, 1357.3, 1395.8, 1425.0, 1451.8, 1470.0, 1513.4, 1554.1, 1583.9, 1613.3, 1617.9, 1639.2, 1460.8, 1458.4, 1475.6, 1494.7, 1637.7, 1803.1, 1833.1, 1811.2, 1844.2, 1721.0, 1698.2, 1733.4, 1785.9, 1746.2, 1666.8, 1588.6, 1519.5, 1357.7, 1305.1, 1270.6, 1224.0, 1163.2, 1151.8, 1175.9, 1200.4, 1241.1, 1041.4, 1002.1, 986.9, 953.0, 743.7, 716.2, 671.3, 628.3, 579.9, 772.3, 760.9, 793.2, 842.8, 854.3, 829.3, 851.0, 869.8, 914.0, 944.6, 543.2, 532.5, 525.7, 533.0, 558.1, 608.8, 649.6, 718.7, 746.9, 764.5, 749.4, 577.1, 605.7, 645.2, 704.3, 756.2, 820.7, 951.0, 997.5, 1052.7, 1069.7, 1035.9, 975.4, 852.7, 706.8, 595.7, 568.6, 527.2, 579.2, 568.5, 456.4, 447.7, 391.5, 256.9, 179.9, 141.2, 273.2, 400.8, 469.0, 604.2, 746.8, 509.2, 527.1, 520.7, 483.2, 517.1, 550.8, 578.5, 608.5, 639.6, 640.3, 631.9, 680.9, 719.6, 743.3, 732.7, 744.2, 732.0, 727.8, 731.5, 726.3, 703.9, 659.8, 621.6, 601.5, 590.5, 569.9, 542.7, 490.3, 451.8, 423.7, 384.7, 319.8, 417.4, 505.4, 249.8, 341.6, 318.2, 353.9, 325.8, 391.3, 354.2, 407.8, 448.7, 490.1, 506.6, 467.3, 488.2, 497.5, 505.2, 563.7, 559.5, 507.6, 509.2, 491.6, 455.6, 398.6, 358.9, 333.2, 315.0, 309.1, 303.4, 268.9, 254.6, 247.0, 279.0, 258.3, 232.2, 186.7, 187.2, 179.1, 184.9, 202.9, 193.8, 188.4, 212.3, 212.1, 237.0, 269.7, 299.8, 344.0, 365.1, 396.5, 435.6, 482.5, 528.7, 550.3, 586.4, 606.2, 638.9, 673.1, 703.3, 681.9, 692.4, 702.9, 724.5, 737.1, 749.6, 718.6, 691.8, 651.9, 635.9, 632.7, 606.4, 559.8, 520.3, 501.9, 433.4, 387.4, 390.1, 275.6, 269.0, 276.9, 255.8, 236.9, 252.8, 205.5, 205.0, 195.8, 184.9, 200.3, 214.0, 248.3, 250.2, 241.0, 24.2, 315.5, 328.9, 302.7, 302.5, 326.9, 331.3, 326.0, 330.7, 349.4, 376.5, 298.2, 289.7, 240.7, 247.3, 235.4, 215.1, 198.0, 169.0, 151.0, 147.9, 158.7, 188.9, 151.9, 165.5, 195.1, 232.0, 244.3, 232.3, 269.2, 287.3, 290.4, 310.5, 322.4, 345.8, 311.7, 293.3, 315.2, 289.5, 262.0, 245.4, 255.8, 248.1, 239.7, 287.9, 374.0, 472.3, 707.1, 731.6, 733.1, 726.2, 713.9, 713.9, 762.0, 718.1, 708.7, 718.3, 742.6, 750.3, 763.0, 760.2, 753.4, 775.8, 768.2, 794.3, 796.6, 814.8, 838.4, 850.8, 872.6, 826.7, 766.6, 814.1, 781.3, 711.9, 642.6, 602.2, 563.8, 589.5, 587.7, 640.3, 665.3, 712.7, 743.3, 812.4, 810.2, 754.2, 783.7, 731.0, 724.7, 695.9, 679.5, 638.9, 608.4, 598.9, 551.9, 536.9, 530.5, 492.9, 405.6, 366.6, 316.7, 300.3, 236.5, 300.3, 250.5, 222.4, 321.5, 319.9, 317.9, 300.7, 294.4, 380.8, 529.0, 604.1, 689.8, 694.8, 790.1, 838.9, 892.7, 1095.0, 1239.0, 1285.1, 1280.7, 1269.0, 1412.4, 1383.4, 1454.3, 1578.8, 1723.8, 1860.5, 1960.3, 1946.6, 1747.2, 1608.1, 1501.8, 1363.7, 1340.8, 1274.8, 1116.2, 968.3, 766.0, 688.7, 657.7, 589.8, 496.7, 500.2, 568.2, 599.3, 617.7, 651.1, 612.3, 711.0, 743.1, 1021.8, 1091.5, 1168.3, 1294.5, 1223.6, 1134.3, 988.5, 1771.9, 1823.5, 1928.7, 2009.9, 2180.8, 2354.3, 2425.4, 2658.9, 2926.8, 3133.4, 3448.1, 3559.5, 3862.4, 4397.6, 4838.6, 4975.9, 5205.4, 5707.3, 5539.8, 5932.2, 6148.3, 6090.4, 5932.0, 5591.3, 5828.9, 6023.1, 6282.9, 6753.8, 7270.3, 7595.7, 8276.6, 8641.7, 8894.8, 9394.1, 9875.8, 10080.8, 10137.6, 10462.8, 10550.3, 10325.7, 9828.7, 8964.3, 8856.5, 9755.7, 10048.7, 9129.2, 8452.1, 7631.7, 7288.3, 6473.8, 5202.7, 4289.8, 5698.2, 4875.8, 4490.3, 4288.2, 4272.2, 4423.5, 4036.2, 3839.3, 3719.1, 4037.9, 4146.9, 3885.7, 3484.8, 3786.4, 3692.0, 3943.9, 3457.6, 3741.4, 3700.7, 3465.5, 3047.8, 3787.7, 4309.2, 3837.2, 3605.3, 3498.5, 3861.7, 3766.1, 3323.1, 2954.8, 3034.7, 3155.4, 3204.9, 3683.0, 3781.9, 3871.1, 4196.3, 4389.0, 4172.4, 3866.6, 3713.1, 3697.0, 3755.0, 3550.4, 3498.6, 3589.4, 3248.7, 3192.4, 3316.9, 3656.7, 4027.9, 4463.0, 4474.0, 5474.0, 5808.0, 6179.0, 6005.0, 6003.0, 5782.0, 5563.0, 6253.0, 6306.0, 5698.0, 5644.72, 5538.93, 5315.2, 4920.67, 3956.14, 4287.2, 4028.0, 3728.0, 4153.0, 3571.0, 3429.0, 2986.0, 2991.0, 2840.0, 2530.0, 2903.0, 3185.0, 3018.0, 3016.8, 2939.5, 3014.5, 3032.6, 2992.4, 3373.9, 3491.1, 4322.3, 4675.4, 4416.5, 4573.8, 4978.9, 4846.4, 3904.9, 3309.7, 3014.8, 3242.0, 2718.3, 3420.7, 3812.9, 4075.6, 4160.4, 3786.1, 3419.4, 3295.9, 3055.5, 3339.6, 3789.6, 4116.0, 4689.8, 4388.8, 4184.2, 4910.0, 4843.9, 4759.5, 6170.0, 6040.0, 6874.8, 5482.0, 5393.3, 5891.8, 6401.2, 6534.5, 6127.1, 7270.2, 6703.9, 7433.2, 9093.3, 9090.3, 8834.7, 9486.2, 9901.0, 10447.3, 10290.0, 10823.9, 10749.4, 11361.0, 11660.8, 11150.7, 12495.8, 12767.4, 12898.7, 13015.0, 12691.9, 12847.1, 12829.0, 14388.4, 16060.8, 15014.9, 15148.5, 15193.7, 17222.8, 17355.72, 17107.72, 16649.88, 16788.58, 16999.26, 17101.65, 17872.06, 17119.76, 17079.56, 16743.08, 16731.62, 17822.93, 15367.81, 14521.67, 11707.55, 11559.72, 11629.72, 13709.1, 14428.75, 12761.29, 14213.63, 13469.98, 13671.19, 17345.9, 16517.0, 18372.0, 18646.0, 17763.0, 18073.0, 19974.0, 19719.0, 19530.0, 19984.0, 19288.0, 20033.0, 23330.0, 23426.0, 25155.0, 24406.0, 24028.0, 26007.0, 25862.0, 26863.0, 27879.0, 26521.0, 27591.0, 27331.0, 29769.0, 27914.0, 31325.0, 29993.0, 29941.0, 30462.0, 30919.0, 33513.0, 31766.0, 30716.0, 30283.0, 30468.0, 31736.0, 30931.0, 33342.0, 31725.0, 30522.4, 31403.1, 32191.5, 31932.6, 30855.6, 32084.3, 32041.3, 32427.1, 33100.4, 31099.7, 32255.4, 32975.8, 31182.3, 30601.4, 34355.1, 33844.8, 31830.7, 33219.4, 31751.3, 29571.1, 34233.8, 36152.5, 33218.5, 29811.5, 26464.4, 25570.2, 27266.4, 20256.8, 17467.0, 24799.0, 21190.0, 15195.0, 15232.0, 14069.29, 13882.79, 12779.66, 12170.85, 10185.28, 9629.21, 8986.41, 9101.93, 9404.27, 9882.54, 10022.13, 10476.06, 9325.62, 10288.52, 10516.54, 10971.38, 11373.81, 12183.25, 13484.39, 13584.12, 13405.61, 12901.65, 13482.7, 14119.27, 14919.8, 15002.56, 15003.15, 15763.04, 16704.68, 17442.83, 18068.21, 18075.86, 18223.64, 18586.73, 18943.75, 19645.57, 20137.42, 20792.44, 20338.66, 20904.47, 22103.06, 23052.1, 25105.49, 25251.91, 25614.08, 26547.83, 26524.63, 28076.86, 19689.26, 20531.76, 21548.95, 22399.96, 24161.59, 25490.15, 26223.49, 27396.68, 28047.87, 29081.56, 30328.41, 32036.81, 33739.18, 34935.5, 36849.0, 38606.0, 40581.0, 43157.0, 44202.0, 43160.0, 42891.0, 43000.0, 44860.0, 46166.0, 47660.0, 49261.0, 50464.0, 50247.0, 48588.0, 47516.0, 47545.0, 47090.0, 47121.0, 44941.0, 46072.0, 46386.0, 47009.0, 47025.0, 46509.0, 46368.0, 46545.0, 46026.0, 46047.0, 45021.21, 45348.0, 46277.0, 47072.0, 47967.0, 48129.0, 47758.0, 47460.0, 48067.0, 49000.0, 49240.0, 51073.0, 50348.0, 51125.0, 51918.0, 51896.0, 52145.0, 52618.0, 52318.0, 51298.0, 52011.0, 52060.0, 51695.0, 51923.0, 49990.0, 48590.0, 47523.0, 46062.0, 46376.0, 46594.0, 46668.0, 47291.0, 47844.0, 46978.0, 46348.0, 46818.0, 45152.0, 45010.0, 45274.0, 45238.0, 43290.0, 42531.0, 41609.0, 40446.0, 39532.0, 38551.0, 37005.0, 37049.0, 36678.0, 34741.0, 33232.0, 30799.0, 30599.0, 27748.0, 27546.0, 27007.0, 28220.0, 28542.0, 29278.0, 29003.0, 28620.0, 27866.0, 28111.0, 28911.0, 31443.0, 31452.0, 31470.0, 31490.0, 33909.0, 33283.0, 33851.0, 33943.0, 33606.0, 33257.0, 26970.0, 25615.0, 25563.0, 30074.0, 28399.0, 29572.0, 34380.0, 30171.0, 30507.0, 32511.0, 31150.0, 29902.0, 37210.0, 37378.0, 39308.0, 46887.0, 50608.0, 50522.0, 48217.0, 46146.0, 47995.0, 47014.0, 48877.0, 50237.0, 51810.0, 54563.0, 55055.0, 62023.8, 61508.5, 61725.9, 56623.0, 50098.1, 61881.0, 57996.2, 52657.7, 49003.4, 53955.1, 51193.2, 65786.3, 66811.2, 68014.9, 66187.1, 71662.5, 64779.4, 64278.0, 67899.4, 54100.4, 48703.3, 43260.3, 43772.3, 44848.3, 44917.1, 44790.7, 43561.2, 43568.4, 42588.5, 43241.5, 43386.3, 42842.1, 41378.8, 39856.3, 38652.0, 39387.0, 39515.2, 39518.1, 39593.3, 40262.8, 41871.8, 42436.9, 42581.7, 46180.3, 42911.2, 42817.1, 41529.5, 39662.4, 37589.0, 37017.5, 43137.4, 42006.6, 41561.1, 42786.8, 38231.7, 36734.4, 37625.0, 38675.9, 38008.9, 44598.4, 41417.0, 38709.0, 39060.0, 35001.0, 33001.0, 27926.0, 24092.0, 27818.0, 26925.0, 22559.0, 21513.0, 23073.0, 27642.0, 26690.0, 27127.0, 27578.0, 28664.0, 29022.0, 26402.0, 26719.0, 27172.0, 28618.0, 30214.0, 29640.0, 28310.0, 28117.0, 24986.0, 38928.0, 36919.0, 39973.0, 38866.0, 39986.0, 40374.0, 39382.0, 40335.0, 41095.0, 44503.0, 45566.0, 42052.0, 44516.0, 48193.0, 44870.0, 47599.0, 48259.0, 46092.0, 48565.0, 47434.0], "full_x": ["feb-40", "abr-40", "jun-40", "ago-40", "oct-40", "dic-40", "feb-41", "abr-41", "jun-41", "ago-41", "oct-41", "dic-41", "feb-42", "abr-42", "jun-42", "ago-42", "oct-42", "dic-42", "feb-43", "abr-43", "jun-43", "ago-43", "oct-43", "dic-43", "feb-44", "abr-44", "jun-44", "ago-44", "oct-44", "dic-44", "feb-45", "abr-45", "jun-45", "ago-45", "oct-45", "dic-45", "feb-46", "abr-46", "jun-46", "ago-46", "oct-46", "dic-46", "feb-47", "abr-47", "jun-47", "ago-47", "oct-47", "dic-47", "feb-48", "abr-48", "jun-48", "ago-48", "oct-48", "dic-48", "feb-49", "abr-49", "jun-49", "ago-49", "oct-49", "dic-49", "feb-50", "abr-50", "jun-50", "ago-50", "oct-50", "dic-50", "feb-51", "abr-51", "jun-51", "ago-51", "oct-51", "dic-51", "feb-52", "abr-52", "jun-52", "ago-52", "oct-52", "dic-52", "feb-53", "abr-53", "jun-53", "ago-53", "oct-53", "dic-53", "feb-54", "abr-54", "jun-54", "ago-54", "oct-54", "dic-54", "feb-55", "abr-55", "jun-55", "ago-55", "oct-55", "dic-55", "feb-56", "abr-56", "jun-56", "ago-56", "oct-56", "dic-56", "feb-57", "abr-57", "jun-57", "ago-57", "oct-57", "dic-57", "feb-58", "abr-58", "jun-58", "ago-58", "oct-58", "dic-58", "feb-59", "abr-59", "jun-59", "ago-59", "oct-59", "dic-59", "feb-60", "abr-60", "jun-60", "ago-60", "oct-60", "dic-60", "feb-61", "abr-61", "jun-61", "ago-61", "oct-61", "dic-61", "feb-62", "abr-62", "jun-62", "ago-62", "oct-62", "dic-62", "feb-63", "abr-63", "jun-63", "ago-63", "oct-63", "dic-63", "feb-64", "abr-64", "jun-64", "ago-64", "oct-64", "dic-64", "feb-65", "abr-65", "jun-65", "ago-65", "oct-65", "dic-65", "feb-66", "abr-66", "jun-66", "ago-66", "oct-66", "dic-66", "feb-67", "abr-67", "jun-67", "ago-67", "oct-67", "dic-67", "feb-68", "abr-68", "jun-68", "ago-68", "oct-68", "dic-68", "feb-69", "abr-69", "jun-69", "ago-69", "oct-69", "dic-69", "feb-70", "abr-70", "jun-70", "ago-70", "oct-70", "dic-70", "feb-71", "abr-71", "jun-71", "ago-71", "oct-71", "dic-71", "feb-72", "abr-72", "jun-72", "ago-72", "oct-72", "dic-72", "feb-73", "abr-73", "jun-73", "ago-73", "oct-73", "dic-73", "feb-74", "abr-74", "jun-74", "ago-74", "oct-74", "dic-74", "feb-75", "abr-75", "jun-75", "ago-75", "oct-75", "dic-75", "feb-76", "abr-76", "jun-76", "ago-76", "oct-76", "dic-76", "feb-77", "abr-77", "jun-77", "ago-77", "oct-77", "dic-77", "feb-78", "abr-78", "jun-78", "ago-78", "oct-78", "dic-78", "feb-79", "abr-79", "jun-79", "ago-79", "oct-79", "dic-79", "feb-80", "abr-80", "jun-80", "ago-80", "oct-80", "dic-80", "feb-81", "abr-81", "jun-81", "ago-81", "oct-81", "dic-81", "feb-82", "abr-82", "jun-82", "ago-82", "oct-82", "dic-82", "feb-83", "abr-83", "jun-83", "ago-83", "oct-83", "dic-83", "feb-84", "abr-84", "jun-84", "ago-84", "oct-84", "dic-84", "feb-85", "abr-85", "jun-85", "ago-85", "oct-85", "dic-85", "feb-86", "abr-86", "jun-86", "ago-86", "oct-86", "dic-86", "feb-87", "abr-87", "jun-87", "ago-87", "oct-87", "dic-87", "feb-88", "abr-88", "jun-88", "ago-88", "oct-88", "dic-88", "feb-89", "abr-89", "jun-89", "ago-89", "oct-89", "dic-89", "feb-90", "abr-90", "jun-90", "ago-90", "oct-90", "dic-90", "feb-91", "abr-91", "jun-91", "ago-91", "oct-91", "dic-91", "feb-92", "abr-92", "jun-92", "ago-92", "oct-92", "dic-92", "feb-93", "abr-93", "jun-93", "ago-93", "oct-93", "dic-93", "feb-94", "abr-94", "jun-94", "ago-94", "oct-94", "dic-94", "feb-95", "abr-95", "jun-95", "ago-95", "oct-95", "dic-95", "feb-96", "abr-96", "jun-96", "ago-96", "oct-96", "dic-96", "feb-97", "abr-97", "jun-97", "ago-97", "oct-97", "dic-97", "feb-98", "abr-98", "jun-98", "ago-98", "oct-98", "dic-98", "feb-99", "abr-99", "jun-99", "ago-99", "oct-99", "dic-99", "feb-00", "abr-00", "jun-00", "ago-00", "oct-00", "dic-00", "feb-01", "abr-01", "jun-01", "ago-01", "oct-01", "dic-01", "feb-02", "abr-02", "jun-02", "ago-02", "oct-02", "dic-02", "feb-03", "abr-03", "jun-03", "ago-03", "oct-03", "dic-03", "feb-04", "abr-04", "jun-04", "ago-04", "oct-04", "dic-04", "feb-05", "abr-05", "jun-05", "ago-05", "oct-05", "dic-05", "feb-06", "abr-06", "jun-06", "ago-06", "oct-06", "dic-06", "feb-07", "abr-07", "jun-07", "ago-07", "oct-07", "dic-07", "feb-08", "abr-08", "jun-08", "ago-08", "oct-08", "dic-08", "feb-09", "abr-09", "jun-09", "ago-09", "oct-09", "dic-09", "feb-10", "abr-10", "jun-10", "ago-10", "oct-10", "dic-10", "feb-11", "abr-11", "jun-11", "ago-11", "oct-11", "dic-11", "feb-12", "abr-12", "jun-12", "ago-12", "oct-12", "dic-12", "feb-13", "abr-13", "jun-13", "ago-13", "oct-13", "dic-13", "feb-14", "abr-14", "jun-14", "ago-14", "oct-14", "dic-14", "feb-15", "abr-15", "jun-15", "ago-15", "oct-15", "dic-15", "feb-16", "abr-16", "jun-16", "ago-16", "oct-16", "dic-16", "feb-17", "abr-17", "jun-17", "ago-17", "oct-17", "dic-17", "feb-18", "abr-18", "jun-18", "ago-18", "oct-18", "dic-18", "feb-19", "abr-19", "jun-19", "ago-19", "oct-19", "dic-19", "feb-20", "abr-20", "jun-20", "ago-20", "oct-20", "dic-20", "feb-21", "abr-21", "jun-21", "ago-21", "oct-21", "dic-21", "feb-22", "abr-22", "jun-22", "ago-22", "oct-22", "dic-22", "feb-23", "abr-23", "jun-23", "ago-23", "oct-23", "dic-23", "feb-24", "abr-24", "jun-24", "ago-24", "oct-24", "nov-24", "dic-24", "ene-25", "feb-25", "mar-25", "abr-25", "may-25", "jun-25", "jul-25", "ago-25", "sep-25", "oct-25", "nov-25", "dic-25", "ene-26", "feb-26", "mar-26", "abr-26", "may-26", "jun-26", "jul-26", "ago-26", "sep-26", "oct-26", "nov-26"], "full_y": [490.1, 494.9, 491.4, 483.3, 471.3, 469.0, 490.7, 499.8, 521.9, 551.6, 551.3, 561.1, 560.8, 523.4, 541.0, 555.4, 610.6, 683.2, 701.8, 773.1, 832.8, 888.0, 959.7, 994.4, 1167.6, 1174.5, 1206.9, 1245.1, 1275.7, 1296.2, 1357.3, 1425.0, 1470.0, 1554.1, 1613.3, 1639.2, 1458.4, 1494.7, 1803.1, 1811.2, 1721.0, 1733.4, 1746.2, 1588.6, 1357.7, 1270.6, 1163.2, 1175.9, 1241.1, 1002.1, 953.0, 716.2, 628.3, 772.3, 793.2, 854.3, 851.0, 914.0, 543.2, 525.7, 558.1, 649.6, 746.9, 749.4, 605.7, 704.3, 820.7, 997.5, 1069.7, 975.4, 706.8, 568.6, 579.2, 456.4, 391.5, 179.9, 273.2, 469.0, 746.8, 527.1, 483.2, 550.8, 608.5, 640.3, 680.9, 743.3, 744.2, 727.8, 726.3, 659.8, 601.5, 569.9, 490.3, 423.7, 319.8, 505.4, 341.6, 353.9, 391.3, 407.8, 490.1, 467.3, 497.5, 563.7, 507.6, 491.6, 398.6, 333.2, 309.1, 268.9, 247.0, 258.3, 186.7, 179.1, 202.9, 188.4, 212.1, 269.7, 344.0, 396.5, 482.5, 550.3, 606.2, 673.1, 681.9, 702.9, 737.1, 718.6, 651.9, 632.7, 559.8, 501.9, 387.4, 275.6, 276.9, 236.9, 205.5, 195.8, 200.3, 248.3, 241.0, 315.5, 302.7, 326.9, 326.0, 349.4, 298.2, 240.7, 235.4, 198.0, 151.0, 158.7, 151.9, 195.1, 244.3, 269.2, 290.4, 322.4, 311.7, 315.2, 262.0, 255.8, 239.7, 374.0, 707.1, 733.1, 713.9, 762.0, 708.7, 742.6, 763.0, 753.4, 768.2, 796.6, 838.4, 872.6, 766.6, 781.3, 642.6, 563.8, 587.7, 665.3, 743.3, 810.2, 783.7, 724.7, 679.5, 608.4, 551.9, 530.5, 405.6, 316.7, 236.5, 250.5, 321.5, 317.9, 294.4, 529.0, 689.8, 790.1, 892.7, 1239.0, 1280.7, 1412.4, 1454.3, 1723.8, 1960.3, 1747.2, 1501.8, 1340.8, 1116.2, 766.0, 657.7, 496.7, 568.2, 617.7, 612.3, 743.1, 1091.5, 1294.5, 1134.3, 1771.9, 1928.7, 2180.8, 2425.4, 2926.8, 3448.1, 3862.4, 4838.6, 5205.4, 5539.8, 6148.3, 5932.0, 5828.9, 6282.9, 7270.3, 8276.6, 8894.8, 9875.8, 10137.6, 10550.3, 9828.7, 8856.5, 10048.7, 8452.1, 7288.3, 5202.7, 5698.2, 4490.3, 4272.2, 4036.2, 3719.1, 4146.9, 3484.8, 3692.0, 3457.6, 3700.7, 3047.8, 4309.2, 3605.3, 3861.7, 3323.1, 3034.7, 3204.9, 3781.9, 4196.3, 4172.4, 3713.1, 3755.0, 3498.6, 3248.7, 3316.9, 4027.9, 4474.0, 5808.0, 6005.0, 5782.0, 6253.0, 5698.0, 5538.93, 4920.67, 4287.2, 3728.0, 3571.0, 2986.0, 2840.0, 2903.0, 3018.0, 2939.5, 3032.6, 3373.9, 4322.3, 4416.5, 4978.9, 3904.9, 3014.8, 2718.3, 3812.9, 4160.4, 3419.4, 3055.5, 3789.6, 4689.8, 4184.2, 4843.9, 6170.0, 6874.8, 5393.3, 6401.2, 6127.1, 6703.9, 9093.3, 8834.7, 9901.0, 10290.0, 10749.4, 11660.8, 12495.8, 12898.7, 12691.9, 12829.0, 16060.8, 15148.5, 17222.8, 17107.72, 16788.58, 17101.65, 17119.76, 16743.08, 17822.93, 14521.67, 11559.72, 13709.1, 12761.29, 13469.98, 17345.9, 18372.0, 17763.0, 19974.0, 19530.0, 19288.0, 23330.0, 25155.0, 24028.0, 25862.0, 27879.0, 27591.0, 29769.0, 31325.0, 29941.0, 30919.0, 31766.0, 30283.0, 31736.0, 33342.0, 30522.4, 32191.5, 30855.6, 32041.3, 33100.4, 32255.4, 31182.3, 34355.1, 31830.7, 31751.3, 34233.8, 33218.5, 26464.4, 27266.4, 17467.0, 21190.0, 15232.0, 13882.79, 12170.85, 9629.21, 9101.93, 9882.54, 10476.06, 10288.52, 10971.38, 12183.25, 13584.12, 12901.65, 14119.27, 15002.56, 15763.04, 17442.83, 18075.86, 18586.73, 19645.57, 20792.44, 20904.47, 23052.1, 25251.91, 26547.83, 28076.86, 20531.76, 22399.96, 25490.15, 27396.68, 29081.56, 32036.81, 34935.5, 38606.0, 43157.0, 43160.0, 43000.0, 46166.0, 49261.0, 50247.0, 47516.0, 47090.0, 44941.0, 46386.0, 47025.0, 46368.0, 46026.0, 45021.21, 46277.0, 47967.0, 47758.0, 48067.0, 49240.0, 50348.0, 51918.0, 52145.0, 52318.0, 52011.0, 51695.0, 49990.0, 47523.0, 46376.0, 46668.0, 47844.0, 46348.0, 45152.0, 45274.0, 43290.0, 41609.0, 39532.0, 37005.0, 36678.0, 33232.0, 30599.0, 27546.0, 28220.0, 29278.0, 28620.0, 28111.0, 31443.0, 31470.0, 33909.0, 33851.0, 33606.0, 26970.0, 25563.0, 28399.0, 34380.0, 30507.0, 31150.0, 37210.0, 39308.0, 50608.0, 48217.0, 47995.0, 48877.0, 51810.0, 55055.0, 61508.5, 56623.0, 61881.0, 52657.7, 53955.1, 65786.3, 68014.9, 71662.5, 64278.0, 54100.4, 43260.3, 44848.3, 44790.7, 43568.4, 43241.5, 42842.1, 39856.3, 39387.0, 39518.1, 40262.8, 42436.9, 46180.3, 42817.1, 39662.4, 37017.5, 42006.6, 42786.8, 36734.4, 38675.9, 44598.4, 38709.0, 35001.0, 27926.0, 27818.0, 22559.0, 23073.0, 26690.0, 27578.0, 29022.0, 26719.0, 28618.0, 30214.0, 29640.0, 28310.0, 28117.0, 24986.0, 38928.0, 36919.0, 39973.0, 38866.0, 39986.0, 40374.0, 39382.0, 40335.0, 41095.0, 44503.0, 45566.0, 42052.0, 44516.0, 48193.0, 44870.0, 47599.0, 48259.0, 46092.0, 48565.0, 47434.0], "full_dates": ["1940-02-29T00:00:00", "1940-04-30T00:00:00", "1940-06-30T00:00:00", "1940-08-31T00:00:00", "1940-10-31T00:00:00", "1940-12-31T00:00:00", "1941-02-28T00:00:00", "1941-04-30T00:00:00", "1941-06-30T00:00:00", "1941-08-31T00:00:00", "1941-10-31T00:00:00", "1941-12-31T00:00:00", "1942-02-28T00:00:00", "1942-04-30T00:00:00", "1942-06-30T00:00:00", "1942-08-31T00:00:00", "1942-10-31T00:00:00", "1942-12-31T00:00:00", "1943-02-28T00:00:00", "1943-04-30T00:00:00", "1943-06-30T00:00:00", "1943-08-31T00:00:00", "1943-10-31T00:00:00", "1943-12-31T00:00:00", "1944-02-29T00:00:00", "1944-04-30T00:00:00", "1944-06-30T00:00:00", "1944-08-31T00:00:00", "1944-10-31T00:00:00", "1944-12-31T00:00:00", "1945-02-28T00:00:00", "1945-04-30T00:00:00", "1945-06-30T00:00:00", "1945-08-31T00:00:00", "1945-10-31T00:00:00", "1945-12-31T00:00:00", "1946-02-28T00:00:00", "1946-04-30T00:00:00", "1946-06-30T00:00:00", "1946-08-31T00:00:00", "1946-10-31T00:00:00", "1946-12-31T00:00:00", "1947-02-28T00:00:00", "1947-04-30T00:00:00", "1947-06-30T00:00:00", "1947-08-31T00:00:00", "1947-10-31T00:00:00", "1947-12-31T00:00:00", "1948-02-29T00:00:00", "1948-04-30T00:00:00", "1948-06-30T00:00:00", "1948-08-31T00:00:00", "1948-10-31T00:00:00", "1948-12-31T00:00:00", "1949-02-28T00:00:00", "1949-04-30T00:00:00", "1949-06-30T00:00:00", "1949-08-31T00:00:00", "1949-10-31T00:00:00", "1949-12-31T00:00:00", "1950-02-28T00:00:00", "1950-04-30T00:00:00", "1950-06-30T00:00:00", "1950-08-31T00:00:00", "1950-10-31T00:00:00", "1950-12-31T00:00:00", "1951-02-28T00:00:00", "1951-04-30T00:00:00", "1951-06-30T00:00:00", "1951-08-31T00:00:00", "1951-10-31T00:00:00", "1951-12-31T00:00:00", "1952-02-29T00:00:00", "1952-04-30T00:00:00", "1952-06-30T00:00:00", "1952-08-31T00:00:00", "1952-10-31T00:00:00", "1952-12-31T00:00:00", "1953-02-28T00:00:00", "1953-04-30T00:00:00", "1953-06-30T00:00:00", "1953-08-31T00:00:00", "1953-10-31T00:00:00", "1953-12-31T00:00:00", "1954-02-28T00:00:00", "1954-04-30T00:00:00", "1954-06-30T00:00:00", "1954-08-31T00:00:00", "1954-10-31T00:00:00", "1954-12-31T00:00:00", "1955-02-28T00:00:00", "1955-04-30T00:00:00", "1955-06-30T00:00:00", "1955-08-31T00:00:00", "1955-10-31T00:00:00", "1955-12-31T00:00:00", "1956-02-29T00:00:00", "1956-04-30T00:00:00", "1956-06-30T00:00:00", "1956-08-31T00:00:00", "1956-10-31T00:00:00", "1956-12-31T00:00:00", "1957-02-28T00:00:00", "1957-04-30T00:00:00", "1957-06-30T00:00:00", "1957-08-31T00:00:00", "1957-10-31T00:00:00", "1957-12-31T00:00:00", "1958-02-28T00:00:00", "1958-04-30T00:00:00", "1958-06-30T00:00:00", "1958-08-31T00:00:00", "1958-10-31T00:00:00", "1958-12-31T00:00:00", "1959-02-28T00:00:00", "1959-04-30T00:00:00", "1959-06-30T00:00:00", "1959-08-31T00:00:00", "1959-10-31T00:00:00", "1959-12-31T00:00:00", "1960-02-29T00:00:00", "1960-04-30T00:00:00", "1960-06-30T00:00:00", "1960-08-31T00:00:00", "1960-10-31T00:00:00", "1960-12-31T00:00:00", "1961-02-28T00:00:00", "1961-04-30T00:00:00", "1961-06-30T00:00:00", "1961-08-31T00:00:00", "1961-10-31T00:00:00", "1961-12-31T00:00:00", "1962-02-28T00:00:00", "1962-04-30T00:00:00", "1962-06-30T00:00:00", "1962-08-31T00:00:00", "1962-10-31T00:00:00", "1962-12-31T00:00:00", "1963-02-28T00:00:00", "1963-04-30T00:00:00", "1963-06-30T00:00:00", "1963-08-31T00:00:00", "1963-10-31T00:00:00", "1963-12-31T00:00:00", "1964-02-29T00:00:00", "1964-04-30T00:00:00", "1964-06-30T00:00:00", "1964-08-31T00:00:00", "1964-10-31T00:00:00", "1964-12-31T00:00:00", "1965-02-28T00:00:00", "1965-04-30T00:00:00", "1965-06-30T00:00:00", "1965-08-31T00:00:00", "1965-10-31T00:00:00", "1965-12-31T00:00:00", "1966-02-28T00:00:00", "1966-04-30T00:00:00", "1966-06-30T00:00:00", "1966-08-31T00:00:00", "1966-10-31T00:00:00", "1966-12-31T00:00:00", "1967-02-28T00:00:00", "1967-04-30T00:00:00", "1967-06-30T00:00:00", "1967-08-31T00:00:00", "1967-10-31T00:00:00", "1967-12-31T00:00:00", "1968-02-29T00:00:00", "1968-04-30T00:00:00", "1968-06-30T00:00:00", "1968-08-31T00:00:00", "1968-10-31T00:00:00", "1968-12-31T00:00:00", "1969-02-28T00:00:00", "1969-04-30T00:00:00", "1969-06-30T00:00:00", "1969-08-31T00:00:00", "1969-10-31T00:00:00", "1969-12-31T00:00:00", "1970-02-28T00:00:00", "1970-04-30T00:00:00", "1970-06-30T00:00:00", "1970-08-31T00:00:00", "1970-10-31T00:00:00", "1970-12-31T00:00:00", "1971-02-28T00:00:00", "1971-04-30T00:00:00", "1971-06-30T00:00:00", "1971-08-31T00:00:00", "1971-10-31T00:00:00", "1971-12-31T00:00:00", "1972-02-29T00:00:00", "1972-04-30T00:00:00", "1972-06-30T00:00:00", "1972-08-31T00:00:00", "1972-10-31T00:00:00", "1972-12-31T00:00:00", "1973-02-28T00:00:00", "1973-04-30T00:00:00", "1973-06-30T00:00:00", "1973-08-31T00:00:00", "1973-10-31T00:00:00", "1973-12-31T00:00:00", "1974-02-28T00:00:00", "1974-04-30T00:00:00", "1974-06-30T00:00:00", "1974-08-31T00:00:00", "1974-10-31T00:00:00", "1974-12-31T00:00:00", "1975-02-28T00:00:00", "1975-04-30T00:00:00", "1975-06-30T00:00:00", "1975-08-31T00:00:00", "1975-10-31T00:00:00", "1975-12-31T00:00:00", "1976-02-29T00:00:00", "1976-04-30T00:00:00", "1976-06-30T00:00:00", "1976-08-31T00:00:00", "1976-10-31T00:00:00", "1976-12-31T00:00:00", "1977-02-28T00:00:00", "1977-04-30T00:00:00", "1977-06-30T00:00:00", "1977-08-31T00:00:00", "1977-10-31T00:00:00", "1977-12-31T00:00:00", "1978-02-28T00:00:00", "1978-04-30T00:00:00", "1978-06-30T00:00:00", "1978-08-31T00:00:00", "1978-10-31T00:00:00", "1978-12-31T00:00:00", "1979-02-28T00:00:00", "1979-04-30T00:00:00", "1979-06-30T00:00:00", "1979-08-31T00:00:00", "1979-10-31T00:00:00", "1979-12-31T00:00:00", "1980-02-29T00:00:00", "1980-04-30T00:00:00", "1980-06-30T00:00:00", "1980-08-31T00:00:00", "1980-10-31T00:00:00", "1980-12-31T00:00:00", "1981-02-28T00:00:00", "1981-04-30T00:00:00", "1981-06-30T00:00:00", "1981-08-31T00:00:00", "1981-10-31T00:00:00", "1981-12-31T00:00:00", "1982-02-28T00:00:00", "1982-04-30T00:00:00", "1982-06-30T00:00:00", "1982-08-31T00:00:00", "1982-10-31T00:00:00", "1982-12-31T00:00:00", "1983-02-28T00:00:00", "1983-04-30T00:00:00", "1983-06-30T00:00:00", "1983-08-31T00:00:00", "1983-10-31T00:00:00", "1983-12-31T00:00:00", "1984-02-29T00:00:00", "1984-04-30T00:00:00", "1984-06-30T00:00:00", "1984-08-31T00:00:00", "1984-10-31T00:00:00", "1984-12-31T00:00:00", "1985-02-28T00:00:00", "1985-04-30T00:00:00", "1985-06-30T00:00:00", "1985-08-31T00:00:00", "1985-10-31T00:00:00", "1985-12-31T00:00:00", "1986-02-28T00:00:00", "1986-04-30T00:00:00", "1986-06-30T00:00:00", "1986-08-31T00:00:00", "1986-10-31T00:00:00", "1986-12-31T00:00:00", "1987-02-28T00:00:00", "1987-04-30T00:00:00", "1987-06-30T00:00:00", "1987-08-31T00:00:00", "1987-10-31T00:00:00", "1987-12-31T00:00:00", "1988-02-29T00:00:00", "1988-04-30T00:00:00", "1988-06-30T00:00:00", "1988-08-31T00:00:00", "1988-10-31T00:00:00", "1988-12-31T00:00:00", "1989-02-28T00:00:00", "1989-04-30T00:00:00", "1989-06-30T00:00:00", "1989-08-31T00:00:00", "1989-10-31T00:00:00", "1989-12-31T00:00:00", "1990-02-28T00:00:00", "1990-04-30T00:00:00", "1990-06-30T00:00:00", "1990-08-31T00:00:00", "1990-10-31T00:00:00", "1990-12-31T00:00:00", "1991-02-28T00:00:00", "1991-04-30T00:00:00", "1991-06-30T00:00:00", "1991-08-31T00:00:00", "1991-10-31T00:00:00", "1991-12-31T00:00:00", "1992-02-29T00:00:00", "1992-04-30T00:00:00", "1992-06-30T00:00:00", "1992-08-31T00:00:00", "1992-10-31T00:00:00", "1992-12-31T00:00:00", "1993-02-28T00:00:00", "1993-04-30T00:00:00", "1993-06-30T00:00:00", "1993-08-31T00:00:00", "1993-10-31T00:00:00", "1993-12-31T00:00:00", "1994-02-28T00:00:00", "1994-04-30T00:00:00", "1994-06-30T00:00:00", "1994-08-31T00:00:00", "1994-10-31T00:00:00", "1994-12-31T00:00:00", "1995-02-28T00:00:00", "1995-04-30T00:00:00", "1995-06-30T00:00:00", "1995-08-31T00:00:00", "1995-10-31T00:00:00", "1995-12-31T00:00:00", "1996-02-29T00:00:00", "1996-04-30T00:00:00", "1996-06-30T00:00:00", "1996-08-31T00:00:00", "1996-10-31T00:00:00", "1996-12-31T00:00:00", "1997-02-28T00:00:00", "1997-04-30T00:00:00", "1997-06-30T00:00:00", "1997-08-31T00:00:00", "1997-10-31T00:00:00", "1997-12-31T00:00:00", "1998-02-28T00:00:00", "1998-04-30T00:00:00", "1998-06-30T00:00:00", "1998-08-31T00:00:00", "1998-10-31T00:00:00", "1998-12-31T00:00:00", "1999-02-28T00:00:00", "1999-04-30T00:00:00", "1999-06-30T00:00:00", "1999-08-31T00:00:00", "1999-10-31T00:00:00", "1999-12-31T00:00:00", "2000-02-29T00:00:00", "2000-04-30T00:00:00", "2000-06-30T00:00:00", "2000-08-31T00:00:00", "2000-10-31T00:00:00", "2000-12-31T00:00:00", "2001-02-28T00:00:00", "2001-04-30T00:00:00", "2001-06-30T00:00:00", "2001-08-31T00:00:00", "2001-10-31T00:00:00", "2001-12-31T00:00:00", "2002-02-28T00:00:00", "2002-04-30T00:00:00", "2002-06-30T00:00:00", "2002-08-31T00:00:00", "2002-10-31T00:00:00", "2002-12-31T00:00:00", "2003-02-28T00:00:00", "2003-04-30T00:00:00", "2003-06-30T00:00:00", "2003-08-31T00:00:00", "2003-10-31T00:00:00", "2003-12-31T00:00:00", "2004-02-29T00:00:00", "2004-04-30T00:00:00", "2004-06-30T00:00:00", "2004-08-31T00:00:00", "2004-10-31T00:00:00", "2004-12-31T00:00:00", "2005-02-28T00:00:00", "2005-04-30T00:00:00", "2005-06-30T00:00:00", "2005-08-31T00:00:00", "2005-10-31T00:00:00", "2005-12-31T00:00:00", "2006-02-28T00:00:00", "2006-04-30T00:00:00", "2006-06-30T00:00:00", "2006-08-31T00:00:00", "2006-10-31T00:00:00", "2006-12-31T00:00:00", "2007-02-28T00:00:00", "2007-04-30T00:00:00", "2007-06-30T00:00:00", "2007-08-31T00:00:00", "2007-10-31T00:00:00", "2007-12-31T00:00:00", "2008-02-29T00:00:00", "2008-04-30T00:00:00", "2008-06-30T00:00:00", "2008-08-31T00:00:00", "2008-10-31T00:00:00", "2008-12-31T00:00:00", "2009-02-28T00:00:00", "2009-04-30T00:00:00", "2009-06-30T00:00:00", "2009-08-31T00:00:00", "2009-10-31T00:00:00", "2009-12-31T00:00:00", "2010-02-28T00:00:00", "2010-04-30T00:00:00", "2010-06-30T00:00:00", "2010-08-31T00:00:00", "2010-10-31T00:00:00", "2010-12-31T00:00:00", "2011-02-28T00:00:00", "2011-04-30T00:00:00", "2011-06-30T00:00:00", "2011-08-31T00:00:00", "2011-10-31T00:00:00", "2011-12-31T00:00:00", "2012-02-29T00:00:00", "2012-04-30T00:00:00", "2012-06-30T00:00:00", "2012-08-31T00:00:00", "2012-10-31T00:00:00", "2012-12-31T00:00:00", "2013-02-28T00:00:00", "2013-04-30T00:00:00", "2013-06-30T00:00:00", "2013-08-31T00:00:00", "2013-10-31T00:00:00", "2013-12-31T00:00:00", "2014-02-28T00:00:00", "2014-04-30T00:00:00", "2014-06-30T00:00:00", "2014-08-31T00:00:00", "2014-10-31T00:00:00", "2014-12-31T00:00:00", "2015-02-28T00:00:00", "2015-04-30T00:00:00", "2015-06-30T00:00:00", "2015-08-31T00:00:00", "2015-10-31T00:00:00", "2015-12-31T00:00:00", "2016-02-29T00:00:00", "2016-04-30T00:00:00", "2016-06-30T00:00:00", "2016-08-31T00:00:00", "2016-10-31T00:00:00", "2016-12-31T00:00:00", "2017-02-28T00:00:00", "2017-04-30T00:00:00", "2017-06-30T00:00:00", "2017-08-31T00:00:00", "2017-10-31T00:00:00", "2017-12-31T00:00:00", "2018-02-28T00:00:00", "2018-04-30T00:00:00", "2018-06-30T00:00:00", "2018-08-31T00:00:00", "2018-10-31T00:00:00", "2018-12-31T00:00:00", "2019-02-28T00:00:00", "2019-04-30T00:00:00", "2019-06-30T00:00:00", "2019-08-31T00:00:00", "2019-10-31T00:00:00", "2019-12-31T00:00:00", "2020-02-29T00:00:00", "2020-04-30T00:00:00", "2020-06-30T00:00:00", "2020-08-31T00:00:00", "2020-10-31T00:00:00", "2020-12-31T00:00:00", "2021-02-28T00:00:00", "2021-04-30T00:00:00", "2021-06-30T00:00:00", "2021-08-31T00:00:00", "2021-10-31T00:00:00", "2021-12-31T00:00:00", "2022-02-28T00:00:00", "2022-04-30T00:00:00", "2022-06-30T00:00:00", "2022-08-31T00:00:00", "2022-10-31T00:00:00", "2022-12-31T00:00:00", "2023-02-28T00:00:00", "2023-04-30T00:00:00", "2023-06-30T00:00:00", "2023-08-31T00:00:00", "2023-10-31T00:00:00", "2023-12-31T00:00:00", "2024-02-29T00:00:00", "2024-04-30T00:00:00", "2024-06-30T00:00:00", "2024-08-31T00:00:00", "2024-10-31T00:00:00", "2024-11-30T00:00:00", "2024-12-31T00:00:00", "2025-01-31T00:00:00", "2025-02-28T00:00:00", "2025-03-31T00:00:00", "2025-04-30T00:00:00", "2025-05-31T00:00:00", "2025-06-30T00:00:00", "2025-07-31T00:00:00", "2025-08-31T00:00:00", "2025-09-30T00:00:00", "2025-10-31T00:00:00", "2025-11-30T00:00:00", "2025-12-31T00:00:00", "2026-01-31T00:00:00", "2026-02-28T00:00:00", "2026-03-31T00:00:00", "2026-04-30T00:00:00", "2026-05-31T00:00:00", "2026-06-30T00:00:00", "2026-07-31T00:00:00", "2026-08-31T00:00:00", "2026-09-30T00:00:00", "2026-10-31T00:00:00", "2026-11-30T00:00:00"], "min_date": "1940-02-29T00:00:00", "max_date": "2026-11-30T00:00:00", "eventos": null, "paso_viejo": 2, "corte_reciente": "2024-11-30T00:00:00", "trans": {"mm": {"unidad": "% m/m", "y": [[null, -0.101, -1.027, -0.739, -1.278, 0.342, 0.471, 0.807, 3.964, 1.959, 0.164, 0.7, 1.557, -8.784, 0.764, 1.295, 5.915, 8.221, 2.423, 5.284, 3.789, 3.148, 3.673, 2.178, 3.934, -0.365, 2.124, 2.553, 0.982, 1.519, 1.268, 2.092, 1.254, 2.689, 1.856, 1.317, -0.164, 1.294, 10.1, -1.195, -6.68, 2.073, -2.223, -4.692, -10.648, -2.643, -4.967, 2.092, 3.391, -3.774, -3.435, -3.698, -6.405, 33.178, 4.245, 1.364, 2.617, 5.082, -42.494, -1.277, 4.709, 6.702, 3.924, -1.975, 4.956, 9.16, 8.529, 4.89, 1.615, -5.84, -17.11, -4.549, 9.863, -19.719, -12.553, -29.973, 93.484, 17.016, 23.601, 3.515, -7.202, 6.517, 5.186, 0.109, 7.754, 3.293, 1.57, -0.574, -0.711, -6.265, -3.234, -3.489, -9.655, -6.22, -16.87, 21.083, 36.749, 11.219, 20.104, 15.133, 9.227, -7.758, 1.905, 11.58, -9.276, -3.456, -12.511, -7.161, -1.873, -11.371, -2.985, -7.419, -19.595, -4.327, 9.735, -2.786, -0.094, 13.797, 14.743, 8.6, 10.767, 4.085, 3.377, 5.353, -3.043, 1.516, 1.739, -4.136, -5.768, -0.503, -7.685, -3.536, -10.614, -29.351, 2.937, -7.389, -18.71, -4.488, 8.329, 16.028, -3.677, 1203.719, -7.966, 8.066, -1.6, 5.655, -20.797, -16.914, -4.812, -7.95, -10.651, 7.302, -19.587, 17.885, 5.302, 15.885, 1.079, 3.833, -9.861, 7.467, -9.499, 4.238, -3.386, 29.906, 49.714, 0.205, -1.694, 6.738, -1.309, 3.383, 1.693, -0.895, -0.98, 0.29, 2.896, 2.562, -7.27, -4.029, -9.735, -6.377, -0.305, 3.904, 4.294, -0.271, 3.911, -0.862, -2.357, -4.774, -7.848, -1.192, -17.712, -13.612, -21.245, -16.583, 44.559, -0.625, -2.095, 38.918, 14.186, 13.716, 6.413, 13.151, -0.342, 11.3, 5.125, 9.184, 5.364, -10.244, -6.61, -1.679, -12.441, -20.892, -4.501, -15.785, 13.595, 3.07, -5.959, 4.515, 6.821, 10.802, -7.298, 79.251, 5.769, 8.503, 3.02, 10.076, 10.043, 8.51, 10.028, 4.612, -2.935, 3.643, -2.601, 4.249, 4.313, 7.648, 8.964, 2.929, 5.128, 0.563, 0.836, -4.813, -1.203, 3.003, -7.417, -4.5, -19.635, 32.831, -7.906, -0.373, -8.756, -3.131, 2.699, -10.317, -2.493, -12.33, -1.088, -12.053, 13.768, -6.043, 10.382, -11.763, 2.704, 1.569, 2.685, 8.401, -4.935, -3.97, 1.569, -1.459, -9.492, 3.9, 10.151, 0.246, 6.102, -2.816, -3.681, 12.403, -9.642, -1.874, -7.423, 8.368, -7.448, -14.014, -12.919, -5.048, 14.743, -5.243, -2.562, 0.6, 12.749, 23.809, -5.537, 8.857, -19.427, -8.91, -16.154, 11.465, 2.081, -9.685, -7.294, 13.475, 13.941, -4.662, -1.346, 29.635, 13.821, -1.618, 8.646, -6.235, -7.789, 22.334, -2.812, 4.373, -1.506, -0.688, 2.639, 12.063, 1.028, -2.483, -0.141, 11.623, 0.89, 13.355, -1.429, 0.833, 0.602, -4.209, -1.97, 6.522, -5.506, -1.263, 17.88, -11.557, -5.232, 26.879, 11.231, -4.736, 10.518, -0.958, -3.483, 16.458, 7.381, -1.549, -0.558, 3.782, 4.035, 8.92, 12.22, -0.173, 1.5, -5.213, -1.41, 4.162, 7.795, -3.791, 2.511, -3.373, -0.134, 2.076, 3.716, -5.439, 12.266, -5.951, -4.419, 15.768, -8.116, -11.228, 6.634, -13.772, -14.553, 0.244, -1.326, -4.764, -5.46, 1.286, 5.086, 4.529, 10.325, 4.325, 7.117, 0.74, -3.759, 4.721, 0.555, 5.065, 4.419, 0.042, 1.992, 3.705, 3.253, 2.782, 4.294, 0.583, 3.645, 5.852, 4.279, 3.949, 5.499, 4.474, 3.685, 5.633, 3.546, 4.768, 6.348, -2.357, 0.254, 2.911, 3.359, -0.43, -2.206, -0.957, -4.626, 0.682, 0.034, -0.303, -1.115, -2.228, 2.049, 1.901, -0.771, 1.279, 0.49, -1.42, 1.551, 0.48, -0.57, 1.39, -0.701, -3.723, -2.196, 0.682, 0.159, 1.169, -1.341, -3.558, 0.587, -4.306, -2.168, -2.26, -4.01, -1.001, -4.344, -0.649, -0.728, 4.491, 2.579, -1.321, 0.879, 8.758, 0.057, 7.682, 1.707, -0.993, -18.904, -0.203, -5.57, 16.259, 1.114, -4.186, 24.44, 5.163, 7.936, -4.562, 4.007, 3.963, 3.131, 0.902, -0.831, -8.267, 23.52, -9.205, 10.105, 28.506, 1.802, 8.273, -0.774, -20.323, -11.176, 2.458, -0.281, 0.017, 1.533, -1.254, -3.679, 1.902, 0.007, 1.691, 1.35, 8.451, -0.219, -4.496, -1.52, -2.621, 2.949, -3.916, 2.793, 17.337, -6.538, -10.392, -15.378, 15.466, -16.215, 7.251, -3.444, 1.663, 1.249, 1.201, 5.322, 5.577, -1.9, -4.487, -0.682, -11.136, 55.799, -5.161, 8.272, -2.769, 2.882, 0.97, -2.457, 2.42, 1.884, 8.293, 2.389, -7.712, 5.859, 8.26, -6.895, 6.082, 1.387, -4.49, 5.365, -2.329]]}, "ia": {"unidad": "% i.a.", "y": [[null, null, null, null, null, null, 0.122, 0.99, 6.207, 14.132, 16.974, 19.638, 14.286, 4.722, 3.66, 0.689, 10.756, 21.761, 25.143, 47.707, 53.937, 59.885, 57.173, 45.55, 66.372, 51.921, 44.921, 40.214, 32.927, 30.35, 16.247, 21.328, 21.8, 24.817, 26.464, 26.462, 7.449, 4.891, 22.66, 16.543, 6.676, 5.747, 19.734, 6.282, -24.702, -29.848, -32.411, -32.162, -28.926, -36.919, -29.808, -43.633, -45.985, -34.323, -36.089, -14.749, -10.703, 27.618, -13.544, -31.931, -29.639, -23.961, -12.233, -18.009, 11.506, 33.974, 47.052, 53.556, 43.219, 30.157, 16.691, -19.267, -29.426, -54.246, -63.401, -81.556, -61.347, -17.517, 28.936, 15.491, 23.423, 206.17, 122.731, 36.525, -8.824, 41.017, 54.015, 32.135, 19.359, 3.045, -11.661, -23.328, -34.117, -41.783, -55.969, -23.401, -43.209, -37.901, -20.192, -3.753, 53.252, -7.539, 45.638, 59.282, 29.721, 20.549, -18.67, -28.697, -37.869, -52.297, -51.34, -47.457, -53.161, -46.248, -34.358, -29.937, -14.13, 4.413, 84.253, 121.385, 137.802, 192.091, 185.809, 149.574, 98.227, 77.276, 52.767, 30.583, 7.539, -6.002, -17.906, -28.596, -47.443, -61.648, -57.524, -62.557, -63.29, -60.988, -48.296, -9.906, -12.965, 33.179, 47.299, 66.956, 62.756, 40.717, 23.734, -23.708, -22.233, -39.431, -53.681, -54.579, -49.061, -18.945, 3.781, 35.96, 92.318, 103.151, 105.201, 61.558, 7.245, -4.978, -17.459, 16.005, 126.853, 132.582, 172.481, 197.889, 195.661, 98.556, 7.906, 2.769, 7.606, 4.541, 18.301, 17.506, 0.472, 3.703, -16.35, -29.224, -29.902, -23.757, -3.039, 3.699, 21.958, 28.538, 15.62, -8.553, -25.75, -34.522, -48.246, -56.299, -65.195, -58.826, -41.747, -40.075, -27.416, 67.035, 191.67, 215.409, 177.667, 289.745, 335.02, 166.994, 110.829, 118.175, 119.592, 41.017, 17.264, -5.069, -23.248, -55.563, -66.449, -71.572, -62.165, -53.93, -45.144, -2.99, 65.957, 160.62, 99.63, 186.854, 214.993, 193.473, 122.208, 126.095, 203.985, 117.981, 150.874, 138.692, 128.408, 110.069, 72.037, 50.914, 29.85, 39.668, 49.403, 44.671, 66.483, 73.92, 67.921, 35.19, 7.007, 12.973, -14.416, -28.106, -50.687, -42.025, -49.299, -57.485, -52.246, -48.972, -20.293, -38.844, -17.778, -19.067, -8.312, -18.05, 3.914, 3.458, 4.596, -3.89, -17.997, 5.155, -12.237, 16.393, 8.046, 11.736, 23.735, 9.164, -14.099, -20.957, -3.463, 20.492, 54.674, 71.64, 77.979, 88.519, 41.463, 23.803, -15.278, -28.606, -35.524, -42.891, -47.596, -48.727, -41.004, -29.604, -21.151, -15.077, 12.991, 52.194, 52.136, 64.973, 32.842, -0.587, -19.432, -11.785, -5.799, -31.322, -21.752, 25.7, 72.527, 9.738, 16.429, 80.441, 124.998, 42.318, 36.492, 46.434, 38.399, 47.379, 28.508, 83.58, 60.751, 75.44, 73.941, 37.418, 46.0, 28.188, 24.674, 49.411, 29.91, 37.829, 32.631, 32.278, 33.305, 6.593, 10.526, 3.484, -15.116, -31.145, -19.838, -25.459, -19.549, -2.676, 26.514, 53.663, 45.699, 53.041, 43.192, 34.499, 36.92, 35.27, 29.478, 42.75, 43.047, 27.6, 24.528, 24.609, 19.554, 13.942, 9.757, 6.608, 6.439, 1.942, 4.116, -2.866, 5.806, 4.299, -3.259, 2.162, 6.721, 3.16, -0.905, 3.424, 2.986, -15.13, -20.634, -45.125, -33.263, -55.506, -58.208, -54.01, -64.685, -47.891, -53.362, -31.223, -25.89, -9.855, 26.524, 49.244, 30.55, 34.776, 45.818, 43.674, 43.171, 33.066, 44.065, 39.14, 38.593, 32.617, 32.158, 39.7, 42.832, 42.917, -1.254, 7.154, 10.576, 8.493, 9.544, 14.104, 70.153, 72.349, 69.309, 57.537, 47.86, 44.103, 41.006, 30.153, 10.1, 9.106, 4.514, 0.477, -4.539, -7.72, -3.136, -4.393, 2.973, 3.408, 1.559, 3.664, 6.983, 11.832, 12.19, 8.71, 9.548, 8.205, 4.986, -0.711, -8.465, -11.063, -10.799, -8.012, -10.343, -9.678, -4.732, -6.654, -10.84, -17.373, -20.158, -18.768, -26.598, -29.316, -33.798, -28.615, -20.881, -21.97, -15.41, 2.758, 14.245, 20.159, 15.619, 17.421, -4.059, -18.701, -9.759, 1.389, -9.879, -7.308, 37.968, 53.769, 78.203, 40.247, 57.325, 56.909, 39.237, 40.061, 21.539, 17.434, 28.932, 7.735, 4.14, 19.492, 10.578, 26.561, 3.874, 2.74, -19.822, -31.827, -34.146, -39.203, -32.727, -20.81, -7.869, -12.177, -11.772, -7.587, -1.861, 7.792, 7.429, 0.699, -6.328, 4.331, 0.825, -20.454, -9.672, 12.445, 4.569, -16.677, -34.732, -24.273, -41.672, -48.265, -31.05, -21.208, 3.925, -3.951, 26.858, 40.445, 28.462, 2.417, 5.347, -7.893, 41.156, 28.799, 37.733, 47.209, 49.654, 48.587, 37.613, 33.498, 38.647, 57.199, 62.059, 68.302, 14.355, 30.537, 12.251, 22.47, 20.69, 14.163, 23.318, 17.6]]}, "acum": {"unidad": "% i.a. acumulado en el año", "y": [[null, null, null, null, null, null, null, null, null, null, null, null, 13.676, 11.926, 9.655, 7.347, 7.433, 9.225, 24.618, 30.956, 37.757, 42.96, 46.335, 46.974, 65.177, 60.458, 55.268, 51.186, 47.371, 44.146, 17.748, 18.821, 20.009, 21.233, 22.223, 22.992, 8.215, 6.725, 10.546, 12.747, 12.478, 11.187, 20.995, 15.247, 3.584, -5.659, -11.561, -15.102, -30.877, -33.923, -33.522, -35.584, -37.212, -37.857, -36.347, -27.509, -23.244, -14.832, -10.684, -12.104, -29.792, -27.734, -22.638, -20.644, -20.618, -15.117, 44.524, 50.049, 48.038, 43.725, 41.568, 32.076, -29.837, -39.544, -47.404, -55.513, -58.544, -54.815, 22.108, 12.011, 14.163, 30.869, 47.738, 47.629, -2.828, 16.269, 25.401, 28.107, 26.994, 23.215, -6.833, -14.13, -19.661, -24.865, -30.316, -30.638, -51.647, -46.99, -42.028, -36.1, -26.32, -21.354, 66.672, 62.612, 57.614, 50.314, 35.185, 21.771, -36.685, -41.77, -45.607, -45.778, -46.667, -46.717, -37.863, -35.64, -29.658, -23.898, -11.653, 2.847, 136.746, 159.364, 167.055, 164.635, 151.051, 134.418, 59.198, 46.703, 33.978, 23.111, 13.953, 6.156, -43.842, -49.263, -52.442, -54.438, -55.527, -56.223, -53.07, -42.987, -34.132, -33.531, -22.572, -13.143, 70.639, 57.805, 50.303, 51.484, 30.961, 16.973, -51.316, -53.148, -51.921, -47.768, -40.358, -32.938, 80.531, 93.201, 93.105, 86.491, 67.827, 53.062, -15.562, -5.031, 24.677, 53.186, 72.844, 90.117, 192.497, 151.17, 88.957, 55.902, 42.506, 34.87, 15.868, 16.93, 12.927, 11.002, 6.183, 0.401, -28.793, -26.47, -20.747, -15.291, -10.36, -5.842, 16.837, 5.635, -4.197, -12.955, -19.155, -24.925, -60.971, -58.531, -56.764, -53.122, -50.092, -41.237, 141.039, 155.498, 176.457, 201.608, 228.523, 220.375, 119.314, 120.969, 120.847, 99.505, 78.156, 61.015, -15.742, -32.816, -45.069, -51.972, -54.508, -54.577, -47.16, -34.126, -11.713, 11.213, 26.55, 40.349, 196.992, 192.287, 163.364, 151.019, 157.885, 160.328, 146.154, 144.464, 141.025, 133.474, 120.04, 104.841, 33.237, 35.6, 37.626, 39.756, 44.262, 49.918, 70.755, 56.351, 39.775, 31.895, 21.979, 12.161, -44.432, -47.375, -47.395, -49.753, -50.141, -50.034, -29.904, -28.199, -25.771, -23.126, -21.172, -20.174, -1.074, -0.102, -0.582, -1.467, -5.014, -4.623, -7.805, -0.046, 5.215, 5.617, 8.747, 9.06, -8.397, -14.067, -12.707, -5.381, 5.433, 15.724, 72.343, 76.821, 69.29, 56.123, 38.238, 22.144, -34.188, -34.41, -38.506, -40.742, -41.851, -39.692, -23.204, -22.459, -16.101, -5.565, 6.381, 13.886, 46.925, 25.596, 14.515, 7.969, 3.489, -2.491, -27.423, -10.581, 5.944, 9.161, 11.252, 17.917, 103.338, 76.477, 61.906, 57.957, 54.429, 53.747, 38.794, 56.839, 60.877, 63.347, 63.658, 59.367, 43.186, 37.684, 32.73, 35.009, 34.115, 34.672, 34.276, 32.174, 32.387, 27.439, 24.085, 20.751, -13.272, -21.715, -23.046, -22.854, -21.923, -19.957, 16.727, 34.128, 39.301, 40.6, 40.862, 40.662, 39.244, 36.07, 36.16, 37.035, 37.192, 36.159, 21.939, 22.84, 21.272, 20.728, 19.048, 17.215, 8.498, 6.165, 5.295, 2.876, 3.323, 3.664, -1.428, 0.785, 1.239, 2.073, 1.92, 1.141, 9.496, -1.464, -7.267, -16.246, -18.854, -24.371, -59.706, -57.896, -59.258, -58.001, -58.012, -55.373, -29.829, -22.306, -11.081, 1.016, 7.215, 11.522, 52.555, 47.653, 46.671, 42.792, 42.153, 41.709, 36.787, 35.401, 34.261, 35.658, 36.985, 37.828, -1.732, 2.43, 5.1, 5.491, 6.406, 7.906, 70.743, 71.237, 70.277, 68.175, 64.01, 60.342, 41.131, 37.121, 28.906, 23.203, 19.773, 16.407, -2.979, -5.425, -4.853, -4.589, -3.8, -2.736, 1.971, 2.409, 3.64, 5.539, 6.911, 7.348, 9.437, 8.793, 7.715, 5.84, 3.219, 0.72, -11.125, -9.531, -9.704, -9.717, -9.029, -8.292, -9.781, -12.887, -14.926, -16.134, -17.803, -19.861, -34.283, -32.658, -29.763, -27.899, -26.072, -22.693, 13.795, 16.106, 16.107, 16.392, 14.645, 9.382, -7.071, -4.595, -6.32, -6.175, -2.894, 4.314, 66.735, 60.289, 58.586, 56.533, 55.575, 53.095, 26.706, 23.262, 21.863, 20.258, 16.211, 14.47, 9.142, 12.731, 13.529, 12.749, 8.498, 2.902, -33.464, -35.147, -34.616, -33.383, -30.139, -27.849, -11.899, -10.149, -7.412, -4.854, -2.893, -1.828, -5.601, 0.542, 0.37, -3.885, -5.344, -4.191, 7.398, -3.483, -11.874, -16.31, -19.945, -24.453, -32.192, -29.283, -22.496, -17.669, -12.914, -9.518, -7.091, 2.417, 3.856, -0.056, 10.367, 14.204, 18.3, 22.252, 25.582, 28.113, 29.099, 29.534, 30.339, 57.199, 59.62, 62.285, 46.78, 42.967, 36.742, 34.392, 32.408, 30.08, 29.332, 28.137]], "nota": "Acumulado en el año: suma de los períodos del año hasta el último dato contra los mismos períodos del año anterior."}, "mm3": {"unidad": "millones de USD", "y": [[null, 493.467, 494.267, 487.2, 477.333, 469.233, 482.7, 495.433, 507.9, 538.167, 551.1, 556.533, 558.033, 552.667, 533.767, 548.233, 580.833, 641.7, 690.067, 736.4, 802.767, 860.567, 924.467, 975.767, 1095.133, 1173.633, 1187.733, 1222.033, 1261.367, 1282.9, 1331.267, 1392.7, 1448.933, 1512.5, 1583.767, 1623.467, 1519.467, 1476.233, 1645.167, 1815.8, 1792.133, 1717.533, 1755.167, 1667.2, 1488.6, 1311.133, 1219.267, 1163.633, 1205.8, 1094.867, 980.667, 804.3, 671.933, 660.167, 775.467, 830.1, 844.867, 878.267, 800.6, 533.8, 538.933, 605.5, 705.067, 753.6, 644.067, 651.733, 760.4, 923.067, 1039.967, 1027.0, 844.967, 623.7, 558.333, 534.7, 431.867, 276.1, 198.1, 381.0, 606.667, 594.367, 510.333, 517.033, 579.267, 629.467, 651.033, 714.6, 740.067, 734.667, 728.533, 696.667, 627.633, 587.3, 534.3, 455.267, 376.067, 414.2, 365.6, 337.9, 357.0, 384.433, 448.867, 488.0, 484.333, 522.133, 543.6, 502.8, 448.6, 363.567, 319.1, 293.8, 256.833, 261.433, 225.733, 184.333, 188.967, 195.033, 204.267, 239.6, 304.5, 368.533, 438.2, 520.5, 580.967, 639.4, 686.1, 692.4, 721.5, 735.1, 687.433, 640.167, 599.633, 527.333, 440.9, 351.033, 273.833, 256.533, 231.733, 202.1, 193.667, 220.867, 246.5, 193.567, 315.7, 310.7, 328.067, 335.367, 341.367, 276.2, 241.133, 216.167, 172.667, 152.533, 166.5, 170.833, 223.8, 248.6, 282.3, 307.767, 326.633, 306.733, 288.9, 254.4, 247.867, 300.533, 517.8, 723.933, 724.4, 729.933, 729.6, 723.2, 751.967, 758.867, 765.8, 786.367, 816.6, 853.933, 821.967, 787.333, 711.933, 602.867, 580.333, 631.1, 707.1, 788.633, 782.7, 746.467, 700.033, 642.267, 586.4, 539.767, 476.333, 362.967, 284.5, 262.433, 264.8, 319.767, 304.333, 401.4, 607.633, 724.9, 840.567, 1075.567, 1268.267, 1320.7, 1416.7, 1585.633, 1848.2, 1884.7, 1619.033, 1402.1, 1243.933, 950.167, 704.133, 581.4, 521.7, 595.067, 627.033, 688.8, 952.133, 1184.767, 1217.467, 1298.233, 1841.367, 2039.8, 2320.167, 2670.367, 3169.433, 3623.333, 4366.2, 5006.633, 5484.167, 5873.433, 6056.9, 5784.067, 6044.967, 6769.0, 7714.2, 8604.367, 9388.233, 10031.4, 10383.567, 10234.9, 9216.5, 9553.633, 9210.0, 7790.7, 6321.6, 5063.567, 5021.433, 4350.233, 4243.967, 3864.867, 3967.967, 3839.133, 3654.4, 3697.833, 3633.233, 3404.667, 3714.9, 3917.233, 3655.167, 3650.3, 3104.2, 3131.667, 3556.6, 3949.767, 4252.567, 3917.367, 3721.7, 3601.333, 3445.567, 3252.667, 3667.167, 4321.633, 5252.0, 5997.333, 5930.0, 5866.0, 6085.667, 5627.217, 5258.269, 4388.003, 4014.4, 3817.333, 3328.667, 2939.0, 2757.667, 3035.333, 2991.433, 2995.533, 3132.967, 3729.1, 4471.4, 4656.4, 4576.733, 3409.8, 2991.7, 3317.3, 4016.3, 3788.633, 3256.933, 3394.9, 4198.467, 4420.933, 4646.033, 5257.8, 6361.6, 5916.7, 5895.433, 6354.267, 6700.4, 7743.467, 9006.1, 9407.3, 10212.767, 10621.1, 11257.067, 11769.1, 12720.633, 12868.533, 12789.333, 14426.067, 15408.067, 15855.0, 17228.746, 16848.724, 16963.166, 17364.49, 16980.799, 17099.209, 15904.133, 12596.311, 12299.515, 13633.046, 13481.635, 14829.025, 17411.633, 18260.333, 18603.333, 19741.0, 19600.667, 20883.667, 23970.333, 24529.667, 25299.0, 26868.0, 27330.333, 28230.333, 29669.333, 30419.667, 30440.667, 32066.0, 30921.667, 30829.0, 32003.0, 31863.133, 31372.333, 31659.9, 31660.4, 32522.933, 32151.833, 32137.833, 32046.267, 33343.533, 32267.133, 31852.067, 34534.933, 29831.467, 26433.667, 21663.4, 21152.0, 17205.667, 14394.692, 12944.431, 10661.779, 9239.186, 9462.912, 10126.909, 10030.068, 10592.15, 11509.479, 13083.92, 13297.126, 13501.207, 14680.547, 15256.252, 16636.85, 17862.302, 18295.409, 19058.683, 20191.812, 20678.525, 22019.876, 24469.834, 25804.607, 27049.774, 22765.962, 21493.557, 24017.232, 26370.107, 28175.371, 30482.264, 33570.498, 36796.835, 40781.333, 43506.333, 43017.0, 44675.333, 47695.667, 49990.667, 48783.667, 47383.667, 46384.0, 45799.667, 46806.667, 46634.0, 46313.0, 45698.072, 45548.738, 47105.333, 47951.333, 47761.667, 48769.0, 50220.333, 51130.333, 51986.333, 52360.333, 51875.667, 51922.0, 51202.667, 48701.0, 46653.667, 46546.0, 47267.667, 47056.667, 46106.0, 45145.333, 44600.667, 42476.667, 40529.0, 38362.667, 36910.667, 34883.667, 31543.333, 28631.0, 27591.0, 28680.0, 28967.0, 28199.0, 29488.333, 31455.0, 32289.667, 33681.0, 33800.0, 31277.667, 26049.333, 28012.0, 30783.667, 31686.0, 31389.333, 32754.0, 37965.333, 45601.0, 49782.333, 47452.667, 47962.0, 50308.0, 53809.333, 59529.1, 59952.467, 56200.7, 57511.633, 51872.067, 56978.2, 66870.8, 68621.5, 66906.633, 62092.6, 48688.0, 43960.3, 44852.033, 43973.433, 43132.8, 43156.633, 41359.067, 39298.433, 39473.433, 39791.4, 41523.833, 43732.967, 43969.533, 41336.333, 38089.633, 40720.5, 42118.167, 39250.967, 37678.433, 40427.733, 41574.8, 37590.0, 31976.0, 26612.0, 25767.333, 22381.667, 25801.667, 27131.667, 28421.333, 27381.0, 27503.0, 28668.0, 29490.667, 29388.0, 28689.0, 27137.667, 30677.0, 33611.0, 38606.667, 38586.0, 39608.333, 39742.0, 39914.0, 40030.333, 40270.667, 41977.667, 43721.333, 44040.333, 44044.667, 44920.333, 45859.667, 46887.333, 46909.333, 47316.667, 47638.667, 47363.667]]}, "desest": {"unidad": "millones de USD (desest. propia)", "y": [[489.931, 495.139, 490.399, 485.305, 473.684, 467.294, 488.936, 501.465, 521.454, 552.83, 553.898, 559.757, 556.779, 526.626, 541.199, 555.444, 613.411, 682.625, 693.963, 780.094, 834.258, 886.13, 964.226, 995.425, 1149.331, 1188.319, 1210.774, 1239.803, 1282.314, 1300.907, 1329.258, 1444.774, 1476.485, 1543.907, 1623.824, 1651.77, 1420.82, 1516.744, 1810.567, 1792.287, 1736.8, 1757.395, 1690.255, 1623.92, 1363.501, 1251.911, 1158.629, 1201.461, 1190.757, 1034.109, 960.072, 704.742, 617.578, 791.582, 753.407, 881.448, 862.714, 900.938, 530.97, 539.895, 527.569, 665.046, 758.906, 740.791, 590.111, 725.357, 778.074, 1014.113, 1086.731, 968.425, 681.64, 585.372, 553.557, 463.994, 397.864, 179.651, 258.811, 480.626, 719.148, 536.82, 492.311, 554.825, 572.365, 650.907, 659.781, 756.557, 762.682, 737.516, 681.2, 665.598, 588.263, 579.273, 506.108, 430.235, 300.125, 507.126, 336.587, 358.258, 406.388, 413.321, 462.36, 467.332, 491.896, 567.535, 528.255, 496.646, 377.667, 332.29, 305.631, 270.388, 257.451, 260.323, 177.482, 177.959, 200.224, 189.235, 222.059, 271.03, 329.9, 392.128, 474.755, 547.438, 635.739, 676.276, 663.462, 693.793, 722.958, 701.459, 679.373, 639.462, 552.391, 495.249, 378.532, 263.936, 284.594, 240.806, 204.904, 192.973, 195.346, 234.863, 244.229, 320.814, 303.659, 321.515, 318.989, 330.217, 299.233, 244.368, 237.477, 194.729, 148.318, 150.156, 151.504, 197.455, 248.209, 266.073, 286.155, 305.13, 308.632, 316.332, 267.744, 255.177, 236.963, 355.12, 693.978, 724.64, 730.781, 768.471, 705.997, 712.703, 746.552, 729.62, 785.94, 812.208, 840.859, 853.41, 755.682, 739.876, 656.154, 580.368, 592.36, 660.786, 741.164, 751.534, 796.348, 752.518, 688.07, 610.433, 554.948, 483.51, 408.06, 330.53, 239.94, 254.095, 322.964, 287.744, 292.694, 552.164, 698.715, 806.051, 896.12, 1123.963, 1266.573, 1468.525, 1467.856, 1758.25, 1970.732, 1593.68, 1482.907, 1386.729, 1122.998, 779.383, 663.63, 456.576, 559.688, 634.93, 614.245, 755.162, 1102.902, 1204.981, 1113.83, 1809.57, 1923.132, 2215.816, 2442.373, 2777.579, 3386.194, 3940.921, 4769.865, 5277.596, 5576.123, 5964.907, 5837.267, 5991.03, 6094.999, 7338.111, 8348.952, 8809.828, 9749.708, 10555.926, 10087.916, 9866.855, 8904.06, 10105.98, 8370.267, 7690.121, 4923.201, 5686.935, 4492.739, 4340.792, 3989.051, 3962.503, 3904.174, 3453.866, 3676.112, 3543.996, 3642.713, 3251.825, 4060.032, 3566.688, 3826.916, 3438.251, 2986.803, 3411.508, 3577.076, 4172.058, 4103.704, 3859.443, 3700.163, 3708.826, 3096.423, 3325.57, 3925.207, 4641.761, 5710.68, 6271.996, 5562.273, 6326.431, 5522.08, 5751.552, 4829.925, 4349.466, 3608.888, 3645.436, 2894.566, 2958.957, 2856.679, 2974.367, 2857.751, 3138.456, 3287.558, 4512.61, 4372.155, 4801.133, 3807.876, 3166.716, 2665.351, 3985.959, 4149.971, 3244.414, 2983.0, 3999.923, 4622.69, 4371.582, 4868.408, 5777.225, 6710.303, 5687.483, 6360.936, 6381.326, 6786.375, 8395.232, 8593.091, 10394.034, 10310.394, 11157.424, 11912.146, 11418.186, 12539.567, 13211.805, 12926.05, 16581.437, 15617.883, 15824.636, 16645.035, 17285.748, 17272.527, 17521.3, 17347.107, 16572.325, 14059.924, 11815.436, 13844.692, 12944.097, 13954.128, 16304.021, 17710.768, 18111.244, 20067.949, 19740.654, 19951.728, 22074.479, 24140.782, 24495.066, 25676.225, 28285.624, 28516.914, 28325.719, 29973.795, 30505.271, 30233.383, 32345.631, 31265.072, 30424.128, 31941.352, 31080.773, 31184.784, 31283.094, 33040.025, 32015.763, 31086.71, 31755.529, 33197.064, 32011.159, 32603.829, 33337.153, 32322.957, 26987.392, 26374.743, 17469.159, 21626.467, 14862.359, 13632.097, 12438.91, 9323.577, 9083.488, 10047.541, 10228.932, 10165.359, 11218.27, 11806.204, 13523.945, 13121.64, 13827.006, 14869.371, 16065.493, 16984.752, 17906.895, 18962.825, 19342.662, 20645.869, 21222.28, 22663.382, 24907.466, 27108.934, 27765.101, 20417.023, 22686.542, 25266.451, 27092.749, 29613.504, 31735.173, 34734.386, 38985.742, 42953.689, 42979.045, 43661.837, 45821.234, 48912.782, 50501.364, 47381.44, 47137.586, 45586.101, 46193.431, 46685.893, 46315.834, 45914.984, 45134.506, 46943.653, 47966.35, 47549.955, 47746.981, 49034.584, 50414.89, 52683.351, 52249.258, 52354.061, 51462.061, 51335.923, 49890.762, 48279.76, 46461.651, 46942.259, 47067.699, 45952.594, 44998.866, 46079.009, 43396.784, 41910.797, 38595.145, 36647.786, 36675.577, 33937.541, 30688.699, 27556.472, 27362.387, 28905.804, 28824.06, 28913.285, 31490.122, 31114.251, 32682.54, 33201.918, 34057.213, 28029.396, 25570.434, 27847.265, 33023.891, 29704.65, 31653.645, 39014.12, 39366.953, 49482.273, 46286.542, 46472.69, 49717.927, 54483.105, 55367.042, 60079.022, 54388.588, 59682.11, 53727.405, 56545.953, 66585.881, 66284.851, 69020.41, 61799.953, 55467.786, 44989.145, 45860.974, 43673.351, 42134.947, 41387.705, 44021.039, 41175.245, 40590.465, 38892.524, 38879.72, 40571.659, 47264.968, 44063.408, 41085.473, 36716.375, 40560.185, 40978.273, 37360.455, 39558.967, 46474.05, 38684.299, 33796.042, 26815.056, 28139.226, 22915.919, 24195.387, 26857.69, 26615.549, 27950.814, 26904.316, 28873.741, 30664.481, 31278.795, 28633.519, 28472.09, 25018.832, 37529.555, 35090.207, 38618.062, 38532.119, 40092.314, 41307.386, 39483.101, 40646.662, 43624.421, 45275.297, 46403.985, 42564.257, 42852.809, 45443.543, 43493.264, 47133.421, 48171.109, 47015.561, 48410.758, 47491.521]], "nota": "Desestacionalización propia del monitor (STL robusto sobre el logaritmo, Cleveland et al., 1990): no corrige por días hábiles, feriados ni Semana Santa, y los últimos meses se revisan con cada dato nuevo. No es la serie oficial."}, "mm_desest": {"unidad": "% m/m desest.", "y": [[null, 1.825, -1.461, -0.228, -2.285, -0.686, 1.029, 2.715, 3.547, 2.272, -0.307, -0.319, 1.621, -7.082, 0.397, 1.386, 6.065, 7.132, 1.932, 7.258, 3.451, 3.011, 4.508, 1.137, 2.828, 1.545, 1.834, 2.186, 2.535, 0.447, -0.455, 4.091, 1.012, 2.088, 4.333, 0.16, -2.565, 3.184, 9.883, -2.018, -3.178, 0.719, -5.513, -2.133, -11.157, -3.571, -1.376, 0.119, -1.613, 0.619, -4.375, -4.705, -3.76, 29.689, -2.306, 6.963, 1.886, 3.742, -41.633, -3.923, -2.669, 12.6, 3.523, -3.379, 5.836, 6.522, 0.805, 10.662, 1.437, -7.279, -17.347, -7.006, 2.367, -14.878, -12.684, -31.133, 89.792, 14.199, 15.9, 10.592, -7.275, 4.535, 1.433, -0.791, 2.077, 10.614, 1.486, -2.598, -5.75, -5.512, -7.014, 3.136, -9.655, -8.24, -21.565, 23.345, 33.144, 18.353, 19.944, 12.805, 3.262, -5.774, 0.208, 18.197, -10.122, -5.344, -16.885, -5.338, -2.99, -5.976, -5.152, -9.201, -23.184, -3.059, 8.841, 3.44, -3.518, 11.875, 10.895, 8.728, 10.122, 10.054, -1.308, 4.61, -4.773, 0.135, 1.463, -0.265, -11.571, 0.239, -8.167, -6.36, -10.506, -27.588, -6.089, -5.983, -18.475, -8.685, 8.882, 17.696, -14.323, 1226.148, -7.336, 2.199, -0.905, 6.412, -29.62, -15.257, -3.989, -13.351, -10.072, 7.32, -27.549, 20.612, 6.444, 8.94, 1.477, 2.937, -17.782, 9.945, -8.209, -1.528, -3.508, 27.808, 37.654, 1.931, 0.125, 2.017, -2.212, 1.213, -4.872, -0.348, 1.688, -2.788, 0.87, 0.489, -10.136, -4.73, -6.111, -8.113, -3.252, 1.718, 4.124, -1.901, 9.33, -1.865, -5.635, -7.117, -6.945, -3.78, -13.075, -14.419, -23.861, -18.732, 46.467, -4.294, 2.384, 37.135, 10.615, 10.579, 8.211, 8.424, 3.121, 9.289, 2.219, 5.909, 7.419, -14.092, -3.771, -4.118, -14.401, -23.301, -2.512, -19.295, 16.383, -0.171, -7.59, 1.61, 8.981, 6.961, -6.068, 72.956, 3.961, 6.213, 4.746, 7.712, 10.646, 4.974, 7.531, 3.444, -1.735, 3.369, -2.344, 1.798, 0.956, 7.659, 9.256, 5.039, 5.947, -0.449, -3.4, -3.708, -2.61, 6.989, -5.89, -4.247, -23.678, 35.398, -11.065, 4.698, -6.658, -2.435, -2.906, -8.511, -7.652, -7.02, 1.746, -11.92, 7.769, -3.804, 3.538, -5.772, 6.559, 1.078, -2.214, 11.813, -11.507, 2.706, 6.487, -2.352, -13.216, 7.738, 1.545, 6.416, 11.474, -4.742, -6.797, 16.72, -17.432, 3.393, -2.868, 3.441, -9.047, -10.796, -20.824, -0.456, 20.726, -11.845, -2.728, 5.051, 3.276, 29.366, -0.372, -0.301, -18.631, -3.952, -21.854, 16.322, 7.703, -18.159, -5.671, 19.685, 7.822, -0.665, 3.553, 16.473, 16.179, 3.317, 4.354, -2.602, -3.971, 8.326, -0.596, 9.182, -4.094, 3.021, 6.373, -2.309, 3.304, 1.787, -1.459, 15.696, 4.357, -0.865, -0.429, 4.868, 0.31, -0.849, 1.029, -5.643, -6.474, 2.326, 17.999, -8.764, -2.862, 13.949, 8.016, -1.272, 10.11, 2.08, -1.41, 5.464, 2.513, 2.284, -2.08, 7.318, 6.222, -0.87, 5.809, 3.808, -1.476, -1.678, 0.708, -4.53, 0.983, -0.274, -1.494, 0.209, 2.133, -5.356, -2.599, -2.755, 7.509, -2.616, -2.287, 8.723, -12.976, -9.427, 2.055, -10.837, -12.715, -5.043, -5.56, -3.412, -9.666, 4.531, 7.345, -0.418, 6.707, 5.271, 2.374, 3.653, -1.664, 0.398, -1.965, 5.506, 0.441, 2.49, 4.194, 0.289, 1.46, 2.823, 1.536, 2.612, 5.612, 3.306, 3.332, 3.797, 3.794, 6.474, 5.177, 3.73, 3.193, 4.541, 5.401, -0.477, 1.202, 1.415, 3.262, -0.661, -2.61, 0.983, -4.038, -0.517, -0.077, -0.611, -1.169, -0.356, 2.61, 0.865, -0.851, 0.61, 0.654, 0.392, 2.207, -0.667, -0.459, -0.01, -0.548, -2.029, -1.211, -0.946, 0.692, -1.19, -1.402, -1.864, 1.824, -6.316, -1.152, -5.103, -4.48, 0.898, -3.301, -3.224, 0.496, 1.669, 1.193, 0.844, 1.67, 4.908, 1.202, 5.374, -0.721, 1.317, -18.277, -4.826, -4.535, 14.357, -2.042, -1.799, 25.828, -0.43, 9.144, -5.685, 0.403, 6.701, 4.342, -4.436, 0.112, -8.698, 19.059, -6.754, 10.712, 22.735, 2.318, 8.92, -4.394, -18.059, -11.613, -0.491, -0.142, 1.467, -2.035, 1.5, -4.769, 0.633, 0.239, 2.343, -1.457, 11.14, -1.301, -4.547, -1.309, -3.068, 1.162, -1.888, 1.575, 18.738, -6.381, -11.771, -15.91, 17.504, -17.401, 10.005, -3.313, -0.991, 1.761, 2.667, 3.521, 6.202, 2.003, -8.457, -0.564, -12.129, 50.005, -6.5, 10.054, -0.223, 4.049, 3.031, -4.416, 2.947, 7.326, 3.784, 2.493, -8.275, 0.678, 6.046, -4.292, 8.369, 2.202, -2.399, 2.968, -1.899]], "nota": "Desestacionalización propia del monitor (STL robusto sobre el logaritmo, Cleveland et al., 1990): no corrige por días hábiles, feriados ni Semana Santa, y los últimos meses se revisan con cada dato nuevo. No es la serie oficial."}, "t3_desest": {"unidad": "% 3m/3m desest.", "y": [[null, null, null, -1.146, -2.084, -3.088, 0.785, 3.998, 4.477, 8.141, 6.179, 1.59, -0.396, -1.14, -3.862, 0.738, 7.314, 14.961, 12.492, 10.035, 15.161, 11.53, 10.879, 10.3, 13.632, 13.253, 4.386, 3.279, 4.42, 4.715, 3.591, 5.867, 8.152, 5.548, 6.148, 6.766, -6.182, -7.388, 14.395, 17.211, 0.67, -3.255, -0.738, -6.003, -11.994, -18.769, -14.564, -4.426, 1.954, -9.944, -12.559, -21.576, -27.355, -3.186, 23.883, 13.151, 10.314, 3.128, -9.166, -39.054, -19.63, 8.478, 29.924, 13.961, -16.391, -3.324, 24.426, 24.352, 28.619, 3.256, -22.724, -33.165, -21.356, -10.991, -19.634, -42.763, -48.418, 101.133, 123.06, 14.415, -14.519, 1.592, 8.846, 13.911, 9.165, 7.523, 14.103, 2.981, -5.719, -7.497, -10.524, -13.655, -7.685, -17.395, -27.5, -4.942, 0.238, -14.818, 23.694, 18.638, 19.056, 16.145, 3.131, 5.874, 15.079, -5.25, -19.015, -28.104, -19.45, -13.5, -11.999, -3.005, -17.991, -30.724, -5.06, 4.932, 13.105, 22.084, 29.367, 33.535, 31.371, 28.358, 30.217, 15.953, 5.715, 1.517, 3.714, 1.36, 0.481, -9.953, -14.011, -16.094, -22.941, -30.415, -26.966, -16.098, -17.389, -18.585, -14.956, 7.889, 33.056, -18.102, 72.035, 39.7, 1.739, 0.158, 10.871, -21.933, -28.0, -15.785, -28.409, -24.984, 12.713, 2.702, 29.47, 27.622, 14.965, 12.042, 14.409, -6.577, -9.876, -12.691, -9.877, 14.482, 104.269, 87.274, 14.471, 4.023, -0.79, -5.386, 5.249, 0.304, 1.102, 8.904, 3.857, 2.507, -2.921, -10.671, -11.727, -15.673, -10.149, 4.304, 13.995, 11.699, 2.578, 3.101, -5.316, -13.021, -15.073, -17.331, -17.705, -22.718, -29.921, -21.822, -8.087, 15.764, 2.63, 42.689, 91.858, 40.797, 22.871, 29.352, 31.073, 20.36, 13.908, 15.019, 21.902, 3.17, -18.423, -13.505, -14.508, -29.588, -38.462, -31.916, -21.618, 21.782, 14.151, 9.142, 41.933, 36.81, 8.117, 12.86, 66.849, 32.29, 19.298, 17.561, 25.451, 31.659, 28.879, 24.882, 15.521, 7.833, 4.456, 0.004, 2.392, 13.038, 23.117, 17.206, 13.882, 17.083, 5.18, -4.433, -9.306, -2.736, -0.445, -15.307, -24.636, -33.202, -2.199, -13.115, -7.94, -5.857, -3.541, -7.569, -5.04, -1.589, -6.117, -3.194, 1.506, 5.82, -3.861, -0.515, -17.4, -1.179, 16.168, 9.916, 17.751, -6.537, -11.716, 1.038, -5.467, -14.142, 14.0, 25.794, 27.342, 31.433, 2.207, -8.049, 9.357, -8.669, -12.484, -17.823, -14.857, -9.433, -12.582, -22.496, -14.082, 10.935, 2.013, -3.258, 9.405, 21.26, 33.278, 12.911, -2.118, -28.153, -21.569, 2.061, 26.165, 0.825, -21.539, -0.444, 36.075, 15.184, 4.737, 15.823, 25.695, 8.414, 0.85, 11.604, 6.452, 14.657, 18.652, 14.995, 17.555, 5.327, 7.453, 5.521, 3.729, 9.892, 4.241, 11.525, 16.817, 3.326, 5.672, 3.938, 3.877, 2.896, -0.238, -1.681, -12.318, -23.89, -7.99, 16.757, 3.768, 7.397, 18.26, 15.227, 7.536, 8.167, 3.987, 6.138, 14.144, 9.06, 6.638, 7.573, 6.893, 4.82, 3.205, 5.441, 4.261, 5.408, 0.894, -2.837, -0.193, 0.283, -0.86, -0.233, 2.778, 4.251, -4.232, -2.314, 0.181, 2.928, 1.068, -1.675, 6.384, -11.899, -20.205, -23.226, -11.055, -15.683, -30.821, -13.347, -21.642, -23.967, 0.553, 12.586, 0.813, 6.704, 13.868, 14.878, 9.903, 2.019, 9.012, 7.939, 10.376, 8.632, 7.208, 7.492, 6.887, 5.984, 7.418, 11.938, 12.168, 9.22, -14.705, -12.688, 16.545, 12.947, 13.067, 13.94, 13.315, 15.652, 16.09, 10.328, 2.28, 4.143, 7.664, 8.586, -0.397, -5.862, -1.74, -2.199, 0.055, 0.182, -0.942, -2.173, 0.116, 4.615, 2.3, -0.505, 1.771, 3.993, 4.511, 3.518, 0.236, -1.373, -1.279, -1.551, -4.443, -5.371, -2.8, 1.184, -1.112, -3.187, -1.503, -0.226, -7.227, -8.282, -9.099, -6.767, -5.077, -10.898, -14.968, -8.894, 3.594, 4.191, 0.142, 5.33, 6.845, 2.776, 6.948, 3.842, -3.865, -21.087, -7.407, 9.976, 8.332, 1.481, 10.201, 24.264, 22.48, 16.584, -3.37, 0.803, 12.244, 12.966, 6.573, 0.416, -8.606, 4.231, -3.632, 9.212, 22.105, 7.032, 0.527, -6.125, -22.034, -21.328, -6.132, -6.154, -2.455, 2.28, 1.125, -6.528, -5.182, -3.31, 4.271, 10.44, 9.417, -4.646, -12.71, -1.822, 5.427, -5.283, -3.095, 9.431, 7.51, -12.723, -21.816, -24.125, -4.661, -13.434, 8.502, 8.635, 0.633, 0.118, 2.507, 7.858, 12.118, 8.255, 1.092, -9.572, 0.49, 10.47, 35.45, 23.313, 20.078, 7.816, 7.7, 3.578, 3.187, 7.167, 11.419, 8.476, 1.756, -3.284, -1.828, 3.223, 6.065, 7.99, 5.532, 2.968]], "nota": "Desestacionalización propia del monitor (STL robusto sobre el logaritmo, Cleveland et al., 1990): no corrige por días hábiles, feriados ni Semana Santa, y los últimos meses se revisan con cada dato nuevo. No es la serie oficial."}}}]);   // inglés: unidades y nombres traducidos (i18n.py)
+const TEMA = {"principal_1": "#1F3A5F", "principal_2": "#4A6FA5", "principal_3": "#7696C2", "principal_contexto": "#DCE5F0", "texto": "#111111", "texto_2": "#4A5A68", "texto_3": "#677987", "negativo": "#A3505C", "atrasado": "#2E3A45", "franja_fondo": "#EEF1F4", "franja_borde": "#4A5A68", "fondo": "#FFFFFF", "fuente": "\"Helvetica Neue\", Helvetica, Arial, sans-serif", "fuente_titulares": "Helvetica, Arial, sans-serif", "fuente_marca": "Georgia, \"Times New Roman\", Times, serif"};
+const COLOR_NEG = "bordó";   // nombre del color de los negativos en las leyendas (tema.NOMBRE_COLOR)
+// Etiquetas directas por nombre de serie. En inglés los nombres de SERIES ya vienen traducidos: se suma la misma
+// tabla con nombre y etiqueta en inglés (sin perder las claves en español).
+const ETIQUETAS = (function (e) {
+  if (!window.i18nDatos) return e;
+  const o = Object.assign({}, e);
+  window.i18nDatos(Object.entries(e)).forEach(([k, v]) => { o[k] = v; });
+  return o;
+})({"IPC Núcleo (var. mensual)": "Núcleo", "IPC Regulados (var. mensual)": "Regulados", "IPC Estacionales (var. mensual)": "Estacionales", "IPC Núcleo (var. interanual)": "Núcleo", "IPC Regulados (var. interanual)": "Regulados", "IPC Estacionales (var. interanual)": "Estacionales", "Inflación mensual GBA": "GBA", "Inflación mensual región Pampeana": "Pampeana", "Inflación mensual región Noreste": "Noreste", "Inflación mensual región Noroeste": "Noroeste", "Inflación mensual región Cuyo": "Cuyo", "Inflación mensual región Patagonia": "Patagonia", "IPP (var. mensual)": "IPP", "IPIB (var. mensual)": "IPIB", "IPIM (var. mensual)": "IPIM", "ICC: materiales (var. mensual)": "Materiales", "ICC: mano de obra (var. mensual)": "Mano de obra", "ICC: gastos generales (var. mensual)": "Gastos generales", "ICC: nivel general (var. mensual)": "Nivel general", "Banda cambiaria: límite inferior": "Piso", "Banda cambiaria: límite superior": "Techo", "Tipo de cambio real multilateral (con estimación propia)": "TCR multilateral", "Tipo de cambio real bilateral · Zona Euro": "Zona Euro", "Tipo de cambio real bilateral · China": "China", "Tipo de cambio real bilateral · Estados Unidos": "Estados Unidos", "Tipo de cambio real bilateral · Brasil": "Brasil", "Cuenta corriente cambiaria: ingreso secundario": "Ingreso secundario", "Cuenta corriente cambiaria: ingreso primario": "Intereses, utilidades y dividendos", "Cuenta corriente cambiaria: servicios": "Servicios", "Cuenta corriente cambiaria: bienes": "Bienes", "Cuenta financiera cambiaria: otros": "Otros", "Cuenta financiera cambiaria: inversión de no residentes": "Inversión de no residentes", "Cuenta financiera cambiaria: FMI y otros organismos": "FMI y otros organismos", "Cuenta financiera cambiaria: préstamos y líneas de crédito": "Préstamos y líneas de crédito", "Dólares del sector privado: neto": "Dólares del sector privado (neto)", "M1 (circulante + cta. cte.)": "M1", "M2 (agregado total)": "M2", "M3 (agregado amplio)": "M3", "Liquidez de los bancos: total": "Pesos y dólares", "Liquidez de los bancos: en pesos": "En pesos", "Líneas del exterior: financieras": "Financieras", "Líneas del exterior: comerciales": "Comerciales", "Tasa de plazo fijo UVA": "Plazo fijo UVA", "Tasa de hipotecarios UVA": "Hipotecarios UVA", "Base monetaria: compras de divisas al sector privado": "Compras de divisas al sector privado", "Base monetaria: operaciones con el Tesoro": "Tesoro", "Base monetaria: pases y letras del BCRA": "Pases y letras del BCRA", "Base monetaria: otros factores": "Otros", "Base monetaria: billetes y monedas en poder del público": "Billetes del público", "Base monetaria: efectivo en bancos": "Efectivo en bancos", "Base monetaria: cuentas corrientes de los bancos en el BCRA": "Cuentas corrientes en el BCRA", "Base monetaria (pesos constantes)": "Base monetaria", "M2 transaccional privado (pesos constantes)": "M2 transaccional privado", "Base monetaria (% del PBI)": "Base monetaria", "M2 transaccional privado (% del PBI)": "M2 transaccional privado", "Pasivos remunerados: pases pasivos (pesos constantes)": "Pases pasivos", "Pasivos remunerados: LELIQ y NOTALQ (pesos constantes)": "LELIQ y NOTALQ", "Pasivos remunerados: LEFI (pesos constantes)": "LEFI", "Tasa real ex ante (TAMAR vs. REM 12 meses)": "Ex ante", "Tasa real ex post (TAMAR vs. inflación interanual, Fisher)": "Ex post", "RIPTE medido en canastas básicas (CBT, GBA)": "RIPTE en CBT", "Salario mínimo, vital y móvil": "Salario mínimo", "Haber mínimo jubilatorio": "Jubilación mínima", "Salario mínimo (pesos constantes)": "Salario mínimo", "Jubilación mínima (pesos constantes)": "Jubilación mínima", "Trabajo registrado: asalariados privados": "Asalariados privados", "Trabajo registrado: asalariados públicos": "Asalariados públicos", "Trabajo registrado: monotributistas": "Monotributo", "Trabajo registrado: casas particulares": "Casas particulares", "Trabajo registrado: autónomos": "Autónomos", "Trabajo registrado: monotributo social": "Monotributo social", "Tasa de actividad": "Actividad", "Tasa de subocupación": "Subocupación", "Tasa de empleo": "Empleo", "Indigencia (personas)": "Indigencia", "Pobreza (personas)": "Pobreza", "Canasta básica alimentaria (var. mensual)": "CBA", "Canasta básica total (var. mensual)": "CBT", "Canasta básica alimentaria: hogar de 4 integrantes": "CBA (indigencia)", "Canasta básica total: hogar de 4 integrantes": "CBT (pobreza)", "Pobreza (UCA)": "UCA", "Pobreza (UCA, límite inferior)": "UCA", "Pobreza (UCA, límite superior)": "UCA", "Indigencia (UCA)": "UCA", "Indigencia (UCA, límite inferior)": "UCA", "Indigencia (UCA, límite superior)": "UCA", "Pobreza (hogares)": "Pobreza", "Indigencia (hogares)": "Indigencia", "Canasta de crianza: menores de 1 año": "Menos de 1 año", "Canasta de crianza: de 1 a 3 años": "1 a 3 años", "Canasta de crianza: de 4 a 5 años": "4 a 5 años", "Canasta de crianza: de 6 a 12 años": "6 a 12 años", "Salario mínimo en canastas (CBT hogar de 4)": "Salario mínimo", "Jubilación mínima en canastas (CBT hogar de 4)": "Jubilación mínima", "AUH en canastas (CBT hogar de 4)": "AUH", "Canasta básica alimentaria real": "CBA", "Canasta básica total real": "CBT", "PTF (ARKLEMS)": "ARKLEMS", "PTF (Penn World Table)": "Penn World Table", "Trabajo (ARKLEMS)": "Trabajo (L)", "Capital (ARKLEMS)": "Capital (K)", "Producto (ARKLEMS)": "Producto (Y)", "Inversión bruta interna fija (% del PBI)": "Total", "Inversión en construcción (% del PBI)": "Construcción", "Inversión en equipo durable de producción (% del PBI)": "Equipo durable", "PBI real (serie original)": "Original", "PBI real (desestacionalizado)": "Desestacionalizado", "PBI real: variación interanual": "Interanual", "PBI real: variación trimestral desestacionalizada": "Trimestral desest.", "Demanda: importaciones (desest.)": "Importaciones", "Demanda: exportaciones (desest.)": "Exportaciones", "Demanda: consumo público (desest.)": "Consumo público", "Demanda: inversión (desest.)": "Inversión", "Demanda: consumo privado (desest.)": "Consumo privado", "Contribución al crecimiento: consumo privado": "Consumo privado", "Contribución al crecimiento: consumo público": "Consumo público", "Contribución al crecimiento: inversión": "Inversión", "Contribución al crecimiento: exportaciones": "Exportaciones", "Contribución al crecimiento: importaciones": "Importaciones", "Contribución al crecimiento: resto": "Resto", "Confianza en el Gobierno (UTDT)": "ICG", "Promedio histórico del ICG": "Promedio histórico", "ICG: interés general": "Interés general", "ICG: eficiencia": "Eficiencia", "ICG: honestidad": "Honestidad", "ICG: capacidad para resolver problemas": "Capacidad", "ICG: evaluación general del gobierno": "Evaluación general", "ICC: situación personal": "Situación personal", "ICC: situación macroeconómica": "Situación macro", "ICC: bienes durables e inmuebles": "Durables e inmuebles", "ICC: nacional": "Nacional", "ICC: Capital Federal": "Capital", "ICC: Gran Buenos Aires": "GBA", "ICC: interior": "Interior", "Préstamos en pesos: adelantos (pesos constantes)": "Adelantos", "Préstamos en pesos: documentos (pesos constantes)": "Documentos", "Préstamos en pesos: hipotecarios (pesos constantes)": "Hipotecarios", "Préstamos en pesos: prendarios (pesos constantes)": "Prendarios", "Préstamos en pesos: tarjetas (pesos constantes)": "Tarjetas", "Préstamos en pesos: personales (pesos constantes)": "Personales", "Préstamos en dólares: documentos": "Documentos", "Préstamos en dólares: total": "Total", "Tasa activa: adelantos": "Adelantos", "Tasa activa: documentos": "Documentos", "Tasa activa: hipotecarios": "Hipotecarios", "Tasa activa: prendarios": "Prendarios", "Tasa activa: tarjetas": "Tarjetas", "Tasa activa: personales": "Personales", "IPI manufacturero (desestacionalizado)": "Desest.", "IPI manufacturero (serie original)": "Original", "IPI minero (desestacionalizado)": "Desest.", "IPI minero (serie original)": "Original", "Demanda de electricidad: residencial": "Residencial", "Demanda de electricidad: comercio e industria": "Comercio e industria", "Demanda de electricidad: total": "Total", "ISAC (desestacionalizado)": "Desest.", "ISAC (serie original)": "Original", "Producción de utilitarios": "Utilitarios", "Producción de automóviles": "Automóviles", "Exportaciones de utilitarios": "Utilitarios", "Exportaciones de automóviles": "Automóviles", "Ventas al mercado interno: vehículos importados": "Importados", "Ventas al mercado interno: vehículos nacionales": "Nacionales", "Ventas en supermercados (desestacionalizadas)": "Desest.", "Ventas en supermercados (serie original)": "Original", "Ventas en autoservicios mayoristas (desestacionalizadas)": "Desest.", "Ventas en autoservicios mayoristas (serie original)": "Original", "Ventas en centros de compras (desestacionalizadas)": "Desest.", "Ventas en centros de compras (serie original)": "Original", "Expo · Semillas y frutos oleaginosos": "Semillas y frutos oleaginosos", "Expo · Grasas y aceites": "Grasas y aceites", "Expo · Residuos de la industria alimenticia (harinas y pellets)": "Residuos de la industria alimenticia (harinas y pellets)", "Expo · Cereales": "Cereales", "Expo · Productos de molinería": "Productos de molinería", "Expo · Petróleo crudo": "Petróleo crudo", "Expo · Carburantes, grasas y aceites lubricantes": "Carburantes, grasas y aceites lubricantes", "Expo · Gas de petróleo y otros hidrocarburos": "Gas de petróleo y otros hidrocarburos", "Expo · Minerales metalíferos": "Minerales metalíferos", "Expo · Piedras y metales preciosos": "Piedras y metales preciosos", "Expo · Carnes": "Carnes", "Expo · Material de transporte terrestre": "Material de transporte terrestre", "Expo · Productos químicos y conexos": "Productos químicos y conexos", "Expo · Materias plásticas artificiales": "Materias plásticas artificiales", "Expo · Pescados y mariscos sin elaborar": "Pescados y mariscos sin elaborar", "Expo · Pescados y mariscos elaborados": "Pescados y mariscos elaborados", "Exportaciones a Brasil": "Brasil", "Exportaciones a China": "China", "Exportaciones a Estados Unidos": "EE.UU.", "Exportaciones a Chile": "Chile", "Exportaciones a India": "India", "Importaciones desde China": "China", "Importaciones desde Brasil": "Brasil", "Importaciones desde Estados Unidos": "EE.UU.", "Índice de precios de exportación": "Precios de exportación", "Índice de precios de importación": "Precios de importación", "Índice de términos del intercambio": "Términos del intercambio", "Recaudación: IVA (pesos constantes)": "IVA", "Recaudación: Ganancias (pesos constantes)": "Ganancias", "Recaudación: seguridad social (pesos constantes)": "Seguridad social", "Recaudación: créditos y débitos (pesos constantes)": "Créditos y débitos", "Recaudación: derechos de exportación (pesos constantes)": "Derechos de exportación", "Gasto: jubilaciones y pensiones contributivas (real, 12 meses)": "Jubilaciones", "Gasto: asignaciones familiares y AUH (real, 12 meses)": "Asignaciones y AUH", "Gasto: subsidios a la energía (real, 12 meses)": "Subsidios a la energía", "Gasto: subsidios al transporte (real, 12 meses)": "Subsidios al transporte", "Gasto: transferencias corrientes a provincias (real, 12 meses)": "Transferencias a provincias", "Gasto: gastos de capital (real, 12 meses)": "Gastos de capital", "Por dólar · Libra esterlina": "Libra", "Por dólar · Yen japonés": "Yen", "Por dólar · Peso mexicano": "Peso mex.", "Por dólar · Peso chileno": "Peso chileno", "Por dólar · Yuan chino": "Yuan", "Por dólar · Euro": "Euro", "Por dólar · Real brasileño": "Real", "Tasa call interbancaria (BAIBAR)": "Call (BAIBAR)", "Tasa de pases entre terceros a 1 día": "Pases 1 día", "Tasa TM20": "TM20"});
+const GOBIERNOS = [{"fecha": "1898-10-12", "es": "Roca", "en": "Roca"}, {"fecha": "1904-10-12", "es": "Quintana", "en": "Quintana"}, {"fecha": "1906-03-12", "es": "Figueroa Alcorta", "en": "Figueroa Alcorta"}, {"fecha": "1910-10-12", "es": "Sáenz Peña", "en": "Sáenz Peña"}, {"fecha": "1914-08-09", "es": "De la Plaza", "en": "De la Plaza"}, {"fecha": "1916-10-12", "es": "Yrigoyen", "en": "Yrigoyen"}, {"fecha": "1922-10-12", "es": "Alvear", "en": "Alvear"}, {"fecha": "1928-10-12", "es": "Yrigoyen", "en": "Yrigoyen"}, {"fecha": "1930-09-06", "es": "Gobierno de facto (Uriburu)", "en": "De facto government (Uriburu)", "corto": "Gob. de facto", "corto_en": "De facto gov."}, {"fecha": "1932-02-20", "es": "Justo", "en": "Justo"}, {"fecha": "1938-02-20", "es": "Ortiz", "en": "Ortiz"}, {"fecha": "1942-06-27", "es": "Castillo", "en": "Castillo"}, {"fecha": "1943-06-04", "es": "Gobierno de facto (Ramírez, Farrell)", "en": "De facto government (Ramírez, Farrell)", "corto": "Gob. de facto", "corto_en": "De facto gov."}, {"fecha": "1946-06-04", "es": "Perón", "en": "Perón"}, {"fecha": "1955-09-21", "es": "Gobierno de facto (Lonardi, Aramburu)", "en": "De facto government (Lonardi, Aramburu)", "corto": "Gob. de facto", "corto_en": "De facto gov."}, {"fecha": "1958-05-01", "es": "Frondizi", "en": "Frondizi"}, {"fecha": "1962-03-29", "es": "Guido", "en": "Guido"}, {"fecha": "1963-10-12", "es": "Illia", "en": "Illia"}, {"fecha": "1966-06-28", "es": "Gobierno de facto (Onganía, Levingston, Lanusse)", "en": "De facto government (Onganía, Levingston, Lanusse)", "corto": "Gob. de facto", "corto_en": "De facto gov."}, {"fecha": "1973-05-25", "es": "Cámpora", "en": "Cámpora"}, {"fecha": "1973-10-12", "es": "Perón", "en": "Perón"}, {"fecha": "1974-07-01", "es": "Martínez de Perón", "en": "Martínez de Perón"}, {"fecha": "1976-03-24", "es": "Gobierno de facto (Videla, Viola, Galtieri, Bignone)", "en": "De facto government (Videla, Viola, Galtieri, Bignone)", "corto": "Gob. de facto", "corto_en": "De facto gov."}, {"fecha": "1983-12-10", "es": "Alfonsín", "en": "Alfonsín"}, {"fecha": "1989-07-08", "es": "Menem", "en": "Menem"}, {"fecha": "1999-12-10", "es": "De la Rúa", "en": "De la Rúa"}, {"fecha": "2002-01-02", "es": "Duhalde", "en": "Duhalde"}, {"fecha": "2003-05-25", "es": "Kirchner", "en": "Kirchner"}, {"fecha": "2007-12-10", "es": "Fernández de Kirchner", "en": "Fernández de Kirchner"}, {"fecha": "2015-12-10", "es": "Macri", "en": "Macri"}, {"fecha": "2019-12-10", "es": "A. Fernández", "en": "A. Fernández"}, {"fecha": "2023-12-10", "es": "Milei", "en": "Milei"}];   // Bloque 6.1: [{fecha, es, en}] de gobiernos.yaml
+const charts = {};
+// Lookup por s.i (el idx de la tarjeta), NO por posición en SERIES: las tarjetas "acumulando
+// historia" consumen un idx sin agregar serie.
+const SERIE_POR_I = {};
+const ESCALA_FORZADA = {};   // página de serie: escala elegida a mano ('linear' | 'logarithmic'); sin clave = automática
+SERIES.forEach(s => { SERIE_POR_I[s.i] = s; });
+
+/* ---------- C1: tema único. Todos los gráficos heredan de acá; ninguno se estiliza por separado ---------- */
+const FUENTE = TEMA.fuente;
+const GRILLA = '#EEEEEE';
+// Pila con un color fijo por componente (`color_por_serie`); la ÚLTIMA serie es la protagonista, como en los overlays.
+const PILA = [TEMA.principal_1, TEMA.principal_3, TEMA.principal_contexto, TEMA.texto_3, TEMA.principal_2];
+const colorPila = (i, n) => PILA[(n - 1 - i) % PILA.length];
+const NIVEL = [TEMA.principal_1, TEMA.principal_2, TEMA.principal_3, TEMA.principal_contexto];   // jerarquía: 0 = protagonista
+const ANCHO = [2.5, 1.75, 1.75, 1.25];
+const TRAZO = [[], [], [5, 3], [2, 2]];
+const alfa = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+const esPP = u => u === 'p.p.' || u === 'pp';
+const esPct = u => !!u && (u.includes('%') || esPP(u));
+// Decimales según la unidad (D4, mismo criterio que titulares.decimales en Python)
+function decDe(u, v) {
+  if (esPct(u)) return esPP(u) ? 2 : 1;
+  if (u && /millones|miles|puntos|million|billion|thousand|points/.test(u)) return 0;
+  const a = Math.abs(v || 0); return a >= 1000 ? 0 : a >= 10 ? 1 : 2;
+}
+const sufijo = u => esPP(u) ? ' pp' : (esPct(u) ? '%' : '');
+const fmtN = (v, d) => v == null ? 's/d' : v.toLocaleString(window.LOC || 'es-AR', {minimumFractionDigits:d, maximumFractionDigits:d}).replace('-', '−');
+const fmtU = (v, u) => fmtN(v, decDe(u, v));
+const nivel = (i, n) => Math.min(n - 1 - i, 3);   // overlays: la ÚLTIMA serie es la protagonista (resume la card)
+function ultimoIdx(arr) { let k = (arr || []).length - 1; while (k >= 0 && arr[k] == null) k--; return k; }
+const colorSigno = (pos, neg) => c => (c.raw != null && c.raw < 0) ? neg : pos;
+const tieneNeg = arr => (arr || []).some(v => v != null && v < 0);
+
+Chart.defaults.font.family = FUENTE;
+Chart.defaults.font.size = 11;
+Chart.defaults.color = TEMA.texto_3;
+Chart.defaults.responsive = true;
+Chart.defaults.maintainAspectRatio = false;
+Chart.defaults.animation = false;
+Chart.defaults.plugins.legend.display = false;          // leyenda en prosa, sobre el gráfico (.cdesc)
+Chart.defaults.elements.point.radius = 0;
+Chart.defaults.elements.point.hoverRadius = 3;
+Chart.defaults.elements.point.hitRadius = 8;
+Chart.defaults.elements.line.borderWidth = 2;
+Chart.defaults.elements.line.tension = 0;
+Chart.defaults.elements.bar.borderWidth = 0;
+Chart.defaults.interaction = { mode:'index', intersect:false };
+Chart.defaults.scale.grid.color = GRILLA;
+Chart.defaults.scale.border.display = false;
+Chart.defaults.scale.ticks.color = TEMA.texto_3;
+Object.assign(Chart.defaults.plugins.tooltip, {
+  backgroundColor:'#FFFFFF', borderColor:TEMA.principal_contexto, borderWidth:1, titleColor:TEMA.texto,
+  bodyColor:TEMA.texto_2, footerColor:TEMA.texto_2, padding:8, cornerRadius:2, boxWidth:8, boxHeight:8,
+  titleFont:{ weight:'700' }, filter: it => it.raw != null,
+});
+// Celular (revisión mobile, 12/12/2026): menos marcas en los ejes (las fechas no se pisan) y, en pantallas táctiles,
+// el tooltip arriba del área del gráfico, a la altura del dato: no queda debajo del dedo y Chart.js lo mantiene dentro
+// del ancho del canvas.
+const CELULAR = window.matchMedia('(max-width:760px)').matches;
+const TACTIL = window.matchMedia('(pointer:coarse)').matches;
+Chart.Tooltip.positioners.arriba = function (items) {
+  if (!items.length) return false;
+  const p = Chart.Tooltip.positioners.average.call(this, items);
+  return p && { x:p.x, y:this.chart.chartArea.top };
+};
+if (TACTIL || CELULAR) Object.assign(Chart.defaults.plugins.tooltip, { position:'arriba', yAlign:'top', caretSize:0 });
+const ejeX = (extra) => Object.assign({ grid:{ display:false }, ticks:{ maxTicksLimit:CELULAR ? 4 : 6, autoSkip:true, autoSkipPadding:10, maxRotation:0 } }, extra || {});
+const ejeY = (extra) => Object.assign({ grid:{ color:GRILLA, drawTicks:false },
+  ticks:{ padding:6, maxTicksLimit:CELULAR ? 4 : 5, callback:(v) => Number(v).toLocaleString(window.LOC || 'es-AR') } }, extra || {});
+const tituloEje = (t) => ({ display:!!t, text:t, font:{ size:10 }, color:TEMA.texto_3 });
+
+// Etiquetas directas (C1): al final de cada línea (o arriba del último punto en gráficos de dos ejes) y
+// sobre la barra destacada, con anti-superposición vertical simple. Reemplazan a la leyenda.
+function textoEtiqueta(e, v) { return (e.texto ? e.texto + ' ' : '') + fmtU(v, e.u) + sufijo(e.u); }
+const etiquetasDirectas = {
+  id:'etiquetasDirectas',
+  beforeUpdate(chart) {
+    const x = chart.options.scales && chart.options.scales.x;
+    if (x && x.ticks && chart.width && chart.width < 500) x.ticks.maxTicksLimit = 4;   // pantallas angostas
+    const ctx = chart.ctx; let ancho = 0;
+    ctx.save(); ctx.font = `700 12px ${FUENTE}`;
+    chart.data.datasets.forEach(ds => {
+      const e = ds.etiqueta; if (!e || e.arriba !== undefined) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data); if (k < 0) return;
+      const w = ctx.measureText(textoEtiqueta(e, ds.data[k])).width;
+      // barra: la etiqueta va centrada sobre la barra, sólo necesita media etiqueta de margen
+      ancho = Math.max(ancho, e.barra ? w / 2 : w);
+    });
+    ctx.restore();
+    chart.options.layout.padding = { top:18, right: ancho ? ancho + 12 : 8, left:0, bottom:0 };
+  },
+  afterDatasetsDraw(chart) {
+    const { ctx } = chart, items = [];
+    chart.data.datasets.forEach((ds, i) => {
+      const e = ds.etiqueta; if (!e || !chart.isDatasetVisible(i)) return;
+      const k = (e.idx !== undefined && e.idx !== null) ? e.idx : ultimoIdx(ds.data);
+      if (k < 0 || ds.data[k] == null) return;
+      const el = chart.getDatasetMeta(i).data[k]; if (!el) return;
+      const txt = textoEtiqueta(e, ds.data[k]);
+      if (e.barra) items.push({ x:el.x, y: ds.data[k] < 0 ? el.y + 11 : el.y - 8, txt, color:TEMA.texto, align:'center', bold:true });
+      else if (e.arriba !== undefined) items.push({ x:el.x - 2, y:el.y + e.arriba, txt, color:e.color || ds.borderColor, align:'right', bold:e.bold });
+      else items.push({ x:el.x + 6, y:el.y, txt, color:e.color || ds.borderColor, align:'left', bold:e.bold });
+    });
+    items.filter(o => o.align === 'left').sort((a, b) => a.y - b.y).forEach((o, j, arr) => {
+      if (j && o.y - arr[j - 1].y < 13) o.y = arr[j - 1].y + 13;
+    });
+    ctx.save(); ctx.textBaseline = 'middle';
+    items.forEach(o => {
+      ctx.font = `${o.bold ? '700' : '400'} 12px ${FUENTE}`;
+      ctx.textAlign = o.align;
+      const w = ctx.measureText(o.txt).width;
+      const x0 = o.align === 'left' ? o.x - 2 : o.align === 'right' ? o.x - w - 2 : o.x - w / 2 - 2;
+      ctx.fillStyle = 'rgba(255,255,255,.85)'; ctx.fillRect(x0, o.y - 7, w + 4, 14);
+      ctx.fillStyle = o.color; ctx.fillText(o.txt, o.x, o.y);
+    });
+    ctx.restore();
+  },
+};
+// Serie frenada (franja ⏸ del B2, D9): el eje sigue hasta hoy y se sombrea el tramo sin datos.
+const tramoSinDatos = {
+  id:'tramoSinDatos',
+  beforeDatasetsDraw(chart, _a, opts) {
+    if (!opts || !opts.activo) return;
+    const d = chart.data.datasets[0].data, k = ultimoIdx(d);
+    if (k < 0 || k >= d.length - 1) return;
+    const a = chart.chartArea, x0 = chart.scales.x.getPixelForValue(k), { ctx } = chart;
+    ctx.save();
+    ctx.fillStyle = TEMA.franja_fondo; ctx.fillRect(x0, a.top, a.right - x0, a.bottom - a.top);
+    ctx.fillStyle = TEMA.texto_3; ctx.font = `11px ${FUENTE}`; ctx.textAlign = 'center';
+    ctx.fillText('sin datos', (x0 + a.right) / 2, a.top + 10);
+    ctx.restore();
+  },
+};
+// Línea del cero, fina y oscura, en todo gráfico con negativos.
+const lineaCero = {
+  id:'lineaCero',
+  beforeDatasetsDraw(chart) {
+    const y = chart.scales.y; if (!y || y.type === 'logarithmic' || !(y.min < 0 && y.max > 0)) return;
+    const p = y.getPixelForValue(0), a = chart.chartArea, { ctx } = chart;
+    ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(a.left, p); ctx.lineTo(a.right, p); ctx.stroke(); ctx.restore();
+  },
+};
+// Bloque 6.1 (ronda post-Twitter): líneas de gobierno, grises punteadas e iguales para todos. Sólo si el botón
+// "Gobiernos" está prendido (chart.$gob) y la asunción cae dentro del rango visible: la línea va entre el último dato
+// anterior a la asunción y el primero desde ella. Mejoras de Norberto (Bloque 1.3): rótulos HORIZONTALES arriba, a la
+// derecha de su línea, en hasta 3 renglones para que no se pisen (el rótulo que no entra en ninguno no se escribe; la
+// línea sí), más el gobierno en curso al principio del rango, en el borde izquierdo. En el gráfico va la forma
+// corta (g.corto, "Gob. de facto"); el detalle, en la nota.
+const lineasGobierno = {
+  id:'lineasGobierno',
+  afterDatasetsDraw(chart) {
+    const s = chart.$serie;
+    if (!chart.$gob || !s || !s.full_dates || !s.full_x) return;
+    const x = chart.scales.x, a = chart.chartArea, { ctx } = chart, en = window.LANG === 'en';
+    const alto = CELULAR ? 14 : 13, renglones = CELULAR ? 2 : 3, fin = new Array(renglones).fill(-Infinity);
+    ctx.save();
+    ctx.font = `11px ${FUENTE}`; ctx.textBaseline = 'top';
+    const rotulo = (txt, x0, r) => {
+      const w = ctx.measureText(txt).width, y0 = a.top + 2 + r * alto;
+      ctx.fillStyle = 'rgba(255,255,255,.88)'; ctx.fillRect(x0 - 2, y0 - 1, w + 4, alto - 1);   // legible sobre la serie
+      ctx.fillStyle = TEMA.texto_2; ctx.fillText(txt, x0, y0);
+      fin[r] = x0 + w;
+    };
+    // el gobierno en curso al principio del rango visible, en el borde izquierdo (sin línea)
+    const k0 = s.full_x.indexOf(chart.data.labels[0]);
+    const d0 = k0 >= 0 ? s.full_dates[k0].slice(0, 10) : null;
+    const previo = d0 ? GOBIERNOS.filter(g => g.fecha <= d0).pop() : null;
+    if (previo) rotulo(en ? (previo.corto_en || previo.en) : (previo.corto || previo.es), a.left + 3, 0);
+    // primer punto VISIBLE desde la asunción (con el eje submuestreado, el día exacto puede no estar dibujado)
+    const kDe = new Map(s.full_x.map((l, k) => [l, k]));
+    const fechaDe = (l) => { const k = kDe.get(l); return k === undefined ? null : s.full_dates[k].slice(0, 10); };
+    GOBIERNOS.forEach(g => {
+      if (s.full_dates[0].slice(0, 10) >= g.fecha) return;
+      const j = chart.data.labels.findIndex(l => { const f = fechaDe(l); return f !== null && f >= g.fecha; });
+      if (j <= 0) return;
+      const px = Math.round((x.getPixelForValue(j - 1) + x.getPixelForValue(j)) / 2) + .5;
+      ctx.strokeStyle = TEMA.texto_3; ctx.lineWidth = 1; ctx.setLineDash([3, 3]);
+      ctx.beginPath(); ctx.moveTo(px, a.top); ctx.lineTo(px, a.bottom); ctx.stroke();
+      ctx.setLineDash([]);
+      const txt = en ? (g.corto_en || g.en) : (g.corto || g.es), w = ctx.measureText(txt).width;
+      // a la derecha de la línea; si no entra antes del borde, a la izquierda
+      const x0 = px + 3 + w <= a.right ? px + 3 : px - 3 - w;
+      if (x0 < a.left) return;
+      const r = fin.findIndex(f => x0 >= f + 6);
+      if (r >= 0) rotulo(txt, x0, r);
+    });
+    ctx.restore();
+  },
+};
+Chart.register(etiquetasDirectas, tramoSinDatos, lineaCero, lineasGobierno);
+
+// Leyenda en prosa (C1): muestras con el color real de cada serie, sobre el gráfico.
+function escribirLeyenda(i, items, extra) {
+  const el = document.querySelector(`.cdesc[data-idx='${i}']`); if (!el) return;
+  const partes = items.filter(it => it.label).map(it => {
+    const sw = it.linea
+      ? `<span class="sw sw-l" style="border-top:${it.ancho || 2}px ${it.dash ? 'dashed' : 'solid'} ${it.color}"></span>`
+      : `<span class="sw" style="background:${it.color}"></span>`;
+    return `<span class="ley">${sw}${it.label}</span>`;
+  });
+  if (extra) partes.push(`<span class="ley-x">${extra}</span>`);
+  el.innerHTML = partes.join('');
+}
+
+// 'eventos' (opcional): [{fecha:"dd/mm/yy", texto:"..."}, ...] -- anotaciones de eventos puntuales
+// dibujadas por eventosPlugin; el texto sale en el tooltip normal (afterBody).
+function eventoTooltip(eventos) {
+  return (items) => {
+    if (!eventos || !eventos.length || !items.length) return [];
+    const ev = eventos.find(e => e.fecha === items[0].label);
+    return ev ? [`▾ ${ev.texto}`] : [];
+  };
+}
+
+function eventosPlugin(eventos) {
+  return {
+    id:'eventosPolitica',
+    afterDatasetsDraw(chart) {
+      if (!eventos || !eventos.length) return;
+      const { ctx, chartArea, scales } = chart;
+      eventos.forEach(ev => {
+        const i = chart.data.labels.indexOf(ev.fecha);
+        if (i === -1) return;
+        const x = scales.x.getPixelForValue(i);
+        ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+        ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `10px ${FUENTE}`; ctx.textAlign = 'center';
+        ctx.fillText('▾', x, chartArea.top - 1); ctx.restore();
+      });
+    }
+  };
+}
+
+function calcFechaCorte(rango) {
+  const hoy = new Date();
+  const hace = (meses) => new Date(hoy.getFullYear(), hoy.getMonth() - meses, hoy.getDate()).toISOString().split('T')[0];
+  switch(rango) {
+    case '6m': return hace(6);
+    case '1a': return hace(12);
+    case '5a': return hace(60);
+    case 'todo': return '1900-01-01';
+    default: return null;
+  }
+}
+
+// Densidad pareja en el eje categórico: si el rango toma el tramo viejo submuestreado (paso_viejo, Python), el
+// reciente va con el mismo paso, contado desde el último dato (que queda siempre). Sin esto, en Máx 20 años de
+// una diaria ocupaban la mitad del ancho y los 2 últimos la otra mitad.
+function parejo(s, indices) {
+  if (!s.paso_viejo || !indices.length || s.full_dates[indices[0]] >= s.corte_reciente) return indices;
+  const viejos = indices.filter(i => s.full_dates[i] < s.corte_reciente);
+  const nuevos = indices.filter(i => s.full_dates[i] >= s.corte_reciente);
+  return viejos.concat(nuevos.filter((_, k) => (nuevos.length - 1 - k) % s.paso_viejo === 0));
+}
+
+function filtrarDatos(s, rango) {
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    if (rango === 'default') {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, datasets: s.datasets.map(d => ({ label: d.label, y: d.y })) };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) }))
+    };
+  }
+  if (s.kind === 'espejo') {
+    if (rango === 'default') {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, expo: s.expo, impo: s.impo, saldo: s.saldo };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    if (rango === 'default') {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barras: s.barras.map(b => ({ label: b.label, y: b.y })), linea: s.linea };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    if (rango === 'default') {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, izq: s.izq, der: s.der };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    if (rango === 'default') {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    const fechaCorte = calcFechaCorte(rango);
+    const indices = s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0);
+    if (indices.length === 0) {
+      return { x: s.x, barra: s.barra, evento: s.evento };
+    }
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  if (rango === 'default') {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  const fechaCorte = calcFechaCorte(rango);
+  const indices = parejo(s, s.full_dates.map((d, i) => d >= fechaCorte ? i : -1).filter(i => i >= 0));
+  if (indices.length === 0) {
+    return { x: s.x, y: s.y, flujo: s.flujo };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+// Percentil con interpolación lineal (mismo método que pandas .quantile() por defecto),
+// para que el eje calculado en el navegador para un rango "Personalizado" arbitrario sea
+// consistente con el que ya viene precalculado en Python para Default/1A/5A/2008/Todo.
+function percentil(arr, p) {
+  if (!arr.length) return null;
+  const orden = [...arr].sort((a, b) => a - b);
+  const idx = p * (orden.length - 1);
+  const lo = Math.floor(idx), hi = Math.ceil(idx);
+  if (lo === hi) return orden[lo];
+  return orden[lo] + (orden[hi] - orden[lo]) * (idx - lo);
+}
+
+// Recalcula el eje (percentil 95 + atípicos) de incidencia_stack para un rango de fechas
+// arbitrario (ver Punto 6): mismo mecanismo que _serie_incidencia en Python, pero aplicado a
+// los índices que caen dentro del rango "Personalizado" que eligió el usuario, ya que ese rango
+// no es uno de los 5 precalculados server-side.
+function calcularEjeIncidencia(s, indices) {
+  const MARGEN = 1.15;
+  const totales = indices.map(i => {
+    let pos = 0, neg = 0;
+    s.datasets.forEach(d => { const v = d.full_y[i]; if (v > 0) pos += v; else if (v < 0) neg += v; });
+    return [pos, neg];
+  });
+  const positivos = totales.filter(([p]) => p > 0).map(([p]) => p);
+  const negativos = totales.filter(([, n]) => n < 0).map(([, n]) => Math.abs(n));
+  const yMax = positivos.length ? Math.round(percentil(positivos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const yMin = negativos.length ? Math.round(-percentil(negativos, 0.95) * MARGEN * 100) / 100 : undefined;
+  const atipicos = {};
+  indices.forEach((i, k) => {
+    const [pos, neg] = totales[k];
+    if ((yMax !== undefined && pos > yMax) || (yMin !== undefined && neg < yMin)) {
+      atipicos[s.full_x[i]] = Math.round((pos + neg) * 100) / 100;
+    }
+  });
+  return { y_max: yMax, y_min: yMin, atipicos };
+}
+
+// Filtro de rango personalizado (Punto 6): reutiliza los mismos arrays full_* que ya alimentan
+// filtrarDatos(), sólo cambia el criterio de selección de índices (desde/hasta elegidos por el
+// usuario en vez de uno de los 5 rangos fijos).
+function filtrarDatosPersonalizado(s, desde, hasta) {
+  const hastaCmp = hasta + 'T23:59:59';
+  const indices = parejo(s, s.full_dates.map((d, i) => (d >= desde && d <= hastaCmp) ? i : -1).filter(i => i >= 0));
+  if (s.kind === 'overlay' || s.kind === 'incidencia') {
+    const resultado = { x: indices.map(i => s.full_x[i]), datasets: s.datasets.map(d => ({ label: d.label, y: indices.map(i => d.full_y[i]) })) };
+    if (s.kind === 'incidencia') resultado.eje = calcularEjeIncidencia(s, indices);
+    return resultado;
+  }
+  if (s.kind === 'espejo') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      expo: indices.map(i => s.full_expo[i]),
+      impo: indices.map(i => s.full_impo[i]),
+      saldo: indices.map(i => s.full_saldo[i]),
+    };
+  }
+  if (s.kind === 'combo_bl') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barras: s.barras.map(b => ({ label: b.label, y: indices.map(i => b.full_y[i]) })),
+      linea: indices.map(i => s.full_linea[i]),
+    };
+  }
+  if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      izq: indices.map(i => s.full_izq[i]),
+      der: indices.map(i => s.full_der[i]),
+    };
+  }
+  if (s.kind === 'combo_evento') {
+    return {
+      x: indices.map(i => s.full_x[i]),
+      barra: indices.map(i => s.full_barra[i]),
+      evento: indices.map(i => s.full_evento[i]),
+    };
+  }
+  return {
+    x: indices.map(i => s.full_x[i]),
+    y: indices.map(i => s.full_y[i]),
+    flujo: s.full_flujo ? indices.map(i => s.full_flujo[i]) : undefined
+  };
+}
+
+const tooltipU = (unidad) => (c) => ` ${c.dataset.label ? c.dataset.label + ': ' : ''}${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, unidad)} ${unidad || ''}`;
+
+const baseOpts = (s) => ({
+  plugins:{ tramoSinDatos:{ activo: !!s.frenada },
+    tooltip:{ callbacks:{ label: tooltipU(s.unidad), afterBody: eventoTooltip(s.eventos) } } },
+  scales:{ x: ejeX(s.x && s.x.length < 30 && !s.full_dates ? { ticks:{ maxRotation:0, autoSkip:true } } : undefined),
+           y: s.kind === 'bar' ? { display:false, grace:'8%' } : ejeY() },
+});
+
+const espejoOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      const v = c.dataset.type === 'line' ? c.parsed.y : Math.abs(c.parsed.y);
+      return ` ${c.dataset.label}: ${v == null ? 's/d' : fmtU(v, unidad)} ${unidad}`;
+    } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, ticks:{ padding:6, maxTicksLimit:5, callback:(v) => Math.abs(v).toLocaleString(window.LOC || 'es-AR') } }) },
+});
+
+const overlayOpts = (s) => ({
+  // spanGaps: series superpuestas de frecuencias distintas (ej. trimestral + diaria) dejan huecos (null)
+  // en el eje compartido; sin esto la de menor frecuencia no se dibuja como línea.
+  spanGaps: true,
+  plugins:{ tooltip:{ callbacks:{ label:(c) => tooltipU(s.unidad)(c) + (c.dataset.estimado && c.dataset.estimado.has(c.label) ? ' ' + tx('(estimación propia)') : ''),
+      afterBody:(items) => (s.cruce && items.length && items[0].label === s.cruce.fecha) ? [`◆ ${s.cruce.texto}`] : [] } } },
+  scales:{ x: ejeX(), y: ejeY({ type: s.escala_log ? 'logarithmic' : 'linear' }) },
+  elements:{ point:{ radius: s.radio_punto || 0 } },
+});
+
+// Barras AGRUPADAS (no apiladas): cada bono amortiza en % de SU PROPIO valor nominal.
+const muroOpts = (unidad) => ({
+  plugins:{ tooltip:{ callbacks:{ label: tooltipU(unidad) } } },
+  scales:{ x:{ grid:{ display:false } }, y: ejeY() },
+});
+
+// Marca vertical de "cambio de liderazgo" en un overlay (ver 'cruce' en _serie_overlay).
+function cruceOverlayPlugin(cruce) {
+  return {
+    id:'cruceOverlay',
+    afterDatasetsDraw(chart) {
+      if (!cruce) return;
+      const i = chart.data.labels.indexOf(cruce.fecha);
+      if (i === -1) return;
+      const { ctx, chartArea, scales } = chart;
+      const x = scales.x.getPixelForValue(i);
+      ctx.save(); ctx.strokeStyle = TEMA.texto_2; ctx.setLineDash([4, 3]); ctx.lineWidth = 1.2;
+      ctx.beginPath(); ctx.moveTo(x, chartArea.top); ctx.lineTo(x, chartArea.bottom); ctx.stroke();
+      ctx.setLineDash([]); ctx.fillStyle = TEMA.texto_2; ctx.font = `bold 11px ${FUENTE}`; ctx.textAlign = 'center';
+      ctx.fillText('◆', x, chartArea.top - 2); ctx.restore();
+    }
+  };
+}
+
+const comboOpts = (unidad, unidadLinea, tituloBarras) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? (unidadLinea || unidad) : unidad;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(tituloBarras || 'Var. mensual') }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje('Stock') }) },
+});
+
+// Combo genérico de 1-2 barras + 1 línea (ver _serie_combo_barras_linea en Python).
+const comboBLOpts = (unidadBarras, unidadLinea, mismoEje) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadLinea : unidadBarras;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadBarras) }),
+           ...(mismoEje ? {} : { y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadLinea) }) }) },
+});
+
+// Alinea el cero de los ejes 'y' e 'y1' del gráfico de eventos (decisión de Pedro): ver _planCero.
+const N_INTERVALOS_CERO = 6;
+function _pasoRedondo(x) {
+  const p = Math.pow(10, Math.floor(Math.log10(x)));
+  const m = x / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+}
+function _planCero(chart) {
+  const rangos = { y: { min: 0, max: 0 }, y1: { min: 0, max: 0 } };  // el 0 siempre entra
+  chart.data.datasets.forEach(d => {
+    const r = rangos[d.yAxisID || 'y'];
+    if (!r || chart.getDatasetMeta(chart.data.datasets.indexOf(d)).hidden) return;
+    (d.data || []).forEach(v => { if (v != null && isFinite(v)) { r.min = Math.min(r.min, v); r.max = Math.max(r.max, v); } });
+  });
+  const N = N_INTERVALOS_CERO;
+  let mejor = null;
+  for (let k = 0; k <= N; k++) {  // k = cantidad de intervalos debajo del cero
+    let costo = 0, pasos = {}, posible = true;
+    for (const [id, r] of Object.entries(rangos)) {
+      if (r.max === r.min) { pasos[id] = null; continue; }  // eje sin rango: se resuelve abajo
+      const abajo = r.min < 0 ? (k ? -r.min / k : Infinity) : 0;
+      const arriba = r.max > 0 ? (k < N ? r.max / (N - k) : Infinity) : 0;
+      const necesario = Math.max(abajo, arriba);
+      if (!isFinite(necesario)) { posible = false; break; }
+      pasos[id] = _pasoRedondo(necesario);
+      costo += N * pasos[id] / (r.max - r.min);  // 1 = sin desperdicio
+    }
+    if (posible && (!mejor || costo < mejor.costo)) mejor = { k, pasos, costo };
+  }
+  if (!mejor) return null;
+  // Eje sin rango (todo en 0): toma el paso del otro eje en vez de una escala 0..N inventada
+  // (en este gráfico los dos ejes están en la misma unidad); 1 si ninguno tiene rango.
+  const otroPaso = Object.values(mejor.pasos).find(p => p !== null) || 1;
+  for (const id of Object.keys(mejor.pasos)) if (mejor.pasos[id] === null) mejor.pasos[id] = otroPaso;
+  return { k: mejor.k, N, pasos: mejor.pasos };
+}
+function alinearCeroLimites(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.min = -plan.k * paso || 0;  // "|| 0": evita un -0 en el eje
+  scale.max = (plan.N - plan.k) * paso;
+}
+function alinearCeroTicks(scale) {
+  const plan = _planCero(scale.chart);
+  if (!plan) return;
+  const paso = plan.pasos[scale.id];
+  scale.ticks = Array.from({ length: plan.N + 1 }, (_, i) => ({ value: (i - plan.k) * paso || 0 }));
+}
+
+const comboEventoOpts = (unidadBarra, unidadEvento) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => {
+      if (c.parsed.y == null) return null;
+      const u = c.dataset.yAxisID === 'y1' ? unidadEvento : unidadBarra;
+      return ` ${c.dataset.label}: ${fmtU(c.parsed.y, u)} ${u}`;
+    } } } },
+  scales:{ x: ejeX(),
+           y:{ position:'left', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ color:GRILLA, drawTicks:false }, title: tituloEje(unidadBarra) },
+           y1:{ position:'right', afterDataLimits: alinearCeroLimites, afterBuildTicks: alinearCeroTicks, grid:{ display:false }, title: tituloEje(unidadEvento) } },
+});
+
+// Combo de DOS líneas en dos ejes (ver _serie_combo_2lineas en Python).
+const combo2LOpts = (unidadIzq, unidadDer) => ({
+  plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadDer : unidadIzq;
+      return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
+  scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadIzq) }),
+           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadDer) }) },
+});
+
+const incidenciaOpts = (unidad, yMax, yMin) => ({
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtN(c.parsed.y, 2)} pp`,
+      afterBody:(items) => {
+        if (!items.length) return [];
+        const lineas = [];
+        const atipicos = items[0].chart.$atipicos;
+        const total = atipicos ? atipicos[items[0].label] : undefined;
+        if (total !== undefined) {
+          lineas.push(`⚠ Valor atípico, fuera de escala del gráfico — total real: ${total > 0 ? '+' : ''}${fmtN(total, 2)} pp`);
+        }
+        // Detalle de "Resto": qué divisiones lo componen y cuánto aportó cada una ESE mes.
+        const restoDetalle = items[0].chart.$restoDetalle;
+        const detalle = restoDetalle ? restoDetalle[items[0].label] : null;
+        if (detalle && detalle.length) {
+          lineas.push('Detalle de "Resto":');
+          detalle.forEach(d => lineas.push(`  ${d.nombre}: ${d.valor > 0 ? '+' : ''}${fmtN(d.valor, 2)} pp`));
+        }
+        return lineas;
+      } } } },
+  scales:{ x: ejeX({ stacked:true }), y: ejeY({ stacked:true, max: yMax ?? undefined, min: yMin ?? undefined }) },
+});
+
+// Marca los meses "atípicos" (fuera del rango normal del eje) con un ⚠ arriba o abajo de la barra recortada.
+const atipicosIncidenciaPlugin = {
+  id:'atipicosIncidencia',
+  afterDatasetsDraw(chart) {
+    const atipicos = chart.$atipicos;
+    if (!atipicos || !Object.keys(atipicos).length) return;
+    const { ctx, chartArea, scales } = chart;
+    ctx.save(); ctx.font = `bold 12px ${FUENTE}`; ctx.fillStyle = TEMA.texto_2; ctx.textAlign = 'center';
+    chart.data.labels.forEach((label, i) => {
+      if (atipicos[label] === undefined) return;
+      const x = scales.x.getPixelForValue(i);
+      ctx.fillText('⚠', x, atipicos[label] >= 0 ? chartArea.top - 2 : chartArea.bottom + 16);
+    });
+    ctx.restore();
+  }
+};
+
+// "Actividad por sector": una columna por sector, ordenadas por la variación de actividad, con burbuja
+// de % del empleo en la punta (radio ~ raíz del %, para que el ÁREA sea proporcional al peso).
+const sectorBarOpts = (empleoPct) => ({
+  layout:{ padding:{ top:18 } },
+  plugins:{ tooltip:{ callbacks:{
+      label:(c) => [`Actividad (EMAE, i.a.): ${c.parsed.y > 0 ? '+' : ''}${fmtN(c.parsed.y, 1)}%`,
+                    `% del empleo total: ${fmtN(empleoPct[c.dataIndex], 1)}%`] } } },
+  scales:{ x:{ grid:{ display:false }, ticks:{ font:{ size:9 }, maxRotation:60, minRotation:60 } },
+           y: ejeY({ title: tituloEje('Variación % interanual de actividad (EMAE)') }) },
+});
+function burbujaSectorPlugin(empleoPct) {
+  return {
+    id:'burbujaSector',
+    afterDatasetsDraw(chart) {
+      const meta = chart.getDatasetMeta(0), { ctx } = chart;
+      ctx.save();
+      meta.data.forEach((bar, i) => {
+        const r = Math.max(3, Math.sqrt(empleoPct[i] || 0) * 6);
+        ctx.beginPath(); ctx.arc(bar.x, bar.y, r, 0, Math.PI * 2);
+        ctx.fillStyle = alfa(TEMA.principal_1, .55); ctx.strokeStyle = TEMA.principal_1; ctx.lineWidth = 1;
+        ctx.fill(); ctx.stroke();
+      });
+      ctx.restore();
+    }
+  };
+}
+
+const NEG_TXT = `Valores negativos en ${COLOR_NEG}.`;
+SERIES.forEach(s => {
+  const el = document.getElementById('ch' + s.i);
+  if (!el) return;
+  const ctx = el.getContext('2d');
+  let ley = [], extra = '';
+  if (s.kind === 'combo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label: s.label_barras || 'Variación mensual', data:s.flujo, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:'Stock', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, yAxisID:'y1', order:0,
+          etiqueta:{ u:s.unidad_linea || s.unidad, arriba:-12, bold:true } }
+      ]}, options: comboOpts(s.unidad, s.unidad_linea, s.titulo_barras) });
+    ley = [{ label:'Stock (eje derecho)', color:TEMA.principal_1, linea:true },
+           { label: (s.label_barras ? s.label_barras.toLowerCase() + ', ' + s.unidad : 'variación mensual') + ' (eje izquierdo)', color:TEMA.principal_3 }];
+    if (tieneNeg(s.full_flujo || s.flujo)) extra = s.label_barras ? `Ventas netas (negativos) en ${COLOR_NEG}.` : `Caídas en ${COLOR_NEG}.`;
+  } else if (s.kind === 'overlay') {
+    const n = s.datasets.filter(d => !d.banda).length;
+    let nb = 0;
+    // Con un tramo de estimación propia, el punteado significa sólo eso; `contexto_visible`: muchas líneas comparables
+    const claro = s.estimado_i != null || s.contexto_visible;
+    const colOv = (r) => claro && r === 3 ? alfa(TEMA.texto_3, .6) : NIVEL[r], trazoOv = (r) => claro ? [] : TRAZO[r];
+    const dss = s.datasets.map((d, i) => {
+      if (d.banda) return { label:d.label, data:d.y, borderWidth:0, borderColor:'rgba(0,0,0,0)', pointRadius:0,
+        pointHoverRadius:0, backgroundColor:alfa(TEMA.principal_3, .22), fill: nb++ === 0 ? false : '-1', order:9 };
+      const r = nivel(i, n), col = NIVEL[r];
+      if (s.barras) {
+        const neg = r === 0 ? TEMA.negativo : alfa(TEMA.negativo, .5);
+        return { label:d.label, data:d.y, backgroundColor: colorSigno(col, neg), order:r };
+      }
+      return { label:d.leyenda || d.label, data:d.y, borderColor:colOv(r), backgroundColor:colOv(r), borderWidth:ANCHO[r], borderDash:trazoOv(r), order:r,
+               etiqueta:{ texto: d.etq || ETIQUETAS[d.label] || (d.label.length <= 16 ? d.label : ''), u:s.unidad, bold: r === 0,
+                          color: r === 3 ? TEMA.texto_3 : r === 2 ? TEMA.principal_2 : col } };   // principal_3 no llega a 4,5:1 como texto
+    });
+    if (s.estimado_i != null) {   // tramo de estimación propia: punteado, y dicho en el tooltip
+      const est = new Set(s.full_x.slice(s.estimado_i));
+      dss.forEach((d, i) => { if (!s.datasets[i].estimada) return;
+        d.estimado = est;
+        d.segment = { borderDash: (c) => est.has(c.chart.data.labels[c.p1DataIndex]) ? [4, 3] : undefined }; });
+      extra = 'Línea punteada: estimación propia.';
+    }
+    charts[s.i] = new Chart(ctx, { type: s.barras ? 'bar' : 'line', data:{ labels:s.x, datasets:dss },
+      options: overlayOpts(s), plugins: s.cruce ? [cruceOverlayPlugin(s.cruce)] : [] });
+    ley = s.datasets.filter(d => !d.banda).map((d, i) => { const r = nivel(i, n);
+      return { label:d.leyenda || d.label, color:colOv(r), linea:!s.barras, ancho:ANCHO[r], dash:trazoOv(r).length > 0 }; }).reverse();
+    if (s.banda_texto && s.datasets.some(d => d.banda)) extra = (extra ? extra + ' ' : '') + s.banda_texto;
+    if (s.barras && s.datasets.some(d => tieneNeg(d.full_y || d.y))) extra = NEG_TXT;
+    if (s.cruce) extra = (extra ? extra + ' ' : '') + '◆ marca el cambio de liderazgo.';
+  } else if (s.kind === 'incidencia') {
+    const dss = s.datasets.map((d, i) => {
+      const r = d.label.startsWith('Resto') ? 3 : Math.min(i, 2);
+      return { label:d.label, data:d.y, backgroundColor: s.color_por_serie ? colorPila(i, s.datasets.length) : colorSigno(NIVEL[r], TEMA.negativo), stack:'incidencia' };
+    });
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets:dss },
+      options: incidenciaOpts(s.unidad, s.y_max, s.y_min), plugins:[atipicosIncidenciaPlugin] });
+    charts[s.i].$atipicos = s.atipicos;
+    charts[s.i].$restoDetalle = s.resto_detalle;
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: s.color_por_serie ? colorPila(i, s.datasets.length) : NIVEL[d.label.startsWith('Resto') ? 3 : Math.min(i, 2)] }));
+    extra = s.color_por_serie ? '' : `Aportes negativos en ${COLOR_NEG}.`;
+  } else if (s.kind === 'espejo') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:'Exportaciones', data:s.expo, backgroundColor:TEMA.principal_3, stack:'comercio', order:2 },
+        { type:'bar', label:'Importaciones', data:s.impo, backgroundColor:TEMA.principal_contexto, stack:'comercio', order:2 },
+        { type:'line', label:'Saldo comercial', data:s.saldo, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.25, order:1,
+          segment:{ borderColor: g => (g.p0.parsed.y < 0 || g.p1.parsed.y < 0) ? TEMA.negativo : undefined },
+          etiqueta:{ texto:'Saldo', u:s.unidad, bold:true } },
+      ]}, options: espejoOpts(s.unidad) });
+    ley = [{ label:'Exportaciones (arriba)', color:TEMA.principal_3 }, { label:'importaciones (abajo)', color:TEMA.principal_contexto },
+           { label:'saldo', color:TEMA.principal_1, linea:true }];
+    if (tieneNeg(s.full_saldo || s.saldo)) extra = `Saldo negativo en ${COLOR_NEG}.`;
+  } else if (s.kind === 'bar') {
+    const dest = s.destacar;
+    const bg = (c) => {
+      const k = (dest !== undefined && dest !== null) ? dest : ultimoIdx(c.chart.data.datasets[0].data);
+      const ult = c.dataIndex === k;
+      if (c.raw != null && c.raw < 0) return ult ? TEMA.negativo : alfa(TEMA.negativo, .45);
+      return ult ? TEMA.principal_1 : TEMA.principal_contexto;
+    };
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor:bg, categoryPercentage:.85, barPercentage:.9,
+                                     etiqueta:{ barra:true, idx:dest, u:s.unidad } }] },
+      options: baseOpts(s) });
+    extra = (dest !== undefined && dest !== null) ? 'En el color más oscuro, el contrato más cercano.' : 'En el color más oscuro, el último dato.';
+    if (tieneNeg(s.full_y || s.y)) extra += ' ' + NEG_TXT;
+  } else if (s.kind === 'bar_sectores') {
+    charts[s.i] = new Chart(ctx, { type:'bar',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo) }] },
+      options: sectorBarOpts(s.empleo_pct), plugins:[burbujaSectorPlugin(s.empleo_pct)] });
+    extra = `Barras: variación interanual de la actividad (caídas en ${COLOR_NEG}). Burbujas: peso de cada sector en el empleo.`;
+  } else if (s.kind === 'combo_bl') {
+    const nb = s.barras.length;
+    const datasets = s.barras.map((b, i) => ({ type:'bar', label:b.label, data:b.y, yAxisID:'y', order:1,
+        backgroundColor: nb === 1 ? colorSigno(TEMA.principal_3, TEMA.negativo) : (i === 0 ? TEMA.principal_3 : TEMA.principal_contexto) }));
+    datasets.push({ type:'line', label:s.linea_label, data:s.linea, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1,
+        yAxisID: s.mismo_eje ? 'y' : 'y1', order:0, etiqueta:{ u:s.unidad_linea, arriba:-12, bold:true } });
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets }, options: comboBLOpts(s.unidad_barras, s.unidad_linea, s.mismo_eje) });
+    ley = s.barras.map((b, i) => ({ label: b.label + (i === nb - 1 && !s.mismo_eje ? ' (eje izquierdo)' : ''), color: nb === 1 || i === 0 ? TEMA.principal_3 : TEMA.principal_contexto }))
+          .concat([{ label: s.linea_label + (s.mismo_eje ? '' : ' (eje derecho)'), color:TEMA.principal_1, linea:true }]);
+    if (nb === 1 && tieneNeg(s.barras[0].full_y || s.barras[0].y)) extra = NEG_TXT;
+  } else if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
+    const v0 = s.kind === 'combo_rezago' ? s.variantes[String(s.rezago_default)] : s;
+    charts[s.i] = new Chart(ctx, { data:{ labels:v0.x, datasets:[
+        { type:'line', label:s.label_izq, data:v0.izq, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, borderWidth:2.5, yAxisID:'y',
+          etiqueta:{ u:s.unidad_izq, arriba:-12, bold:true } },
+        { type:'line', label:s.label_der, data:v0.der, borderColor:TEMA.principal_3, backgroundColor:TEMA.principal_3, borderWidth:1.75, borderDash:[5, 3], yAxisID:'y1',
+          etiqueta:{ u:s.unidad_der, arriba:13, color:TEMA.principal_2 } },   // texto: principal_3 no llega a 4,5:1
+      ]}, options: combo2LOpts(s.unidad_izq, s.unidad_der) });
+    ley = [{ label: s.label_izq + ' (eje izquierdo)', color:TEMA.principal_1, linea:true, ancho:2.5 },
+           { label: s.label_der + ' (eje derecho)', color:TEMA.principal_3, linea:true, dash:true }];
+  } else if (s.kind === 'combo_evento') {
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
+        { type:'bar', label:s.label_barra, data:s.barra, backgroundColor: colorSigno(TEMA.principal_3, TEMA.negativo), yAxisID:'y', order:1 },
+        { type:'line', label:s.label_evento, data:s.evento, showLine:false, pointRadius:6, pointHoverRadius:8,
+          pointBackgroundColor:TEMA.principal_1, pointBorderColor:'#fff', pointBorderWidth:1.5, yAxisID:'y1', order:0 },
+      ]}, options: comboEventoOpts(s.unidad_barra, s.unidad_evento) });
+    ley = [{ label: s.label_barra + ' (barras, eje izquierdo)', color:TEMA.principal_3 }, { label: s.label_evento + ' (puntos, eje derecho)', color:TEMA.principal_1 }];
+    if (tieneNeg(s.full_barra || s.barra)) extra = NEG_TXT;
+  } else if (s.kind === 'muro') {
+    charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets: s.datasets.map((d, i) => (
+        { label:d.label, data:d.y, backgroundColor: NIVEL[Math.min(i, 3)] }
+      )) }, options: muroOpts(s.unidad) });
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[Math.min(i, 3)] }));
+  } else {
+    charts[s.i] = new Chart(ctx, { type:'line',
+      data:{ labels:s.x, datasets:[{ label:'', data:s.y, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1, fill:false,
+                                     etiqueta:{ u:s.unidad, bold:true } }] },
+      options: baseOpts(s), plugins: s.eventos ? [eventosPlugin(s.eventos)] : [] });
+    if (s.eventos && s.eventos.length) extra = '▾ marca eventos (detalle en el tooltip).';
+  }
+  if (s.frenada) extra = (extra ? extra + ' ' : '') + 'El tramo sombreado no tiene datos de la fuente.';
+  escribirLeyenda(s.i, ley, extra);
+});
+// En el celular la leyenda en prosa va debajo del gráfico (revisión mobile, 12/12/2026): arriba empujaba el gráfico
+// fuera de la primera pantalla.
+if (CELULAR) document.querySelectorAll('.cell > .cdesc').forEach(d => {
+  const b = d.nextElementSibling; if (b && b.classList.contains('cbox')) b.after(d);
+});
+
+// Redibuja un chart ya creado con los datos ya filtrados (por un botón de rango fijo o por
+// el rango "Personalizado"). Los colores son funciones del valor (tema), no hace falta recolorear.
+function aplicarFiltro(idx, serie, rango, datFiltrados) {
+  charts[idx].data.labels = datFiltrados.x;
+  if (serie.kind === 'combo') {
+    charts[idx].data.datasets[0].data = datFiltrados.flujo;
+    charts[idx].data.datasets[1].data = datFiltrados.y;
+  } else if (serie.kind === 'overlay' || serie.kind === 'incidencia') {
+    datFiltrados.datasets.forEach((d, i) => { charts[idx].data.datasets[i].data = d.y; });
+    if (serie.kind === 'incidencia') {
+      // Rangos fijos usan el eje precalculado en Python (serie.ejes); "Personalizado" trae el
+      // suyo ya calculado en JS (ver calcularEjeIncidencia) dentro de datFiltrados.eje.
+      const eje = (serie.ejes && serie.ejes[rango]) || datFiltrados.eje;
+      if (eje) {
+        charts[idx].options.scales.y.max = eje.y_max ?? undefined;
+        charts[idx].options.scales.y.min = eje.y_min ?? undefined;
+        charts[idx].$atipicos = eje.atipicos;
+      }
+    }
+  } else if (serie.kind === 'espejo') {
+    charts[idx].data.datasets[0].data = datFiltrados.expo;
+    charts[idx].data.datasets[1].data = datFiltrados.impo;
+    charts[idx].data.datasets[2].data = datFiltrados.saldo;
+  } else if (serie.kind === 'combo_bl') {
+    datFiltrados.barras.forEach((b, i) => { charts[idx].data.datasets[i].data = b.y; });
+    charts[idx].data.datasets[datFiltrados.barras.length].data = datFiltrados.linea;
+  } else if (serie.kind === 'combo_2lineas' || serie.kind === 'combo_rezago') {
+    charts[idx].data.datasets[0].data = datFiltrados.izq;
+    charts[idx].data.datasets[1].data = datFiltrados.der;
+  } else if (serie.kind === 'combo_evento') {
+    charts[idx].data.datasets[0].data = datFiltrados.barra;
+    charts[idx].data.datasets[1].data = datFiltrados.evento;
+  } else {
+    charts[idx].data.datasets[0].data = datFiltrados.y;
+  }
+  // 5A y Máx en escala logarítmica para las nominales en pesos (escala_larga en Python), con rótulo visible.
+  if (serie.escala_larga === 'log') {
+    const forz = ESCALA_FORZADA[idx];
+    const log = forz ? forz === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+  }
+  charts[idx].update('none');
+}
+
+// Selector de escala de la página de serie (Bloque 2.5): fija la escala y vuelve a aplicar el rango activo.
+document.querySelectorAll('.escala-sel .filtro[data-escala]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.escala-sel'), idx = parseInt(cont.dataset.idx);
+    if (!charts[idx]) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (this.dataset.escala) ESCALA_FORZADA[idx] = this.dataset.escala; else delete ESCALA_FORZADA[idx];
+    const act = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
+    const rango = act ? act.dataset.rango : 'default';
+    const log = ESCALA_FORZADA[idx] ? ESCALA_FORZADA[idx] === 'logarithmic' : (rango === '5a' || rango === 'todo');
+    charts[idx].options.scales.y.type = log ? 'logarithmic' : 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot) rot.hidden = !log;
+    charts[idx].update('none');
+  });
+});
+
+// Event listeners para botones de filtro (rango de fecha). Selector acotado a
+// '.filtro[data-rango]' (no todo '.filtro') por si en el futuro se reusa la misma
+// clase visual con otro atributo data-* para un mecanismo distinto.
+document.querySelectorAll('.filtro[data-rango]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const filtrosContainer = this.closest('.filtros');
+    const idx = parseInt(filtrosContainer.dataset.idx);
+    const rango = this.dataset.rango;
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+
+    // Actualizar estado del botón
+    filtrosContainer.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+
+    const customDiv = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+    if (rango === 'personalizado') {
+      // Sólo despliega el selector de fechas; el filtrado real ocurre al tocar "Aplicar".
+      if (customDiv) customDiv.style.display = 'flex';
+      return;
+    }
+    if (customDiv) customDiv.style.display = 'none';
+
+    aplicarFiltro(idx, serie, rango, filtrarDatos(serie, rango));
+  });
+});
+
+// Selector de rezago (Punto 2.1 storytelling): swap de qué variante precalculada (0/3/6/12
+// meses de desplazamiento) se muestra -- todo el cálculo ya vino hecho de Python, acá sólo
+// se reemplazan labels/datasets del chart ya creado, mismo patrón liviano que aplicarFiltro.
+document.querySelectorAll('.rezago-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rezago-btns');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const variante = serie.variantes[this.dataset.rezago];
+    if (!variante) return;
+    container.querySelectorAll('.rezago-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    // La variante elegida pasa a ser la "serie" que filtran los botones de fecha (mismos
+    // campos x/izq/der/full_* que combo_2lineas), y se reaplica el rango de fecha activo
+    // para que cambiar de rezago no resetee el período que el usuario estaba mirando.
+    Object.assign(serie, variante);
+    reaplicarRango(idx, serie);
+  });
+});
+
+// Reaplica el rango de fecha activo (botón de Vista o rango personalizado) después de cambiar los datos de la serie.
+function reaplicarRango(idx, serie) {
+    const rangoBtn = document.querySelector(`.filtros[data-idx='${idx}'] .filtro[data-rango].active`);
+    const rango = rangoBtn ? rangoBtn.dataset.rango : 'default';
+    if (rango === 'personalizado') {
+      const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+      const desde = custom && custom.querySelector('.rango-desde').value;
+      const hasta = custom && custom.querySelector('.rango-hasta').value;
+      if (desde && hasta && desde <= hasta) {
+        aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+        return;
+      }
+    }
+    aplicarFiltro(idx, serie, rango === 'personalizado' ? 'default' : rango,
+                  filtrarDatos(serie, rango === 'personalizado' ? 'default' : rango));
+}
+
+// Bloque 5: "Ver: Nivel · m/m · i.a. · …" (página de serie). Los datos de cada transformación vienen de Python
+// (serie.trans, alineados con full_dates); acá se cambian los datos, la unidad (tooltip y etiqueta directa) y se
+// reaplica el rango activo. Con una transformación, sin escala log ni máx/mín de la vista inicial (son del nivel).
+document.querySelectorAll('.trans-sel .filtro[data-trans]').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const cont = this.closest('.trans-sel'), idx = parseInt(cont.dataset.idx);
+    const s = SERIE_POR_I[idx];
+    if (!s || !charts[idx] || !s.trans) return;
+    cont.querySelectorAll('.filtro').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    if (!s._orig) s._orig = { unidad:s.unidad, full_y:s.full_y, escala:s.escala_larga,
+                              ds:(s.datasets || []).map(d => d.full_y) };
+    const T = this.dataset.trans === 'nivel' ? null : s.trans[this.dataset.trans];
+    const cola = (arr) => arr.slice(Math.max(0, arr.length - s.x.length));
+    if (s.kind === 'overlay') {
+      s.datasets.forEach((d, j) => { d.full_y = T ? T.y[j] : s._orig.ds[j]; d.y = cola(d.full_y); });
+    } else {
+      s.full_y = T ? T.y[0] : s._orig.full_y; s.y = cola(s.full_y);
+    }
+    s.unidad = T ? T.unidad : s._orig.unidad;
+    s.escala_larga = T ? null : s._orig.escala;
+    const ch = charts[idx];
+    ch.options.plugins.tooltip.callbacks.label = tooltipU(s.unidad);
+    ch.data.datasets.forEach(ds => { if (ds.etiqueta) ds.etiqueta.u = s.unidad; });
+    if (T) ch.options.scales.y.type = 'linear';
+    const rot = document.querySelector(`.escala-log[data-idx='${idx}']`); if (rot && T) rot.hidden = true;
+    const esc = document.querySelector(`.escala-sel[data-idx='${idx}']`); if (esc) esc.hidden = !!T;
+    const mx = document.querySelector(`.mxmn[data-idx='${idx}']`); if (mx) mx.hidden = !!T;
+    const nt = document.querySelector(`.trans-nota[data-idx='${idx}']`);
+    if (nt) { nt.textContent = T && T.nota ? T.nota : ''; nt.hidden = !(T && T.nota); }
+    reaplicarRango(idx, s);
+  });
+});
+
+// Mejoras de Norberto (Bloque 1.2 y 1.4): cada gráfico abre en el rango activo que marcó Python (Máx, o 5A en las
+// cards sin Máx) y "Elegí tu rango" arranca con la primera y la última fecha de la serie.
+document.querySelectorAll('.filtros[data-idx] .filtro[data-rango].active').forEach(btn => {
+  const idx = parseInt(btn.closest('.filtros').dataset.idx), s = SERIE_POR_I[idx];
+  if (!s || !charts[idx]) return;
+  const custom = document.querySelector(`.rango-custom[data-idx='${idx}']`);
+  if (custom && s.full_dates && s.full_dates.length) {
+    const d0 = s.full_dates[0].slice(0, 10), d1 = s.full_dates[s.full_dates.length - 1].slice(0, 10);
+    custom.querySelectorAll('input[type=date]').forEach(inp => { inp.min = d0; inp.max = d1; });
+    custom.querySelector('.rango-desde').value = d0; custom.querySelector('.rango-hasta').value = d1;
+  }
+  if (btn.dataset.rango !== 'default' && s.full_dates) reaplicarRango(idx, s);
+});
+
+// Botón "Gobiernos" (Bloque 6.1; mejoras de Norberto, Bloque 1.3): PRENDIDO de entrada; el navegador recuerda si
+// alguien lo apagó, para todas las series.
+document.querySelectorAll('.gob-sel .filtro[data-gob]').forEach(btn => {
+  const idx = parseInt(btn.closest('.gob-sel').dataset.idx);
+  const poner = (on) => {
+    const ch = charts[idx]; if (!ch) return;
+    ch.$gob = on; ch.$serie = SERIE_POR_I[idx];
+    btn.classList.toggle('active', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const nt = document.querySelector(`.gob-nota[data-idx='${idx}']`); if (nt) nt.hidden = !on;
+    ch.update('none');
+  };
+  let on = true;
+  try { on = localStorage.getItem('coy_gobiernos') !== '0'; } catch (e) { /* sin almacenamiento */ }
+  poner(on);
+  btn.addEventListener('click', () => {
+    const nuevo = !btn.classList.contains('active');
+    try { localStorage.setItem('coy_gobiernos', nuevo ? '1' : '0'); } catch (e) { /* sin almacenamiento */ }
+    poner(nuevo);
+  });
+});
+
+// "Aplicar" del rango personalizado (Punto 6)
+document.querySelectorAll('.rango-aplicar').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const container = this.closest('.rango-custom');
+    const idx = parseInt(container.dataset.idx);
+    const serie = SERIE_POR_I[idx];
+    if (!serie || !charts[idx]) return;
+    const desde = container.querySelector('.rango-desde').value;
+    const hasta = container.querySelector('.rango-hasta').value;
+    if (!desde || !hasta || desde > hasta) return;
+    aplicarFiltro(idx, serie, 'personalizado', filtrarDatosPersonalizado(serie, desde, hasta));
+  });
+});
+
+// Redimensiona el/los Chart de un .cell (al abrir o cerrar la pantalla completa y al girar el teléfono).
+function redimensionarChartDe(cell) {
+  cell.querySelectorAll('canvas').forEach(cv => { const ch = window.Chart && Chart.getChart(cv); if (ch) ch.resize(); });
+}
+
+
+// Ronda Twitter, Bloque 1: el gráfico como PNG para compartir. Arma una imagen nueva (fondo blanco) con el
+// nombre y el titular de la serie, la leyenda en prosa, el gráfico tal como se ve (con la vista elegida) y
+// un pie con las fuentes de la página + la marca chica del sitio (la dirección de esta misma página).
+function lineasDe(ctx, texto, ancho) {
+  const out = []; let linea = '';
+  texto.split(/\s+/).filter(Boolean).forEach(p => {
+    const prueba = linea ? linea + ' ' + p : p;
+    if (ctx.measureText(prueba).width > ancho && linea) { out.push(linea); linea = p; } else linea = prueba;
+  });
+  if (linea) out.push(linea);
+  return out;
+}
+function descargarPNG(cell) {
+  const cv = cell.querySelector('canvas');
+  if (!cv || !cv.width) return;
+  // En pantallas angostas (celular) el gráfico se redibuja un instante a 1000 px de ancho: la imagen para
+  // compartir sale siempre apaisada. Después vuelve a su tamaño.
+  const ch = window.Chart && Chart.getChart(cv);
+  if (ch && cv.clientWidth < 900) {
+    const anim = ch.options.animation;
+    ch.options.animation = false;
+    ch.resize(1000, 520);
+    try { armarPNG(cell, cv); } finally { ch.resize(); ch.options.animation = anim; }
+    return;
+  }
+  armarPNG(cell, cv);
+}
+function armarPNG(cell, cv) {
+  const txt = el => el ? el.textContent.replace(/\s+/g, ' ').trim() : '';
+  const s = cv.width / (cv.clientWidth || cv.width);
+  const kicker = txt(cell.querySelector('.cn') || document.querySelector('.s-izq .cn'));
+  const titulo = txt(cell.querySelector('.ct') || document.querySelector('.s-tit')) || document.title;
+  const desc = txt(cell.querySelector('.cdesc'));
+  const sub = txt(document.querySelector('header .sub'));
+  const fuentes = sub.includes('fuentes:') ? 'Fuente: ' + sub.split('fuentes:')[1].trim() : '';
+  const marca = 'radAR · por Pedro Thill · ' + (/(^|\.)radareconomico\.com\.ar$/.test(location.hostname) ? 'radAReconomico.com.ar' : location.host) + location.pathname;
+  const pad = 24 * s, ancho = cv.width, W = ancho + 2 * pad;
+  const sans = TEMA.fuente, serif = TEMA.fuente_titulares || sans;
+  const m = document.createElement('canvas').getContext('2d');
+  const bloques = [];
+  if (kicker) bloques.push({ t: [kicker.toUpperCase()], f: `600 ${11 * s}px ${sans}`, c: TEMA.texto_3, h: 15 * s });
+  m.font = `700 ${21 * s}px ${serif}`;
+  bloques.push({ t: lineasDe(m, titulo, ancho), f: m.font, c: TEMA.texto, h: 27 * s });
+  if (desc) { m.font = `${13 * s}px ${sans}`; bloques.push({ t: lineasDe(m, desc, ancho), f: m.font, c: TEMA.texto_2, h: 18 * s }); }
+  m.font = `${11 * s}px ${sans}`;
+  const pie = [fuentes ? lineasDe(m, fuentes, ancho) : [], lineasDe(m, marca, ancho)];
+  const altoCab = bloques.reduce((a, b) => a + b.t.length * b.h, 0) + 10 * s;
+  const altoPie = (pie[0].length + pie[1].length) * 15 * s + 12 * s;
+  const out = document.createElement('canvas');
+  out.width = W; out.height = pad + altoCab + cv.height + altoPie + pad;
+  const c = out.getContext('2d');
+  c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, out.width, out.height);
+  c.fillStyle = TEMA.principal_1; c.fillRect(0, 0, out.width, 4 * s);
+  let y = pad; c.textBaseline = 'top';
+  bloques.forEach(b => { c.font = b.f; c.fillStyle = b.c; b.t.forEach(l => { c.fillText(l, pad, y); y += b.h; }); });
+  y += 10 * s;
+  c.drawImage(cv, pad, y); y += cv.height + 12 * s;
+  c.font = `${11 * s}px ${sans}`;
+  c.fillStyle = TEMA.texto_2; pie[0].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  c.fillStyle = TEMA.texto_3; pie[1].forEach(l => { c.fillText(l, pad, y); y += 15 * s; });
+  const nombreArchivo = (location.pathname.split('/').filter(Boolean).pop() || 'grafico') + '.png';
+  out.toBlob(blob => {
+    if (!blob) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = nombreArchivo;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }, 'image/png');
+}
+document.querySelectorAll('.png-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) descargarPNG(cell);
+}));
+
+// Pantalla completa (revisión mobile, 12/12/2026): un modal propio para todos los navegadores, en vez de la
+// Fullscreen API (en el iPhone no existe salvo para <video> y la página quedaba trabada). El .cell entero se muda
+// al modal (título, valor, filtros y gráfico, con su Chart vivo) y vuelve a su lugar al cerrar con ✕, Esc o "atrás".
+const fsModal = (() => {
+  let modal = null, cuerpo, titulo, celda = null, marca = null, scrollY = 0;
+  const redim = () => { if (celda) requestAnimationFrame(() => redimensionarChartDe(celda)); };
+  function armar() {
+    modal = document.createElement('div');
+    modal.className = 'fs-modal'; modal.setAttribute('role', 'dialog'); modal.setAttribute('aria-modal', 'true');
+    modal.innerHTML = '<div class="fs-barra"><span class="fs-tit"></span>'
+      + '<button class="fs-cerrar" type="button" aria-label="Cerrar" title="Cerrar">✕</button></div>'
+      + '<div class="fs-aviso" data-en="Turn your phone sideways to see the chart wider.">Girá el teléfono para ver el gráfico más ancho.</div>'
+      + '<div class="fs-cuerpo"></div>';
+    document.body.appendChild(modal);
+    cuerpo = modal.querySelector('.fs-cuerpo'); titulo = modal.querySelector('.fs-tit');
+    modal.querySelector('.fs-cerrar').addEventListener('click', () => cerrar(false));
+    if (window.LANG === 'en') modal.querySelector('.fs-aviso').textContent = modal.querySelector('.fs-aviso').dataset.en;
+  }
+  function abrir(cell) {
+    if (celda) return;
+    if (!modal) armar();
+    celda = cell; marca = document.createComment('fs'); cell.parentNode.insertBefore(marca, cell);
+    const t = cell.querySelector('.ct') || document.querySelector('.s-tit');
+    titulo.textContent = t ? t.textContent.replace(/\s+/g, ' ').trim() : document.title;
+    cuerpo.appendChild(cell);
+    // Bloquear el scroll del fondo (en iOS overflow:hidden no alcanza: se fija el body donde estaba).
+    scrollY = window.scrollY;
+    document.documentElement.classList.add('fs-abierto');
+    Object.assign(document.body.style, { position:'fixed', top:`-${scrollY}px`, left:'0', right:'0' });
+    modal.classList.add('abierto');
+    history.pushState({ fsModal:1 }, '');
+    modal.querySelector('.fs-cerrar').focus({ preventScroll:true });
+    redim();
+  }
+  function cerrar(desdeAtras) {
+    if (!celda) return;
+    modal.classList.remove('abierto');
+    marca.parentNode.replaceChild(celda, marca);
+    const c = celda; celda = null; marca = null;
+    document.documentElement.classList.remove('fs-abierto');
+    Object.assign(document.body.style, { position:'', top:'', left:'', right:'' });
+    window.scrollTo(0, scrollY);
+    if (!desdeAtras && history.state && history.state.fsModal) history.back();
+    requestAnimationFrame(() => redimensionarChartDe(c));
+    const b = c.querySelector('.fs-btn'); if (b) b.focus({ preventScroll:true });
+  }
+  window.addEventListener('popstate', () => { if (celda) cerrar(true); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && celda) cerrar(false); });
+  window.addEventListener('resize', redim);
+  window.addEventListener('orientationchange', () => setTimeout(redim, 250));
+  return { abrir, cerrar, abierto: () => !!celda };
+})();
+window.fsModal = fsModal;
+document.querySelectorAll('.fs-btn').forEach(btn => btn.addEventListener('click', function() {
+  const cell = this.closest('.cell'); if (cell) fsModal.abrir(cell);
+}));
+
+// Barra de secciones: resalta la sección que se está leyendo.
+const navLinks = [...document.querySelectorAll('nav.secciones a[href^="#"]')];
+function marcarNav() {
+  let activo = navLinks[0];
+  navLinks.forEach(a => { const sec = document.querySelector(a.getAttribute('href')); if (sec && sec.getBoundingClientRect().top < 90) activo = a; });
+  navLinks.forEach(a => a.classList.toggle('activo', a === activo));
+}
+window.addEventListener('scroll', marcarNav, { passive:true });
+marcarNav();
+</script>
+<script>window.i18nAplicar&&window.i18nAplicar();</script>
+</body></html>
