@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://radareconomico.com.ar/sitemap.xml

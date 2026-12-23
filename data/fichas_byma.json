@@ -729,6 +729,16 @@
 "interes": "Aviso de transferencia por cambio en las condiciones de emision 27.01.21:\nDevengarán intereses semestralmente de la siguiente manera:\na) Desde el 26.01.2021 (inclusive) hasta el 01.08.2021 (exclusive): 3% nominal anual,\nb) Desde el 01.08.2021 (inclusive) hasta el 01.08.2022 (exclusive): 5% nominal anual, y\nc) Desde el 01.08.2022 (inclusive) hasta el 01.02.2029 (exclusive): 6,875% nominal anual.\nLa primera fecha de pago será el 01.02.2021.",
 "moneda": "Dólares"
 },
+"CO28": {
+"codigoIsin": "AR0082524015",
+"denominacion": "TÍTULOS DE DEUDA CLASE 7",
+"emisor": "Provincia de Córdoba",
+"fechaEmision": "2026-12-22 00:00:00.0",
+"fechaVencimiento": "2028-12-22 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENT2028O",
+"interes": "Se pagarán intereses semestralmente a una tasa de interés fija del 9,99% nominal anual, pagaderos los días 22 de junio de 2027, 22 de diciembre de 2027, 22 de junio de 2028 y 22 de diciembre de 2028 ",
+"moneda": "Pesos"
+},
 "CO2D7": {
 "codigoIsin": "AR0569903542",
 "denominacion": "TÍTULOS DE DEUDA CLASE 5",
