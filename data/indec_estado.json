@@ -1,24 +1,17 @@
 {
   "avisos": {
-    "racha:148.3_IESTACINAL_DICI_M_25:interanual": "2026-12-16",
-    "racha:148.3_IESTACINAL_DICI_M_25:mensual": "2026-12-16",
-    "racha:148.3_INUCLEONAL_DICI_M_19:interanual": "2026-12-16",
-    "racha:148.3_INUCLEONAL_DICI_M_19:mensual": "2026-12-16",
-    "racha:148.3_IREGULANAL_DICI_M_22:interanual": "2026-12-16",
-    "racha:148.3_IREGULANAL_DICI_M_22:mensual": "2026-12-16",
+    "racha:148.3_IESTACINAL_DICI_M_25:interanual": "2026-12-23",
+    "racha:148.3_IESTACINAL_DICI_M_25:mensual": "2026-12-23",
+    "racha:148.3_INUCLEONAL_DICI_M_19:interanual": "2026-12-23",
+    "racha:148.3_INUCLEONAL_DICI_M_19:mensual": "2026-12-23",
+    "racha:148.3_IREGULANAL_DICI_M_22:interanual": "2026-12-23",
+    "racha:148.3_IREGULANAL_DICI_M_22:mensual": "2026-12-23",
     "vacio:11.3_TAC_2004_M_60": "2026-11-13",
     "vacio:11.3_VMATC_2004_M_12": "2026-11-13",
     "vacio:146.3_IRECREANAL_DICI_M_31": "2026-11-13",
     "vacio:146.3_IRESTAUNAL_DICI_M_33": "2026-11-13"
   },
   "corridas": [
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-12-14",
-      "hora": "14:43:09"
-    },
     {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
@@ -442,6 +435,13 @@
       ],
       "fecha": "2026-12-22",
       "hora": "17:44:42"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-23",
+      "hora": "06:37:24"
     }
   ],
   "fallback_dg_vacios": [],
