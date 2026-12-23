@@ -1125,9 +1125,9 @@ interactivo** (GitHub Pages) y manda un **mail** con indicadores + noticias.
 Precios (inflación mensual/interanual, IPC nivel general, incidencia por división de consumo);
 Dólar (oficial/blue/MEP/CCL); Brecha cambiaria; Tipo de
 cambio real (planilla del BCRA + estimación propia, y bilaterales); Riesgo país; Reservas (BCRA diario, combo,
-compras netas de divisas por contraparte); Agregados monetarios (base monetaria; M2 y M3 en
-un overlay rebasado a 100 al dibujar; el M1 quedó definido en el yaml pero fuera del gráfico desde el
-08/11/2026, su definición está en revisión, PENDIENTES #23); Tasas (TAMAR total bancos, reemplaza a BADLAR); Crédito (préstamos
+compras netas de divisas por contraparte); Agregados monetarios (base monetaria; M1, M2,
+M2 privado y M3 en un overlay rebasado a 100 al dibujar; el M1 volvió al gráfico el 23/12/2026 con la serie del
+Informe Monetario Diario del BCRA, PENDIENTES #23 cerrado); Tasas (TAMAR total bancos, reemplaza a BADLAR); Crédito (préstamos
 al sector privado, variación % real mensual, por tipo de
 deudor Familias/Empresas; tasa de interés real ex-post (TAMAR - inflación interanual, opción A,
 ex-ante con REM pendiente de confirmación de Pedro); semáforo del EMAE por 16 sectores +

@@ -115,6 +115,15 @@ class TestEscalaLarga(unittest.TestCase):
             self.assertIn(n, marcadas)
 
 
+class TestUnSoloRedondeo(unittest.TestCase):
+    """La etiqueta del gráfico y la card redondean el mismo dato una sola vez (23/12/2026: 65,8 y 65,9)."""
+
+    def test_punto_conserva_decimales(self):
+        self.assertEqual(D._punto(65.8462), 65.8462)
+        self.assertEqual(D.titulares.fmt_valor(65.8462, "índice"), D.titulares.fmt_valor(D._punto(65.8462), "índice"))
+        self.assertEqual(D._punto(12345.6789), 12345.68)
+
+
 class TestFirma(unittest.TestCase):
     def test_firma_en_la_cabecera(self):
         # Ronda Twitter, Bloque 1: la firma lleva al lado el botón ES/EN.

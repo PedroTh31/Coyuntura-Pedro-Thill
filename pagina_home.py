@@ -160,7 +160,7 @@ def _mini(historico: pd.DataFrame, nombre: str, unidad: str, barras: bool) -> di
         s = s.tail(24 if freq == "mensual" else 12)
         x = ([f"{F.MESES_CORTOS[d.month - 1]}-{str(d.year)[2:]}" for d in s.index] if freq == "mensual"
              else [f"{(d.month - 1) // 3 + 1}T-{str(d.year)[2:]}" for d in s.index])
-    return {"x": x, "y": [round(float(v), 2) for v in s.values], "u": unidad, "bar": bool(barras)}
+    return {"x": x, "y": [dashboard._punto(float(v)) for v in s.values], "u": unidad, "bar": bool(barras)}
 
 
 def _frescura_resumen(historico: pd.DataFrame, nombre: str, cfg: dict, ctx: F.Contexto | None) -> str:

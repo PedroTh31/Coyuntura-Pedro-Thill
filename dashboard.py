@@ -54,6 +54,12 @@ ORDEN_GRUPOS = ["Precios", "Dólar", "Brecha y TCR", "Riesgo país", "Reservas",
                 "Tipo de cambio y brechas", "Tasas y CER", "Acciones", "Dólar futuro", "Renta fija"]
 
 
+def _punto(v: float) -> float:
+    """Valor de un punto del gráfico. Con 4 decimales (2 desde 1.000) la etiqueta y el tooltip redondean una
+    sola vez, igual que la card: con 2, 65,846 pasaba a 65,85 y el gráfico mostraba 65,9 contra 65,8."""
+    return round(v, 2 if abs(v) >= 1000 else 4)
+
+
 def _fmt_num(v) -> str:
     if v is None or pd.isna(v):
         return "s/d"
@@ -116,7 +122,7 @@ def _serie_reservas_combo(idx, unidad, serie, desde):
     flujo_s = flujo_full.reindex(sm_s.index)
 
     def _vals(serie_valores):
-        return [round(float(v), 2) if pd.notna(v) else None for v in serie_valores]
+        return [_punto(float(v)) if pd.notna(v) else None for v in serie_valores]
 
     return dict(i=idx, unidad=unidad, kind="combo",
         x=[d.strftime("%m/%y") for d in sm_s.index], y=_vals(sm_s), flujo=_vals(flujo_s),
@@ -154,7 +160,7 @@ def _serie_balance_cambiario(idx, ind, historico):
     barras_s = barras_full.reindex(fechas_s)
 
     def _vals(s):
-        return [round(float(v), 2) if pd.notna(v) else None for v in s]
+        return [_punto(float(v)) if pd.notna(v) else None for v in s]
 
     ult, pct = _variacion(g_linea)
     # El valor de la card es el de la LÍNEA: si la línea tiene otra unidad que las barras (ej. reservas en
@@ -205,7 +211,7 @@ def _serie_comercio_espejo(idx, ind, historico):
     saldo_por_fecha = dict(zip(g_saldo["fecha"], g_saldo["valor"]))
 
     def _en(fechas_, vpf, signo=1):
-        return [round(float(vpf[d]) * signo, 2) if d in vpf else None for d in fechas_]
+        return [_punto(float(vpf[d]) * signo) if d in vpf else None for d in fechas_]
 
     ult, pct = _variacion(g_saldo if not g_saldo.empty else g_expo)
     card = dict(i=idx, nombre=ind["nombre"], bloque=ind["bloque"], grupo=ind.get("grupo", "Otros"),
@@ -254,7 +260,7 @@ def _serie_combo_2lineas(idx, ind, historico):
         fechas_s = fechas_full
 
     def _vals(s):
-        return [round(float(v), 2) if pd.notna(v) else None for v in s]
+        return [_punto(float(v)) if pd.notna(v) else None for v in s]
 
     unidad_izq, unidad_der = ind.get("unidad_izq", ""), ind.get("unidad_der", "")
     ult, pct = _variacion(g_izq)
@@ -321,7 +327,7 @@ def _serie_combo_barras_linea(idx, ind, historico):
         fechas_s = fechas_full
 
     def _vals(s, signo=1):
-        return [round(float(v) * signo, 2) if pd.notna(v) else None for v in s]
+        return [_punto(float(v) * signo) if pd.notna(v) else None for v in s]
 
     barras_js = []
     for i, (nombre_b, serie_m, signo) in enumerate(series_barras):
@@ -373,7 +379,7 @@ def _serie_combo_rezago(idx, ind, historico):
     rezagos = ind.get("rezagos", [0, 3, 6, 12])
 
     def _vals(s):
-        return [round(float(v), 2) if pd.notna(v) else None for v in s]
+        return [_punto(float(v)) if pd.notna(v) else None for v in s]
 
     variantes_js = {}
     for r in rezagos:
@@ -437,12 +443,12 @@ def _serie_combo_barras_evento(idx, ind, historico):
         fechas_s = fechas_full
 
     def _vals(s):
-        return [round(float(v), 2) if pd.notna(v) else None for v in s]
+        return [_punto(float(v)) if pd.notna(v) else None for v in s]
 
     def _vals_evento(s):
         # 0 (o casi 0) = "sin evento ese mes" -> null, no se dibuja marcador (a diferencia de
         # _vals: acá un cero es "nada pasó", no un dato real en cero).
-        return [round(float(v), 2) if pd.notna(v) and abs(v) > 1e-6 else None for v in s]
+        return [_punto(float(v)) if pd.notna(v) and abs(v) > 1e-6 else None for v in s]
 
     unidad_evento = ind.get("unidad_evento", ind.get("unidad", ""))
     ult, pct = _variacion(g_barra)
@@ -512,7 +518,7 @@ def _serie_overlay(idx, ind, historico):
     for i, (nombre_serie, g) in enumerate(partes):
         valores_por_fecha = dict(zip(g["fecha"], g["valor"]))
         def _en(fechas_, vpf=valores_por_fecha):
-            return [round(float(vpf[d]), 2) if d in vpf else None for d in fechas_]
+            return [_punto(float(vpf[d])) if d in vpf else None for d in fechas_]
         datasets.append(dict(label=nombre_serie,
             y=_en(fechas_default), full_y=_en(fechas_full)))
         if ind.get("leyenda_corta") and ETIQUETA_DE.get(nombre_serie):
@@ -527,8 +533,8 @@ def _serie_overlay(idx, ind, historico):
             continue
         vpf = dict(zip(_fechas_card(ind, g)["fecha"], g["valor"]))
         datasets.append(dict(label=nombre_b, banda=True,
-                             y=[round(float(vpf[d]), 2) if d in vpf else None for d in fechas_default],
-                             full_y=[round(float(vpf[d]), 2) if d in vpf else None for d in fechas_full]))
+                             y=[_punto(float(vpf[d])) if d in vpf else None for d in fechas_default],
+                             full_y=[_punto(float(vpf[d])) if d in vpf else None for d in fechas_full]))
 
     # Marca de "cambio de liderazgo": la fecha en la que la serie que termina arriba (la de
     # mayor valor en el último dato disponible) pasó a ser la más alta de forma DEFINITIVA
@@ -1385,12 +1391,12 @@ def generar(historico, config_indicadores, archivo_salida="index.html", extra_ht
             freq_x = titulares.frecuencia(serie.set_index("fecha")["valor"].index)
             rot = lambda d: _etiqueta_mini(d, freq_x)   # noqa: E731
             full_x = [rot(d) for d in full["fecha"]]
-            full_y = [round(float(v), 2) if pd.notna(v) else None for v in full["valor"]]
+            full_y = [_punto(float(v)) if pd.notna(v) else None for v in full["valor"]]
             full_dates = [d.isoformat() for d in full["fecha"]]  # ISO para comparación
             # Datos filtrados (para vista por defecto)
             s_gap = _con_huecos_explicitos(s)
             s_x = [rot(d) for d in s_gap["fecha"]]
-            s_y = [round(float(v), 2) if pd.notna(v) else None for v in s_gap["valor"]]
+            s_y = [_punto(float(v)) if pd.notna(v) else None for v in s_gap["valor"]]
             series_js.append(dict(i=idx, unidad=unidad, eje_periodo=freq_x != "diaria",
                 kind="bar" if ind.get("barras") else "line",
                 x=s_x, y=s_y,  # Datos filtrados (default)
