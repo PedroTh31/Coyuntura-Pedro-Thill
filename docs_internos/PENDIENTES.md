@@ -307,7 +307,9 @@ Cola priorizada por Pedro. El orden es el suyo: no se reordena ni se arranca un 
       runner (la corrida de las 22:53 del 04/11 guardó el cierre del 04/11 como 05/11). Resuelto con el histórico
       de cierre (ver #13).
 
-23. **Agregados monetarios (M1, M2, M3) mezclan bases de rebase** — anotado el 08/11/2026 (diagnóstico
+23. ~~**Agregados monetarios (M1, M2, M3) mezclan bases de rebase**~~ — **CERRADO el 23/12/2026** (ronda dic-26, Bloque 4):
+    el BCRA publica el M1 con su propia definición (idVariable 1232, Informe Monetario Diario) y volvió al gráfico; M3 pasó
+    también al BCRA (1234, hasta 0,04% de diferencia con datos.gob.ar en 24 meses). Anotado el 08/11/2026 (diagnóstico
     del #21; prioridad 1 por decisión de Pedro: es un dato falso publicado).
     - `rebase_100` rebasa sobre el primer valor que devuelve la API y el merge pisa sólo las fechas que
       vinieron. La API devolvió historia parcial o valores erróneos en distintas corridas (hoy: M2 0 filas,

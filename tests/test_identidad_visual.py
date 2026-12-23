@@ -111,7 +111,7 @@ class TestEscalaLarga(unittest.TestCase):
                     if i.get("escala_log_largo") or i.get("nominal_pesos")}
         for n in ("Base monetaria", "Préstamos al sector privado", "PBI nominal (precios corrientes)",
                   "Resultado fiscal (primario y financiero)", "Dólar oficial", "Dólar blue", "Dólar MEP", "Dólar CCL",
-                  "Agregados monetarios (M2, M3)", "Depósitos bancarios (privado vs. público)"):
+                  "Agregados monetarios (M1, M2, M3)", "Depósitos bancarios (privado vs. público)"):
             self.assertIn(n, marcadas)
 
 

@@ -345,6 +345,8 @@ def _serie_combo_barras_linea(idx, ind, historico):
         full_dates=[d.isoformat() for d in fechas_full],
         barras=barras_js, linea_label=nombre_linea,
         linea=_vals(linea_full.reindex(fechas_s)), full_linea=_vals(linea_full))
+    if ind.get("mismo_eje"):   # barras y línea en la misma unidad (ej. la línea es la suma de las barras): un solo eje
+        serie_js["mismo_eje"] = True
     return card, serie_js
 
 
@@ -717,6 +719,8 @@ def _serie_incidencia(idx, ind, historico, indicadores_por_nombre):
         full_dates=[d.isoformat() for d in fechas_full],
         datasets=datasets, y_max=ejes["default"]["y_max"], y_min=ejes["default"]["y_min"],
         atipicos=ejes["default"]["atipicos"], ejes=ejes, resto_detalle=resto_detalle)
+    if ind.get("color_por_serie"):   # componentes que cambian de signo: un color fijo cada uno (el signo lo da el cero)
+        serie_js["color_por_serie"] = True
     return card, serie_js
 
 
@@ -919,7 +923,8 @@ ETIQUETA_FUENTE = {"datos_gob": "apis.datos.gob.ar", "argentinadatos": "Argentin
                    "tesoro_ust": "Tesoro de EE.UU.", "byma_bono": "BYMA", "bono_usd": "data912",
                    "trabajo_ripte": "Secretaría de Trabajo", "oede_remuneracion": "Secretaría de Trabajo", "indec_comex": "API del INDEC",
                    "bcra_prestamos_lineas": "BCRA", "arklems": "ARKLEMS", "pwt": "Penn World Table",
-                   "utdt_icg": "UTDT", "uca_odsa": "UCA (ODSA)", "bcra_itcrm": "BCRA", "bcra_moneda": "BCRA"}
+                   "utdt_icg": "UTDT", "uca_odsa": "UCA (ODSA)", "bcra_itcrm": "BCRA", "bcra_moneda": "BCRA",
+                   "bcra_cambiario": "BCRA"}
 # Fuentes que una `fuente:` usa además de la de ETIQUETA_FUENTE (byma_bono: cierres de BYMA + flujo del MAE).
 FUENTES_ADICIONALES = {"byma_bono": ["MAE"], "bono_usd": ["MAE", "BYMA"]}
 ETIQUETA_USO_INDEC = {"indec_api": "API del INDEC", "datos_gob_ar": "apis.datos.gob.ar",
@@ -1743,7 +1748,8 @@ def _mini_card(ind, sj, historico):
         return m
     if v == "incidencia_stack" and sj:
         x = [str(e) for e in sj["full_x"][-13:]]
-        ds = [{"label": d["label"], "y": d["full_y"][-13:], "rol": min(k, 3), "bar": True, "signo": False}
+        ds = [{"label": d["label"], "y": d["full_y"][-13:], "bar": True, "signo": False,
+               "rol": min(len(sj["datasets"]) - 1 - k if sj.get("color_por_serie") else k, 3)}
               for k, d in enumerate(sj["datasets"])]
         return {"x": x, "u": u, "ds": ds, "apilado": True}
     if v == "sectores_bar" and sj:
@@ -2526,6 +2532,9 @@ SERIES.forEach(s => { SERIE_POR_I[s.i] = s; });
 /* ---------- C1: tema único. Todos los gráficos heredan de acá; ninguno se estiliza por separado ---------- */
 const FUENTE = TEMA.fuente;
 const GRILLA = '#EEEEEE';
+// Pila con un color fijo por componente (`color_por_serie`); la ÚLTIMA serie es la protagonista, como en los overlays.
+const PILA = [TEMA.principal_1, TEMA.principal_3, TEMA.principal_contexto, TEMA.texto_3, TEMA.principal_2];
+const colorPila = (i, n) => PILA[(n - 1 - i) % PILA.length];
 const NIVEL = [TEMA.principal_1, TEMA.principal_2, TEMA.principal_3, TEMA.principal_contexto];   // jerarquía: 0 = protagonista
 const ANCHO = [2.5, 1.75, 1.75, 1.25];
 const TRAZO = [[], [], [5, 3], [2, 2]];
@@ -3003,11 +3012,11 @@ const comboOpts = (unidad, unidadLinea, tituloBarras) => ({
 });
 
 // Combo genérico de 1-2 barras + 1 línea (ver _serie_combo_barras_linea en Python).
-const comboBLOpts = (unidadBarras, unidadLinea) => ({
+const comboBLOpts = (unidadBarras, unidadLinea, mismoEje) => ({
   plugins:{ tooltip:{ callbacks:{ label:(c) => { const u = c.dataset.yAxisID === 'y1' ? unidadLinea : unidadBarras;
       return ` ${c.dataset.label}: ${c.parsed.y == null ? 's/d' : fmtU(c.parsed.y, u)} ${u}`; } } } },
   scales:{ x: ejeX(), y: ejeY({ position:'left', title: tituloEje(unidadBarras) }),
-           y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadLinea) }) },
+           ...(mismoEje ? {} : { y1: ejeY({ position:'right', grid:{ display:false }, title: tituloEje(unidadLinea) }) }) },
 });
 
 // Alinea el cero de los ejes 'y' e 'y1' del gráfico de eventos (decisión de Pedro): ver _planCero.
@@ -3196,14 +3205,14 @@ SERIES.forEach(s => {
   } else if (s.kind === 'incidencia') {
     const dss = s.datasets.map((d, i) => {
       const r = d.label.startsWith('Resto') ? 3 : Math.min(i, 2);
-      return { label:d.label, data:d.y, backgroundColor: colorSigno(NIVEL[r], TEMA.negativo), stack:'incidencia' };
+      return { label:d.label, data:d.y, backgroundColor: s.color_por_serie ? colorPila(i, s.datasets.length) : colorSigno(NIVEL[r], TEMA.negativo), stack:'incidencia' };
     });
     charts[s.i] = new Chart(ctx, { type:'bar', data:{ labels:s.x, datasets:dss },
       options: incidenciaOpts(s.unidad, s.y_max, s.y_min), plugins:[atipicosIncidenciaPlugin] });
     charts[s.i].$atipicos = s.atipicos;
     charts[s.i].$restoDetalle = s.resto_detalle;
-    ley = s.datasets.map((d, i) => ({ label:d.label, color: NIVEL[d.label.startsWith('Resto') ? 3 : Math.min(i, 2)] }));
-    extra = `Aportes negativos en ${COLOR_NEG}.`;
+    ley = s.datasets.map((d, i) => ({ label:d.label, color: s.color_por_serie ? colorPila(i, s.datasets.length) : NIVEL[d.label.startsWith('Resto') ? 3 : Math.min(i, 2)] }));
+    extra = s.color_por_serie ? '' : `Aportes negativos en ${COLOR_NEG}.`;
   } else if (s.kind === 'espejo') {
     charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets:[
         { type:'bar', label:'Exportaciones', data:s.expo, backgroundColor:TEMA.principal_3, stack:'comercio', order:2 },
@@ -3239,10 +3248,10 @@ SERIES.forEach(s => {
     const datasets = s.barras.map((b, i) => ({ type:'bar', label:b.label, data:b.y, yAxisID:'y', order:1,
         backgroundColor: nb === 1 ? colorSigno(TEMA.principal_3, TEMA.negativo) : (i === 0 ? TEMA.principal_3 : TEMA.principal_contexto) }));
     datasets.push({ type:'line', label:s.linea_label, data:s.linea, borderColor:TEMA.principal_1, backgroundColor:TEMA.principal_1,
-        yAxisID:'y1', order:0, etiqueta:{ u:s.unidad_linea, arriba:-12, bold:true } });
-    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets }, options: comboBLOpts(s.unidad_barras, s.unidad_linea) });
-    ley = s.barras.map((b, i) => ({ label: b.label + (i === nb - 1 ? ' (eje izquierdo)' : ''), color: nb === 1 || i === 0 ? TEMA.principal_3 : TEMA.principal_contexto }))
-          .concat([{ label: s.linea_label + ' (eje derecho)', color:TEMA.principal_1, linea:true }]);
+        yAxisID: s.mismo_eje ? 'y' : 'y1', order:0, etiqueta:{ u:s.unidad_linea, arriba:-12, bold:true } });
+    charts[s.i] = new Chart(ctx, { data:{ labels:s.x, datasets }, options: comboBLOpts(s.unidad_barras, s.unidad_linea, s.mismo_eje) });
+    ley = s.barras.map((b, i) => ({ label: b.label + (i === nb - 1 && !s.mismo_eje ? ' (eje izquierdo)' : ''), color: nb === 1 || i === 0 ? TEMA.principal_3 : TEMA.principal_contexto }))
+          .concat([{ label: s.linea_label + (s.mismo_eje ? '' : ' (eje derecho)'), color:TEMA.principal_1, linea:true }]);
     if (nb === 1 && tieneNeg(s.barras[0].full_y || s.barras[0].y)) extra = NEG_TXT;
   } else if (s.kind === 'combo_2lineas' || s.kind === 'combo_rezago') {
     const v0 = s.kind === 'combo_rezago' ? s.variantes[String(s.rezago_default)] : s;

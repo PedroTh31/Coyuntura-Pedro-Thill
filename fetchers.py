@@ -1452,4 +1452,7 @@ def traer(indicador: dict, start_date: str | None = None) -> pd.DataFrame:
     if fuente == "bcra_moneda":   # unidades por dólar, promedio mensual (monedas.py, ronda dic-26)
         import monedas
         return monedas.serie(indicador["moneda"], start_date)
+    if fuente == "bcra_cambiario":   # balance cambiario del BCRA, mensual (fuentes_cambiario.py, ronda dic-26)
+        import fuentes_cambiario
+        return fuentes_cambiario.serie(indicador["cuadro"], indicador["codigos"])
     raise ValueError(f"Fuente desconocida: {fuente}")
