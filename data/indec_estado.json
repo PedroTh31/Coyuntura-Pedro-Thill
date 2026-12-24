@@ -24,20 +24,6 @@
         "148.3_IREGULANAL_DICI_M_22:mensual"
       ],
       "fecha": "2026-12-15",
-      "hora": "14:42:24"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [
-        "148.3_IESTACINAL_DICI_M_25:interanual",
-        "148.3_IESTACINAL_DICI_M_25:mensual",
-        "148.3_INUCLEONAL_DICI_M_19:interanual",
-        "148.3_INUCLEONAL_DICI_M_19:mensual",
-        "148.3_IREGULANAL_DICI_M_22:interanual",
-        "148.3_IREGULANAL_DICI_M_22:mensual"
-      ],
-      "fecha": "2026-12-15",
       "hora": "17:42:31"
     },
     {
@@ -470,6 +456,13 @@
       ],
       "fecha": "2026-12-23",
       "hora": "20:34:52"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-24",
+      "hora": "06:36:17"
     }
   ],
   "fallback_dg_vacios": [],
