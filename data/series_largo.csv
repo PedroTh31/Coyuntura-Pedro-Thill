@@ -9935,6 +9935,7 @@
 2026-12-22,Brecha cambiaria (CCL/oficial),monetario_financiero,%,6.199395770392746
 2026-12-23,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
 2026-12-24,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
+2026-12-25,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -10781,6 +10782,7 @@
 2026-12-23,CER (Coeficiente de Estabilización de Referencia),mercados,índice,893.27415534958
 2026-12-24,CER (Coeficiente de Estabilización de Referencia),mercados,índice,893.70327815653
 2026-12-25,CER (Coeficiente de Estabilización de Referencia),mercados,índice,894.13260711115
+2026-12-26,CER (Coeficiente de Estabilización de Referencia),mercados,índice,894.56214231247
 2016-05-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.1
 2016-06-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.4
 2016-07-01,Canasta básica alimentaria (var. mensual),social,% mensual,3.2
@@ -14842,6 +14844,7 @@
 2026-12-22,Canje MEP/CCL,mercados,%,5.012845790762976
 2026-12-23,Canje MEP/CCL,mercados,%,5.303349167217841
 2026-12-24,Canje MEP/CCL,mercados,%,-9.202613023641648
+2026-12-25,Canje MEP/CCL,mercados,%,-9.202613023641648
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -30095,6 +30098,7 @@
 2026-12-22,Dólar CCL,monetario_financiero,$/USD (venta),1757.6
 2026-12-23,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2026-12-24,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
+2026-12-25,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -33074,6 +33078,7 @@
 2026-12-22,Dólar MEP,monetario_financiero,$/USD (venta),1673.7
 2026-12-23,Dólar MEP,monetario_financiero,$/USD (venta),1663.1
 2026-12-24,Dólar MEP,monetario_financiero,$/USD (venta),1928.8
+2026-12-25,Dólar MEP,monetario_financiero,$/USD (venta),1928.8
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -38909,6 +38914,7 @@
 2026-12-22,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-23,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-24,Dólar blue,monetario_financiero,$/USD (venta),1705.0
+2026-12-25,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -50822,6 +50828,7 @@
 2026-12-22,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-23,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-24,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
+2026-12-25,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2003-01-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,820.6392
 2003-02-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,811.659
 2003-03-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,1178.4488
@@ -121569,6 +121576,7 @@
 2026-12-22,Riesgo país (EMBI),monetario_financiero,puntos básicos,793.0
 2026-12-23,Riesgo país (EMBI),monetario_financiero,puntos básicos,792.0
 2026-12-24,Riesgo país (EMBI),monetario_financiero,puntos básicos,791.0
+2026-12-25,Riesgo país (EMBI),monetario_financiero,puntos básicos,791.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
@@ -148536,18 +148544,18 @@
 2025-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.534771337593352
 2025-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.325643379158066
 2025-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,10.223240349454986
-2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.80324742306238
+2025-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.803247423062402
 2025-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,14.407144916624226
 2025-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,15.318432255160875
 2025-07-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,22.325302769886022
 2025-08-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,53.827214933385314
 2025-09-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.940727634307432
-2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.313614460728857
+2025-10-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,21.31361446072888
 2025-11-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.658462105683487
 2025-12-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,8.773066814959973
 2026-01-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,11.79077445069947
 2026-02-28,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,9.770780566939496
-2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.8360395006492576
+2026-03-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,3.83603950064928
 2026-04-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.5411719288307637
 2026-05-31,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,0.415353165401422
 2026-06-30,Tasa real ex ante (TAMAR vs. REM 12 meses),monetario_financiero,% anual efectiva,1.6244372448223743
@@ -148561,18 +148569,18 @@
 2025-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-26.969167338468136
 2025-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-19.954501971641005
 2025-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-11.97695045858148
-2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341629
+2025-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-4.136115753341607
 2025-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.6109838298267083
 2025-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.10975111326629872
 2025-07-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,8.44505245558711
 2025-08-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,39.247927362843924
 2025-09-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,12.735035373599102
-2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.59970998543165
+2025-10-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,11.599709985431673
 2025-11-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.856419820739897
 2025-12-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-0.615850044825017
 2026-01-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,2.141815535780678
 2026-02-28,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,0.8637600551217206
-2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888557
+2026-03-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-3.055040043888535
 2026-04-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-5.723666956462692
 2026-05-31,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-7.034805059769456
 2026-06-30,"Tasa real ex post (TAMAR vs. inflación interanual, Fisher)",monetario_financiero,% anual efectiva,-6.901358239387423
@@ -149130,7 +149138,7 @@
 2026-08-01,Tipo de cambio real bilateral · China,monetario_financiero,índice,76.2606608947594
 2026-09-01,Tipo de cambio real bilateral · China,monetario_financiero,índice,76.20108897160418
 2026-10-01,Tipo de cambio real bilateral · China,monetario_financiero,índice,75.5266718156342
-2026-11-01,Tipo de cambio real bilateral · China,monetario_financiero,índice,76.33255333557335
+2026-11-01,Tipo de cambio real bilateral · China,monetario_financiero,índice,76.33255333557337
 2004-01-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,168.0887399715301
 2004-02-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,170.14421703686506
 2004-03-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,167.8944170302206
@@ -149405,7 +149413,7 @@
 2026-08-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,92.40177118835066
 2026-09-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,92.122805095205
 2026-10-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,91.19504847232523
-2026-11-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,91.8156790212229
+2026-11-01,Tipo de cambio real bilateral · Estados Unidos,monetario_financiero,índice,91.81567902122292
 2004-01-01,Tipo de cambio real bilateral · Zona Euro,monetario_financiero,índice,204.8298960427537
 2004-02-01,Tipo de cambio real bilateral · Zona Euro,monetario_financiero,índice,206.9839687247858
 2004-03-01,Tipo de cambio real bilateral · Zona Euro,monetario_financiero,índice,198.76675787840355
@@ -166302,7 +166310,7 @@
 2026-09-15,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.42762576864571
 2026-09-16,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.81977062890297
 2026-09-17,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.45304604175536
-2026-09-18,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.6980856288721
+2026-09-18,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.69808562887211
 2026-09-19,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.6585735941328
 2026-09-20,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.61907999193396
 2026-09-21,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,84.74723600748968
@@ -166327,7 +166335,7 @@
 2026-10-10,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.94351524005948
 2026-10-11,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.8922233474215
 2026-10-12,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.84096279559941
-2026-10-13,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.43176332309228
+2026-10-13,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.4317633230923
 2026-10-14,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.20402310909003
 2026-10-15,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.16822164981448
 2026-10-16,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.38298225552528
@@ -166374,7 +166382,7 @@
 2026-11-26,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,82.46859081310569
 2026-11-27,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.45509501006984
 2026-11-28,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.41070471975507
-2026-11-29,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.36633804091505
+2026-11-29,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.36633804091507
 2026-11-30,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.2850491766087
 2026-12-01,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.58702034331901
 2026-12-02,Tipo de cambio real multilateral (con estimación propia),monetario_financiero,índice,83.37808530441004
@@ -179388,3 +179396,4 @@
 2026-12-23,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.47
 2026-12-24,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.5
 2026-12-25,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.53
+2026-12-26,Índice para Contratos de Locación (ICL),precios,índice (30/06/2020 = 1),38.56
