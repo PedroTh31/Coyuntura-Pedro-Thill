@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1056,6 +1056,11 @@
      "titulo": "Estadísticas de productos industriales (EPI)"
     },
     {
+     "fecha": "2026-12-29",
+     "hora": "16:00",
+     "titulo": "Estadísticas de bolsillo. I Sector agropecuario"
+    },
+    {
      "fecha": "2026-12-30",
      "hora": "16:00",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Noviembre de 2026"
@@ -1064,11 +1069,26 @@
      "fecha": "2026-12-30",
      "hora": "16:00",
      "titulo": "INDEC Informa"
+    },
+    {
+     "fecha": "2026-12-30",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Septiembre de 2026"
+    },
+    {
+     "fecha": "2026-12-30",
+     "hora": "16:00",
+     "titulo": "Estadísticas de bolsillo II. Sector minero"
+    },
+    {
+     "fecha": "2026-12-30",
+     "hora": "16:00",
+     "titulo": "Estadísticas de bolsillo. III Sector manufacturero. Elaboración de alimentos y bebidas"
     }
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-05",
@@ -1196,6 +1216,11 @@
      "titulo": "INDEC Informa"
     },
     {
+     "fecha": "2027-01-28",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Octubre y noviembre de 2026"
+    },
+    {
      "fecha": "2027-01-29",
      "hora": "16:00",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Diciembre de 2026"
@@ -1203,7 +1228,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1349,11 +1374,16 @@
      "fecha": "2027-02-26",
      "hora": "16:00",
      "titulo": "INDEC Informa"
+    },
+    {
+     "fecha": "2027-02-26",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Diciembre de 2026"
     }
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1511,6 +1541,11 @@
      "titulo": "INDEC Informa"
     },
     {
+     "fecha": "2027-03-30",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Enero de 2027"
+    },
+    {
      "fecha": "2027-03-31",
      "hora": "16:00",
      "titulo": "Incidencia de la pobreza y la indigencia en 31 aglomerados urbanos. Segundo semestre de 2026"
@@ -1528,7 +1563,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-28T11:30:45-03:00",
+   "bajado": "2026-12-28T14:30:47-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-06",
@@ -1659,6 +1694,11 @@
      "fecha": "2027-04-28",
      "hora": "16:00",
      "titulo": "INDEC Informa"
+    },
+    {
+     "fecha": "2027-04-28",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Febrero de 2027"
     },
     {
      "fecha": "2027-04-29",
