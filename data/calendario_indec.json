@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1038,16 +1038,19 @@
     {
      "fecha": "2026-12-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/super_12_26020AB6A3C5.pdf",
      "titulo": "Encuesta de supermercados. Octubre de 2026"
     },
     {
      "fecha": "2026-12-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/autoservicios_mayoristas_12_26E1CC3F3A47.pdf",
      "titulo": "Encuesta de autoservicios mayoristas. Octubre de 2026"
     },
     {
      "fecha": "2026-12-28",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/com_12_26020AB6A3C5.pdf",
      "titulo": "Encuesta nacional de centros de compras. Octubre de 2026"
     },
     {
@@ -1088,7 +1091,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-05",
@@ -1228,7 +1231,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1383,7 +1386,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1563,7 +1566,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-28T14:30:47-03:00",
+   "bajado": "2026-12-28T17:27:01-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-06",
