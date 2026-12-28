@@ -15,13 +15,6 @@
     {
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
-      "fallbacks": [],
-      "fecha": "2026-12-17",
-      "hora": "06:38:10"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
       "fallbacks": [
         "148.3_IESTACINAL_DICI_M_25:interanual",
         "148.3_IESTACINAL_DICI_M_25:mensual",
@@ -477,6 +470,13 @@
       ],
       "fecha": "2026-12-27",
       "hora": "06:42:37"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-28",
+      "hora": "06:35:50"
     }
   ],
   "fallback_dg_vacios": [],
