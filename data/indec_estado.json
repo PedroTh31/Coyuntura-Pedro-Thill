@@ -16,20 +16,6 @@
       "disparo": "workflow_dispatch",
       "error_autenticacion": false,
       "fallbacks": [
-        "148.3_IESTACINAL_DICI_M_25:interanual",
-        "148.3_IESTACINAL_DICI_M_25:mensual",
-        "148.3_INUCLEONAL_DICI_M_19:interanual",
-        "148.3_INUCLEONAL_DICI_M_19:mensual",
-        "148.3_IREGULANAL_DICI_M_22:interanual",
-        "148.3_IREGULANAL_DICI_M_22:mensual"
-      ],
-      "fecha": "2026-12-18",
-      "hora": "11:43:50"
-    },
-    {
-      "disparo": "workflow_dispatch",
-      "error_autenticacion": false,
-      "fallbacks": [
         "11.3_AGCS_2004_M_41",
         "11.3_CMMR_2004_M_10",
         "11.3_C_2004_M_60",
@@ -477,6 +463,13 @@
       "fallbacks": [],
       "fecha": "2026-12-29",
       "hora": "00:22:35"
+    },
+    {
+      "disparo": "workflow_dispatch",
+      "error_autenticacion": false,
+      "fallbacks": [],
+      "fecha": "2026-12-29",
+      "hora": "06:36:17"
     }
   ],
   "fallback_dg_vacios": [],

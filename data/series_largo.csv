@@ -9940,6 +9940,7 @@
 2026-12-25,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
 2026-12-26,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
 2026-12-27,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
+2026-12-28,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.347432024169185
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -14853,6 +14854,7 @@
 2026-12-25,Canje MEP/CCL,mercados,%,5.196451204055763
 2026-12-26,Canje MEP/CCL,mercados,%,5.196451204055763
 2026-12-27,Canje MEP/CCL,mercados,%,5.196451204055763
+2026-12-28,Canje MEP/CCL,mercados,%,5.538740920096852
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -30113,6 +30115,7 @@
 2026-12-25,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2026-12-26,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2026-12-27,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
+2026-12-28,Dólar CCL,monetario_financiero,$/USD (venta),1743.5
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -33095,6 +33098,7 @@
 2026-12-25,Dólar MEP,monetario_financiero,$/USD (venta),1664.79
 2026-12-26,Dólar MEP,monetario_financiero,$/USD (venta),1664.79
 2026-12-27,Dólar MEP,monetario_financiero,$/USD (venta),1664.79
+2026-12-28,Dólar MEP,monetario_financiero,$/USD (venta),1652.0
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -38933,6 +38937,7 @@
 2026-12-25,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-26,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-27,Dólar blue,monetario_financiero,$/USD (venta),1705.0
+2026-12-28,Dólar blue,monetario_financiero,$/USD (venta),1720.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -50850,6 +50855,7 @@
 2026-12-25,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-26,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-27,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
+2026-12-28,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2003-01-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,820.6392
 2003-02-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,811.659
 2003-03-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,1178.4488

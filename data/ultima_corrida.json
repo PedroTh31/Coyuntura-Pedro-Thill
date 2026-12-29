@@ -1,6 +1,6 @@
 {
   "fecha": "2026-12-29",
-  "hora": "00:25:06",
+  "hora": "06:39:26",
   "zona": "America/Argentina/Buenos_Aires",
   "estado": "ok",
   "modo": "liviana",
@@ -21,7 +21,6 @@
     "Dólar CCL",
     "Dólar MEP",
     "Dólar blue",
-    "Dólar mayorista (A3500)",
     "Dólar oficial",
     "Liquidez de los bancos (% de los depósitos)",
     "Liquidez de los bancos: en pesos",
@@ -31,11 +30,6 @@
     "Líneas del exterior: financieras",
     "Reservas internacionales (BCRA)",
     "Riesgo país (EMBI)",
-    "S&P MERVAL",
-    "Spread GD30 vs. Treasury de igual duración",
-    "TIR AL30 (USD)",
-    "TIR GD30 (USD)",
-    "TIR GD35 (USD)",
     "Tasa BADLAR (bancos privados)",
     "Tasa TAMAR (total bancos)",
     "Tasa TAMAR bancos privados (bonos duales)",
@@ -46,25 +40,17 @@
     "Tasa de política monetaria (BCRA)",
     "Tipo de cambio real multilateral"
   ],
-  "disparo": "schedule",
+  "disparo": "workflow_dispatch",
   "por_fuente": {
     "argentinadatos": {
       "ok": 1,
       "falla": 0
     },
     "bcra": {
-      "ok": 17,
+      "ok": 16,
       "falla": 0
     },
     "bcra_itcrm": {
-      "ok": 1,
-      "falla": 0
-    },
-    "bono_usd": {
-      "ok": 3,
-      "falla": 0
-    },
-    "byma": {
       "ok": 1,
       "falla": 0
     },
@@ -73,10 +59,6 @@
       "falla": 0
     },
     "calculo:ratio": {
-      "ok": 1,
-      "falla": 0
-    },
-    "calculo:spread_bono_ust": {
       "ok": 1,
       "falla": 0
     },
@@ -95,7 +77,10 @@
   "datos_gob_csv_descartados": {},
   "trabajo_ripte": null,
   "mercados": {
-    "bono_usd:AL30": {
+    "extra:Muro de vencimientos (AL30/GD30/GD35)": {
+      "estado": "ok"
+    },
+    "bono_usd:AL29": {
       "byma_cruce": {
         "dias": 115,
         "distintos": 0
@@ -106,52 +91,7 @@
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
       "difs_mae": 0
     },
-    "bono_usd:GD30": {
-      "byma_cruce": {
-        "dias": 115,
-        "distintos": 0
-      },
-      "filas": 1278,
-      "desde": "2021-09-24",
-      "ultimo": "2026-12-28",
-      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-      "difs_mae": 0
-    },
-    "bono_usd:GD35": {
-      "byma_cruce": {
-        "dias": 115,
-        "distintos": 0
-      },
-      "filas": 1277,
-      "desde": "2021-09-27",
-      "ultimo": "2026-12-28",
-      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
-      "difs_mae": 0
-    },
-    "ust:6 Mo": {
-      "fuente": "tesoro",
-      "ultimo": "2026-12-28"
-    },
-    "ust:1 Yr": {
-      "fuente": "tesoro",
-      "ultimo": "2026-12-28"
-    },
-    "ust:2 Yr": {
-      "fuente": "tesoro",
-      "ultimo": "2026-12-28"
-    },
-    "ust:3 Yr": {
-      "fuente": "tesoro",
-      "ultimo": "2026-12-28"
-    },
-    "ust:5 Yr": {
-      "fuente": "tesoro",
-      "ultimo": "2026-12-28"
-    },
-    "extra:Muro de vencimientos (AL30/GD30/GD35)": {
-      "estado": "ok"
-    },
-    "bono_usd:AL29": {
+    "bono_usd:AL30": {
       "byma_cruce": {
         "dias": 115,
         "distintos": 0
@@ -201,6 +141,28 @@
         "distintos": 0
       },
       "filas": 1274,
+      "desde": "2021-09-27",
+      "ultimo": "2026-12-28",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD30": {
+      "byma_cruce": {
+        "dias": 115,
+        "distintos": 0
+      },
+      "filas": 1278,
+      "desde": "2021-09-24",
+      "ultimo": "2026-12-28",
+      "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
+      "difs_mae": 0
+    },
+    "bono_usd:GD35": {
+      "byma_cruce": {
+        "dias": 115,
+        "distintos": 0
+      },
+      "filas": 1277,
       "desde": "2021-09-27",
       "ultimo": "2026-12-28",
       "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
