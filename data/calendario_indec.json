@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1056,11 +1056,13 @@
     {
      "fecha": "2026-12-29",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/economia/epi_12_26.pdf",
      "titulo": "Estadísticas de productos industriales (EPI)"
     },
     {
      "fecha": "2026-12-29",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/economia/estadisticas_bolsillo_1_2026.pdf",
      "titulo": "Estadísticas de bolsillo. I Sector agropecuario"
     },
     {
@@ -1091,7 +1093,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-05",
@@ -1231,7 +1233,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1386,7 +1388,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1566,7 +1568,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-29T14:30:46-03:00",
+   "bajado": "2026-12-29T17:30:53-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-06",
