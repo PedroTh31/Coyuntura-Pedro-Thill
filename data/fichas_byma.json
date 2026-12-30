@@ -709,6 +709,26 @@
 "interes": "Se pagarán intereses a la tasa TAMAR Privada más un margen fijo del 5,50% nominal anual, los días 21 de noviembre de 2026, 21 de enero de 2027 y 29 de marzo de 2027.",
 "moneda": "Pesos"
 },
+"BU3M7": {
+"codigoIsin": "AR0470591394",
+"denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DEL CHUBUT SERIE CXXVI EN PESOS A 101 DIAS VTO. 29.03.2027",
+"emisor": "Provincia del Chubut",
+"fechaEmision": "2026-12-18 00:00:00.0",
+"fechaVencimiento": "2027-03-29 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Se pagarán intereses en pesos a la tasa de interés que resulte mayor entre a) la tasa fija del 29,79% nominal anual, y b) la tasa TAMAR Privada más un margen fijo del 5,50% nominal anual, pagaderos ak vencimiento",
+"moneda": "Pesos"
+},
+"BUA27": {
+"codigoIsin": "AR0322025427",
+"denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DEL CHUBUT SERIE CXXV EN PESOS A 140 DÍAS VENCIMIENTO 19.04.2027",
+"emisor": "Provincia del Chubut",
+"fechaEmision": "2026-11-30 00:00:00.0",
+"fechaVencimiento": "2027-04-19 00:00:00.0",
+"formaAmortizacion": "Integra al vencimiento",
+"interes": "Se pagarán intereses a la tasa TAMAR Privada más un margen fijo del 5,50% nominal\nanual. Fechas de pago: el 4 de enero de 2027, el 8 de febrero de 2027, el 15 de marzo de 2027 y el 19\nde abril de 2027.",
+"moneda": "Pesos"
+},
 "BUE27": {
 "codigoIsin": "AR0478861831",
 "denominacion": "LETRAS DEL TESORO DE LA PROVINCIA DEL CHUBUT SERIE CXXIII EN PESOS A 97 DÍAS VENCIMIENTO 12.01.2027",
@@ -1207,6 +1227,16 @@
 "fechaVencimiento": "2028-05-20 00:00:00.0",
 "formaAmortizacion": "El capital será amortizado en 2 pagos iguales. El primer pago de amortización\nequivalente al 50% se realizará a los 12 meses desde la Fecha de emisión y el segundo pago\nequivalente al 50% se efectuará en la Fecha de Vencimiento.",
 "interes": "Tasa Tamar Bancos Privados más un Margen de corte que será determinado en el proceso\nlicitatorio. Los intereses serán pagaderos trimestralmente en las fechas que se indiquen en el Aviso de resultados ",
+"moneda": "Pesos"
+},
+"ISG29": {
+"codigoIsin": "AR0612049277",
+"denominacion": "BONOS DE INFRAESTRUCTURA DE SAN ISIDRO",
+"emisor": "Municipalidad de San Isidro",
+"fechaEmision": "2026-08-18 00:00:00.0",
+"fechaVencimiento": "2029-08-18 00:00:00.0",
+"formaAmortizacion": "INTEGRA AL VENCIMIENTO ",
+"interes": "Se pagarán intereses en forma trimestral a la Tasa Tamar Bancos Privados más un margen fijo del\n7% nominal anual, en las siguientes fechas: 18 de noviembre de 2026, 18 de febrero de 2027, 18 de mayo\nde 2027, 18 de agosto de 2027, 18 de noviembre de 2027, 18 de febrero de 2028, 18 de mayo de 2028, 18\nde agosto de 2028, 18 de noviembre de 2028, 18 de febrero de 2029, 18 de mayo de 2029 y 18 de agosto\nde 2029.\n",
 "moneda": "Pesos"
 },
 "M10Y7": {
