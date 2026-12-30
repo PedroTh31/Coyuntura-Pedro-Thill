@@ -131,7 +131,7 @@
    ]
   },
   "2026-08": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-08-03",
@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1068,32 +1068,37 @@
     {
      "fecha": "2026-12-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/dotacion_personal_apn_12_2613B683799B.pdf",
      "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Noviembre de 2026"
     },
     {
      "fecha": "2026-12-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/publicaciones/indecinforma/indec_informa_12_26.pdf",
      "titulo": "INDEC Informa"
     },
     {
      "fecha": "2026-12-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/uploads/informesdeprensa/eoh_12_267E23DFD136.pdf",
      "titulo": "Encuesta de ocupación hotelera (EOH). Septiembre de 2026"
     },
     {
      "fecha": "2026-12-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/economia/estadisticas_bolsillo_2_2026.pdf",
      "titulo": "Estadísticas de bolsillo II. Sector minero"
     },
     {
      "fecha": "2026-12-30",
      "hora": "16:00",
+     "link": "https://www.indec.gob.ar/ftp/cuadros/economia/estadisticas_bolsillo_3_2026.pdf",
      "titulo": "Estadísticas de bolsillo. III Sector manufacturero. Elaboración de alimentos y bebidas"
     }
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-05",
@@ -1233,7 +1238,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1388,7 +1393,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1568,7 +1573,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-30T14:22:42-03:00",
+   "bajado": "2026-12-30T17:30:42-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-06",

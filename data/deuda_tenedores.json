@@ -1,10 +1,10 @@
 {
  "links": {
-  "fecha": "2026-06-30",
-  "xlsx": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-06-2026_0.xlsx",
-  "pdf": "https://www.argentina.gob.ar/sites/default/files/presentacion_grafica_2do_trim_26.pdf"
+  "fecha": "2026-09-30",
+  "xlsx": "https://www.argentina.gob.ar/sites/default/files/deuda_publica_30-09-2026_1.xlsx",
+  "pdf": "https://www.argentina.gob.ar/sites/default/files/presentacion_grafica_3er_trim_26.pdf"
  },
- "fecha": "2026-06-30",
+ "fecha": "2026-09-30",
  "titulos": [
   {
    "denominacion": "BONO GLOBAL/U$S/STEP UP/09-07-2030",
@@ -89,21 +89,27 @@
    "ley": "ARG",
    "vencimiento": "2028-10-31",
    "vno_miles": 2000369.685
+  },
+  {
+   "denominacion": "BONTE/U$S/6,00%/31-10-2029",
+   "ley": "ARG",
+   "vencimiento": "2029-10-31",
+   "vno_miles": 1225915.864
   }
  ],
  "acreedores": {
   "publico": {
-   "musd": 197213.0,
-   "pct": 41.6
+   "musd": 201541.0,
+   "pct": 41.4
   },
   "privado": {
-   "musd": 177738.0,
-   "pct": 37.5
+   "musd": 187078.0,
+   "pct": 38.4
   },
   "total": {
-   "musd": 474198.0,
+   "musd": 486601.0,
    "pct": 100.0
   },
-  "fecha": "2026-06-30"
+  "fecha": "2026-09-30"
  }
 }

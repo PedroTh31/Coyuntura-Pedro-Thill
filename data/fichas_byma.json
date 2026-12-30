@@ -2139,6 +2139,16 @@
 "interes": "Cero cupon",
 "moneda": "Pesos"
 },
+"TY27P": {
+"codigoIsin": "ARARGE320C91",
+"denominacion": "BONO DEL TESORO NACIONAL EN PESOS VENCIMIENTO 23 DE MAYO DE 2027",
+"emisor": "Gobierno Nacional",
+"fechaEmision": "2022-05-23 00:00:00.0",
+"fechaVencimiento": "2027-05-23 00:00:00.0",
+"formaAmortizacion": "Se efectuará en 4 cuotas anuales y consecutivas del 25% cada una, a partir del 23 de mayo de 2024",
+"interes": "Se abonará la tasa que sea la menor de: i) La tasa fija del 43,25% o ii) 1% anual más la tasa directa resultante entre el Coeficiente de Estabilización de Referencia (CER), informado por el BCRA, correspondiente al período transcurrido entre los 10 días hábiles anteriores a la fecha de emisión y los 10 días hábiles anteriores a la fecha de vencimiento del servicio de interés correspondiente.\nLos intereses serán pagaderos por semestre vencido los días 23 de noviembre y 23 de mayo de cada año hasta el vencimiento y serán calculados sobre la base de meses de 30 días y años de 360 días (30/360).",
+"moneda": "Pesos"
+},
 "TY30D": {
 "codigoIsin": "AR0193433734",
 "denominacion": "BONO DEL TESORO NACIONAL EN PESOS A TASA FIJA CON VENCIMIENTO 30 DE MAYO DE 2030",
