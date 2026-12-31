@@ -1,7 +1,7 @@
 {
  "anunciados": {
   "banxico": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-08",
@@ -161,7 +161,7 @@
    ]
   },
   "bce": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-12-17",
@@ -251,7 +251,7 @@
    ]
   },
   "bcra": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-07",
@@ -521,15 +521,15 @@
    ]
   },
   "bcra_com": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": []
   },
   "bcra_com_c": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": []
   },
   "bea": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2025-01-30",
@@ -1024,11 +1024,11 @@
    ]
   },
   "bls": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": []
   },
   "boe": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-02-05",
@@ -1113,7 +1113,7 @@
    ]
   },
   "boj": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-23",
@@ -1198,7 +1198,7 @@
    ]
   },
   "census": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-14",
@@ -1378,7 +1378,7 @@
    ]
   },
   "copom": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2018-12-12",
@@ -2113,7 +2113,7 @@
    ]
   },
   "deuda": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-15",
@@ -2190,7 +2190,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2025-01-29",
@@ -2315,7 +2315,7 @@
    ]
   },
   "hacienda": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "fecha": "2026-01-02",
@@ -2464,7 +2464,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": [
     {
      "ciclo": "2026-01-14",
@@ -2883,13 +2883,13 @@
    ]
   },
   "utdt": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "eventos": []
   }
  },
  "publicados": {
   "bcra_com": {
-   "bajado": "2026-12-30T17:30:55-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-11-20",
@@ -3324,6 +3324,16 @@
     {
      "fecha": "2026-12-30",
      "hora": null,
+     "numero": 8539,
+     "tipo": "A",
+     "titulo": "Comunicación “A” 8539: Colocación de fondos del Fondo de Garantía de Sustentabilidad en entidades financieras. Depósitos a plazo fijo en pes…",
+     "titulo_en": "BCRA Communication “A” 8539 (in Spanish): Colocación de fondos del Fondo de Garantía de Sustentabilidad en entidades financieras. Depósitos a plazo fijo en pes…",
+     "titulo_fuente": "Colocación de fondos del Fondo de Garantía de Sustentabilidad en entidades financieras. Depósitos a plazo fijo en pes…",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/A8539.pdf"
+    },
+    {
+     "fecha": "2026-12-30",
+     "hora": null,
      "numero": 13280,
      "tipo": "B",
      "titulo": "Comunicación “B” 13280: Cuentas Corrientes, Especiales y Restringidas abiertas en el BCRA en pesos y en moneda extranjera",
@@ -3334,7 +3344,7 @@
    ]
   },
   "bcra_com_c": {
-   "bajado": "2026-12-30T17:30:55-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-12-03",
@@ -4265,11 +4275,21 @@
      "titulo_en": "BCRA Communication “C” 102695 (in Spanish): Aplicativos correspondientes a las normas sobre “Autorización y composición del capital de entidades financieras” y “…",
      "titulo_fuente": "Aplicativos correspondientes a las normas sobre “Autorización y composición del capital de entidades financieras” y “…",
      "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102695.pdf"
+    },
+    {
+     "fecha": "2026-12-30",
+     "hora": null,
+     "numero": 102696,
+     "tipo": "C",
+     "titulo": "Comunicación “C” 102696: Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_en": "BCRA Communication “C” 102696 (in Spanish): Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "titulo_fuente": "Tasas de interés por depósitos, TIM y series Com. A 1828, Ley 27.802 (art. 55a), Comunicado 14290 y Com. A 7847",
+     "url": "https://www.bcra.gob.ar/archivos/Pdfs/comytexord/C102696.pdf"
     }
    ]
   },
   "bls": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-12-10",
@@ -4284,7 +4304,7 @@
    ]
   },
   "fed": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "items": [
     {
      "fecha": "2026-05-20",
@@ -4366,7 +4386,7 @@
    ]
   },
   "tesoro": {
-   "bajado": "2026-12-31T06:31:02-03:00",
+   "bajado": "2026-12-31T11:31:05-03:00",
    "items": [
     {
      "ciclo": "2026-09-11",

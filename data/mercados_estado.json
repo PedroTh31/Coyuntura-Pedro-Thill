@@ -1,6 +1,9 @@
 {
-  "activas": [],
+  "activas": [
+    "extra:Muro de vencimientos (AL30/GD30/GD35)"
+  ],
   "avisos": {
+    "extra:Muro de vencimientos (AL30/GD30/GD35)": "2026-12-31",
     "ust:1 Yr:h15": "2026-12-02",
     "ust:2 Yr:h15": "2026-12-02",
     "ust:3 Yr:h15": "2026-12-02",
@@ -17,7 +20,7 @@
           "distintos": 0
         },
         "desde": "2021-09-23",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1280,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -28,7 +31,7 @@
           "distintos": 0
         },
         "desde": "2021-09-23",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1281,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -39,7 +42,7 @@
           "distintos": 0
         },
         "desde": "2021-09-23",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1281,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -50,7 +53,7 @@
           "distintos": 0
         },
         "desde": "2021-09-23",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1281,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -61,7 +64,7 @@
           "distintos": 0
         },
         "desde": "2021-09-23",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1280,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec676-4_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -72,7 +75,7 @@
           "distintos": 0
         },
         "desde": "2021-09-27",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1276,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -83,7 +86,7 @@
           "distintos": 0
         },
         "desde": "2021-09-24",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1280,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -94,7 +97,7 @@
           "distintos": 0
         },
         "desde": "2021-09-27",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1279,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -105,7 +108,7 @@
           "distintos": 0
         },
         "desde": "2021-09-30",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1262,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -116,7 +119,7 @@
           "distintos": 0
         },
         "desde": "2021-09-30",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1269,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
@@ -127,13 +130,14 @@
           "distintos": 0
         },
         "desde": "2021-11-10",
-        "difs_mae": 0,
+        "difs_mae": 1,
         "filas": 1237,
         "flujo": "https://www.argentina.gob.ar/normativa/341150_dec701_pdf/archivo",
         "ultimo": "2026-12-30"
       },
       "extra:Muro de vencimientos (AL30/GD30/GD35)": {
-        "estado": "ok"
+        "estado": "respaldo",
+        "fecha": "2026-12-31"
       },
       "ust:1 Yr": {
         "fuente": "tesoro",
