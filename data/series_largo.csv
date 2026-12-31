@@ -9946,6 +9946,7 @@
 2026-12-27,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.81873111782476
 2026-12-28,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.347432024169185
 2026-12-29,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.202416918428998
+2026-12-30,Brecha cambiaria (CCL/oficial),monetario_financiero,%,5.776435045317219
 2024-09-01,CER (Coeficiente de Estabilización de Referencia),mercados,índice,451.70529028732
 2024-09-02,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.27714239956
 2024-09-03,CER (Coeficiente de Estabilización de Referencia),mercados,índice,452.84971846798
@@ -14863,6 +14864,7 @@
 2026-12-27,Canje MEP/CCL,mercados,%,5.196451204055763
 2026-12-28,Canje MEP/CCL,mercados,%,5.538740920096852
 2026-12-29,Canje MEP/CCL,mercados,%,5.348823137895553
+2026-12-30,Canje MEP/CCL,mercados,%,4.983508245877055
 1950-01-01,Capital (ARKLEMS),real,índice,227652.28463972855
 1951-01-01,Capital (ARKLEMS),real,índice,239405.36488435263
 1952-01-01,Capital (ARKLEMS),real,índice,248576.70418437666
@@ -22987,6 +22989,7 @@
 2026-12-22,Depósitos del Gobierno en el BCRA en dólares,monetario_financiero,millones de USD,1651.746905309125
 2026-12-23,Depósitos del Gobierno en el BCRA en dólares,monetario_financiero,millones de USD,2243.3791662861167
 2026-12-24,Depósitos del Gobierno en el BCRA en dólares,monetario_financiero,millones de USD,2301.1707819923545
+2026-12-28,Depósitos del Gobierno en el BCRA en dólares,monetario_financiero,millones de USD,2144.2813356597194
 2024-01-02,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,857.266
 2024-01-03,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,856.772
 2024-01-04,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,849.265
@@ -23707,6 +23710,7 @@
 2026-12-22,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,3621.059
 2026-12-23,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,3621.2960000000003
 2026-12-24,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,3619.667
+2026-12-28,Depósitos del Gobierno en el BCRA en pesos,monetario_financiero,miles de millones de $,3890.7380000000003
 2024-09-02,Depósitos: sector privado en dólares,mercados,millones de USD,18584341.5
 2024-09-03,Depósitos: sector privado en dólares,mercados,millones de USD,18763688.1555
 2024-09-04,Depósitos: sector privado en dólares,mercados,millones de USD,18919144.5
@@ -24238,16 +24242,16 @@
 2026-11-11,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66397719.556
 2026-11-12,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66185088.928
 2026-11-13,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66428075.7504
-2026-11-16,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66541417.5348
+2026-11-16,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66549165.9008
 2026-11-17,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),66865268.0652
 2026-11-18,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),67270895.6017
-2026-11-19,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),67461744.1666
+2026-11-19,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),67460181.1773
 2026-11-20,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),68465884.5968
 2026-11-24,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),69557063.7857
 2026-11-25,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70703692.4412
 2026-11-26,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70366209.312
 2026-11-27,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),70464122.8032
-2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71087918.022
+2026-11-30,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71086309.5525
 2026-12-01,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71572305.7063
 2026-12-02,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71495661.5145
 2026-12-03,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),71630113.7344
@@ -24263,6 +24267,7 @@
 2026-12-21,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),73720785.041
 2026-12-22,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),73827906.399
 2026-12-23,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),73982916.528
+2026-12-24,Depósitos: sector privado en dólares,mercados,millones de $ (dólares valuados en pesos),74075324.1819
 2024-09-02,Depósitos: sector privado en pesos,mercados,millones de $,62225.998
 2024-09-03,Depósitos: sector privado en pesos,mercados,millones de $,62295.011
 2024-09-04,Depósitos: sector privado en pesos,mercados,millones de $,62799.001
@@ -24787,23 +24792,23 @@
 2026-10-28,Depósitos: sector privado en pesos,mercados,miles de millones de $,124531.564
 2026-10-29,Depósitos: sector privado en pesos,mercados,miles de millones de $,126795.883
 2026-10-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,130425.804
-2026-11-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,129010.018
-2026-11-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,129022.38
-2026-11-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,129721.579
-2026-11-05,Depósitos: sector privado en pesos,mercados,miles de millones de $,131598.054
-2026-11-11,Depósitos: sector privado en pesos,mercados,miles de millones de $,128702.572
-2026-11-12,Depósitos: sector privado en pesos,mercados,miles de millones de $,129005.861
-2026-11-13,Depósitos: sector privado en pesos,mercados,miles de millones de $,128800.925
-2026-11-16,Depósitos: sector privado en pesos,mercados,miles de millones de $,126378.804
-2026-11-17,Depósitos: sector privado en pesos,mercados,miles de millones de $,126379.882
-2026-11-18,Depósitos: sector privado en pesos,mercados,miles de millones de $,126408.16
-2026-11-19,Depósitos: sector privado en pesos,mercados,miles de millones de $,126323.119
-2026-11-20,Depósitos: sector privado en pesos,mercados,miles de millones de $,126848.841
-2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126677.503
-2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127261.198
+2026-11-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,129008.345
+2026-11-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,129029.136
+2026-11-04,Depósitos: sector privado en pesos,mercados,miles de millones de $,129722.511
+2026-11-05,Depósitos: sector privado en pesos,mercados,miles de millones de $,131598.334
+2026-11-11,Depósitos: sector privado en pesos,mercados,miles de millones de $,128703.98
+2026-11-12,Depósitos: sector privado en pesos,mercados,miles de millones de $,129006.274
+2026-11-13,Depósitos: sector privado en pesos,mercados,miles de millones de $,128801.183
+2026-11-16,Depósitos: sector privado en pesos,mercados,miles de millones de $,126375.963
+2026-11-17,Depósitos: sector privado en pesos,mercados,miles de millones de $,126379.29400000001
+2026-11-18,Depósitos: sector privado en pesos,mercados,miles de millones de $,126408.189
+2026-11-19,Depósitos: sector privado en pesos,mercados,miles de millones de $,126323.24500000001
+2026-11-20,Depósitos: sector privado en pesos,mercados,miles de millones de $,126915.077
+2026-11-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,126705.45300000001
+2026-11-25,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.965
 2026-11-26,Depósitos: sector privado en pesos,mercados,miles de millones de $,127254.262
-2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129887.164
-2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132447.915
+2026-11-27,Depósitos: sector privado en pesos,mercados,miles de millones de $,129887.852
+2026-11-30,Depósitos: sector privado en pesos,mercados,miles de millones de $,132430.278
 2026-12-01,Depósitos: sector privado en pesos,mercados,miles de millones de $,132545.1
 2026-12-02,Depósitos: sector privado en pesos,mercados,miles de millones de $,132509.001
 2026-12-03,Depósitos: sector privado en pesos,mercados,miles de millones de $,133275.077
@@ -24813,12 +24818,13 @@
 2026-12-11,Depósitos: sector privado en pesos,mercados,miles de millones de $,130581.462
 2026-12-14,Depósitos: sector privado en pesos,mercados,miles de millones de $,129799.754
 2026-12-15,Depósitos: sector privado en pesos,mercados,miles de millones de $,131354.783
-2026-12-16,Depósitos: sector privado en pesos,mercados,miles de millones de $,132384.59
+2026-12-16,Depósitos: sector privado en pesos,mercados,miles de millones de $,132338.614
 2026-12-17,Depósitos: sector privado en pesos,mercados,miles de millones de $,134539.526
 2026-12-18,Depósitos: sector privado en pesos,mercados,miles de millones de $,136666.214
-2026-12-21,Depósitos: sector privado en pesos,mercados,miles de millones de $,135559.903
+2026-12-21,Depósitos: sector privado en pesos,mercados,miles de millones de $,135569.284
 2026-12-22,Depósitos: sector privado en pesos,mercados,miles de millones de $,136927.67
-2026-12-23,Depósitos: sector privado en pesos,mercados,miles de millones de $,138306.9
+2026-12-23,Depósitos: sector privado en pesos,mercados,miles de millones de $,138311.56
+2026-12-24,Depósitos: sector privado en pesos,mercados,miles de millones de $,138122.09100000001
 2024-08-31,Depósitos: sector privado no financiero,monetario_financiero,millones de $,80770.784
 2024-09-30,Depósitos: sector privado no financiero,mercados,millones de $,95737.364
 2024-10-31,Depósitos: sector privado no financiero,mercados,millones de $,103708.705
@@ -30129,6 +30135,7 @@
 2026-12-27,Dólar CCL,monetario_financiero,$/USD (venta),1751.3
 2026-12-28,Dólar CCL,monetario_financiero,$/USD (venta),1743.5
 2026-12-29,Dólar CCL,monetario_financiero,$/USD (venta),1741.1
+2026-12-30,Dólar CCL,monetario_financiero,$/USD (venta),1750.6
 2018-10-29,Dólar MEP,monetario_financiero,$/USD (venta),36.97
 2018-10-30,Dólar MEP,monetario_financiero,$/USD (venta),36.63
 2018-10-31,Dólar MEP,monetario_financiero,$/USD (venta),35.93
@@ -33113,6 +33120,7 @@
 2026-12-27,Dólar MEP,monetario_financiero,$/USD (venta),1664.79
 2026-12-28,Dólar MEP,monetario_financiero,$/USD (venta),1652.0
 2026-12-29,Dólar MEP,monetario_financiero,$/USD (venta),1652.7
+2026-12-30,Dólar MEP,monetario_financiero,$/USD (venta),1667.5
 2011-01-03,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar blue,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar blue,monetario_financiero,$/USD (venta),4.0
@@ -38953,6 +38961,7 @@
 2026-12-27,Dólar blue,monetario_financiero,$/USD (venta),1705.0
 2026-12-28,Dólar blue,monetario_financiero,$/USD (venta),1720.0
 2026-12-29,Dólar blue,monetario_financiero,$/USD (venta),1720.0
+2026-12-30,Dólar blue,monetario_financiero,$/USD (venta),1715.0
 2002-03-04,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0083
 2002-03-05,Dólar mayorista (A3500),monetario_financiero,$/USD,1.9917
 2002-03-06,Dólar mayorista (A3500),monetario_financiero,$/USD,2.0508
@@ -45033,6 +45042,7 @@
 2026-12-24,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.9277
 2026-12-28,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.996
 2026-12-29,Dólar mayorista (A3500),monetario_financiero,$/USD,1629.9718
+2026-12-30,Dólar mayorista (A3500),monetario_financiero,$/USD,1628.805
 2011-01-03,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-04,Dólar oficial,monetario_financiero,$/USD (venta),4.0
 2011-01-05,Dólar oficial,monetario_financiero,$/USD (venta),4.0
@@ -50873,6 +50883,7 @@
 2026-12-27,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-28,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2026-12-29,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
+2026-12-30,Dólar oficial,monetario_financiero,$/USD (venta),1655.0
 2003-01-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,820.6392
 2003-02-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,811.659
 2003-03-01,Dólares del sector privado: compras,monetario_financiero,millones de USD,1178.4488
@@ -80934,7 +80945,7 @@
 2026-06-25,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.07
 2026-06-26,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.56
 2026-06-29,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.76
-2026-06-30,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.65
+2026-06-30,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.64
 2026-07-01,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.24
 2026-07-02,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.12
 2026-07-03,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.39
@@ -80975,7 +80986,7 @@
 2026-08-26,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.24
 2026-08-27,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.64
 2026-08-28,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,43.94
-2026-08-31,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.54
+2026-08-31,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.52
 2026-09-01,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.49
 2026-09-02,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.44
 2026-09-03,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.12
@@ -81019,23 +81030,23 @@
 2026-10-28,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.11
 2026-10-29,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.97
 2026-10-30,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.44
-2026-11-02,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.23
-2026-11-03,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.0
+2026-11-02,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.1
+2026-11-03,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.97
 2026-11-04,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.67
 2026-11-05,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.75
 2026-11-11,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,49.96
-2026-11-12,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.69
+2026-11-12,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.7
 2026-11-13,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.44
-2026-11-16,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.63
+2026-11-16,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.65
 2026-11-17,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.72
-2026-11-18,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.78
+2026-11-18,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.75
 2026-11-19,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.11
-2026-11-20,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.54
-2026-11-24,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.61
-2026-11-25,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.32
+2026-11-20,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.51
+2026-11-24,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.6
+2026-11-25,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.33
 2026-11-26,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.19
 2026-11-27,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,44.9
-2026-11-30,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,43.89
+2026-11-30,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,43.9
 2026-12-01,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.01
 2026-12-02,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.0
 2026-12-03,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.35
@@ -81045,12 +81056,14 @@
 2026-12-11,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.97
 2026-12-14,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,49.06
 2026-12-15,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.72
-2026-12-16,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.01
+2026-12-16,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,48.02
 2026-12-17,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.25
-2026-12-18,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.98
+2026-12-18,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.0
 2026-12-21,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,47.27
 2026-12-22,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.89
-2026-12-23,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.08
+2026-12-23,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.02
+2026-12-24,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,45.44
+2026-12-28,Liquidez de los bancos: en pesos,monetario_financiero,% de los depósitos,46.45
 2004-12-31,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,29.31
 2005-01-03,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,29.44
 2005-01-04,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,29.2
@@ -86349,7 +86362,7 @@
 2026-08-26,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.53
 2026-08-27,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.13
 2026-08-28,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,44.06
-2026-08-31,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,43.46
+2026-08-31,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,43.44
 2026-09-01,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.02
 2026-09-02,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.07
 2026-09-03,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.55
@@ -86393,18 +86406,18 @@
 2026-10-28,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.25
 2026-10-29,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.78
 2026-10-30,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,44.44
-2026-11-02,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.89
-2026-11-03,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.69
+2026-11-02,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.8
+2026-11-03,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.68
 2026-11-04,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.12
 2026-11-05,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.21
-2026-11-11,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,48.73
+2026-11-11,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,48.74
 2026-11-12,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.84
-2026-11-13,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.17
-2026-11-16,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.23
+2026-11-13,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.18
+2026-11-16,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.24
 2026-11-17,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.64
-2026-11-18,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.68
+2026-11-18,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.66
 2026-11-19,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.18
-2026-11-20,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.69
+2026-11-20,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.67
 2026-11-24,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,45.57
 2026-11-25,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,44.72
 2026-11-26,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,44.61
@@ -86419,13 +86432,14 @@
 2026-12-11,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,48.11
 2026-12-14,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,48.22
 2026-12-15,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.64
-2026-12-16,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.47
+2026-12-16,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.48
 2026-12-17,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.06
-2026-12-18,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.87
-2026-12-21,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.13
+2026-12-18,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.88
+2026-12-21,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.12
 2026-12-22,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,47.0
-2026-12-23,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.52
-2026-12-24,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.48
+2026-12-23,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.48
+2026-12-24,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.16
+2026-12-28,Liquidez de los bancos: total,monetario_financiero,% de los depósitos,46.81
 2001-01-02,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2673.0
 2001-01-03,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2673.0
 2001-01-04,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2612.0
@@ -92800,6 +92814,7 @@
 2026-12-22,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2101.0
 2026-12-23,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2112.0
 2026-12-24,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2113.0
+2026-12-28,Líneas del exterior: comerciales,monetario_financiero,millones de USD,2110.0
 2001-01-02,Líneas del exterior: financieras,monetario_financiero,millones de USD,6152.0
 2001-01-03,Líneas del exterior: financieras,monetario_financiero,millones de USD,6214.0
 2001-01-04,Líneas del exterior: financieras,monetario_financiero,millones de USD,6298.0
@@ -99174,6 +99189,7 @@
 2026-12-22,Líneas del exterior: financieras,monetario_financiero,millones de USD,561.0
 2026-12-23,Líneas del exterior: financieras,monetario_financiero,millones de USD,561.0
 2026-12-24,Líneas del exterior: financieras,monetario_financiero,millones de USD,561.0
+2026-12-28,Líneas del exterior: financieras,monetario_financiero,millones de USD,562.0
 2004-01-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,48711.27926333334
 2004-02-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,49582.218606896546
 2004-03-01,M1 (circulante + cta. cte.),monetario_financiero,millones de $,48711.67290322581
@@ -113393,6 +113409,7 @@
 2026-12-22,Reservas internacionales (BCRA),monetario_financiero,millones de USD,52115.0
 2026-12-23,Reservas internacionales (BCRA),monetario_financiero,millones de USD,52676.0
 2026-12-24,Reservas internacionales (BCRA),monetario_financiero,millones de USD,52978.0
+2026-12-28,Reservas internacionales (BCRA),monetario_financiero,millones de USD,52765.0
 1940-02-29,Reservas internacionales desde 1940,monetario_financiero,millones de USD,490.1
 1940-03-31,Reservas internacionales desde 1940,monetario_financiero,millones de USD,495.4
 1940-04-30,Reservas internacionales desde 1940,monetario_financiero,millones de USD,494.9
@@ -121634,6 +121651,7 @@
 2026-12-25,Riesgo país (EMBI),monetario_financiero,puntos básicos,791.0
 2026-12-28,Riesgo país (EMBI),monetario_financiero,puntos básicos,794.0
 2026-12-29,Riesgo país (EMBI),monetario_financiero,puntos básicos,803.0
+2026-12-30,Riesgo país (EMBI),monetario_financiero,puntos básicos,801.0
 2024-09-02,S&P MERVAL,mercados,puntos,1754832.93
 2024-09-03,S&P MERVAL,mercados,puntos,1735252.96
 2024-09-04,S&P MERVAL,mercados,puntos,1796920.07
@@ -122196,6 +122214,7 @@
 2026-12-24,S&P MERVAL,mercados,puntos,95298.62
 2026-12-28,S&P MERVAL,mercados,puntos,93338.18
 2026-12-29,S&P MERVAL,mercados,puntos,93019.06
+2026-12-30,S&P MERVAL,mercados,puntos,93099.26
 2016-12-01,Salario mínimo (pesos constantes),social,$ de oct-2026,966616.46676
 2017-01-01,Salario mínimo (pesos constantes),social,$ de oct-2026,1014457.8403695788
 2017-02-01,Salario mínimo (pesos constantes),social,$ de oct-2026,993911.5417428984
@@ -124749,6 +124768,7 @@
 2026-12-24,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,534.632
 2026-12-28,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,629.905
 2026-12-29,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,625.7139999999999
+2026-12-30,Spread GD30 vs. Treasury de igual duración,mercados,puntos básicos,660.348
 2016-12-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,131.87843808357266
 2017-01-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.4701394858483
 2017-02-01,Stock de préstamos al sector privado en pesos constantes,monetario_financiero,billones de $ de oct-2026,133.30277005144214
@@ -126149,6 +126169,7 @@
 2026-12-24,TIR AL30 (USD),mercados,% anual,13.5248
 2026-12-28,TIR AL30 (USD),mercados,% anual,13.5493
 2026-12-29,TIR AL30 (USD),mercados,% anual,13.0849
+2026-12-30,TIR AL30 (USD),mercados,% anual,12.9773
 2021-09-24,TIR GD30 (USD),mercados,% anual,19.903
 2021-09-27,TIR GD30 (USD),mercados,% anual,19.653
 2021-09-28,TIR GD30 (USD),mercados,% anual,19.3659
@@ -127428,6 +127449,7 @@
 2026-12-24,TIR GD30 (USD),mercados,% anual,10.1618
 2026-12-28,TIR GD30 (USD),mercados,% anual,11.1039
 2026-12-29,TIR GD30 (USD),mercados,% anual,11.0618
+2026-12-30,TIR GD30 (USD),mercados,% anual,11.3919
 2021-09-27,TIR GD35 (USD),mercados,% anual,16.8628
 2021-09-28,TIR GD35 (USD),mercados,% anual,16.7197
 2021-09-29,TIR GD35 (USD),mercados,% anual,16.4372
@@ -128706,6 +128728,7 @@
 2026-12-24,TIR GD35 (USD),mercados,% anual,11.9912
 2026-12-28,TIR GD35 (USD),mercados,% anual,11.9736
 2026-12-29,TIR GD35 (USD),mercados,% anual,12.1984
+2026-12-30,TIR GD35 (USD),mercados,% anual,12.1838
 2024-09-02,Tasa BADLAR (bancos privados),mercados,% TNA,37.375
 2024-09-03,Tasa BADLAR (bancos privados),mercados,% TNA,39.4375
 2024-09-04,Tasa BADLAR (bancos privados),mercados,% TNA,37.75
@@ -129264,6 +129287,7 @@
 2026-12-23,Tasa BADLAR (bancos privados),mercados,% TNA,23.25
 2026-12-24,Tasa BADLAR (bancos privados),mercados,% TNA,22.625
 2026-12-28,Tasa BADLAR (bancos privados),mercados,% TNA,23.0
+2026-12-29,Tasa BADLAR (bancos privados),mercados,% TNA,24.5
 2004-01-01,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.8125
 2004-01-02,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
 2004-01-03,Tasa BADLAR (mayorista),monetario_financiero,% TNA,2.75
@@ -138006,6 +138030,7 @@
 2026-12-23,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.3125
 2026-12-24,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.5
 2026-12-28,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.4375
+2026-12-29,Tasa TAMAR (total bancos),monetario_financiero,% TNA,24.6875
 2024-10-01,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,44.1875
 2024-10-02,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
 2024-10-03,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,43.6875
@@ -138543,6 +138568,7 @@
 2026-12-23,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.625
 2026-12-24,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,24.5
 2026-12-28,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.1875
+2026-12-29,Tasa TAMAR bancos privados (bonos duales),mercados,% TNA,25.5
 2024-12-09,Tasa TM20,mercados,% TNA,32.5625
 2024-12-10,Tasa TM20,mercados,% TNA,33.5625
 2024-12-11,Tasa TM20,mercados,% TNA,32.3125
@@ -139034,6 +139060,7 @@
 2026-12-23,Tasa TM20,mercados,% TNA,23.4375
 2026-12-24,Tasa TM20,mercados,% TNA,22.75
 2026-12-28,Tasa TM20,mercados,% TNA,22.75
+2026-12-29,Tasa TM20,mercados,% TNA,24.0625
 2004-01-01,Tasa activa: adelantos,monetario_financiero,% TNA,20.95604537608217
 2004-02-01,Tasa activa: adelantos,monetario_financiero,% TNA,19.350670015563132
 2004-03-01,Tasa activa: adelantos,monetario_financiero,% TNA,16.304526201763668
@@ -141175,6 +141202,7 @@
 2026-12-23,Tasa call interbancaria (BAIBAR),mercados,% TNA,22.26
 2026-12-24,Tasa call interbancaria (BAIBAR),mercados,% TNA,21.59
 2026-12-28,Tasa call interbancaria (BAIBAR),mercados,% TNA,23.34
+2026-12-29,Tasa call interbancaria (BAIBAR),mercados,% TNA,25.85
 2016-04-01,Tasa de actividad,social,%,46.0
 2016-07-01,Tasa de actividad,social,%,46.0
 2016-10-01,Tasa de actividad,social,%,45.3
@@ -142080,6 +142108,7 @@
 2026-12-23,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.12
 2026-12-24,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.73
 2026-12-28,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.61
+2026-12-29,Tasa de pases entre terceros a 1 día,mercados,% TNA,24.85
 2016-06-01,Tasa de plazo fijo UVA,monetario_financiero,% TNA + UVA,0.08
 2016-07-01,Tasa de plazo fijo UVA,monetario_financiero,% TNA + UVA,0.1816129032258064
 2016-08-01,Tasa de plazo fijo UVA,monetario_financiero,% TNA + UVA,0.19451612903225804
@@ -142764,6 +142793,7 @@
 2026-12-23,Tasa de plazo fijo a 30 días,mercados,% TNA,22.44
 2026-12-24,Tasa de plazo fijo a 30 días,mercados,% TNA,21.93
 2026-12-28,Tasa de plazo fijo a 30 días,mercados,% TNA,21.69
+2026-12-29,Tasa de plazo fijo a 30 días,mercados,% TNA,23.13
 2015-12-16,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-17,Tasa de política monetaria,monetario_financiero,% TNA,38.0
 2015-12-18,Tasa de política monetaria,monetario_financiero,% TNA,38.0
