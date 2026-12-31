@@ -141,23 +141,23 @@
       },
       "ust:1 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-30"
+        "ultimo": "2026-12-31"
       },
       "ust:2 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-30"
+        "ultimo": "2026-12-31"
       },
       "ust:3 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-30"
+        "ultimo": "2026-12-31"
       },
       "ust:5 Yr": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-30"
+        "ultimo": "2026-12-31"
       },
       "ust:6 Mo": {
         "fuente": "tesoro",
-        "ultimo": "2026-12-30"
+        "ultimo": "2026-12-31"
       }
     }
   }
