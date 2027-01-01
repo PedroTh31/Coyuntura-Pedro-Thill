@@ -322,7 +322,7 @@
    ]
   },
   "2026-09": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2026-09-02",
@@ -519,7 +519,7 @@
    ]
   },
   "2026-10": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2026-10-01",
@@ -680,7 +680,7 @@
    ]
   },
   "2026-11": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2026-11-03",
@@ -859,7 +859,7 @@
    ]
   },
   "2026-12": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2026-12-02",
@@ -1098,7 +1098,7 @@
    ]
   },
   "2027-01": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2027-01-05",
@@ -1238,7 +1238,7 @@
    ]
   },
   "2027-02": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2027-02-02",
@@ -1393,7 +1393,7 @@
    ]
   },
   "2027-03": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2027-03-03",
@@ -1573,7 +1573,7 @@
    ]
   },
   "2027-04": {
-   "bajado": "2026-12-31T17:30:41-03:00",
+   "bajado": "2027-01-01T06:30:37-03:00",
    "publicaciones": [
     {
      "fecha": "2027-04-06",
@@ -1729,6 +1729,136 @@
      "fecha": "2027-04-30",
      "hora": "16:00",
      "titulo": "Bases de microdatos de la Encuesta Permanente de Hogares. Cuarto trimestre de 2026"
+    }
+   ]
+  },
+  "2027-05": {
+   "bajado": "2027-01-01T06:30:37-03:00",
+   "publicaciones": [
+    {
+     "fecha": "2027-05-05",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial pesquero (IPI pesquero). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-06",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial minero (IPI minero). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-07",
+     "hora": "16:00",
+     "titulo": "Índice de producción industrial manufacturero (IPI manufacturero). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-07",
+     "hora": "16:00",
+     "titulo": "Indicadores de coyuntura de la actividad de la construcción (ISAC). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-11",
+     "hora": "16:00",
+     "titulo": "Indicador sintético de servicios públicos (ISSP). Febrero de 2027"
+    },
+    {
+     "fecha": "2027-05-13",
+     "hora": "16:00",
+     "titulo": "Índice de precios al consumidor (IPC). Cobertura nacional. Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-13",
+     "hora": "16:00",
+     "titulo": "Valorización mensual de la canasta básica alimentaria (CBA) y de la canasta básica total (CBT). Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-14",
+     "hora": "16:00",
+     "titulo": "Utilización de la capacidad instalada en la industria (UCII). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-17",
+     "hora": "16:00",
+     "titulo": "Valorización mensual de la canasta de crianza de la primera infancia, la niñez y la adolescencia. Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-18",
+     "hora": "16:00",
+     "titulo": "Índice de salarios. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-18",
+     "hora": "16:00",
+     "titulo": "Sistema de índices de precios mayoristas (SIPM). Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-18",
+     "hora": "16:00",
+     "titulo": "Índice del costo de la construcción (ICC). Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-19",
+     "hora": "16:00",
+     "titulo": "Intercambio comercial argentino (ICA). Bienes. Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-20",
+     "hora": "16:00",
+     "titulo": "Estimador mensual de actividad económica (EMAE). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-20",
+     "hora": "16:00",
+     "titulo": "Encuesta de Tendencia de Negocios. Supermercados y autoservicios mayoristas. Expectativas mayo-julio de 2027"
+    },
+    {
+     "fecha": "2027-05-20",
+     "hora": "16:00",
+     "titulo": "Encuesta de Tendencia de Negocios. Industria manufacturera. Expectativas mayo-julio de 2027"
+    },
+    {
+     "fecha": "2027-05-21",
+     "hora": "16:00",
+     "titulo": "Encuesta de supermercados. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-21",
+     "hora": "16:00",
+     "titulo": "Encuesta de autoservicios mayoristas. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-21",
+     "hora": "16:00",
+     "titulo": "Encuesta nacional de centros de compras. Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-21",
+     "hora": "16:00",
+     "titulo": "Encuesta de comercios de electrodomésticos y artículos para el hogar. Primer trimestre de 2027"
+    },
+    {
+     "fecha": "2027-05-27",
+     "hora": "16:00",
+     "titulo": "Estadísticas de turismo internacional. Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-27",
+     "hora": "16:00",
+     "titulo": "INDEC Informa"
+    },
+    {
+     "fecha": "2027-05-28",
+     "hora": "16:00",
+     "titulo": "Encuesta de ocupación hotelera (EOH). Marzo de 2027"
+    },
+    {
+     "fecha": "2027-05-31",
+     "hora": "16:00",
+     "titulo": "Dotación de personal de la administración pública nacional, empresas y sociedades. Abril de 2027"
+    },
+    {
+     "fecha": "2027-05-31",
+     "hora": "16:00",
+     "titulo": "Informe de la industria de maquinaria agrícola. Primer trimestre de 2027"
     }
    ]
   }

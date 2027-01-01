@@ -1,18 +1,23 @@
 {
   "activas": [
-    "extra:Muro de vencimientos (AL30/GD30/GD35)"
+    "extra:Muro de vencimientos (AL30/GD30/GD35)",
+    "ust:1 Yr:h15",
+    "ust:2 Yr:h15",
+    "ust:3 Yr:h15",
+    "ust:5 Yr:h15",
+    "ust:6 Mo:h15"
   ],
   "avisos": {
     "extra:Muro de vencimientos (AL30/GD30/GD35)": "2026-12-31",
-    "ust:1 Yr:h15": "2026-12-02",
-    "ust:2 Yr:h15": "2026-12-02",
-    "ust:3 Yr:h15": "2026-12-02",
-    "ust:5 Yr:h15": "2026-12-03",
-    "ust:6 Mo:h15": "2026-12-02",
+    "ust:1 Yr:h15": "2027-01-01",
+    "ust:2 Yr:h15": "2027-01-01",
+    "ust:3 Yr:h15": "2027-01-01",
+    "ust:5 Yr:h15": "2027-01-01",
+    "ust:6 Mo:h15": "2027-01-01",
     "ust:6 Mo:sin_datos": "2026-12-02"
   },
   "ultima": {
-    "fecha": "2026-12-31",
+    "fecha": "2027-01-01",
     "resumen": {
       "bono_usd:AE38": {
         "byma_cruce": {
@@ -140,24 +145,29 @@
         "fecha": "2026-12-31"
       },
       "ust:1 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-31"
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page=&_format=csv",
+        "ultimo": "2026-12-30"
       },
       "ust:2 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-31"
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page=&_format=csv",
+        "ultimo": "2026-12-30"
       },
       "ust:3 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-31"
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page=&_format=csv",
+        "ultimo": "2026-12-30"
       },
       "ust:5 Yr": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-31"
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page=&_format=csv",
+        "ultimo": "2026-12-30"
       },
       "ust:6 Mo": {
-        "fuente": "tesoro",
-        "ultimo": "2026-12-31"
+        "fuente": "h15",
+        "motivo": "RuntimeError: Falló la consulta a https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all: 404 Client Error: Not Found for url: https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2027/all?type=daily_treasury_yield_curve&field_tdr_date_value=2027&page=&_format=csv",
+        "ultimo": "2026-12-30"
       }
     }
   }
